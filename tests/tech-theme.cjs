@@ -14,6 +14,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8767';
     await page.goto(base);
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
     assert.equal(await page.locator('.hud').count(), 1);
+    assert.doesNotMatch(await page.locator('#hero-top').evaluate(hero => getComputedStyle(hero).gridTemplateAreas), /radar/);
     assert.equal(await page.evaluate(() => localStorage.getItem('jy-theme')), 'light');
     assert.equal(await page.locator('.jy-ink').count(), 2);
     const favorite = page.locator('#resource-grid [data-library-action="favorite"][data-entry-id="avatar-studio"]');
@@ -65,6 +66,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8767';
       }
     }
     await page.goto(base + '/genshin-download.html');
+    assert.match(await page.locator('header.hero').evaluate(hero => getComputedStyle(hero).gridTemplateAreas), /radar/);
     assert.ok(await page.locator('.jy-ctl #settings-trigger').isVisible());
     await page.locator('[data-platform=ios]').click();
     const card = page.locator('#platform-description');

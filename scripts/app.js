@@ -98,6 +98,12 @@ const resources = window.JYCatalog.filter(resource => resource.home);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-11-30-jyos-radar', date: '2026-11-30', type: 'improved', content: {
+    'zh-CN': ['JY//OS 专区页首更新', ['专区和下载页采用渐变标题与扫描雷达，页首布局随屏幕宽度调整。']],
+    'zh-TW': ['JY//OS 專區頁首更新', ['專區和下載頁採用漸層標題與掃描雷達，頁首版面會隨畫面寬度調整。']],
+    en: ['JY//OS hub and download headers', ['Hub and download pages gain gradient titles, a scanning radar and a responsive header layout.']],
+    ja: ['JY//OS の専用ページのヘッダーを更新', ['専用ページとダウンロードページにグラデーションの見出しとレーダーを追加し、画面幅に合わせて配置を調整します。']]
+  } },
   { id: '2026-11-30-mobile-light-default', date: '2026-11-30', type: 'improved', content: {
     'zh-CN': ['手机首次访问默认浅色 JY//OS', ['手机首次打开网站时默认显示浅色 JY//OS。主题选择卡也改用浅色预览。已移除「终端」风格，曾使用该风格的浏览器会自动切回经典。']],
     'zh-TW': ['手機首次造訪預設為淺色 JY//OS', ['手機首次開啟網站時預設顯示淺色 JY//OS。主題選擇卡也改用淺色預覽。已移除「終端」風格，曾使用該風格的瀏覽器會自動切回經典。']],
