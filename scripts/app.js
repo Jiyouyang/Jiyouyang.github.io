@@ -98,6 +98,12 @@ const resources = window.JYCatalog.filter(resource => resource.home);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-11-30-jyos-compact-header', date: '2026-11-30', type: 'improved', content: {
+    'zh-CN': ['JY//OS 专区页首精简', ['专区和下载页保留左对齐布局与渐变标题，移除扫描雷达装饰。']],
+    'zh-TW': ['JY//OS 專區頁首精簡', ['專區和下載頁保留靠左對齊版面與漸層標題，移除掃描雷達裝飾。']],
+    en: ['Simpler JY//OS page headers', ['Hub and download pages keep their left-aligned layout and gradient titles. The radar decoration has been removed.']],
+    ja: ['JY//OS のページヘッダーを簡素化', ['専用ページとダウンロードページは左揃えとグラデーションの見出しを維持し、レーダー装飾を削除しました。']]
+  } },
   { id: '2026-11-30-jyos-radar', date: '2026-11-30', type: 'improved', content: {
     'zh-CN': ['JY//OS 专区页首更新', ['专区和下载页采用渐变标题与扫描雷达，页首布局随屏幕宽度调整。']],
     'zh-TW': ['JY//OS 專區頁首更新', ['專區和下載頁採用漸層標題與掃描雷達，頁首版面會隨畫面寬度調整。']],

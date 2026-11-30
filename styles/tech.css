@@ -1221,11 +1221,10 @@ html.jy-scrolled[data-style="tech"] .nav { background: color-mix(in srgb, var(--
 }
 
 /* ==========================================================================
-   Futuristic sub-page hero: compact two-column header with a live radar scope
+   Futuristic sub-page hero: compact left-aligned header
    ========================================================================== */
-@property --jy-sw { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 html[data-style="tech"] header.hero:not(#hero-top) {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "mark eyebrow radar" "mark title radar" "mark intro radar" "mark status radar";
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "mark eyebrow" "mark title" "mark intro" "mark status";
   column-gap: 30px; row-gap: 6px; align-items: center; text-align: left; padding: 112px 0 44px;
   border-bottom: 1px solid var(--line);
 }
@@ -1238,25 +1237,9 @@ html[data-style="tech"] header.hero:not(#hero-top) > h1 {
 }
 html[data-style="tech"] header.hero:not(#hero-top) > p:not(.eyebrow) { grid-area: intro; margin: 0; text-align: left; max-width: 34em; }
 html[data-style="tech"] header.hero:not(#hero-top) > .status { grid-area: status; justify-self: start; margin: 14px 0 0; }
-html[data-style="tech"] header.hero:not(#hero-top)::after {
-  content: ""; grid-area: radar; justify-self: end; align-self: center; width: clamp(210px, 25vw, 300px); aspect-ratio: 1; border-radius: 50%; pointer-events: none;
-  background:
-    conic-gradient(from var(--jy-sw), color-mix(in srgb, var(--sig) 52%, transparent), transparent 24%, transparent),
-    radial-gradient(circle at 69% 29%, var(--sig) 0 2.6px, transparent 3.6px),
-    radial-gradient(circle at 31% 65%, var(--sig2) 0 2.4px, transparent 3.4px),
-    radial-gradient(circle at 57% 76%, var(--sig) 0 1.8px, transparent 2.8px),
-    linear-gradient(var(--line-strong), var(--line-strong)) center / 1px 100% no-repeat,
-    linear-gradient(var(--line-strong), var(--line-strong)) center / 100% 1px no-repeat,
-    repeating-radial-gradient(circle, transparent 0 calc(12.5% - 1px), color-mix(in srgb, var(--sig) 34%, transparent) calc(12.5% - 1px) 12.5%),
-    radial-gradient(circle, color-mix(in srgb, var(--sig) 12%, transparent), transparent 72%);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--sig) 45%, transparent), 0 0 64px color-mix(in srgb, var(--sig) 18%, transparent), inset 0 0 40px color-mix(in srgb, var(--sig) 10%, transparent);
-  animation: jy-sweep 6s linear infinite;
-}
-@keyframes jy-sweep { to { --jy-sw: 360deg; } }
 @keyframes jy-title-in { from { clip-path: inset(0 100% 0 0); opacity: .15; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
 @media (max-width: 900px) {
-  html[data-style="tech"] header.hero:not(#hero-top) { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "mark eyebrow" "title title" "intro intro" "status status"; padding: 98px 0 34px; overflow: hidden; overflow: clip; column-gap: 16px; row-gap: 8px; }
+  html[data-style="tech"] header.hero:not(#hero-top) { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "mark eyebrow" "title title" "intro intro" "status status"; padding: 98px 0 34px; column-gap: 16px; row-gap: 8px; }
   html[data-style="tech"] header.hero:not(#hero-top) > :is(.game-mark, .tool-mark) { width: 68px; height: 68px; align-self: center; }
-  html[data-style="tech"] header.hero:not(#hero-top)::after { position: absolute; right: -54px; top: 56px; width: 220px; grid-area: auto; opacity: .45; z-index: -1; }
 }
-@media (prefers-reduced-motion: reduce) { html[data-style="tech"] header.hero:not(#hero-top)::after { animation: none; } html[data-style="tech"] header.hero:not(#hero-top) > h1 { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html[data-style="tech"] header.hero:not(#hero-top) > h1 { animation: none; } }

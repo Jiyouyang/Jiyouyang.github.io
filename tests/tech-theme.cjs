@@ -66,7 +66,8 @@ const base = process.argv[2] || 'http://127.0.0.1:8767';
       }
     }
     await page.goto(base + '/genshin-download.html');
-    assert.match(await page.locator('header.hero').evaluate(hero => getComputedStyle(hero).gridTemplateAreas), /radar/);
+    assert.match(await page.locator('header.hero').evaluate(hero => getComputedStyle(hero).gridTemplateAreas), /mark title/);
+    assert.notEqual(await page.locator('header.hero').evaluate(hero => getComputedStyle(hero, '::after').animationName), 'jy-sweep');
     assert.ok(await page.locator('.jy-ctl #settings-trigger').isVisible());
     await page.locator('[data-platform=ios]').click();
     const card = page.locator('#platform-description');
