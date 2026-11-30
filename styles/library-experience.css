@@ -1,7 +1,6 @@
 /* Additive resource tools. Existing palettes and platform slider geometry remain
    owned by the theme files; compact layout is scoped to the home resource grid. */
 :root { --library-radius: 20px; --library-control-radius: 12px; }
-html[data-style="terminal"] { --library-radius: 8px; --library-control-radius: 5px; }
 html[data-style="mecha"] { --library-radius: 5px 18px 5px 5px; --library-control-radius: 5px; }
 html[data-style="blackgold"] { --library-radius: 10px; --library-control-radius: 6px; }
 html[data-style="furina"] { --library-radius: 18px; --library-control-radius: 9px; }

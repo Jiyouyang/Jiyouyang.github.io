@@ -98,6 +98,12 @@ const resources = window.JYCatalog.filter(resource => resource.home);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-11-30-mobile-light-default', date: '2026-11-30', type: 'improved', content: {
+    'zh-CN': ['手机首次访问默认浅色 JY//OS', ['手机首次打开网站时默认显示浅色 JY//OS。主题选择卡也改用浅色预览。已移除「终端」风格，曾使用该风格的浏览器会自动切回经典。']],
+    'zh-TW': ['手機首次造訪預設為淺色 JY//OS', ['手機首次開啟網站時預設顯示淺色 JY//OS。主題選擇卡也改用淺色預覽。已移除「終端」風格，曾使用該風格的瀏覽器會自動切回經典。']],
+    en: ['Light JY//OS on first mobile visits', ['The first visit on a phone opens in light JY//OS, and the theme picker uses a light preview. The Terminal theme has been removed. Browsers that used it switch to Classic.']],
+    ja: ['スマートフォンの初回表示をライト版 JY//OS に', ['スマートフォンで初めて開くとライト版 JY//OS が表示され、テーマのプレビューもライト版になります。ターミナルテーマを削除したため、使用していたブラウザーはクラシックに切り替わります。']]
+  } },
   { id: '2026-11-30-ix16', date: '2026-11-30', type: 'improved', content: {
     'zh-CN': ['JY//OS 极光与资源快捷入口', ['JY//OS 新增极光背景、首页滚动资源入口和宽屏卡片布局。滚动时顶部导航会呈现磨砂背景。']],
     'zh-TW': ['JY//OS 極光與資源快捷入口', ['JY//OS 新增極光背景、首頁捲動資源入口和寬螢幕卡片版面。捲動時頂部導覽會呈現霧面背景。']],
@@ -272,10 +278,10 @@ const announcements = [
   },
   {
     id: '2026-11-11-remove-unused-style', date: '2026-11-11', type: 'improved', content: {
-      'zh-CN': ['移除不再使用的主题', ['已完整删除不再使用的主题选项、样式、图片与加载代码，不保留隐藏入口。网站现有经典、终端、科技、黑金典藏、哥伦比娅与芙宁娜六套风格。', '此前选择该主题的浏览器会自动恢复经典风格，清理已移除主题的独立偏好；其他风格、收藏、语言及下载功能保持不变。']],
-      'zh-TW': ['移除不再使用的主題', ['已完整刪除不再使用的主題選項、樣式、圖片與載入程式，不保留隱藏入口。網站現有經典、終端、科技、黑金典藏、哥倫比婭與芙寧娜六套風格。', '先前選擇該主題的瀏覽器會自動恢復經典風格，清除已移除主題的獨立偏好；其他風格、收藏、語言及下載功能保持不變。']],
-      en: ['Removed an unused theme', ['The unused theme, settings option, styles, images and loading code have been removed completely, without a hidden entry. Six styles remain: Classic, Terminal, Technology, Black & Gold, Columbina and Furina.', 'Browsers that used the removed theme return to Classic and discard its separate preferences. Other styles, favorites, language and downloads are unchanged.']],
-      ja: ['不要なテーマを削除', ['使わなくなったテーマの選択肢、スタイル、画像、読み込み処理を完全に削除しました。隠し項目はありません。クラシック、ターミナル、テクノロジー、ブラック＆ゴールド、コロンビーナ、フリーナの6種類を利用できます。', '削除されたテーマを使用していた場合はクラシックに戻り、そのテーマ専用の設定を消去します。他のテーマ、お気に入り、言語、ダウンロード機能は変更していません。']]
+      'zh-CN': ['移除不再使用的主题', ['已完整删除不再使用的主题选项、样式、图片与加载代码，不保留隐藏入口。', '此前选择该主题的浏览器会自动恢复经典风格，清理已移除主题的独立偏好；其他风格、收藏、语言及下载功能保持不变。']],
+      'zh-TW': ['移除不再使用的主題', ['已完整刪除不再使用的主題選項、樣式、圖片與載入程式，不保留隱藏入口。', '先前選擇該主題的瀏覽器會自動恢復經典風格，清除已移除主題的獨立偏好；其他風格、收藏、語言及下載功能保持不變。']],
+      en: ['Removed an unused theme', ['The unused theme, settings option, styles, images and loading code have been removed completely, without a hidden entry.', 'Browsers that used the removed theme return to Classic and discard its separate preferences. Other styles, favorites, language and downloads are unchanged.']],
+      ja: ['不要なテーマを削除', ['使わなくなったテーマの選択肢、スタイル、画像、読み込み処理を完全に削除しました。隠し項目はありません。', '削除されたテーマを使用していた場合はクラシックに戻り、そのテーマ専用の設定を消去します。他のテーマ、お気に入り、言語、ダウンロード機能は変更していません。']]
     }
   },
   {
@@ -320,10 +326,10 @@ const announcements = [
   },
   {
     id: '2026-10-18-blackgold-style', date: '2026-10-18', content: {
-      'zh-CN': ['新增黑金典藏风格', ['网站设置新增“黑金典藏”：墨黑暖金、细线边框、徽章式图案与典藏标题排版，并支持象牙白浅色模式。', '经典、终端、科技与黑金典藏可独立切换，各自记住配色与深浅模式。全站四语言和原有功能保持可用。']],
-      'zh-TW': ['新增黑金典藏風格', ['網站設定新增「黑金典藏」：墨黑暖金、細線邊框、徽章式圖案與典藏標題排版，並支援象牙白淺色模式。', '經典、終端、科技與黑金典藏可獨立切換，各自記住配色與深淺模式。全站四語言及原有功能保持可用。']],
-      en: ['Introducing Black & Gold', ['Choose Black & Gold in site settings for warm gold on ink-black panels, fine borders, medallion artwork and editorial headings, with an ivory light mode.', 'Classic, Terminal, Technology and Black & Gold each remember their own color and appearance preferences. All four languages and existing features remain available.']],
-      ja: ['ブラック＆ゴールドを追加', ['サイト設定に「ブラック＆ゴールド」を追加しました。漆黒に暖かな金彩、細い縁取り、メダリオンと上品な見出しを組み合わせ、アイボリーのライトモードにも対応しています。', 'クラシック・ターミナル・テクノロジー・ブラック＆ゴールドは配色と表示モードを個別に保存します。4言語と既存の機能は引き続き利用できます。']]
+      'zh-CN': ['新增黑金典藏风格', ['网站设置新增“黑金典藏”：墨黑暖金、细线边框、徽章式图案与典藏标题排版，并支持象牙白浅色模式。', '经典、科技与黑金典藏可独立切换，各自记住配色与深浅模式。全站四语言和原有功能保持可用。']],
+      'zh-TW': ['新增黑金典藏風格', ['網站設定新增「黑金典藏」：墨黑暖金、細線邊框、徽章式圖案與典藏標題排版，並支援象牙白淺色模式。', '經典、科技與黑金典藏可獨立切換，各自記住配色與深淺模式。全站四語言及原有功能保持可用。']],
+      en: ['Introducing Black & Gold', ['Choose Black & Gold in site settings for warm gold on ink-black panels, fine borders, medallion artwork and editorial headings, with an ivory light mode.', 'Classic, Technology and Black & Gold each remember their own color and appearance preferences. All four languages and existing features remain available.']],
+      ja: ['ブラック＆ゴールドを追加', ['サイト設定に「ブラック＆ゴールド」を追加しました。漆黒に暖かな金彩、細い縁取り、メダリオンと上品な見出しを組み合わせ、アイボリーのライトモードにも対応しています。', 'クラシック・テクノロジー・ブラック＆ゴールドは配色と表示モードを個別に保存します。4言語と既存の機能は引き続き利用できます。']]
     }
   },
   {
@@ -336,10 +342,10 @@ const announcements = [
   },
   {
     id: '2026-10-18-mecha-style', date: '2026-10-18', content: {
-      'zh-CN': ['全新机甲风格', ['网站设置新增“机甲”风格：陶瓷白与钛灰装甲、精密切角、橙色点缀，并提供深色机甲模式。', '经典、终端与机甲可随时切换，各自保存配色与深浅模式。全站页面、四语言和原有功能均已适配。']],
-      'zh-TW': ['全新機甲風格', ['網站設定新增「機甲」風格：陶瓷白與鈦灰裝甲、精密切角、橙色點綴，並提供深色機甲模式。', '經典、終端與機甲可隨時切換，各自儲存配色與深淺模式。全站頁面、四語言及原有功能皆已適配。']],
-      en: ['Introducing Mecha', ['Choose Mecha in site settings for ceramic-white and titanium-gray panels, precision edges and orange accents, with a matching dark mode.', 'Classic, Terminal and Mecha each remember their own colors and appearance mode. All pages, four languages and existing features are supported.']],
-      ja: ['新しいメカスタイル', ['サイト設定に「メカ」を追加しました。白いセラミックとチタングレーの装甲、精密なエッジ、オレンジのアクセントに、ダークモードも用意しました。', 'クラシック・ターミナル・メカをいつでも切り替えられ、配色と表示モードはそれぞれ保存されます。全ページ、4言語、既存の機能に対応しています。']]
+      'zh-CN': ['全新机甲风格', ['网站设置新增“机甲”风格：陶瓷白与钛灰装甲、精密切角、橙色点缀，并提供深色机甲模式。', '经典与机甲可随时切换，各自保存配色与深浅模式。全站页面、四语言和原有功能均已适配。']],
+      'zh-TW': ['全新機甲風格', ['網站設定新增「機甲」風格：陶瓷白與鈦灰裝甲、精密切角、橙色點綴，並提供深色機甲模式。', '經典與機甲可隨時切換，各自儲存配色與深淺模式。全站頁面、四語言及原有功能皆已適配。']],
+      en: ['Introducing Mecha', ['Choose Mecha in site settings for ceramic-white and titanium-gray panels, precision edges and orange accents, with a matching dark mode.', 'Classic and Mecha each remember their own colors and appearance mode. All pages, four languages and existing features are supported.']],
+      ja: ['新しいメカスタイル', ['サイト設定に「メカ」を追加しました。白いセラミックとチタングレーの装甲、精密なエッジ、オレンジのアクセントに、ダークモードも用意しました。', 'クラシック・メカをいつでも切り替えられ、配色と表示モードはそれぞれ保存されます。全ページ、4言語、既存の機能に対応しています。']]
     }
   },
   {
@@ -352,18 +358,10 @@ const announcements = [
   },
   {
     id: '2026-10-17-slider-alignment', date: '2026-10-17', content: {
-      'zh-CN': ['滑块边界与对齐修复', ['修复模式、语言及平台选择滑块靠右时越界的问题，两端留白现在保持一致。已检查经典与终端风格，并完善减少动态效果时的切换表现。']],
-      'zh-TW': ['滑塊邊界與對齊修復', ['修復模式、語言及平台選擇滑塊靠右時超出邊界的問題，兩端留白現在保持一致。已檢查經典與終端風格，並改善減少動態效果時的切換表現。']],
-      en: ['Aligned selector indicators', ['Fixed right-edge overflow in appearance, language and platform selectors, with matching spacing at both ends. Both Classic and Terminal styles were checked, including reduced-motion behavior.']],
-      ja: ['スライダーの位置を修正', ['表示モード・言語・プラットフォームの選択表示が右端からはみ出す問題を修正し、左右の余白を揃えました。両スタイルを確認し、動きを減らす設定にも対応しました。']]
-    }
-  },
-  {
-    id: '2026-10-17-terminal-style', date: '2026-10-17', content: {
-      'zh-CN': ['全新终端风格上线', ['在网站设置的“风格调整”中切换经典与终端风格。终端风格带来荧光描边、等宽字体和面板布局，覆盖首页、专区与下载页。', '两种风格各自记住颜色与深浅模式，四语言、搜索和下载功能继续可用。']],
-      'zh-TW': ['全新終端風格上線', ['在網站設定的「風格調整」中切換經典與終端風格。終端風格帶來螢光描邊、等寬字型與面板佈局，涵蓋首頁、專區及下載頁。', '兩種風格各自記住配色與深淺模式，四語言、搜尋和下載功能持續可用。']],
-      en: ['Meet the new Terminal style', ['Choose Classic or Terminal under Visual style in site settings. Neon outlines, monospace type and framed panels extend across the home page, hubs and downloads.', 'Each style remembers its color and appearance mode. All four languages, search and downloads remain available.']],
-      ja: ['新しいターミナルスタイル', ['サイト設定の「スタイル」からクラシックとターミナルを切り替えられます。ネオンの輪郭、等幅フォント、パネル構成をホーム・各カテゴリ・ダウンロードページに適用しました。', '配色と表示モードはスタイルごとに保存されます。4言語、検索、ダウンロードの機能も引き続き使えます。']]
+      'zh-CN': ['滑块边界与对齐修复', ['修复模式、语言及平台选择滑块靠右时越界的问题，两端留白现在保持一致。已完善减少动态效果时的切换表现。']],
+      'zh-TW': ['滑塊邊界與對齊修復', ['修復模式、語言及平台選擇滑塊靠右時超出邊界的問題，兩端留白現在保持一致。已改善減少動態效果時的切換表現。']],
+      en: ['Aligned selector indicators', ['Fixed right-edge overflow in appearance, language and platform selectors, with matching spacing at both ends. The fix also covers reduced-motion behavior.']],
+      ja: ['スライダーの位置を修正', ['表示モード・言語・プラットフォームの選択表示が右端からはみ出す問題を修正し、左右の余白を揃えました。動きを減らす設定にも対応しました。']]
     }
   },
   {

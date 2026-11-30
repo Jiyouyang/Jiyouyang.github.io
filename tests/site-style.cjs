@@ -1,15 +1,14 @@
-/* Run against a local static server: node tests/site-style.cjs [base URL] [terminal|mecha|blackgold|columbina|furina|mtf]. */
+/* Run against a local static server: node tests/site-style.cjs [base URL] [mecha|blackgold|columbina|furina|mtf]. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
 const { selectStyle, openSettings, closeSettings, selectSetting } = require('./select-style.cjs');
 const base = process.argv[2] || 'http://127.0.0.1:8765';
-const testedStyle = process.argv[3] || 'terminal';
-assert.ok(['terminal', 'mecha', 'blackgold', 'columbina', 'furina', 'mtf'].includes(testedStyle));
+const testedStyle = process.argv[3] || 'mecha';
+assert.ok(['mecha', 'blackgold', 'columbina', 'furina', 'mtf'].includes(testedStyle));
 const initial = { style: testedStyle, ...{
   mecha: { theme: 'light', accent: 'orange' },
-  terminal: { theme: 'dark', accent: 'green' },
   blackgold: { theme: 'dark', accent: 'orange' },
   columbina: { theme: 'light', accent: 'blue' },
   furina: { theme: 'dark', accent: 'blue' },
@@ -85,18 +84,18 @@ async function snapshot(page) {
     await selectStyle(page, '[data-style-choice=classic]');
     await selectSetting(page, '[data-accent-choice=blue]');
     await selectSetting(page, '[data-mode=light]');
-    await selectStyle(page, '[data-style-choice=terminal]');
+    await selectStyle(page, '[data-style-choice=tech]');
     await selectSetting(page, '[data-accent-choice=violet]');
     await selectSetting(page, '[data-mode=dark]');
     await selectSetting(page, '[data-language=en]');
     await page.goto(base + '/minecraft-mobile.html');
-    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { theme: 'dark', accent: 'violet', style: 'terminal' });
+    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { theme: 'dark', accent: 'violet', style: 'tech' });
     await openSettings(page);
     assert.equal(await page.locator('#style-label').textContent(), 'Visual style');
     await selectStyle(page, '[data-style-choice=classic]');
     assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { theme: 'light', accent: 'blue', style: 'classic' });
     assert.equal(await page.locator('html').getAttribute('lang'), 'en');
-    await selectStyle(page, '[data-style-choice=terminal]');
+    await selectStyle(page, '[data-style-choice=tech]');
     assert.equal(await page.locator('html').getAttribute('data-accent'), 'violet');
     console.log('PASS preference isolation and cross-page language');
 
@@ -106,8 +105,8 @@ async function snapshot(page) {
     await page.goto(base + '/genshin-download.html');
     assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { theme: 'light', accent: 'green', style: 'mecha' });
     await openSettings(page);
-    await selectStyle(page, '[data-style-choice=terminal]');
-    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { theme: 'dark', accent: 'violet', style: 'terminal' });
+    await selectStyle(page, '[data-style-choice=tech]');
+    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { theme: 'dark', accent: 'violet', style: 'tech' });
     await selectStyle(page, '[data-style-choice=classic]');
     assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { theme: 'light', accent: 'blue', style: 'classic' });
     await selectStyle(page, '[data-style-choice=mecha]');
@@ -118,7 +117,7 @@ async function snapshot(page) {
     await page.goto(base + '/minecraft-download.html');
     assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { theme: 'dark', accent: 'blue', style: 'blackgold' });
     await openSettings(page);
-    for (const [style, accent, theme] of [['classic', 'blue', 'light'], ['terminal', 'violet', 'dark'], ['mecha', 'green', 'light'], ['blackgold', 'blue', 'dark']]) {
+    for (const [style, accent, theme] of [['classic', 'blue', 'light'], ['violet', 'dark'], ['mecha', 'green', 'light'], ['blackgold', 'blue', 'dark']]) {
       await selectStyle(page, '[data-style-choice=' + style + ']');
       assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { style, accent, theme });
     }
@@ -128,7 +127,7 @@ async function snapshot(page) {
     await selectSetting(page, '[data-mode=dark]');
     await page.goto(base + '/minecraft-mods.html');
     await openSettings(page);
-    for (const [style, accent, theme] of [['classic', 'blue', 'light'], ['terminal', 'violet', 'dark'], ['mecha', 'green', 'light'], ['blackgold', 'blue', 'dark'], ['columbina', 'violet', 'dark']]) {
+    for (const [style, accent, theme] of [['classic', 'blue', 'light'], ['violet', 'dark'], ['mecha', 'green', 'light'], ['blackgold', 'blue', 'dark'], ['columbina', 'violet', 'dark']]) {
       await selectStyle(page, '[data-style-choice=' + style + ']');
       assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { style, accent, theme });
     }
@@ -138,7 +137,7 @@ async function snapshot(page) {
     await selectSetting(page, '[data-mode=light]');
     await page.goto(base + '/minecraft-download.html');
     await openSettings(page);
-    for (const [style, accent, theme] of [['classic', 'blue', 'light'], ['terminal', 'violet', 'dark'], ['mecha', 'green', 'light'], ['blackgold', 'blue', 'dark'], ['columbina', 'violet', 'dark'], ['furina', 'green', 'light']]) {
+    for (const [style, accent, theme] of [['classic', 'blue', 'light'], ['violet', 'dark'], ['mecha', 'green', 'light'], ['blackgold', 'blue', 'dark'], ['columbina', 'violet', 'dark'], ['furina', 'green', 'light']]) {
       await selectStyle(page, '[data-style-choice=' + style + ']');
       assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { style, accent, theme });
     }
@@ -148,7 +147,7 @@ async function snapshot(page) {
     await selectSetting(page, '[data-mode=dark]');
     await page.goto(base + '/minecraft-china.html');
     await openSettings(page);
-    for (const [style, accent, theme] of [['classic', 'blue', 'light'], ['terminal', 'violet', 'dark'], ['mecha', 'green', 'light'], ['blackgold', 'blue', 'dark'], ['columbina', 'violet', 'dark'], ['furina', 'green', 'light'], ['mtf', 'orange', 'dark']]) {
+    for (const [style, accent, theme] of [['classic', 'blue', 'light'], ['violet', 'dark'], ['mecha', 'green', 'light'], ['blackgold', 'blue', 'dark'], ['columbina', 'violet', 'dark'], ['furina', 'green', 'light'], ['mtf', 'orange', 'dark']]) {
       await selectStyle(page, '[data-style-choice=' + style + ']');
       assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { style, accent, theme });
     }
@@ -160,7 +159,7 @@ async function snapshot(page) {
       window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
     });
     assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { theme: 'light', accent: 'orange', style: 'classic' });
-    await selectStyle(page, '[data-style-choice=terminal]');
+    await selectStyle(page, '[data-style-choice=tech]');
     console.log('PASS back/forward cache preference restoration');
 
     // Palette contrast and translated settings for every accent/language/mode combination.
@@ -240,7 +239,7 @@ async function snapshot(page) {
     await page.locator('[data-category=all]').click();
     await page.locator('.announcement > summary').click();
     assert.equal(await page.locator('.announcement').getAttribute('open'), '');
-    assert.ok((await page.locator('#announcement-list').textContent()).includes('ターミナル'));
+    assert.ok((await page.locator('#announcement-list').textContent()).includes('スマートフォンの初回表示をライト版 JY//OS に'));
 
     // Storage denied must not break either style or navigation controls.
     const denied = await browser.newContext({ viewport: { width: 390, height: 844 } });

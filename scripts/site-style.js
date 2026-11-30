@@ -4,15 +4,19 @@
   const root = document.documentElement;
   const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
   const write = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
-  const styles = ['tech', 'classic', 'terminal', 'mecha', 'blackgold', 'columbina', 'furina', 'mtf'];
+  const styles = ['tech', 'classic', 'mecha', 'blackgold', 'columbina', 'furina', 'mtf'];
   const storedStyle = read('jy-style');
   let style = storedStyle === null ? 'tech' : styles.includes(storedStyle) ? storedStyle : 'classic';
-  const firstDark = style === 'tech' && !read('jy-theme');
+  const phone = matchMedia('(max-width: 700px)').matches ||
+    navigator.userAgentData?.mobile || /iPhone|iPod|Android.*Mobile/i.test(navigator.userAgent);
+  const defaultTechMode = phone ? 'light' : 'dark';
+  const storedMode = read('jy-theme');
+  const firstTechMode = style === 'tech' && !storedMode ? defaultTechMode : null;
   if (style === 'tech') {
-    const mode = read('jy-theme') || 'dark';
+    const mode = storedMode || defaultTechMode;
     root.dataset.theme = mode === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : mode;
     root.dataset.accent = read('jy-accent') || 'graphite';
-    if (firstDark) write('jy-theme', 'dark');
+    if (firstTechMode) write('jy-theme', firstTechMode);
     if (!storedStyle) write('jy-style', style);
   }
   root.dataset.style = style;
@@ -35,7 +39,7 @@
 
   const copy = {
     'zh-CN': {
-      title: '风格调整', classic: '经典', terminal: '终端', mecha: '科技',
+      title: '风格调整', classic: '经典', mecha: '科技',
       mechaDescription: '陶瓷装甲 · 精密切角',
       blackgold: '黑金典藏', blackgoldDescription: '墨黑鎏金 · 典藏质感',
       columbina: '哥伦比娅', columbinaDescription: '月光蓝白 · 羽翼与星海',
@@ -45,11 +49,11 @@
       tech: 'JY//OS', techDescription: 'HUD · 霓虹网格',
       mtfCredit: '配色参考跨性别骄傲旗 · 公有领域图形 · 来源：Wikimedia Commons',
       artCredit: '角色美术 © miHoYo · 来源：米游社 · 非官方网站',
-      classicDescription: '柔和留白 · 液态玻璃', terminalDescription: '终端面板 · 荧光描边',
+      classicDescription: '柔和留白 · 液态玻璃',
       hint: '即时切换，全站生效。每种风格分别记住配色与深浅模式。'
     },
     'zh-TW': {
-      title: '風格調整', classic: '經典', terminal: '終端', mecha: '科技',
+      title: '風格調整', classic: '經典', mecha: '科技',
       mechaDescription: '陶瓷裝甲 · 精密切角',
       blackgold: '黑金典藏', blackgoldDescription: '墨黑鎏金 · 典藏質感',
       columbina: '哥倫比婭', columbinaDescription: '月光藍白 · 羽翼與星海',
@@ -59,11 +63,11 @@
       tech: 'JY//OS', techDescription: 'HUD · 霓虹網格',
       mtfCredit: '配色參考跨性別驕傲旗 · 公有領域圖形 · 來源：Wikimedia Commons',
       artCredit: '角色美術 © miHoYo · 來源：米遊社 · 非官方網站',
-      classicDescription: '柔和留白 · 液態玻璃', terminalDescription: '終端面板 · 螢光描邊',
+      classicDescription: '柔和留白 · 液態玻璃',
       hint: '即時切換，全站套用。每種風格分別記住配色與深淺模式。'
     },
     en: {
-      title: 'Visual style', classic: 'Classic', terminal: 'Terminal', mecha: 'Technology',
+      title: 'Visual style', classic: 'Classic', mecha: 'Technology',
       mechaDescription: 'Ceramic armor · Precision edges',
       blackgold: 'Black & Gold', blackgoldDescription: 'Gilded details · Timeless elegance',
       columbina: 'Columbina', columbinaDescription: 'Moonlit blue · Feathers & stars',
@@ -73,11 +77,11 @@
       tech: 'JY//OS', techDescription: 'HUD · Neon grid',
       mtfCredit: 'Trans Pride flag colors · Public-domain flag artwork · Source: Wikimedia Commons',
       artCredit: 'Character art © miHoYo · Source: Miyoushe · Unofficial fan theme',
-      classicDescription: 'Soft space · Liquid glass', terminalDescription: 'Console panels · Neon lines',
+      classicDescription: 'Soft space · Liquid glass',
       hint: 'Switch instantly across the site. Each style remembers its own color and appearance mode.'
     },
     ja: {
-      title: 'スタイル', classic: 'クラシック', terminal: 'ターミナル', mecha: 'テクノロジー',
+      title: 'スタイル', classic: 'クラシック', mecha: 'テクノロジー',
       mechaDescription: 'セラミック装甲・精密なエッジ',
       blackgold: 'ブラック＆ゴールド', blackgoldDescription: '漆黒と金彩・上質な佇まい',
       columbina: 'コロンビーナ', columbinaDescription: '月光の青と白・羽と星の海',
@@ -87,7 +91,7 @@
       tech: 'JY//OS', techDescription: 'HUD · ネオングリッド',
       mtfCredit: 'トランスジェンダー・プライドの配色 · 旗の図はパブリックドメイン · 出典：Wikimedia Commons',
       artCredit: 'キャラクターアート © miHoYo · 出典：米遊社 · 非公式ファンテーマ',
-      classicDescription: 'ゆとりの余白・ガラス', terminalDescription: '端末パネル・ネオンの輪郭',
+      classicDescription: 'ゆとりの余白・ガラス',
       hint: 'すぐに切り替わり、サイト全体に適用されます。配色と表示モードはスタイルごとに保存されます。'
     }
   };
@@ -108,13 +112,12 @@
     if (!saved) { try { saved = JSON.parse(read('jy-style-' + name)); } catch {} }
     const defaults = {
       classic: { accent: 'graphite', theme: 'auto' },
-      terminal: { accent: 'green', theme: 'dark' },
       mecha: { accent: 'orange', theme: 'light' },
       blackgold: { accent: 'orange', theme: 'dark' },
       columbina: { accent: 'blue', theme: 'light' },
       furina: { accent: 'blue', theme: 'dark' },
       mtf: { accent: 'blue', theme: 'light' },
-      tech: { accent: 'graphite', theme: 'dark' }
+      tech: { accent: 'graphite', theme: defaultTechMode }
     }[name];
     return {
       accent: ['graphite', 'blue', 'violet', 'green', 'orange'].includes(saved?.accent) ? saved.accent : defaults.accent,
@@ -397,7 +400,7 @@
       if (Object.hasOwn(copy, language)) document.querySelector('[data-language="' + language + '"]')?.click();
       sync();
     });
-    if (firstDark) document.querySelector('[data-mode="dark"]')?.click();
+    if (firstTechMode) document.querySelector('[data-mode="' + firstTechMode + '"]')?.click();
     savePreferences();
     sync();
   }

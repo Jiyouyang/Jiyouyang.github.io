@@ -13,7 +13,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8765';
     page.on('request', request => { if (request.url().includes('/assets/themes/columbina/')) artRequests.push(request.url()); });
     await page.goto(base + '/');
     await openSettings(page);
-    for (const style of ['terminal', 'mecha', 'blackgold', 'classic']) await selectStyle(page, '[data-style-choice=' + style + ']');
+    for (const style of ['mecha', 'blackgold', 'classic']) await selectStyle(page, '[data-style-choice=' + style + ']');
     assert.deepEqual(artRequests, [], 'Existing styles must not download the character image');
     await selectStyle(page, '[data-style-choice=columbina]');
     await closeSettings(page);
@@ -40,7 +40,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8765';
         await selectSetting(page, '[data-language="' + language + '"]');
         assert.match(await page.locator('.columbina-credit').textContent(), /米游社|米遊社|Miyoushe/);
       }
-      for (const style of ['classic', 'terminal', 'mecha', 'blackgold']) {
+      for (const style of ['classic', 'mecha', 'blackgold']) {
         await selectStyle(page, '[data-style-choice=' + style + ']');
         assert.equal(await page.locator('.columbina-scene').isVisible(), false);
         assert.equal(await page.locator('.columbina-credit').isVisible(), false);

@@ -709,10 +709,11 @@ html[data-style] .jy-clear:hover { background: var(--tint-strong); }
 html[data-style] .jy-clear:active { transform: scale(.96); }
 
 /* Theme swatch in the shared settings picker. */
-.style-preview-tech { background: repeating-linear-gradient(0deg, #11242d 0 1px, #09151b 1px 9px); border-color: #386373; border-radius: 3px; }
-.style-preview-tech i:first-child { background: #12323f; border-radius: 2px; }
-.style-preview-tech i:nth-child(2) { background: #56e6f6; }
-.style-preview-tech i:last-child { background: #10242c; border: 1px dashed #47939a; border-radius: 2px; }
+/* Settings previews use the JY//OS light palette in both display modes. */
+.style-preview-tech { background: repeating-linear-gradient(0deg, #dce8f3 0 1px, #eef2f7 1px 9px); border-color: #9bb4c9; border-radius: 3px; }
+.style-preview-tech i:first-child { background: #ffffff; border: 1px solid #b4c8da; border-radius: 2px; }
+.style-preview-tech i:nth-child(2) { background: #0b8fb3; }
+.style-preview-tech i:last-child { background: #f8fbff; border: 1px dashed #5691ab; border-radius: 2px; }
 html[data-style="tech"] .desk { --paper: var(--surface); color: var(--ink); }
 html[data-style="tech"] .desk section { border-radius: var(--r); }
 html[data-style="tech"] .desk .primary { background: var(--sig); color: var(--bg); }

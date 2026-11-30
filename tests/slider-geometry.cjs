@@ -20,7 +20,7 @@ assert.ok(selectedPages.length && selectedPages.every(file => pages.includes(fil
     page.on('pageerror', error => errors.push(error.message));
     for (const file of selectedPages) {
       await page.goto(base + '/' + file);
-      for (const style of ['classic', 'terminal', 'mecha', 'blackgold', 'columbina', 'furina', 'mtf', 'tech']) {
+      for (const style of ['classic', 'mecha', 'blackgold', 'columbina', 'furina', 'mtf', 'tech']) {
         await openSettings(page);
         await selectStyle(page, '[data-style-choice=' + style + ']');
         for (const width of [320, 390, 768, 1440]) {

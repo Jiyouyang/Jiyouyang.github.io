@@ -1,4 +1,4 @@
-/* Opt-in third style. No rules in this file apply to Classic or Terminal. */
+/* Technology style. */
 :root[data-style="mecha"][data-style] {
   color-scheme: light;
   --bg: #eceff2;

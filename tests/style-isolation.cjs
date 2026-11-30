@@ -14,7 +14,7 @@ const pages = fs.readdirSync(path.join(__dirname, '..')).filter(file => file.end
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', args: ['--no-sandbox'] });
   try {
     let comparisons = 0;
-    for (const style of ['classic', 'terminal', 'mecha', 'blackgold', 'columbina', 'furina']) {
+    for (const style of ['classic', 'mecha', 'blackgold', 'columbina', 'furina']) {
       const options = { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' };
       const current = await browser.newContext(options), baseline = await browser.newContext(options);
       for (const context of [current, baseline]) {

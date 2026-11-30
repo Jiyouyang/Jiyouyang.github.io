@@ -8,12 +8,13 @@ const base = process.argv[2] || 'http://127.0.0.1:8767';
   if (process.env.TRUSTED_PROXY_SPKI) args.push('--ignore-certificate-errors-spki-list=' + process.env.TRUSTED_PROXY_SPKI);
   const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', args });
   try {
-    const page = await browser.newPage({ viewport: { width: 320, height: 780 }, reducedMotion: 'reduce' });
+    const page = await browser.newPage({ viewport: { width: 320, height: 780 }, reducedMotion: 'reduce', colorScheme: 'dark' });
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.goto(base);
-    assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+    assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
     assert.equal(await page.locator('.hud').count(), 1);
+    assert.equal(await page.evaluate(() => localStorage.getItem('jy-theme')), 'light');
     assert.equal(await page.locator('.jy-ink').count(), 2);
     const favorite = page.locator('#resource-grid [data-library-action="favorite"][data-entry-id="avatar-studio"]');
     await favorite.click();
