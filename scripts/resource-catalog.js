@@ -196,6 +196,47 @@ window.JYCatalog = [
     ]
   },
   {
+    "id": "japanese-study",
+    "category": "learning",
+    "url": "/japanese.html",
+    "domain": "jiyouyang.github.io",
+    "glyph": "あ",
+    "content": {
+      "zh-CN": [
+        "日语学习",
+        "整理日语模考、错题与复习资料。"
+      ],
+      "zh-TW": [
+        "日語學習",
+        "整理日語模考、錯題與複習資料。"
+      ],
+      "en": [
+        "Japanese Study",
+        "Organize Japanese mock exams, mistakes, and review materials."
+      ],
+      "ja": [
+        "日本語学習",
+        "日本語の模試結果、間違えた問題、復習資料を整理できます。"
+      ]
+    },
+    "home": true,
+    "source": "hub",
+    "platforms": [
+      "web"
+    ],
+    "aliases": [
+      "日语",
+      "日語",
+      "Japanese",
+      "JLPT study",
+      "日本語",
+      "復習"
+    ],
+    "internal": true,
+    "x": "28%",
+    "y": "35%"
+  },
+  {
     "id": "jlpt",
     "category": "learning",
     "url": "https://www.jlpt.jp/cn/",
@@ -1661,5 +1702,46 @@ window.JYCatalog = [
       "Nyaa",
       "BT"
     ]
+  },
+  {
+    "id": "japanese-mock-exams",
+    "category": "learning",
+    "url": "/japanese-mock-exams.html",
+    "domain": "jiyouyang.github.io",
+    "glyph": "点",
+    "content": {
+      "zh-CN": [
+        "模考成绩与错题追踪",
+        "录入模考成绩、错题和知识点，比较历次表现并生成复习计划。"
+      ],
+      "zh-TW": [
+        "模考成績與錯題追蹤",
+        "輸入模考成績、錯題與知識點，比較歷次表現並產生複習計畫。"
+      ],
+      "en": [
+        "Mock Exams & Mistake Tracker",
+        "Log scores and mistakes, compare attempts, and build a review plan."
+      ],
+      "ja": [
+        "模試成績・間違いノート",
+        "模試の成績や間違いを記録し、結果を比較して復習計画を立てます。"
+      ]
+    },
+    "home": false,
+    "source": "hub",
+    "platforms": [
+      "web"
+    ],
+    "aliases": [
+      "模考",
+      "错题",
+      "錯題",
+      "JLPT mock",
+      "score tracker",
+      "模試",
+      "間違い"
+    ],
+    "internal": true,
+    "parent": "japanese-study"
   }
 ];

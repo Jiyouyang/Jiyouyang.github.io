@@ -1,7 +1,7 @@
 const i18n = {
   'zh-CN': {
     'meta.title': 'Jiyouyang · 好用的网站，都放在这里。',
-    'meta.description': 'Jiyouyang 的精选资源分享站。收藏开发、学习、工具与游戏资源。 在首页资源库的「工具」分类中点击头像工坊卡片即可进入。',
+    'meta.description': 'Jiyouyang 的精选资源分享站。收藏开发、学习、工具与游戏资源。 在首页资源库的「工具」分类中点击头像工坊卡片即可进入。在「学习」中打开日语学习与模考追踪。',
     'nav.label': '主导航', 'nav.search': '搜索资源',
     'announcement.label': '公告',
     'hero.line1': '好用的网站，', 'hero.line2': '都放在这里。',
@@ -24,7 +24,7 @@ const i18n = {
   },
   'zh-TW': {
     'meta.title': 'Jiyouyang · 好用的網站，都放在這裡。',
-    'meta.description': 'Jiyouyang 的精選資源分享站。收藏開發、學習、工具與遊戲資源。 在首頁資源庫的「工具」分類中點選頭像工坊卡片即可進入。',
+    'meta.description': 'Jiyouyang 的精選資源分享站。收藏開發、學習、工具與遊戲資源。 在首頁資源庫的「工具」分類中點選頭像工坊卡片即可進入。在「學習」中開啟日語學習與模考追蹤。',
     'nav.label': '主導覽', 'nav.search': '搜尋資源',
     'announcement.label': '公告',
     'hero.line1': '好用的網站，', 'hero.line2': '都放在這裡。',
@@ -47,7 +47,7 @@ const i18n = {
   },
   en: {
     'meta.title': 'Jiyouyang · Useful sites, all in one place.',
-    'meta.description': 'Jiyouyang’s curated collection of development, learning, utility, and gaming resources. Open the Avatar Studio card under Tools in the homepage library.',
+    'meta.description': 'Jiyouyang’s curated collection of development, learning, utility, and gaming resources. Open the Avatar Studio card under Tools in the homepage library. Find Japanese Study and its mock exam tracker under Learning.',
     'nav.label': 'Main navigation', 'nav.search': 'Search resources',
     'announcement.label': 'Updates',
     'hero.line1': 'Useful sites,', 'hero.line2': 'all in one place.',
@@ -70,7 +70,7 @@ const i18n = {
   },
   ja: {
     'meta.title': 'Jiyouyang · 便利なものを、まとめました。',
-    'meta.description': '開発、学習、ツール、ゲームの厳選リソースを集めた Jiyouyang のサイトです。 ホームのリソース一覧で「ツール」を選び、アイコン工房のカードを開けます。',
+    'meta.description': '開発、学習、ツール、ゲームの厳選リソースを集めた Jiyouyang のサイトです。 ホームのリソース一覧で「ツール」を選び、アイコン工房のカードを開けます。「学習」には日本語学習と模試記録があります。',
     'nav.label': 'メインナビゲーション', 'nav.search': 'リソースを検索',
     'announcement.label': 'お知らせ',
     'hero.line1': '便利なものを、', 'hero.line2': 'まとめました。',
@@ -98,6 +98,12 @@ const resources = window.JYCatalog.filter(resource => resource.home);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-11-30-japanese-study', date: '2026-11-30', type: 'added', content: {
+    'zh-CN': ['新增日语学习专区', ['模考成绩与错题追踪支持分题型录入、历次对比、复习计划和 JSON 导入导出。']],
+    'zh-TW': ['新增日語學習專區', ['模考成績與錯題追蹤支援分題型輸入、歷次比較、複習計畫及 JSON 匯入匯出。']],
+    en: ['Japanese Study is now available', ['Track mock exams by question type, compare attempts, plan review, and import or export JSON.']],
+    ja: ['日本語学習ページを追加', ['出題形式別の模試記録、成績比較、復習計画、JSON の読み込みと書き出しに対応しました。']]
+  } },
   { id: '2026-11-30-jyos-compact-header', date: '2026-11-30', type: 'improved', content: {
     'zh-CN': ['JY//OS 专区页首精简', ['专区和下载页保留左对齐布局与渐变标题，移除扫描雷达装饰。']],
     'zh-TW': ['JY//OS 專區頁首精簡', ['專區和下載頁保留靠左對齊版面與漸層標題，移除掃描雷達裝飾。']],

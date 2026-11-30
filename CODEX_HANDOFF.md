@@ -1,7 +1,7 @@
 # CODEX 项目交接文档
 
 > 更新：2026-11-30 · 仓库：`Jiyouyang/Jiyouyang.github.io` · 分支：`main`
-> 网站：https://jiyouyang.github.io/ · 最近网站更新：2026-11-30（JY//OS 专区页首精简）
+> 网站：https://jiyouyang.github.io/ · 最近网站更新：日语学习与模考追踪
 
 本文集中保存现行规则、网站现状和维护入口。精简前全文（含全部需求演变、备份 SHA、时间、测试与部署记录）[原样归档](docs/history/CODEX_HANDOFF-2026-11-11-original.md)；[本次全部整理说明](docs/HANDOFF_SIMPLIFICATION.md)。历史方案若已被后续要求取代，只作追溯，不按旧记录恢复网站。
 
@@ -41,7 +41,7 @@
 
 纯静态 HTML/CSS/原生 JavaScript，无框架、构建步骤、后端或账户同步；GitHub Pages 从 `main` 根目录发布，`.nojekyll` 保留。网站只做资源分享，不恢复已移除的博客。正式 HTML 保留根目录 URL；新 JS 放 `scripts/`、共享 CSS 放 `styles/`、维护文档优先放 `docs/`、图片/字体放 `assets/`。
 
-### 18 个正式页面
+### 20 个正式页面
 
 下表脚本路径均位于 `scripts/`；各页仍维护自身基础样式、翻译、设置和弹窗，不能漏改同类页面。
 
@@ -49,6 +49,7 @@
 | --- | --- | --- |
 | `index.html` | 首页、筛选、精选、公告与设置 | `app.js` |
 | `avatar.html` | 头像工坊独立编辑页 | `avatar.js` |
+| `japanese.html` / `japanese-mock-exams.html` | 日语学习专区 / 模考对比、错题与复习计划 | `japanese-copy.js` / `japanese-study.js` / `japanese-exams.js` |
 | `computer-tools.html` | 十张工具整卡外链 | `computer-tools.js` |
 | `minecraft.html` | 六张 Minecraft 站内入口 | `minecraft-hub.js` |
 | `minecraft-download.html` | 基岩版 Windows / Android | `minecraft-download.js` |
@@ -66,7 +67,7 @@
 
 | 文件 | 职责 / 当前版本 |
 | --- | --- |
-| `scripts/resource-catalog.js` | `window.JYCatalog`：15 项首页资源（`home: true`）及 28 项专区镜像；四语言、来源、平台、别名 |
+| `scripts/resource-catalog.js` | `window.JYCatalog`：16 项首页资源（`home: true`）及 29 项专区镜像；四语言、来源、平台、别名 |
 | `scripts/library-experience.js` / `styles/library-experience.css` | 收藏/排序、复制及降级、快捷搜索/历史、紧凑列表、返回状态、标签与按压反馈 |
 | `scripts/app.js` | 首页字典、公告时间线、目录筛选、原主题/设置逻辑 |
 | `styles/card-controls.css` | 共用卡片图区、下载平台/渠道滑块及几何修复；`20261022-bugfix1` |
@@ -80,7 +81,7 @@
 | `archive/legacy/minecraft.js` / `archive/legacy/preview.html` | 已标记遗留、正式页面不引用；只归档，不擅自删除 |
 | `README.md` / `docs/ROLLBACK.md` | 项目入口概览 / 历史备份与网站文件回滚说明 |
 
-17 页均加载共享样式和风格脚本。`site-style.js` 在 `<head>`、正文绘制前恢复风格；底部先加载资源目录，再加载增强脚本，最后原页面脚本。目录版本为 `20261126-avatar-card`，增强 JS 为 `20261111-library1`，增强 CSS 保留 `20261111-style-removal1`；共享风格 CSS 为 `20261121-picker1`，MTF CSS 为 `20261121-picker1`，共享风格 JS 为 `20261121-picker1`，首页 `app.js` 为 `20261126-avatar-card`。改哪个运行文件就同步更新所有引用页的版本，新页面也须接入。
+20 页均加载共享样式和风格脚本。`site-style.js` 在 `<head>`、正文绘制前恢复风格；底部先加载资源目录，再加载增强脚本，最后原页面脚本。目录与首页 `app.js` 为 `20261130-japanese`，增强 JS 为 `20261128-ix15`，增强 CSS 为 `20261130-light`。共享风格 JS/CSS 为 `20261130-light`，MTF CSS 为 `20261121-picker1`。改哪个运行文件就同步更新所有引用页的版本，新页面也须接入。
 
 旧全面升级的 `site.css`、`site.js`、`scripts/verify-ui.cjs` 已回滚移除；现行共享文件不是把那套升级恢复。未经用户再次要求，不自行引回旧共用体系。
 
@@ -89,7 +90,7 @@
 ### 首页与资源库
 
 - 品牌 Jiyouyang，首页固定液态玻璃导航中央留白，进入站内页后在顶部显示层级路径，上级可点击。首页保留品牌、搜索和齿轮“网站设置”（不再叫“外观”）；搜索与设置留距离，手机两按钮点按区域均为 44px，窄屏设置可只显示齿轮但保留可访问名称。
-- 首页 15 项资源：头像工坊、Minecraft、原神、绝区零、崩坏：星穹铁道、明日方舟：终末地、电脑工具、MDN、GitHub、Apple Developer、freeCodeCamp、JLPT、Jisho、Can I use、SteamDB。前六项按此顺序在前，五个游戏入口均进入站内专区；简介反映实际内容，并保留“崩铁”“终末地”等检索词。
+- 首页 16 项资源：头像工坊、Minecraft、原神、绝区零、崩坏：星穹铁道、明日方舟：终末地、电脑工具、MDN、GitHub、Apple Developer、freeCodeCamp、日语学习、JLPT、Jisho、Can I use、SteamDB。前六项按此顺序在前，五个游戏入口均进入站内专区；简介反映实际内容，并保留“崩铁”“终末地”等检索词。
 - 分类为“全部、开发、学习、工具、游戏”，实际四类；`tools` 包含头像工坊、电脑工具、Jisho 与 Can I use，不再保留两个同名工具筛选。只把首页分类叫“工具”，不因此改掉“电脑工具”专区/卡片名称，仍可扩展手机工具。
 - 首页搜索栏即时筛选名称、用途/简介、域名、分类；导航搜索打开全站面板，支持 MC 等别名、分类结果、收藏/推荐、最近六条已执行搜索。Ctrl/⌘+K 或 / 打开，上下键选择、Enter 打开、Esc 关闭并恢复滚动/焦点；不叠在设置弹窗上。
 - 卡片收藏/复制控件放在链接外，避免嵌套交互；“我的常用”支持取消与排序，不足两项退出排序。来源/平台标签区分站内专区、站内选择、官方、第三方和社区项目；不将非官方项目标成官方。
@@ -505,3 +506,12 @@ Chromium 使用临时生成的色块检查五条旗纹、透明前景、JPEG 纯
 - 合入原包的页首样式。16 个专区和下载页移除扫描雷达，沿用左对齐与渐变标题，以及 900px 的窄屏断点。首页继续通过 `#hero-top` 本身排除。除沿用该选择器修正外，样式表与原包逐字节一致。
 - 更新四语公告、页面 CSS 引用和离线缓存版本。修改前备份 UTC 时间 `2026-11-30_23-08-38_UTC`。远端分支 `backup/pre-change-2026-11-30_23-08-38_UTC` 与注释标签 `backup-2026-11-30_23-08-38_UTC` 均核验指向 `8ffc26a8020b50a262b014f3d650b3f8951bcf72`。
 - Chromium 核验 16 个页首的五档宽度、标题动画和减少动态效果，以及首页与其他主题隔离。18 页常规回归与上一版离线缓存升级通过。手机测试使用模拟视口。
+
+
+### 日语学习与模考成绩追踪
+
+- 首页「学习」、站内快捷搜索和日语学习专区接入追踪页。沿用七套主题的颜色、设置和手机快捷底栏，界面提供简中、繁中、英语及日语。
+- 用户按整卷和题型各自记录实际得分、估算分、满分、题数、错题数、已知正确率和错题知识点。正确率优先由已知题数和错题数计算。整卷计数缺失时，仅在确认题型无重叠且覆盖整卷、各题型计数齐全时汇总。未知值留空。复习计划优先依据有依据的薄弱知识点，其次参考有正确率的题型。
+- JSON 备份版本为 1，根对象含 `exams` 与 `studyNotes`。数值未知填 `null`，日期用 YYYY-MM-DD 或 `null`。百分数使用 0–100 之间的数值。导入先验证，再合并，跳过相同 ID 或规范化内容完全一致的条目。成绩和错题存于浏览器键 `jy-japanese-exams-v1`。三段旧对话需用户提供导出后才能核对，网站初始状态为空。
+- 修改前备份 UTC 时间 `2026-11-30_23-15-58_UTC`。远端分支 `backup/pre-change-2026-11-30_23-15-58_UTC` 和注释标签 `backup-2026-11-30_23-15-58_UTC` 均核验指向 `d039db6aeae4b57f7cd520a2696a57ae9d5ae47c`。
+- Chromium 核验首页学习入口、录入与编辑、零分与未知值、完整计数汇总、题型正确率、复习计划、无效导入的原子校验、重复导入、导出与刷新恢复。通过七主题、四语言和 320／390／1366px 视口检查、20 页宽度回归及离线访问。手机测试使用模拟视口。
