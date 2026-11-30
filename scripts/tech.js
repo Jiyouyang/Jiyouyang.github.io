@@ -92,6 +92,10 @@
     Object.assign(WORDS['zh-TW'], { sSearch: '搜尋', sFind: '搜尋資源名稱或用途', sAll: '全部', sFavTitle: '我的常用', sFavEmpty: '還沒有常用資源。在「搜尋」裡點星號，就會出現在這裡。', sGoSearch: '去搜尋', sSetTitle: '設定', sAppear: '外觀', sAccent: '主題色', sLang: '語言', sLayout: '資源版面', sNoHit: '沒有找到相關資源', sStar: '收藏', sUnstar: '取消收藏' });
     Object.assign(WORDS.en, { sSearch: 'Search', sFind: 'Search resources', sAll: 'All', sFavTitle: 'Your shortcuts', sFavEmpty: 'Nothing saved yet. Star a resource in Search and it shows up here.', sGoSearch: 'Go to Search', sSetTitle: 'Settings', sAppear: 'Appearance', sAccent: 'Accent', sLang: 'Language', sLayout: 'Layout', sNoHit: 'No matching resources', sStar: 'Save', sUnstar: 'Remove' });
     Object.assign(WORDS.ja, { sSearch: '検索', sFind: 'リソースを検索', sAll: 'すべて', sFavTitle: 'よく使う', sFavEmpty: 'まだありません。検索で星を付けるとここに表示されます。', sGoSearch: '検索へ', sSetTitle: '設定', sAppear: '外観', sAccent: 'テーマカラー', sLang: '言語', sLayout: '表示形式', sNoHit: '一致するリソースがありません', sStar: '保存', sUnstar: '解除' });
+    Object.assign(WORDS['zh-CN'], { tickerResources: '资源快捷入口' });
+    Object.assign(WORDS['zh-TW'], { tickerResources: '資源快捷入口' });
+    Object.assign(WORDS.en, { tickerResources: 'Resources' });
+    Object.assign(WORDS.ja, { tickerResources: 'リソースへのショートカット' });
     const lang = () => WORDS[root.lang] ? root.lang : 'zh-CN';
     const t = (key, values = {}) => Object.entries(values).reduce((s, [k, v]) => s.replaceAll('{' + k + '}', v), (WORDS[lang()][key] ?? WORDS['zh-CN'][key] ?? key));
 
@@ -187,7 +191,7 @@
       write('jy-recent', list);
     };
     listen(document, 'click', event => {
-      const link = event.target.closest?.('a.resource-card, a.hub-card, a.featured-card, a.favorite-link');
+      const link = event.target.closest?.('a.resource-card, a.hub-card, a.featured-card, a.favorite-link, a.jt-item');
       if (!link) return;
       const favoriteId = link.closest('[data-favorite-id]')?.dataset.favoriteId;
       rememberVisit(favoriteId || catalog.find(item => item.url === link.getAttribute('href'))?.id);
@@ -882,6 +886,40 @@
       listen(document, 'focusin', event => { if (typingTarget(event.target) && !event.target.closest('dialog')) dock.classList.add('away'); });
     }
 
+    /* ------------------------------------------------------------ modern layer: aurora, ticker, nav state */
+    function addAurora() {
+      if ($('.jy-aurora')) return;
+      const el = document.createElement('div');
+      el.className = 'jy-aurora'; el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = '<i></i><i></i><i></i>';
+      document.body.prepend(el);
+      onExit(() => el.remove());
+    }
+    function addTicker() {
+      const anchor = $('#favorites-section');
+      if (!anchor || $('.jy-ticker') || !catalog.length) return;
+      const wrap = document.createElement('section');
+      wrap.className = 'jy-ticker';
+      anchor.before(wrap);
+      onExit(() => wrap.remove());
+      const render = () => {
+        wrap.setAttribute('aria-label', t('tickerResources'));
+        const items = catalog.filter(item => item.home);
+        const one = items.map(item => { const [title] = localized(item), external = !item.internal;
+          return '<a class="jt-item" href="' + esc(item.url) + '"' + (external ? ' target="_blank" rel="noopener noreferrer"' : '') + '><b>' + esc(item.glyph || '·') + '</b><span>' + esc(title) + '</span></a>'; }).join('');
+        wrap.innerHTML = '<div class="jt-track"><div class="jt-set">' + one + '</div><div class="jt-set" aria-hidden="true">' + one.replace(/<a /g, '<a tabindex="-1" ') + '</div></div>';
+      };
+      render();
+      observe(MutationObserver, render).observe(root, { attributes: true, attributeFilter: ['lang'] });
+    }
+    function watchScrolled() {
+      let ticking = false;
+      const update = () => { ticking = false; root.classList.toggle('jy-scrolled', scrollY > 12); };
+      listen(window, 'scroll', () => { if (!ticking) { ticking = true; nextFrame(update); } }, { passive: true });
+      onExit(() => root.classList.remove('jy-scrolled'));
+      update();
+    }
+
     function addNavChip() {
       const trigger = $('#settings-trigger');
       if (!trigger || $('.jy-cmd')) return;
@@ -1003,6 +1041,11 @@
     }
 
     function init() {
+      if (root.dataset.style === 'tech') {
+        addAurora();
+        addTicker();
+        watchScrolled();
+      }
       addNavChip();
       addDock();
       addProgress();

@@ -98,6 +98,12 @@ const resources = window.JYCatalog.filter(resource => resource.home);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-11-30-ix16', date: '2026-11-30', type: 'improved', content: {
+    'zh-CN': ['JY//OS 极光与资源快捷入口', ['JY//OS 新增极光背景、首页滚动资源入口和宽屏卡片布局。滚动时顶部导航会呈现磨砂背景。']],
+    'zh-TW': ['JY//OS 極光與資源快捷入口', ['JY//OS 新增極光背景、首頁捲動資源入口和寬螢幕卡片版面。捲動時頂部導覽會呈現霧面背景。']],
+    en: ['JY//OS aurora and resource shortcuts', ['JY//OS adds an aurora background, scrolling resource shortcuts, a wide-screen card layout and a frosted navigation bar on scroll.']],
+    ja: ['JY//OS のオーロラとリソースへのショートカット', ['オーロラ背景、横に流れるリソース一覧、ワイド画面のカード配置を追加しました。スクロールすると上部ナビがすりガラス調になります。']]
+  } },
   { id: '2026-11-28-shared-dock-glass', date: '2026-11-28', type: 'improved', content: {
     'zh-CN': ['各主题的液态玻璃底栏', ['手机底栏按钮采用液态玻璃效果，滑动高亮会跟随当前主题的配色。']],
     'zh-TW': ['各主題的液態玻璃底欄', ['手機底欄按鈕採用液態玻璃效果，滑動標示會跟隨目前主題的配色。']],
