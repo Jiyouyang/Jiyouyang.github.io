@@ -74,17 +74,30 @@
     if (!note.topic && !note.note) throw new Error('empty note');
     return note;
   }
-  function readData(raw) {
-    const value = JSON.parse(raw);
+  function readData(value) {
     if (value.version !== 1 || !Array.isArray(value.exams) ||
         !(value.studyNotes === undefined || Array.isArray(value.studyNotes))) throw new Error('schema version');
     return { version: 1, exams: value.exams.map(exam), studyNotes: (value.studyNotes ?? []).map(studyNote) };
   }
+  const published = readData(JSON.parse(byId('published-exams').textContent));
+  const publishedEdition = 'n2-20261201';
+  function signature({ id, ...record }) {
+    return JSON.stringify(record);
+  }
+  function addPublished(records) {
+    const ids = new Set(records.exams.map(item => item.id));
+    const contents = new Set(records.exams.map(signature));
+    const missing = published.exams.filter(item => !ids.has(item.id) && !contents.has(signature(item)));
+    return { ...records, exams: [...missing, ...records.exams] };
+  }
   function load() {
     const raw = localStorage.getItem(storageKey);
-    return raw === null ? empty() : readData(raw);
+    if (raw === null) return addPublished(empty());
+    const saved = JSON.parse(raw);
+    const records = readData(saved);
+    return saved.publishedEdition === publishedEdition ? records : addPublished(records);
   }
-  try { data = load(); } catch { temporary = true; }
+  try { data = load(); } catch { data = addPublished(empty()); temporary = true; }
 
   function latestData() {
     if (!temporary) {
@@ -95,7 +108,7 @@
   function store(next) {
     data = next;
     if (!temporary) {
-      try { localStorage.setItem(storageKey, JSON.stringify(next)); } catch { temporary = true; }
+      try { localStorage.setItem(storageKey, JSON.stringify({ ...next, publishedEdition })); } catch { temporary = true; }
     }
   }
   function status(key, values = {}) {
@@ -334,14 +347,13 @@
     let imported;
     try {
       if (file.size > 2_000_000) throw new Error('import size');
-      imported = readData(await file.text());
+      imported = readData(JSON.parse(await file.text()));
     } catch {
       status('msg.badImport');
       return;
     }
     const next = latestData();
     const ids = new Set(next.exams.map(item => item.id));
-    const signature = ({ id, ...record }) => JSON.stringify(record);
     const knownExams = new Set(next.exams.map(signature));
     const knownNotes = new Set(next.studyNotes.map(item => JSON.stringify(item)));
     let exams = 0, notes = 0;

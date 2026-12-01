@@ -11,7 +11,7 @@ window.JYStudyCopy = {
   'tracker.add': ['录入模考', '輸入模考', 'Add an exam', '模試を追加'],
   'tracker.import': ['导入 JSON', '匯入 JSON', 'Import JSON', 'JSON を読み込む'],
   'tracker.export': ['导出备份', '匯出備份', 'Export backup', 'バックアップを保存'],
-  'tracker.privacy': ['记录保存在当前浏览器。更换设备时可用 JSON 导出和导入。', '記錄儲存在目前的瀏覽器。更換裝置時可用 JSON 匯出和匯入。', 'Records stay in this browser. Use JSON export and import to move them to another device.', '記録はこのブラウザーに保存されます。端末の移行には JSON を使用できます。'],
+  'tracker.privacy': ['两轮 N2 模考成绩公开展示。你新增或编辑的记录保存在当前浏览器。', '兩次 N2 模考成績公開展示。你新增或編輯的記錄儲存在目前的瀏覽器。', 'Two N2 mock exams are public. Records you add or edit are saved in this browser.', 'N2模試2回分の成績を公開しています。追加・編集した記録はこのブラウザーに保存されます。'],
   'tracker.comparison': ['历次成绩对比', '歷次成績比較', 'Exam history', '成績の比較'],
   'tracker.method': ['正确率优先按（题数 − 错题数）÷ 题数计算。已确认覆盖整卷且各题型数据齐全时，可汇总题数和错题数。', '正確率優先按（題數 − 錯題數）÷ 題數計算。已確認涵蓋整份試卷且各題型資料齊全時，可彙總題數和錯題數。', 'Accuracy uses (questions − wrong) ÷ questions when counts are available. Section counts can be summed when complete and confirmed to cover the whole exam.', '問題数と誤答数から正答率を計算します。模試全体を網羅し、全区分の件数がそろった場合は集計できます。'],
   'tracker.empty': ['暂无模考记录。可录入一轮模考，或导入已有资料的 JSON。', '暫無模考記錄。可輸入一次模考，或匯入已有資料的 JSON。', 'Add an exam or import an existing JSON file to get started.', '模試を追加するか、手持ちの JSON ファイルを読み込んでください。'],

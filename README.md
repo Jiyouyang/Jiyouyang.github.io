@@ -41,7 +41,7 @@ Minecraft 正式入口为 `minecraft.html`，子页面是 `minecraft-download.ht
 
 20 个正式页面共用 `styles/card-controls.css` 中的卡片图片区样式；首页“每周精选”在其中使用单块浅色底板与右上角图形布局，资源库普通卡片不受该规则影响。新的浅色玻璃选择器只用于下载页面的 `.platform-tabs` 平台/渠道选择，不覆盖主页分类或设置面板等其他分段控件。页面其余基础样式仍在各自 HTML 中。修改这份共享样式后，须同步更新全部正式页面的 CSS 缓存版本号。
 
-日语学习入口为 `japanese.html`，追踪页位于 `japanese-mock-exams.html`。模考记录保存在当前浏览器。可使用「导出备份」和「导入 JSON」迁移到另一台设备。
+日语学习入口为 `japanese.html`，追踪页位于 `japanese-mock-exams.html`。追踪页公开展示两轮 N2 模考，访客新增或编辑的记录保存在当前浏览器。可使用「导出备份」和「导入 JSON」迁移到另一台设备。
 
 ## 部署
 

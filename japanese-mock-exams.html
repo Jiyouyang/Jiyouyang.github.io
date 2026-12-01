@@ -41,7 +41,7 @@
     <button type="button" class="study-button" id="exam-export" data-i18n="tracker.export">导出备份</button>
     <input type="file" id="exam-file" accept=".json,application/json" hidden>
   </div>
-  <p class="tracker-note" data-i18n="tracker.privacy">记录保存在当前浏览器。更换设备时可用 JSON 导出和导入。</p>
+  <p class="tracker-note" data-i18n="tracker.privacy">两轮 N2 模考成绩公开展示。你新增或编辑的记录保存在当前浏览器。</p>
   <p class="tracker-message" id="tracker-message" role="status"></p>
   <section class="study-panel" aria-labelledby="comparison-title">
     <h2 id="comparison-title" data-i18n="tracker.comparison">历次成绩对比</h2>
@@ -133,9 +133,306 @@
 <dialog id="settings" class="settings-panel" aria-labelledby="settings-title"><div class="settings-shell"><div class="settings-head"><h2 id="settings-title" data-i18n="settings.title">外观与语言</h2><button class="icon" id="close-settings" aria-label="关闭设置" data-i18n-label="settings.close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="settings-body"><section class="setting-block"><h3 class="setting-label" data-i18n="settings.color">主题颜色</h3><div class="swatches" aria-label="主题颜色" data-i18n-label="settings.color"><button class="swatch active" data-accent-choice="graphite" aria-pressed="true"><span class="swatch-dot" style="--swatch:#1d1d1f"></span><span data-i18n="color.graphite">石墨</span></button><button class="swatch" data-accent-choice="blue" aria-pressed="false"><span class="swatch-dot" style="--swatch:#0071e3"></span><span data-i18n="color.blue">蓝色</span></button><button class="swatch" data-accent-choice="violet" aria-pressed="false"><span class="swatch-dot" style="--swatch:#7656d6"></span><span data-i18n="color.violet">紫色</span></button><button class="swatch" data-accent-choice="green" aria-pressed="false"><span class="swatch-dot" style="--swatch:#248a3d"></span><span data-i18n="color.green">绿色</span></button><button class="swatch" data-accent-choice="orange" aria-pressed="false"><span class="swatch-dot" style="--swatch:#c45100"></span><span data-i18n="color.orange">橙色</span></button></div></section><section class="setting-block"><h3 class="setting-label" data-i18n="settings.mode">深浅模式</h3><div class="segmented mode-switch" aria-label="深浅模式" data-i18n-label="settings.mode"><button data-mode="auto" class="active" data-i18n="mode.auto">跟随系统</button><button data-mode="light" data-i18n="mode.light">浅色</button><button data-mode="dark" data-i18n="mode.dark">深色</button></div></section><section class="setting-block"><h3 class="setting-label" data-i18n="settings.language">翻译语言</h3><div class="segmented language-switch" aria-label="翻译语言" data-i18n-label="settings.language"><button data-language="zh-CN" class="active">简中</button><button data-language="zh-TW">繁中</button><button data-language="en">English</button><button data-language="ja">日本語</button></div></section></div></div></dialog>
 <script src="/scripts/resource-catalog.js?v=20261130-japanese"></script>
 <script src="/scripts/library-experience.js?v=20261128-ix15"></script>
-<script src="/scripts/japanese-copy.js?v=20261130-japanese"></script>
+<script src="/scripts/japanese-copy.js?v=20261201-public-n2"></script>
 <script src="/scripts/japanese-study.js?v=20261130-japanese"></script>
 <script src="/scripts/breadcrumbs.js?v=20261126-path1"></script>
-<script src="/scripts/japanese-exams.js?v=20261130-japanese"></script>
+<script type="application/json" id="published-exams">
+{
+  "version": 1,
+  "exams": [
+    {
+      "title": "N2 早期模考（11月13日核分记录）",
+      "date": null,
+      "level": "N2",
+      "source": "《日语模拟考分数计算》黑笔原答、红笔订正，听力按用户批改；《日语成绩追踪整理》所建《模考成绩与错题追踪》页列为2026-11-13，未单独确认考试日。79/102题答对。estimate沿用跨轮统一线性估算143.8/180；同一次作答的历史题型加权估算为145.2/180。词汇语法合计37/51（72.5%，线性估43.5/60）。无逐大题拆分。",
+      "actual": null,
+      "estimate": 143.8,
+      "max": 180,
+      "questions": 102,
+      "wrong": 23,
+      "accuracy": 77.5,
+      "sectionsComplete": true,
+      "sections": [
+        {
+          "name": "词汇",
+          "actual": null,
+          "estimate": null,
+          "max": null,
+          "questions": 30,
+          "wrong": 8,
+          "accuracy": 73.3,
+          "topics": [],
+          "notes": "分科汇总。"
+        },
+        {
+          "name": "语法",
+          "actual": null,
+          "estimate": null,
+          "max": null,
+          "questions": 21,
+          "wrong": 6,
+          "accuracy": 71.4,
+          "topics": [],
+          "notes": "分科汇总。"
+        },
+        {
+          "name": "阅读",
+          "actual": null,
+          "estimate": 54.3,
+          "max": 60,
+          "questions": 21,
+          "wrong": 2,
+          "accuracy": 90.5,
+          "topics": [],
+          "notes": "分科汇总。"
+        },
+        {
+          "name": "听力",
+          "actual": null,
+          "estimate": 46,
+          "max": 60,
+          "questions": 30,
+          "wrong": 7,
+          "accuracy": 76.7,
+          "topics": [],
+          "notes": "分科汇总。"
+        }
+      ],
+      "id": "n2-early-nov-review"
+    },
+    {
+      "title": "N2 第三回模拟试卷",
+      "date": null,
+      "level": "N2",
+      "source": "《日语模拟考分数计算》；用户逐大题报告错题数，附件《N2-第三回模拟试卷-答案注解与听力原文(1).pdf》第24–25页核对题数。按本对话最终汇总，整卷答对68题。词汇语法37/51，正确率72.5%，估算43.5/60；阅读17/20，85.0%，估算51.0/60；听力14/30，46.7%，估算28.0/60。总估分按各科正确率分别乘60后相加，满分180，非官方量尺分。早先暂按107题估算125.9分，已由原卷核对结果取代。笔试跳过第52、66号。考试日期未提供。 追踪页按2026-11-30登记；未明确为实际考试日。各题型正确率见该页。",
+      "actual": null,
+      "estimate": 122.5,
+      "max": 180,
+      "questions": 101,
+      "wrong": 33,
+      "accuracy": 67.3,
+      "sectionsComplete": true,
+      "sections": [
+        {
+          "name": "词汇语法・问题1（汉字读音）",
+          "actual": null,
+          "estimate": null,
+          "max": null,
+          "questions": 5,
+          "wrong": 1,
+          "accuracy": 80,
+          "topics": [],
+          "notes": "卷面第1–5题。"
+        },
+        {
+          "name": "词汇语法・问题2（汉字书写）",
+          "actual": null,
+          "estimate": null,
+          "max": null,
+          "questions": 5,
+          "wrong": 1,
+          "accuracy": 80,
+          "topics": [],
+          "notes": "卷面第6–10题。"
+        },
+        {
+          "name": "词汇语法・问题3（词语构成）",
+          "actual": null,
+          "estimate": null,
+          "max": null,
+          "questions": 3,
+          "wrong": 1,
+          "accuracy": 66.7,
+          "topics": [],
+          "notes": "卷面第11–13题。"
+        },
+        {
+          "name": "词汇语法・问题4（语境选词）",
+          "actual": null,
+          "estimate": null,
+          "max": null,
+          "questions": 7,
+          "wrong": 3,
+          "accuracy": 57.1,
+          "topics": [],
+          "notes": "卷面第14–20题。"
+        },
+        {
+          "name": "词汇语法・问题5（近义表达）",
+          "actual": null,
+          "estimate": null,
+          "max": null,
+          "questions": 5,
+          "wrong": 1,
+          "accuracy": 80,
+          "topics": [],
+          "notes": "卷面第21–25题。"
+        },
+        {
+          "name": "词汇语法・问题6（词语用法）",
+          "actual": null,
+          "estimate": null,
+          "max": null,
+          "questions": 5,
+          "wrong": 1,
+          "accuracy": 80,
+          "topics": [],
+          "notes": "卷面第26–30题。"
+        },
+        {
+          "name": "词汇语法・问题7（句子语法）",
+          "actual": null,
+          "estimate": null,
+          "max": null,
+          "questions": 12,
+          "wrong": 3,
+          "accuracy": 75,
+          "topics": [],
+          "notes": "卷面第31–42题。"
+        },
+        {
+          "name": "词汇语法・问题8（句子排序）",
+          "actual": null,
+          "estimate": null,
+          "max": null,
+          "questions": 5,
+          "wrong": 1,
+          "accuracy": 80,
+          "topics": [],
+          "notes": "卷面第43–47题。"
+        },
+        {
+          "name": "词汇语法・问题9（文章语法）",
+          "actual": null,
+          "estimate": null,
+          "max": null,
+          "questions": 4,
+          "wrong": 2,
+          "accuracy": 50,
+          "topics": [],
+          "notes": "卷面第48–51题。"
+        },
+        {
+          "name": "阅读・问题10（短篇阅读）",
+          "actual": null,
+          "estimate": null,
+          "max": null,
+          "questions": 5,
+          "wrong": 0,
+          "accuracy": 100,
+          "topics": [],
+          "notes": "卷面第53–57题。"
+        },
+        {
+          "name": "阅读・问题11（中篇阅读）",
+          "actual": null,
+          "estimate": null,
+          "max": null,
+          "questions": 8,
+          "wrong": 1,
+          "accuracy": 87.5,
+          "topics": [],
+          "notes": "卷面第58–65题。"
+        },
+        {
+          "name": "阅读・问题12（综合理解）",
+          "actual": null,
+          "estimate": null,
+          "max": null,
+          "questions": 2,
+          "wrong": 1,
+          "accuracy": 50,
+          "topics": [],
+          "notes": "卷面第67–68题。"
+        },
+        {
+          "name": "阅读・问题13（长篇主张理解）",
+          "actual": null,
+          "estimate": null,
+          "max": null,
+          "questions": 3,
+          "wrong": 1,
+          "accuracy": 66.7,
+          "topics": [],
+          "notes": "卷面第69–71题。"
+        },
+        {
+          "name": "阅读・问题14（信息检索）",
+          "actual": null,
+          "estimate": null,
+          "max": null,
+          "questions": 2,
+          "wrong": 0,
+          "accuracy": 100,
+          "topics": [],
+          "notes": "卷面第72–73题。"
+        },
+        {
+          "name": "听力・问题1（课题理解）",
+          "actual": null,
+          "estimate": null,
+          "max": null,
+          "questions": 5,
+          "wrong": 2,
+          "accuracy": 60,
+          "topics": [],
+          "notes": ""
+        },
+        {
+          "name": "听力・问题2（要点理解）",
+          "actual": null,
+          "estimate": null,
+          "max": null,
+          "questions": 6,
+          "wrong": 2,
+          "accuracy": 66.7,
+          "topics": [],
+          "notes": ""
+        },
+        {
+          "name": "听力・问题3（概要理解）",
+          "actual": null,
+          "estimate": null,
+          "max": null,
+          "questions": 5,
+          "wrong": 4,
+          "accuracy": 20,
+          "topics": [
+            "概要理解"
+          ],
+          "notes": ""
+        },
+        {
+          "name": "听力・问题4（即时应答）",
+          "actual": null,
+          "estimate": null,
+          "max": null,
+          "questions": 11,
+          "wrong": 5,
+          "accuracy": 54.5,
+          "topics": [],
+          "notes": ""
+        },
+        {
+          "name": "听力・问题5（综合理解）",
+          "actual": null,
+          "estimate": null,
+          "max": null,
+          "questions": 3,
+          "wrong": 3,
+          "accuracy": 0,
+          "topics": [
+            "综合理解"
+          ],
+          "notes": "第1番一问，第2番两问，共3个作答项。"
+        }
+      ],
+      "id": "n2-mock-03"
+    }
+  ],
+  "studyNotes": []
+}
+</script>
+<script src="/scripts/japanese-exams.js?v=20261201-public-n2"></script>
 </body>
 </html>

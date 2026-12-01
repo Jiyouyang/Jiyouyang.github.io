@@ -98,6 +98,12 @@ const resources = window.JYCatalog.filter(resource => resource.home);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-01-public-n2', date: '2026-12-01', type: 'added', content: {
+    'zh-CN': ['两轮 N2 模考成绩已公开', ['在日语学习追踪页查看历次估分、正确率和各题型错题数。']],
+    'zh-TW': ['兩次 N2 模考成績已公開', ['在日語學習追蹤頁查看歷次估分、正確率和各題型錯題數。']],
+    en: ['Two N2 mock exam results are now public', ['Open Japanese Study to compare estimates, accuracy and mistakes by question type.']],
+    ja: ['N2模試2回分の成績を公開', ['日本語学習ページで推定得点、正答率、出題形式別の誤答数を比較できます。']]
+  } },
   { id: '2026-12-01-jyos-download-console', date: '2026-12-01', type: 'improved', content: {
     'zh-CN': ['JY//OS 下载控制台', ['下载卡片新增平台状态、链接数量和目标域名。专区页首分批入场，栏目标题随滚动出现。']],
     'zh-TW': ['JY//OS 下載控制台', ['下載卡片新增平台狀態、連結數量和目標網域。專區頁首分批入場，欄目標題隨捲動出現。']],
