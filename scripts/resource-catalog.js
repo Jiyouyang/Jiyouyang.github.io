@@ -262,7 +262,7 @@ window.JYCatalog = [
         "日本語能力試験の公式情報、日程、問題例を確認できます。"
       ]
     },
-    "home": true,
+    "home": false,
     "source": "official",
     "platforms": [
       "web"
@@ -272,7 +272,8 @@ window.JYCatalog = [
       "日语考试",
       "日語考試",
       "日本語能力試験"
-    ]
+    ],
+    "parent": "japanese-study"
   },
   {
     "id": "jisho",
@@ -300,7 +301,7 @@ window.JYCatalog = [
         "漢字、例文、多彩な検索に対応した使いやすい日英辞書。"
       ]
     },
-    "home": true,
+    "home": false,
     "source": "thirdparty",
     "platforms": [
       "web"
@@ -311,7 +312,8 @@ window.JYCatalog = [
       "辭典",
       "词典",
       "辞書"
-    ]
+    ],
+    "parent": "japanese-study"
   },
   {
     "id": "caniuse",
@@ -1740,6 +1742,50 @@ window.JYCatalog = [
       "score tracker",
       "模試",
       "間違い"
+    ],
+    "internal": true,
+    "parent": "japanese-study"
+  },
+  {
+    "id": "jlpt-score",
+    "category": "learning",
+    "url": "/jlpt-score.html",
+    "domain": "jiyouyang.github.io",
+    "glyph": "計",
+    "content": {
+      "zh-CN": [
+        "JLPT 模考估分",
+        "选择 N5 到 N1，按部分或大题填入题数和错题数，即时估算分数。"
+      ],
+      "zh-TW": [
+        "JLPT 模考估分",
+        "選擇 N5 到 N1，依部分或大題填入題數和錯題數，即時估算分數。"
+      ],
+      "en": [
+        "JLPT Mock Score Calculator",
+        "Choose N5 to N1 and enter question and mistake counts by section or question group."
+      ],
+      "ja": [
+        "JLPT模試の得点推定",
+        "N5〜N1を選び、区分または大問ごとの問題数と誤答数から得点を推定します。"
+      ]
+    },
+    "home": false,
+    "source": "hub",
+    "platforms": [
+      "web"
+    ],
+    "aliases": [
+      "JLPT",
+      "N1",
+      "N2",
+      "N3",
+      "N4",
+      "N5",
+      "算分",
+      "估分",
+      "得点推定",
+      "score calculator"
     ],
     "internal": true,
     "parent": "japanese-study"

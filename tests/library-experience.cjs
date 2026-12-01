@@ -22,8 +22,8 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
   vm.runInNewContext(old.slice(old.indexOf('const resources = ['), old.indexOf('// Add future update')) + '; window.entries = resources;', before);
   const extra = ['home', 'source', 'platforms', 'aliases', 'parent'];
   const home = catalog.filter(item => item.home && !['avatar-studio', 'japanese-study'].includes(item.id)).map(item => Object.fromEntries(Object.entries(item).filter(([key]) => !extra.includes(key))));
-  assert.deepEqual(home, JSON.parse(JSON.stringify(before.window.entries)));
-  assert.equal(catalog.length, 45);
+  assert.deepEqual(home, JSON.parse(JSON.stringify(before.window.entries)).filter(item => !["jlpt", "jisho"].includes(item.id)));
+  assert.equal(catalog.length, 46);
   assert.equal(new Set(catalog.map(item => item.id)).size, catalog.length);
   for (const item of catalog) for (const language of languages) assert.equal(item.content[language].length, 2);
 
@@ -39,7 +39,7 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
     page.on('response', response => { if (response.url().startsWith(base) && response.status() >= 400) errors.push(response.status() + ' ' + response.url()); });
     const favorite = id => page.locator('#resource-grid .library-entry[data-entry-id="' + id + '"] [data-library-action=favorite]');
     await page.goto(base + '/');
-    assert.equal(await page.locator('.resource-card').count(), 16);
+    assert.equal(await page.locator('.resource-card').count(), 14);
     assert.equal(await page.locator('nav a[href="/avatar.html"]').count(), 0);
     const studio = page.locator('.resource-card[href="/avatar.html"]');
     await studio.click();
@@ -108,7 +108,7 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
         }
       }
     }
-    assert.equal(hubChecks, 116);
+    assert.equal(hubChecks, 128);
 
     let copies = 0;
     for (const file of fs.readdirSync('.').filter(file => file.endsWith('.html'))) {
@@ -179,6 +179,6 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
     assert.match(await blocked.locator('.favorites-storage').textContent(), /未允许保存/);
     await denied.close();
     assert.deepEqual(errors, []);
-    console.log('PASS library: 16 home entries + 29 mirrored entries,', hubChecks, 'translated hub cards, favorites/reorder/persistence, shortcut/history/return state,', copies, 'live platform copies, manual fallback,', layouts, 'theme/mode/language/layout combinations, storage denied');
+    console.log('PASS library: 14 home entries + 32 mirrored entries,', hubChecks, 'translated hub cards, favorites/reorder/persistence, shortcut/history/return state,', copies, 'live platform copies, manual fallback,', layouts, 'theme/mode/language/layout combinations, storage denied');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

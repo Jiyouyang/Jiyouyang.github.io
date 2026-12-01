@@ -225,3 +225,43 @@ html[data-style="tech"] .study-button.primary {
   .tracker { gap: 12px; }
   .study-table-scroll th, .study-table-scroll td { padding: 8px; }
 }
+
+.score-overview-top {
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+}
+.score-overview-top select {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--study-control-radius);
+  color: var(--ink);
+  background: var(--bg);
+  font: inherit;
+}
+.score-overview-top #score-title {
+  margin: 0 0 0 auto;
+}
+#score-sections {
+  display: grid;
+  gap: 16px;
+}
+.score-section fieldset {
+  margin-bottom: 12px;
+}
+.score-row [aria-invalid="true"] {
+  border-color: currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: -2px;
+}
+.score-row .score-error {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.score-points, #score-total {
+  font-size: clamp(1rem, 4vw, 1.45rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

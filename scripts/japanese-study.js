@@ -7,9 +7,10 @@
   const modes = ['auto', 'light', 'dark'];
   const accents = ['graphite', 'blue', 'violet', 'green', 'orange'];
   const system = matchMedia('(prefers-color-scheme: dark)');
-  const isHub = document.body.dataset.studyPage === 'hub';
-  const titleKey = isHub ? 'hub.title' : 'hub.tracker';
-  const introKey = isHub ? 'hub.intro' : 'tracker.intro';
+  const page = document.body.dataset.studyPage;
+  const isHub = page === 'hub';
+  const titleKey = { hub: 'hub.title', score: 'score.title', tracker: 'hub.tracker' }[page];
+  const introKey = { hub: 'hub.intro', score: 'score.intro', tracker: 'tracker.intro' }[page];
 
   function read(key) {
     try { return localStorage.getItem(key); } catch { return null; }
