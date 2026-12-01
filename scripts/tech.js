@@ -469,6 +469,45 @@
       }, true);
       if (!OFFLINE) listen(window, 'hashchange', () => { const name = location.hash.slice(1); if (known(name)) tabs.find(tab => tab.dataset.platform === name).click(); });
     }
+    /* Download console: status strip, destination host on every link, send feedback. */
+    function wireConsole() {
+      const card = $('.download-card');
+      if (!card) return;
+      let bar = $('.jy-dlbar', card);
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.className = 'jy-dlbar';
+        bar.setAttribute('aria-hidden', 'true');
+        bar.innerHTML = '<span class="jy-led"></span><b>READY</b><i data-k="p"></i><i data-k="n"></i>';
+        card.prepend(bar);
+      }
+      const hostOf = href => { try { return new URL(href, location.href).hostname.replace(/^www\./, ''); } catch { return ''; } };
+      const put = (el, value) => { if (el && el.textContent !== value) el.textContent = value; };
+      const sync = () => {
+        const links = $$('.download-button[href]', card).filter(a => !a.hidden && a.getClientRects().length);
+        $$('.download-button[href]', card).forEach(a => { const host = hostOf(a.href); if (a.dataset.host !== host) a.dataset.host = host; });
+        const tab = $('.platform-tabs [aria-selected="true"]');
+        put($('[data-k="p"]', bar), (tab?.dataset.platform || '').toUpperCase());
+        put($('[data-k="n"]', bar), links.length + (links.length === 1 ? ' LINK' : ' LINKS'));
+      };
+      sync();
+      observe(MutationObserver, sync).observe(card, { subtree: true, childList: true, attributes: true, attributeFilter: ['href'] });
+      const tabs = $('.platform-tabs');
+      if (tabs) observe(MutationObserver, sync).observe(tabs, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
+      listen(card, 'click', event => {
+        const a = event.target.closest('.download-button');
+        if (!a) return;
+        a.classList.remove('jy-fire');
+        void a.offsetWidth;
+        a.classList.add('jy-fire');
+        later(() => a.classList.remove('jy-fire'), 900);
+      });
+      onExit(() => {
+        bar.remove();
+        $$('.download-button', card).forEach(a => { delete a.dataset.host; a.classList.remove('jy-fire'); });
+      });
+    }
+
     /* Arrow-key navigation inside platform tab lists. */
     function wireTabKeys() {
       $$('.platform-tabs[role="tablist"]').forEach(group => {
@@ -1045,6 +1084,7 @@
         addAurora();
         addTicker();
         watchScrolled();
+        wireConsole();
       }
       addNavChip();
       addDock();
@@ -1072,7 +1112,7 @@
       if ($('#jy-help')?.open) { $('#jy-help').close(); document.body.style.overflow = ''; }
       const group = $('.jy-ctl');
       if (group) group.replaceWith($('#settings-trigger', group));
-      $$('.jy-cmd,.hud,#jy-progress,#jy-toast,#jy-help,#jy-palette,.jy-ink,.jy-clear').forEach(el => el.remove());
+      $$('.jy-cmd,.jy-dlbar,.hud,#jy-progress,#jy-toast,#jy-help,#jy-palette,.jy-ink,.jy-clear').forEach(el => el.remove());
       $$('.jy-hit').forEach(mark => mark.replaceWith(mark.textContent));
       root.classList.remove('jy-reveal');
       root.style.removeProperty('--tab-dir');

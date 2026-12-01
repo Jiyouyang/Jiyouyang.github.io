@@ -98,6 +98,12 @@ const resources = window.JYCatalog.filter(resource => resource.home);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-01-jyos-download-console', date: '2026-12-01', type: 'improved', content: {
+    'zh-CN': ['JY//OS 下载控制台', ['下载卡片新增平台状态、链接数量和目标域名。专区页首分批入场，栏目标题随滚动出现。']],
+    'zh-TW': ['JY//OS 下載控制台', ['下載卡片新增平台狀態、連結數量和目標網域。專區頁首分批入場，欄目標題隨捲動出現。']],
+    en: ['JY//OS download console', ['Download cards show the selected platform, link count, and destination host. Subpage headers animate in sequence and section headings appear on scroll.']],
+    ja: ['JY//OS ダウンロードコンソール', ['ダウンロードカードに選択中のプラットフォーム、リンク数、リンク先のドメインを表示します。ページヘッダーは順に、セクション見出しはスクロールに合わせて表示されます。']]
+  } },
   { id: '2026-11-30-japanese-study', date: '2026-11-30', type: 'added', content: {
     'zh-CN': ['新增日语学习专区', ['模考成绩与错题追踪支持分题型录入、历次对比、复习计划和 JSON 导入导出。']],
     'zh-TW': ['新增日語學習專區', ['模考成績與錯題追蹤支援分題型輸入、歷次比較、複習計畫及 JSON 匯入匯出。']],

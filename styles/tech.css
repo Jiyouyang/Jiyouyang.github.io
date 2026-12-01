@@ -1243,3 +1243,53 @@ html[data-style="tech"] header.hero:not(#hero-top) > .status { grid-area: status
   html[data-style="tech"] header.hero:not(#hero-top) > :is(.game-mark, .tool-mark) { width: 68px; height: 68px; align-self: center; }
 }
 @media (prefers-reduced-motion: reduce) { html[data-style="tech"] header.hero:not(#hero-top) > h1 { animation: none; } }
+
+/* ==========================================================================
+   Download console + sub-page motion
+   ========================================================================== */
+html[data-style="tech"] .download-card { position: relative; padding: 64px 34px 34px; }
+html[data-style="tech"] .jy-dlbar {
+  position: absolute; inset: 0 0 auto 0; z-index: 1; height: 36px; display: flex; align-items: center; gap: 12px; padding: 0 18px;
+  font: 600 10.5px/1 var(--mono); letter-spacing: 1.6px; color: var(--muted);
+  border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--sig) 5%, transparent);
+}
+html[data-style="tech"] .jy-dlbar b { color: var(--sig); font-weight: 700; }
+html[data-style="tech"] .jy-dlbar i { font-style: normal; }
+html[data-style="tech"] .jy-dlbar i[data-k="p"]::before { content: "//"; margin-right: 12px; color: var(--line-strong); }
+html[data-style="tech"] .jy-dlbar i[data-k="n"] { margin-left: auto; }
+html[data-style="tech"] .jy-led { width: 7px; height: 7px; border-radius: 50%; background: var(--sig); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sig) 22%, transparent), 0 0 10px var(--sig); animation: jy-led 2.6s ease-in-out infinite; }
+@keyframes jy-led { 50% { opacity: .35; } }
+
+/* Two link cells across the full width; copy-link buttons sit under their own cell */
+html[data-style="tech"] .download-actions, html[data-style="tech"] .download-utilities { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 400px); gap: 14px; }
+html[data-style="tech"] .download-utilities { margin-top: 12px; align-items: start; }
+html[data-style="tech"] .download-button { width: 100%; justify-content: flex-start; gap: 10px; padding: 15px 22px; }
+html[data-style="tech"] .download-button[data-host]::after { content: attr(data-host); margin-left: auto; padding-left: 14px; font-size: 10.5px; font-weight: 500; letter-spacing: .3px; opacity: .6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html[data-style="tech"] .download-button.jy-fire { background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .6) 50%, transparent 70%); background-size: 250% 100%; animation: jy-fire .8s cubic-bezier(.3, .7, .2, 1); }
+@keyframes jy-fire { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+html[data-style="tech"] .download-button:active { transform: translateY(1px) scale(.992); filter: brightness(.95); }
+
+/* Sub-page hero: staged rise */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-style="tech"] header.hero:not(#hero-top) > :not(h1) { animation: jy-rise .7s cubic-bezier(.2, .8, .2, 1) both; }
+  html[data-style="tech"] header.hero:not(#hero-top) > :nth-child(1) { animation-delay: 0ms; }
+  html[data-style="tech"] header.hero:not(#hero-top) > :nth-child(2) { animation-delay: 70ms; }
+  html[data-style="tech"] header.hero:not(#hero-top) > :nth-child(4) { animation-delay: 220ms; }
+  html[data-style="tech"] header.hero:not(#hero-top) > :nth-child(5) { animation-delay: 300ms; }
+  html[data-style="tech"] .status-dot { animation: jy-led 2.6s ease-in-out infinite; }
+}
+@keyframes jy-rise { from { opacity: 0; transform: translateY(14px); } }
+
+/* Section heads: scrubbed by scroll where supported */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-style="tech"] .section-head { animation: jy-head linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+}
+@keyframes jy-head { from { opacity: 0; transform: translateX(-18px); } }
+
+@media (max-width: 650px) {
+  html[data-style="tech"] .download-card { padding: 58px 20px 24px; }
+  html[data-style="tech"] .download-actions, html[data-style="tech"] .download-utilities { grid-auto-flow: row; grid-auto-columns: minmax(0, 1fr); }
+  html[data-style="tech"] .jy-dlbar { padding: 0 14px; }
+}
