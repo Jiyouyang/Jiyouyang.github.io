@@ -98,6 +98,12 @@ const resources = window.JYCatalog.filter(resource => resource.home);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-01-dock-contrast', date: '2026-12-01', type: 'improved', content: {
+    'zh-CN': ['手机底栏选中项更清晰', ['JY//OS 滑块底色略微加深，方便辨认当前选项。']],
+    'zh-TW': ['手機底欄選取項目更清晰', ['JY//OS 滑塊底色稍微加強，方便辨識目前選項。']],
+    en: ['Clearer mobile tab selection', ['The JY//OS indicator has a slightly more opaque fill to make the selected tab easier to see.']],
+    ja: ['モバイルの選択タブを見やすく調整', ['JY//OSの下部ナビで選択中のタブの背景を少し濃くしました。']]
+  } },
   { id: '2026-12-01-clearer-lens', date: '2026-12-01', type: 'improved', content: {
     'zh-CN': ['JY//OS 手机底栏与点击反馈', ['底栏滑动选中框更通透，按钮和卡片的点击扫光更柔和。']],
     'zh-TW': ['JY//OS 手機底欄與點按回饋', ['底欄滑動選取框更通透，按鈕與卡片的點按掃光更柔和。']],
