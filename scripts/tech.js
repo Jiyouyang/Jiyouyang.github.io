@@ -494,6 +494,21 @@
       observe(MutationObserver, sync).observe(card, { subtree: true, childList: true, attributes: true, attributeFilter: ['href'] });
       const tabs = $('.platform-tabs');
       if (tabs) observe(MutationObserver, sync).observe(tabs, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
+      const order = () => $$('.platform-tabs [data-platform]');
+      let lastIndex = order().findIndex(tab => tab.getAttribute('aria-selected') === 'true');
+      listen($('.platform-tabs'), 'click', event => {
+        const tab = event.target.closest('[data-platform]');
+        if (!tab || reducedMotion.matches) return;
+        const index = order().indexOf(tab);
+        if (index === lastIndex) return;
+        root.style.setProperty('--tab-dir', index > lastIndex ? '1' : '-1');
+        lastIndex = index;
+        later(() => {
+          const parts = $$('.platform-art, .download-content > :not(.download-actions)', card);
+          parts.forEach((part, i) => { part.style.setProperty('--swap-i', String(i)); part.classList.remove('jy-swap'); void part.offsetWidth; part.classList.add('jy-swap'); });
+          later(() => parts.forEach(part => { part.classList.remove('jy-swap'); part.style.removeProperty('--swap-i'); }), 900);
+        }, 0);
+      });
       listen(card, 'click', event => {
         const a = event.target.closest('.download-button');
         if (!a) return;
@@ -505,6 +520,48 @@
       onExit(() => {
         bar.remove();
         $$('.download-button', card).forEach(a => { delete a.dataset.host; a.classList.remove('jy-fire'); });
+      });
+    }
+
+    /* Press feedback: a light sweep across whatever was just pressed, plus a short haptic tick. */
+    function wireSweep() {
+      const targets = '.hero-action,.featured-card,.resource-card,.hub-card,.library-copy-download,.library-text-button,.platform-tabs button,.filters button,.jy-dock button,.settings-trigger,#search-jump';
+      listen(document, 'click', event => {
+        const host = event.target.closest?.(targets);
+        if (!host || host.disabled || reducedMotion.matches) return;
+        $$(':scope > .jy-sweep', host).forEach(node => node.remove());
+        const needsPosition = getComputedStyle(host).position === 'static';
+        if (needsPosition) host.classList.add('jy-sweep-host');
+        const sweep = document.createElement('span');
+        sweep.className = 'jy-sweep';
+        sweep.setAttribute('aria-hidden', 'true');
+        host.append(sweep);
+        const done = () => { sweep.remove(); if (needsPosition) host.classList.remove('jy-sweep-host'); };
+        sweep.addEventListener('animationend', done, { once: true });
+        later(done, 1000);
+        if (event.isTrusted && matchMedia('(pointer: coarse)').matches) { try { navigator.vibrate?.(6); } catch {} }
+      }, true);
+      onExit(() => { $$('.jy-sweep').forEach(node => node.remove()); $$('.jy-sweep-host').forEach(node => node.classList.remove('jy-sweep-host')); });
+    }
+
+    /* Page transitions know which way you are going: deeper slides left, back slides right. */
+    function wireTransitions() {
+      let goingBack = false;
+      listen(document, 'click', event => {
+        const link = event.target.closest?.('a[href]');
+        goingBack = !!link && !!link.closest('.back,.crumbs,.brand');
+      }, true);
+      listen(window, 'pageswap', event => {
+        if (!event.viewTransition) return;
+        const back = goingBack || event.activation?.navigationType === 'traverse';
+        try { sessionStorage.setItem('jy-vt-dir', back ? 'back' : 'forward'); } catch {}
+        if (back) event.viewTransition.types?.add('back');
+      });
+      listen(window, 'pagereveal', event => {
+        if (!event.viewTransition) return;
+        let direction = '';
+        try { direction = sessionStorage.getItem('jy-vt-dir') || ''; sessionStorage.removeItem('jy-vt-dir'); } catch {}
+        if (direction === 'back') event.viewTransition.types?.add('back');
       });
     }
 
@@ -1085,6 +1142,8 @@
         addTicker();
         watchScrolled();
         wireConsole();
+        wireSweep();
+        wireTransitions();
       }
       addNavChip();
       addDock();
@@ -1112,7 +1171,7 @@
       if ($('#jy-help')?.open) { $('#jy-help').close(); document.body.style.overflow = ''; }
       const group = $('.jy-ctl');
       if (group) group.replaceWith($('#settings-trigger', group));
-      $$('.jy-cmd,.jy-dlbar,.hud,#jy-progress,#jy-toast,#jy-help,#jy-palette,.jy-ink,.jy-clear').forEach(el => el.remove());
+      $$('.jy-cmd,.jy-dlbar,.jy-sweep,.hud,#jy-progress,#jy-toast,#jy-help,#jy-palette,.jy-ink,.jy-clear').forEach(el => el.remove());
       $$('.jy-hit').forEach(mark => mark.replaceWith(mark.textContent));
       root.classList.remove('jy-reveal');
       root.style.removeProperty('--tab-dir');

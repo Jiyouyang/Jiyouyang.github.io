@@ -98,6 +98,12 @@ const resources = window.JYCatalog.filter(resource => resource.home);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-01-jyos-motion', date: '2026-12-01', type: 'improved', content: {
+    'zh-CN': ['JY//OS 交互动效更新', ['页面来回切换、按钮按压和下载平台切换新增动效。']],
+    'zh-TW': ['JY//OS 互動效果更新', ['頁面來回切換、按鈕按壓和下載平台切換新增動畫。']],
+    en: ['Updated JY//OS motion', ['Added motion to page navigation, button presses, and download platform changes.']],
+    ja: ['JY//OS のアニメーションを更新', ['ページ遷移、ボタン操作、ダウンロード先の切り替えにアニメーションを追加しました。']]
+  } },
   { id: '2026-12-01-public-n2', date: '2026-12-01', type: 'added', content: {
     'zh-CN': ['两轮 N2 模考成绩已公开', ['在日语学习追踪页查看历次估分、正确率和各题型错题数。']],
     'zh-TW': ['兩次 N2 模考成績已公開', ['在日語學習追蹤頁查看歷次估分、正確率和各題型錯題數。']],
