@@ -1269,7 +1269,7 @@ html[data-style="tech"] .download-actions, html[data-style="tech"] .download-uti
 html[data-style="tech"] .download-utilities { margin-top: 12px; align-items: start; }
 html[data-style="tech"] .download-button { width: 100%; justify-content: flex-start; gap: 10px; padding: 15px 22px; }
 html[data-style="tech"] .download-button[data-host]::after { content: attr(data-host); margin-left: auto; padding-left: 14px; font-size: 10.5px; font-weight: 500; letter-spacing: .3px; opacity: .6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-html[data-style="tech"] .download-button.jy-fire { background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .6) 50%, transparent 70%); background-size: 250% 100%; animation: jy-fire .8s cubic-bezier(.3, .7, .2, 1); }
+html[data-style="tech"] .download-button.jy-fire { background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .3) 50%, transparent 70%); background-size: 250% 100%; animation: jy-fire .8s cubic-bezier(.3, .7, .2, 1); }
 @keyframes jy-fire { from { background-position: 130% 0; } to { background-position: -30% 0; } }
 html[data-style="tech"] .download-button:active { transform: translateY(1px) scale(.992); filter: brightness(.95); }
 
@@ -1304,7 +1304,7 @@ html[data-style="tech"] .download-button:active { transform: translateY(1px) sca
 html[data-style="tech"] .jy-sweep-host { position: relative; }
 html[data-style="tech"] .jy-sweep {
   position: absolute; inset: 0; z-index: 4; border-radius: inherit; pointer-events: none; background-repeat: no-repeat; background-size: 200% 100%;
-  background-image: linear-gradient(100deg, transparent 38%, color-mix(in srgb, var(--sig) 34%, transparent) 46.5%, rgba(255, 255, 255, .55) 50%, color-mix(in srgb, var(--sig) 34%, transparent) 53.5%, transparent 62%);
+  background-image: linear-gradient(100deg, transparent 38%, color-mix(in srgb, var(--sig) 15%, transparent) 46.5%, rgba(255, 255, 255, .26) 50%, color-mix(in srgb, var(--sig) 15%, transparent) 53.5%, transparent 62%);
   animation: jy-sweep .8s cubic-bezier(.45, .1, .25, 1) both;
 }
 @keyframes jy-sweep { from { background-position: 130% 0; } to { background-position: -30% 0; } }
@@ -1313,3 +1313,21 @@ html[data-style="tech"] :is(.resource-card, .featured-card, .hub-card):active { 
 html[data-style="tech"] :is(.hero-action, .library-copy-download, .library-text-button, .platform-tabs button, .filters button):active { scale: .96; }
 html[data-style="tech"] .jy-dock button:active svg { scale: .84; transition: scale .12s ease; }
 @media (prefers-reduced-motion: reduce) { html[data-style="tech"] .jy-sweep { display: none; } html[data-style="tech"] :is(.resource-card, .featured-card, .hub-card, .hero-action, .library-copy-download, .library-text-button, .platform-tabs button, .filters button):active { scale: 1; } }
+
+/* ---- Clearer glass lens: the sliding selector is almost pure refraction, edge light only ---- */
+@media (max-width: 700px) {
+  html[data-style="tech"] .jy-dock::before,
+  html[data-theme="dark"][data-style="tech"] .jy-dock::before,
+  html[data-theme="light"][data-style="tech"] .jy-dock::before {
+    background: linear-gradient(180deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, 0) 45%, rgba(255, 255, 255, .04));
+    -webkit-backdrop-filter: saturate(140%) brightness(1.07); backdrop-filter: saturate(140%) brightness(1.07);
+    box-shadow:
+      inset 0 0 0 .5px rgba(255, 255, 255, .34), inset 0 1px 0 rgba(255, 255, 255, .46), inset 0 -1px 0 rgba(255, 255, 255, .16),
+      inset 1px 0 1px -.5px rgba(255, 90, 140, .12), inset -1px 0 1px -.5px rgba(80, 200, 255, .16),
+      0 1px 4px rgba(8, 16, 36, .05);
+  }
+  html[data-theme="dark"][data-style="tech"] .jy-dock::before {
+    background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0) 45%, rgba(255, 255, 255, .03));
+    box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .2), inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -1px 0 rgba(255, 255, 255, .08), inset 1px 0 1px -.5px rgba(255, 90, 140, .14), inset -1px 0 1px -.5px rgba(80, 200, 255, .18);
+  }
+}

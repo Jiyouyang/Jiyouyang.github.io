@@ -98,6 +98,12 @@ const resources = window.JYCatalog.filter(resource => resource.home);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-01-clearer-lens', date: '2026-12-01', type: 'improved', content: {
+    'zh-CN': ['JY//OS 手机底栏与点击反馈', ['底栏滑动选中框更通透，按钮和卡片的点击扫光更柔和。']],
+    'zh-TW': ['JY//OS 手機底欄與點按回饋', ['底欄滑動選取框更通透，按鈕與卡片的點按掃光更柔和。']],
+    en: ['Clearer JY//OS mobile navigation', ['The sliding selection indicator is more transparent, and buttons and cards show a softer highlight when pressed.']],
+    ja: ['JY//OSのモバイルナビを調整', ['下部ナビの選択表示の透明感を高め、ボタンやカードを押したときの光を控えめにしました。']]
+  } },
   { id: '2026-12-01-jlpt-score', date: '2026-12-01', type: 'added', content: {
     'zh-CN': ['日语学习专区新增 JLPT 模考估分', ['支持 N5 到 N1。JLPT 官网、Jisho 和模考追踪集中在日语学习专区。']],
     'zh-TW': ['日語學習專區新增 JLPT 模考估分', ['支援 N5 到 N1。JLPT 官網、Jisho 和模考追蹤集中在日語學習專區。']],
