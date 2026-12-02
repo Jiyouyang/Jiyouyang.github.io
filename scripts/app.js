@@ -98,6 +98,12 @@ const resources = window.JYCatalog.filter(resource => resource.home);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-02-shared-interactions', date: '2026-12-02', type: 'improved', content: {
+    'zh-CN': ['七套主题共用交互体验', ['在任一主题下都能从首页滚动入口直达资源，在下载卡片查看平台、链接数和目标域名。按压和页面切换反馈沿用所选主题的颜色。']],
+    'zh-TW': ['七套主題共用互動體驗', ['在任一主題下都能從首頁捲動入口直達資源，在下載卡片查看平台、連結數和目標網域。按壓和頁面切換回饋沿用所選主題的顏色。']],
+    en: ['Shared interactions across all seven themes', ['Open resources from the scrolling home shortcuts and see the platform, link count and destination on download cards. Press and navigation feedback use your theme’s colors.']],
+    ja: ['7種類のテーマで操作感を統一', ['ホームの流れるショートカットからリソースを開けます。ダウンロードカードにはプラットフォーム、リンク数、リンク先のドメインを表示します。ボタンを押したときやページを移動するときの表示には、選択中のテーマの色を使います。']]
+  } },
   { id: '2026-12-01-dock-contrast', date: '2026-12-01', type: 'improved', content: {
     'zh-CN': ['手机底栏选中项更清晰', ['JY//OS 滑块底色略微加深，方便辨认当前选项。']],
     'zh-TW': ['手機底欄選取項目更清晰', ['JY//OS 滑塊底色稍微加強，方便辨識目前選項。']],

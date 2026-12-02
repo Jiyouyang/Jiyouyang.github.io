@@ -29,6 +29,7 @@
     const $ = (selector, scope = document) => scope.querySelector(selector);
     const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
     const OFFLINE = typeof window.__JYBASE === 'string'; // single-file preview bundle
+    const originalStyle = root.dataset.style === 'tech';
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const isMac = /Mac|iPhone|iPad/i.test(navigator.userAgentData?.platform || navigator.platform || '');
     const MOD = isMac ? '⌘' : 'Ctrl';
@@ -92,10 +93,10 @@
     Object.assign(WORDS['zh-TW'], { sSearch: '搜尋', sFind: '搜尋資源名稱或用途', sAll: '全部', sFavTitle: '我的常用', sFavEmpty: '還沒有常用資源。在「搜尋」裡點星號，就會出現在這裡。', sGoSearch: '去搜尋', sSetTitle: '設定', sAppear: '外觀', sAccent: '主題色', sLang: '語言', sLayout: '資源版面', sNoHit: '沒有找到相關資源', sStar: '收藏', sUnstar: '取消收藏' });
     Object.assign(WORDS.en, { sSearch: 'Search', sFind: 'Search resources', sAll: 'All', sFavTitle: 'Your shortcuts', sFavEmpty: 'Nothing saved yet. Star a resource in Search and it shows up here.', sGoSearch: 'Go to Search', sSetTitle: 'Settings', sAppear: 'Appearance', sAccent: 'Accent', sLang: 'Language', sLayout: 'Layout', sNoHit: 'No matching resources', sStar: 'Save', sUnstar: 'Remove' });
     Object.assign(WORDS.ja, { sSearch: '検索', sFind: 'リソースを検索', sAll: 'すべて', sFavTitle: 'よく使う', sFavEmpty: 'まだありません。検索で星を付けるとここに表示されます。', sGoSearch: '検索へ', sSetTitle: '設定', sAppear: '外観', sAccent: 'テーマカラー', sLang: '言語', sLayout: '表示形式', sNoHit: '一致するリソースがありません', sStar: '保存', sUnstar: '解除' });
-    Object.assign(WORDS['zh-CN'], { tickerResources: '资源快捷入口' });
-    Object.assign(WORDS['zh-TW'], { tickerResources: '資源快捷入口' });
-    Object.assign(WORDS.en, { tickerResources: 'Resources' });
-    Object.assign(WORDS.ja, { tickerResources: 'リソースへのショートカット' });
+    Object.assign(WORDS['zh-CN'], { tickerResources: '资源快捷入口', ready: '就绪', linkCount: '{n} 个链接' });
+    Object.assign(WORDS['zh-TW'], { tickerResources: '資源快捷入口', ready: '就緒', linkCount: '{n} 個連結' });
+    Object.assign(WORDS.en, { tickerResources: 'Resources', ready: 'Ready', linkCount: '{n} links' });
+    Object.assign(WORDS.ja, { tickerResources: 'リソースへのショートカット', ready: '準備完了', linkCount: 'リンク {n} 件' });
     const lang = () => WORDS[root.lang] ? root.lang : 'zh-CN';
     const t = (key, values = {}) => Object.entries(values).reduce((s, [k, v]) => s.replaceAll('{' + k + '}', v), (WORDS[lang()][key] ?? WORDS['zh-CN'][key] ?? key));
 
@@ -477,9 +478,11 @@
       if (!bar) {
         bar = document.createElement('div');
         bar.className = 'jy-dlbar';
-        bar.setAttribute('aria-hidden', 'true');
+        if (originalStyle) bar.setAttribute('aria-hidden', 'true');
+        else bar.setAttribute('role', 'status');
         bar.innerHTML = '<span class="jy-led"></span><b>READY</b><i data-k="p"></i><i data-k="n"></i>';
-        card.prepend(bar);
+        const container = originalStyle ? card : ($('.download-content', card) || card);
+        container.prepend(bar);
       }
       const hostOf = href => { try { return new URL(href, location.href).hostname.replace(/^www\./, ''); } catch { return ''; } };
       const put = (el, value) => { if (el && el.textContent !== value) el.textContent = value; };
@@ -488,10 +491,16 @@
         $$('.download-button[href]', card).forEach(a => { const host = hostOf(a.href); if (a.dataset.host !== host) a.dataset.host = host; });
         const tab = $('.platform-tabs [aria-selected="true"]');
         put($('[data-k="p"]', bar), (tab?.dataset.platform || '').toUpperCase());
-        put($('[data-k="n"]', bar), links.length + (links.length === 1 ? ' LINK' : ' LINKS'));
+        if (originalStyle) {
+          put($('[data-k="n"]', bar), links.length + (links.length === 1 ? ' LINK' : ' LINKS'));
+        } else {
+          put($('b', bar), t('ready'));
+          put($('[data-k="n"]', bar), lang() === 'en' && links.length === 1 ? '1 link' : t('linkCount', { n: links.length }));
+        }
       };
       sync();
       observe(MutationObserver, sync).observe(card, { subtree: true, childList: true, attributes: true, attributeFilter: ['href'] });
+      if (!originalStyle) observe(MutationObserver, sync).observe(root, { attributes: true, attributeFilter: ['lang'] });
       const tabs = $('.platform-tabs');
       if (tabs) observe(MutationObserver, sync).observe(tabs, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
       const order = () => $$('.platform-tabs [data-platform]');
@@ -1054,6 +1063,16 @@
     }
     /* Cursor spotlight for panels (pointer devices only). */
     const panels = '.resource-card, .hub-card, .featured-card, .download-card, .favorite-entry';
+    const spotlight = originalStyle ? null : document.createElement('span');
+    const scan = spotlight?.cloneNode();
+    if (spotlight) {
+      scan.className = 'jy-hover-scan';
+      scan.setAttribute('aria-hidden', 'true');
+      onExit(() => scan.remove());
+      spotlight.className = 'jy-pointer-light';
+      spotlight.setAttribute('aria-hidden', 'true');
+      onExit(() => spotlight.remove());
+    }
     let frame = 0, last = null;
     listen(document, 'pointermove', event => {
       if (event.pointerType === 'touch') return;
@@ -1063,6 +1082,11 @@
         frame = 0;
         const el = last.target.closest && last.target.closest(panels);
         if (!el) return;
+        if (spotlight && !reducedMotion.matches && el !== spotlight.parentNode && el.matches(':hover')) {
+          el.append(spotlight);
+          const visual = el.querySelector('.resource-visual,.hub-visual');
+          if (visual && !el.closest('[data-view="list"]')) visual.append(scan);
+        }
         const box = el.getBoundingClientRect();
         const x = last.clientX - box.left, y = last.clientY - box.top;
         el.style.setProperty('--mx', x + 'px');
@@ -1075,7 +1099,14 @@
     }, { passive: true });
     listen(document, 'pointerout', event => {
       const el = event.target.closest?.(panels);
-      if (el && !el.contains(event.relatedTarget)) { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); }
+      if (el && !el.contains(event.relatedTarget)) {
+        if (spotlight?.parentNode === el) {
+          spotlight.remove();
+          scan.remove();
+        }
+        el.style.removeProperty('--rx');
+        el.style.removeProperty('--ry');
+      }
     }, { passive: true });
 
     /* Cards fade/slide in as they scroll into view, staggered within each batch. */
@@ -1137,14 +1168,12 @@
     }
 
     function init() {
-      if (root.dataset.style === 'tech') {
-        addAurora();
-        addTicker();
-        watchScrolled();
-        wireConsole();
-        wireSweep();
-        wireTransitions();
-      }
+      if (originalStyle) addAurora();
+      addTicker();
+      watchScrolled();
+      wireConsole();
+      wireSweep();
+      wireTransitions();
       addNavChip();
       addDock();
       addProgress();
