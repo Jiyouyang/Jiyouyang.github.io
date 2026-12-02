@@ -98,6 +98,12 @@ const resources = window.JYCatalog.filter(resource => resource.home);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-02-jyos-contrast', date: '2026-12-02', type: 'improved', content: {
+    'zh-CN': ['JY//OS 文字与下载地址更清晰', ['浅色模式增强了强调文字的对比度，并对齐卡片箭头。页面切到后台时，背景光效与首页滚动入口暂停。']],
+    'zh-TW': ['JY//OS 文字與下載網址更清晰', ['淺色模式加強了強調文字的對比度，並對齊卡片箭頭。頁面切到背景時，背景光效與首頁捲動入口暫停。']],
+    en: ['Clearer JY//OS labels and download addresses', ['Light mode improves accent text contrast, and card arrows line up. The background glow and scrolling shortcuts pause when the tab is hidden.']],
+    ja: ['JY//OSの文字とダウンロード先を見やすく', ['ライトモードで強調文字のコントラストを高め、カードの矢印の位置をそろえました。タブが非表示の間は背景の光とホームのショートカットの動きを一時停止します。']]
+  } },
   { id: '2026-12-02-shared-interactions', date: '2026-12-02', type: 'improved', content: {
     'zh-CN': ['七套主题共用交互体验', ['在任一主题下都能从首页滚动入口直达资源，在下载卡片查看平台、链接数和目标域名。按压和页面切换反馈沿用所选主题的颜色。']],
     'zh-TW': ['七套主題共用互動體驗', ['在任一主題下都能從首頁捲動入口直達資源，在下載卡片查看平台、連結數和目標網域。按壓和頁面切換回饋沿用所選主題的顏色。']],

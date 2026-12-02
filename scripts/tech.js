@@ -532,6 +532,14 @@
       });
     }
 
+    /* Ambient animation rests whenever the page is not visible. */
+    function watchIdle() {
+      const sync = () => root.classList.toggle('jy-idle', document.hidden);
+      sync();
+      listen(document, 'visibilitychange', sync);
+      onExit(() => root.classList.remove('jy-idle'));
+    }
+
     /* Press feedback: a light sweep across whatever was just pressed, plus a short haptic tick. */
     function wireSweep() {
       const targets = '.hero-action,.featured-card,.resource-card,.hub-card,.library-copy-download,.library-text-button,.platform-tabs button,.filters button,.jy-dock button,.settings-trigger,#search-jump';
@@ -1171,6 +1179,7 @@
       if (originalStyle) addAurora();
       addTicker();
       watchScrolled();
+      if (originalStyle) watchIdle();
       wireConsole();
       wireSweep();
       wireTransitions();

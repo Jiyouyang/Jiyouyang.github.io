@@ -1,6 +1,8 @@
 /* The six receiving themes supply their own colors, fonts and control shapes.
    Motion timings and navigation keyframes come from the JY//OS interaction sheet. */
 html[data-style]:not([data-style="tech"]) {
+  --sig-ink: var(--sig);
+
   & .jy-ticker { min-width: 0; max-width: 100%; overflow: hidden; padding-block: 6px; margin-block: 18px; }
   & .jt-track { display: flex; width: max-content; }
   & .jt-set { display: flex; gap: 12px; padding-inline-end: 12px; }
