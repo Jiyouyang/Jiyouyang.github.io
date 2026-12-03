@@ -98,6 +98,12 @@ const resources = window.JYCatalog.filter(resource => resource.home);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-03-jyos-editions', date: '2026-12-03', type: 'added', content: {
+    'zh-CN': ['JY//OS 发布两个独立版本', ['两个版本默认使用切角外观。液态玻璃版可在设置中手动开启玻璃效果。']],
+    'zh-TW': ['JY//OS 發布兩個獨立版本', ['兩個版本預設使用切角外觀。液態玻璃版可在設定中手動開啟玻璃效果。']],
+    en: ['Two JY//OS editions are available', ['Both editions start with chamfered cards. In the Liquid Glass edition, you can enable the effect in Settings.']],
+    ja: ['JY//OSの2つのエディションを公開', ['どちらも初期状態では角を落としたカードを表示します。リキッドグラス版では設定からガラス調の外観をオンにできます。']]
+  } },
   { id: '2026-12-03-jyos-glass-default-off', date: '2026-12-03', type: 'improved', content: {
     'zh-CN': ['JY//OS 液态玻璃默认关闭', ['可在设置中手动开启「液态玻璃（测试版，默认关闭）」，浏览器会记住你的选择。']],
     'zh-TW': ['JY//OS 液態玻璃預設關閉', ['可在設定中手動開啟「液態玻璃（測試版，預設關閉）」，瀏覽器會記住你的選擇。']],

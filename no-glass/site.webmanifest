@@ -1,0 +1,37 @@
+{
+  "name": "Jiyouyang · 资源分享",
+  "short_name": "Jiyouyang",
+  "start_url": "/no-glass/index.html",
+  "display": "standalone",
+  "background_color": "#05070b",
+  "theme_color": "#05070b",
+  "icons": [
+    {
+      "src": "/assets/site-cover.jpg?v=2",
+      "sizes": "1242x1242",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ],
+  "description": "精选资源分享站",
+  "lang": "zh-CN",
+  "scope": "/no-glass/",
+  "categories": [
+    "utilities",
+    "productivity"
+  ],
+  "shortcuts": [
+    {
+      "name": "搜索资源",
+      "url": "/no-glass/index.html#resources"
+    },
+    {
+      "name": "Minecraft",
+      "url": "/no-glass/minecraft.html"
+    },
+    {
+      "name": "电脑工具",
+      "url": "/no-glass/computer-tools.html"
+    }
+  ]
+}

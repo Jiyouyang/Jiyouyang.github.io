@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Liquid Glass: translucent material, specular rim, big radii, capsule controls
+   ========================================================================== */
+html[data-style="tech"] {
+  --lg-r: 28px; --lg-r-md: 20px;
+  --lg-fill: linear-gradient(145deg, rgba(255, 255, 255, .66), rgba(255, 255, 255, .3) 55%, rgba(255, 255, 255, .46));
+  --lg-fill-soft: linear-gradient(145deg, rgba(255, 255, 255, .52), rgba(255, 255, 255, .22));
+  --lg-rim: linear-gradient(140deg, rgba(255, 255, 255, .98), rgba(255, 255, 255, .25) 30%, rgba(40, 80, 140, .12) 62%, rgba(255, 255, 255, .75));
+  --lg-edge: inset 0 0 0 .5px rgba(255, 255, 255, .6), inset 0 1.5px 1px -.5px rgba(255, 255, 255, .95), inset 0 -1.5px 1px -1px rgba(60, 90, 140, .2);
+  --lg-drop: 0 12px 36px rgba(40, 70, 120, .14), 0 2px 8px rgba(40, 70, 120, .08);
+  --lg-blur: blur(18px) saturate(170%);
+  --lg-spec: color-mix(in srgb, var(--sig) 72%, #fff);
+}
+html[data-theme="dark"][data-style="tech"] {
+  --lg-fill: linear-gradient(145deg, rgba(255, 255, 255, .095), rgba(255, 255, 255, .025) 55%, rgba(255, 255, 255, .06));
+  --lg-fill-soft: linear-gradient(145deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .02));
+  --lg-rim: linear-gradient(140deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .07) 28%, rgba(255, 255, 255, 0) 58%, rgba(255, 255, 255, .28));
+  --lg-edge: inset 0 0 0 .5px rgba(255, 255, 255, .12), inset 0 1.5px 1px -.5px rgba(255, 255, 255, .36), inset 0 -1.5px 1px -1px rgba(255, 255, 255, .08);
+  --lg-drop: 0 14px 40px rgba(0, 0, 0, .34), 0 2px 10px rgba(0, 0, 0, .22);
+  --lg-spec: rgba(255, 255, 255, .92);
+}
+
+/* Surfaces */
+html[data-style="tech"] :is(.resource-card, .hub-card, .featured-card, .favorite-entry, .download-card, .next-step, .notice, .future-slot, .announcement) {
+  border-radius: var(--lg-r); corner-shape: superellipse(1.6); clip-path: none; overflow: hidden;
+  border: 1px solid transparent; background: var(--lg-fill); box-shadow: var(--lg-edge), var(--lg-drop);
+}
+html[data-style="tech"] .favorite-entry, html[data-style="tech"] #resource-grid[data-view="list"] .resource-card { border-radius: var(--lg-r-md); }
+html[data-style="tech"] :is(.resource-card, .hub-card, .featured-card, .favorite-entry, .download-card, .announcement)::before {
+  inset: 0; left: 0; top: 0; width: auto; height: auto; padding: 1px; border-radius: inherit; opacity: .95; background: radial-gradient(220px circle at var(--mx, -400px) var(--my, -400px), var(--lg-spec), transparent 72%), var(--lg-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+}
+@media (hover: hover) {
+  html[data-style="tech"] :is(.resource-card, .hub-card, .featured-card, .favorite-entry):hover {
+    border-color: transparent;
+    box-shadow: var(--lg-edge), inset 0 0 0 1px color-mix(in srgb, var(--sig) 38%, transparent), 0 20px 52px color-mix(in srgb, var(--sig) 18%, transparent), var(--lg-drop);
+  }
+}
+
+/* Panels with a real backdrop */
+html[data-style="tech"] :is(.hud, .announcement, .status.glass) { background: var(--lg-fill); border: 1px solid transparent; box-shadow: var(--lg-edge), var(--lg-drop); -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur); }
+html[data-style="tech"] .hud { border-radius: var(--lg-r); }
+html[data-style="tech"] .announcement { border-radius: var(--lg-r-md); }
+
+/* Capsule controls */
+html[data-style="tech"] :is(.jy-cmd, .settings-trigger, .status, label.search, .filters, .platform-tabs, .library-text-button, .entry-actions, .count) {
+  border-radius: 999px; border-color: transparent; background: var(--lg-fill-soft); box-shadow: var(--lg-edge);
+}
+html[data-style="tech"] :is(.filters, .platform-tabs, label.search).glass, html[data-style="tech"] :is(.filters, .platform-tabs) { -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur); }
+html[data-style="tech"] .entry-actions { border-radius: 18px; }
+html[data-style="tech"] :is(.filters button, .platform-tabs button) { border-radius: 999px; }
+html[data-style="tech"] .filters > i { border-radius: 999px; background: var(--lg-fill); box-shadow: var(--lg-edge), 0 3px 12px color-mix(in srgb, var(--sig) 16%, transparent); border-color: transparent; }
+html[data-style="tech"] :is(.source-badge, .update-type, .update-latest, .announcement-label, .detail, .hub-tag, .platform-badge) { border-radius: 999px; }
+
+/* App-icon tiles */
+html[data-style="tech"] :is(.resource-glyph, .hub-mark, .game-mark, .tool-mark, .platform-art) { border-radius: 24%; corner-shape: superellipse(1.8); background-image: var(--lg-fill-soft); box-shadow: var(--lg-edge), 0 0 26px color-mix(in srgb, var(--sig) 26%, transparent), inset 0 0 14px color-mix(in srgb, var(--sig) 14%, transparent); }
+html[data-style="tech"] .brand-mark { border-radius: 10px; corner-shape: superellipse(1.8); }
+
+/* Primary buttons: frosted capsules */
+html[data-style="tech"] :is(.hero-action, .download-button) { border-radius: 999px; clip-path: none; }
+html[data-style="tech"] .hero-action { color: #fff; background: linear-gradient(180deg, color-mix(in srgb, var(--sig) 78%, #fff), color-mix(in srgb, var(--sig) 92%, #002a4a)); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .65), inset 0 -1.5px 1px rgba(0, 30, 70, .22), 0 10px 30px color-mix(in srgb, var(--sig) 32%, transparent); text-shadow: 0 1px 0 rgba(0, 30, 70, .22); }
+html[data-theme="dark"][data-style="tech"] .hero-action { color: #031018; text-shadow: none; background: linear-gradient(180deg, color-mix(in srgb, var(--sig) 82%, #fff), var(--sig)); }
+html[data-style="tech"] .download-button { box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .7), inset 0 -1.5px 1px rgba(0, 0, 0, .1), 0 8px 24px color-mix(in srgb, var(--sig) 20%, transparent); }
+html[data-style="tech"] .download-button.secondary { box-shadow: var(--lg-edge); }
+html[data-style="tech"] .jy-dlbar { border-radius: var(--lg-r) var(--lg-r) 0 0; }
+
+/* Liquid Glass, part 2: tab rails, sliding lens, counters, HUD rim */
+html[data-style="tech"] .jy-inked { border-radius: 999px; border-color: transparent; background: var(--lg-fill-soft); box-shadow: var(--lg-edge); }
+html[data-style="tech"] .jy-inked > button { border-radius: 999px; }
+html[data-style="tech"] .jy-inked.jy-inked > button.active, html[data-style="tech"] .jy-inked > button[aria-pressed="true"] { background: transparent; box-shadow: none; }
+html[data-style="tech"] .jy-ink { border-radius: 999px; border: 0; background: var(--lg-fill); box-shadow: var(--lg-edge), 0 4px 14px color-mix(in srgb, var(--sig) 18%, transparent); }
+html[data-style="tech"] .filters button[data-n]::after { border-radius: 999px; }
+html[data-style="tech"] .hud::before {
+  inset: 0; left: 0; top: 0; width: auto; height: auto; padding: 1px; border-radius: inherit; opacity: .95; background: radial-gradient(220px circle at var(--mx, -400px) var(--my, -400px), var(--lg-spec), transparent 72%), var(--lg-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+}
+html[data-style="tech"] .library-view-controls > div { border-radius: 999px; border-color: transparent; background: var(--lg-fill-soft); box-shadow: var(--lg-edge); }
+html[data-style="tech"] .library-view-controls button { border-radius: 999px; }
+html[data-style="tech"] .jy-ink::after { border-radius: inherit; border-color: color-mix(in srgb, var(--sig) 26%, transparent); }
+html[data-style="tech"] .entry-actions { -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%); }
+
+/* Liquid Glass, part 3: platform lens, dialogs, palette rows, toast */
+html[data-style="tech"] .platform-tabs { border-color: transparent; }
+html[data-style="tech"] .platform-tabs::before { border-radius: 999px; background: var(--lg-fill) !important; box-shadow: var(--lg-edge), 0 4px 16px color-mix(in srgb, var(--sig) 20%, transparent); }
+html[data-style="tech"] dialog, html[data-style="tech"] .settings-panel, html[data-style="tech"] .library-dialog {
+  border-radius: 30px; corner-shape: superellipse(1.6); border: 1px solid transparent;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--surface) 62%, transparent), color-mix(in srgb, var(--surface) 44%, transparent));
+  -webkit-backdrop-filter: blur(34px) saturate(190%) brightness(1.04); backdrop-filter: blur(34px) saturate(190%) brightness(1.04);
+  box-shadow: var(--lg-edge), 0 40px 110px rgba(0, 0, 0, .38), 0 6px 24px rgba(0, 0, 0, .2);
+}
+html[data-style="tech"] dialog::backdrop { background: color-mix(in srgb, var(--bg) 34%, transparent); -webkit-backdrop-filter: blur(10px) saturate(130%); backdrop-filter: blur(10px) saturate(130%); }
+html[data-style="tech"] .jp-bar, html[data-style="tech"] .settings-head { border-bottom-style: solid; border-bottom-color: color-mix(in srgb, var(--ink) 10%, transparent); }
+html[data-style="tech"] .jp-hints { border-top-color: color-mix(in srgb, var(--ink) 10%, transparent); }
+html[data-style="tech"] .jp-item { border-radius: 16px; corner-shape: superellipse(1.6); }
+html[data-style="tech"] .jp-ico { border-radius: 11px; corner-shape: superellipse(1.8); }
+html[data-style="tech"] :is(.jp-esc, #jy-palette kbd, #jy-help kbd) { border-radius: 8px; }
+html[data-style="tech"] :is(#jy-toast, #library-toast) { border-radius: 999px; border-color: transparent; background: var(--lg-fill); box-shadow: var(--lg-edge), 0 14px 40px rgba(0, 0, 0, .3), 0 0 26px color-mix(in srgb, var(--sig) 20%, transparent); -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur); padding: 11px 20px; }
+html[data-style="tech"] :is(.resource-card, .hub-card, .featured-card, .favorite-entry, .download-card, .announcement, .hud)::before { corner-shape: inherit; }
+
+
+/* Accessibility: honour "reduce transparency" and "increase contrast" */
+@media (prefers-reduced-transparency: reduce) {
+  html[data-style="tech"] :is(.hud, .announcement, .status.glass, .filters, .platform-tabs, label.search, .entry-actions, dialog, .settings-panel, .library-dialog, dialog::backdrop),
+  html[data-style="tech"] :is(#jy-toast, #library-toast) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html[data-style="tech"] :is(.hud, .announcement, .filters, .platform-tabs, label.search, .entry-actions, dialog, .settings-panel, .library-dialog),
+  html[data-style="tech"] :is(#jy-toast, #library-toast) { background: var(--surface); }
+  html[data-style="tech"] dialog::backdrop { background: color-mix(in srgb, var(--bg) 72%, transparent); }
+}
+@media (prefers-contrast: more) {
+  html[data-theme][data-style="tech"] {
+    --lg-rim: linear-gradient(var(--line-strong), var(--line-strong));
+    --lg-edge: inset 0 0 0 1px var(--line-strong);
+  }
+}

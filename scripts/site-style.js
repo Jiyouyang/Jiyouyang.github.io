@@ -20,8 +20,10 @@
     if (!storedStyle) write('jy-style', style);
   }
   root.dataset.style = style;
-  // Liquid Glass (beta) lives in its own stylesheet so it can be switched off; off until enabled in Settings.
-  let glass = read('jy-glass');
+  const glassEdition = root.dataset.edition === 'liquid-glass';
+  const hasGlass = root.dataset.edition !== 'no-glass';
+  const glassKey = glassEdition ? 'jy-glass-edition' : 'jy-glass';
+  let glass = hasGlass ? read(glassKey) : 'off';
   const glassOn = () => glass === 'on';
   function applyGlass() {
     const on = glassOn();
@@ -31,7 +33,7 @@
   applyGlass();
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
-    glass = read('jy-glass') ?? glass;
+    if (hasGlass) glass = read(glassKey) ?? glass;
     applyGlass();
   });
   const illustrated = ['columbina', 'furina', 'mtf'];
@@ -158,27 +160,7 @@
     root.dataset.theme = next.theme === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : next.theme;
   }
 
-  function init() {
-    const body = document.querySelector('#settings .settings-body');
-    if (!body) return;
-    const section = document.createElement('section');
-    section.className = 'setting-block style-setting';
-    section.innerHTML = '<h3 class="setting-label" id="style-label" data-style-text="title"></h3>' +
-      '<button type="button" class="style-picker-toggle" aria-expanded="false" aria-controls="theme-options"><span class="style-preview" aria-hidden="true"><i></i><i></i><i></i></span><strong></strong><span class="picker-action"></span></button>' +
-      '<div class="style-choices" id="theme-options" role="group" aria-labelledby="style-label">' +
-      styles.map(name => '<button type="button" class="style-choice" data-style-choice="' + name + '" aria-pressed="false">' +
-        '<span class="style-preview style-preview-' + name + '" aria-hidden="true"><i></i><i></i><i></i></span>' +
-        '<span class="style-choice-title"><span data-style-text="' + name + '"></span><span class="style-check" aria-hidden="true">✓</span></span>' +
-        '<span class="style-choice-description" data-style-text="' + name + 'Description"></span></button>').join('') +
-      '</div><p class="style-hint" data-style-text="hint"></p>';
-    body.prepend(section);
-    const picker = section.querySelector('.style-picker-toggle');
-    const mobile = matchMedia('(max-width: 650px)');
-    const strengthBlock = document.createElement('section');
-    strengthBlock.className = 'setting-block backdrop-setting';
-    strengthBlock.innerHTML = '<h3 class="setting-label" id="strength-label"></h3><div class="strength-options" role="group" aria-labelledby="strength-label">' +
-      Object.keys(strengths).map(level => '<button type="button" data-strength="' + level + '"></button>').join('') + '</div>';
-    section.after(strengthBlock);
+  function mountGlass(strengthBlock) {
     const glassBlock = document.createElement('section');
     glassBlock.className = 'setting-block glass-setting';
     glassBlock.innerHTML = '<h3 class="setting-label" id="glass-label"></h3><div class="segmented glass-switch" role="group" aria-labelledby="glass-label" style="--items:2">' +
@@ -206,10 +188,35 @@
       const button = event.target.closest('[data-glass]');
       if (!button) return;
       glass = button.dataset.glass;
-      write('jy-glass', glass);
+      write(glassKey, glass);
       applyGlass();
       syncGlass();
     });
+    return syncGlass;
+  }
+
+  function init() {
+    const body = document.querySelector('#settings .settings-body');
+    if (!body) return;
+    const section = document.createElement('section');
+    section.className = 'setting-block style-setting';
+    section.innerHTML = '<h3 class="setting-label" id="style-label" data-style-text="title"></h3>' +
+      '<button type="button" class="style-picker-toggle" aria-expanded="false" aria-controls="theme-options"><span class="style-preview" aria-hidden="true"><i></i><i></i><i></i></span><strong></strong><span class="picker-action"></span></button>' +
+      '<div class="style-choices" id="theme-options" role="group" aria-labelledby="style-label">' +
+      styles.map(name => '<button type="button" class="style-choice" data-style-choice="' + name + '" aria-pressed="false">' +
+        '<span class="style-preview style-preview-' + name + '" aria-hidden="true"><i></i><i></i><i></i></span>' +
+        '<span class="style-choice-title"><span data-style-text="' + name + '"></span><span class="style-check" aria-hidden="true">✓</span></span>' +
+        '<span class="style-choice-description" data-style-text="' + name + 'Description"></span></button>').join('') +
+      '</div><p class="style-hint" data-style-text="hint"></p>';
+    body.prepend(section);
+    const picker = section.querySelector('.style-picker-toggle');
+    const mobile = matchMedia('(max-width: 650px)');
+    const strengthBlock = document.createElement('section');
+    strengthBlock.className = 'setting-block backdrop-setting';
+    strengthBlock.innerHTML = '<h3 class="setting-label" id="strength-label"></h3><div class="strength-options" role="group" aria-labelledby="strength-label">' +
+      Object.keys(strengths).map(level => '<button type="button" data-strength="' + level + '"></button>').join('') + '</div>';
+    section.after(strengthBlock);
+    const syncGlass = hasGlass ? mountGlass(strengthBlock) : null;
     const controlsCopy = {
       'zh-CN': ['更换风格', '收起', '背景浓度', '淡雅', '标准', '鲜明'],
       'zh-TW': ['更換風格', '收合', '背景濃度', '淡雅', '標準', '鮮明'],
@@ -389,7 +396,7 @@
       syncFurina(text);
       syncMtf(text);
       syncPicker();
-      syncGlass();
+      syncGlass?.();
       section.querySelectorAll('[data-style-text]').forEach(element => { element.textContent = text[element.dataset.styleText]; });
       section.querySelectorAll('[data-style-choice]').forEach(button => {
         button.setAttribute('aria-pressed', String(button.dataset.styleChoice === style));

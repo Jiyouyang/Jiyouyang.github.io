@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Compact list: a real row (icon | text | badges | actions) instead of a shrunk card
+   ========================================================================== */
+html[data-style="tech"] #resource-grid[data-view="list"] { gap: 10px; }
+html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-card { align-items: center; padding: 14px 18px; min-height: 0; }
+html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-visual { align-self: center; }
+html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-body { display: grid; align-items: center; column-gap: 20px; row-gap: 1px; }
+html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-topline { display: contents; }
+html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-tag { grid-area: tag; justify-self: start; }
+html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-arrow { grid-area: arrow; justify-self: end; align-self: center; }
+html[data-style="tech"] #resource-grid[data-view="list"] .library-entry h3 { grid-area: title; margin: 0; font-size: 17px; line-height: 1.35; }
+html[data-style="tech"] #resource-grid[data-view="list"] .library-entry p { grid-area: desc; -webkit-line-clamp: 1; line-height: 1.5; }
+html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-metadata { grid-area: meta; margin: 0; flex-wrap: wrap; row-gap: 4px; }
+html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-domain { grid-area: domain; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .entry-actions { top: 50%; bottom: auto; right: 14px; transform: translateY(-50%); }
+
+@media (min-width: 1101px) {
+  html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-card { padding-right: 132px; }
+  html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-body {
+    grid-template-columns: minmax(0, 1fr) 236px 18px;
+    grid-template-areas: "tag meta arrow" "title meta arrow" "desc domain arrow";
+  }
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-card { padding-right: 126px; }
+  html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-body {
+    grid-template-columns: minmax(0, 1fr) 18px;
+    grid-template-areas: "tag arrow" "title arrow" "desc arrow" "meta arrow";
+  }
+  html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-domain { display: none; }
+  html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-metadata { margin-top: 6px; }
+}
+@media (max-width: 700px) {
+  html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-card { align-items: start; padding: 14px; }
+  html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-visual { align-self: start; }
+  html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "tag" "title" "desc" "meta";
+  }
+  html[data-style="tech"] #resource-grid[data-view="list"] .library-entry :is(.resource-tag, h3) { padding-right: 88px; }
+  html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-arrow,
+  html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-domain { display: none; }
+  html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-metadata { margin-top: 8px; }
+  html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .entry-actions { top: 10px; transform: none; right: 10px; }
+}
+
+/* Nothing to reorder yet: hide the ghost button instead of showing a disabled one */
+html[data-style="tech"] #favorites-section .library-text-button:disabled { display: none; }

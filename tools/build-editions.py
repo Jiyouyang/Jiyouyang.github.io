@@ -1,0 +1,68 @@
+"""Build the two GitHub Pages subdirectories from the maintained site pages."""
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PAGES = sorted(path.name for path in ROOT.glob('*.html'))
+VERSION = '20261204-editions1'
+LOCAL_PAGES = re.compile(r"""(?<=['"])/(?=(?:%s)(?:[?#'"]))""" %
+                         '|'.join(map(re.escape, PAGES + ['sw.js', 'site.webmanifest'])))
+
+
+def read(path):
+    return (ROOT / path).read_text(encoding='utf-8')
+
+
+def build(edition):
+    prefix = f'/{edition}'
+    target = ROOT / edition
+
+    def write(path, content):
+        output = target / path
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(content.rstrip("\n") + "\n", encoding='utf-8')
+
+    def localize(text):
+        return LOCAL_PAGES.sub(prefix + '/', text)
+
+    for name in PAGES:
+        page = localize(read(name)).replace('href="/"', f'href="{prefix}/"')
+        page = page.replace('<html ', f'<html data-edition="{edition}" ', 1)
+        page = page.replace('/scripts/tech.js?', prefix + '/scripts/tech.js?')
+        page = page.replace('/scripts/resource-catalog.js?', prefix + '/scripts/resource-catalog.js?')
+        page = re.sub(r'(/scripts/(?:tech|resource-catalog)\.js\?v=)[\w-]+',
+                      rf'\g<1>{VERSION}', page)
+        styles = f'<link rel="stylesheet" href="/styles/edition-list.css?v={VERSION}">'
+        if edition == 'liquid-glass':
+            styles += f'\n<link rel="stylesheet" href="/styles/edition-glass.css?v={VERSION}" media="not all" data-jy-glass>'
+        page, count = re.subn(r'<link rel="stylesheet" href="/styles/tech-glass\.css[^\n]+',
+                              styles, page)
+        if count != 1:
+            raise ValueError(f'Missing glass stylesheet link in {name}')
+        write(name, page)
+
+    for name in ['tech.js', 'resource-catalog.js']:
+        path = 'scripts/' + name
+        write(path, localize(read(path)))
+
+    manifest = json.loads(read('site.webmanifest'))
+    manifest['scope'] = prefix + '/'
+    manifest['start_url'] = prefix + '/index.html'
+    for shortcut in manifest['shortcuts']:
+        shortcut['url'] = prefix + shortcut['url']
+    write('site.webmanifest', json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
+
+    # Keep service worker scopes and cache cleanup independent across editions.
+    cache_prefix = f'jyedition-{edition}-'
+    worker = localize(read('sw.js')).replace("const PAGES = ['/',", f"const PAGES = ['{prefix}/',")
+    worker = re.sub(r"const VERSION = '[^']+';", f"const VERSION = '{cache_prefix}{VERSION}';", worker)
+    worker = worker.replace("key.startsWith('jy-')", f"key.startsWith('{cache_prefix}')")
+    worker = worker.replace(r'\/(?:styles|scripts|assets)\/', rf'\/(?:{edition}\/)?(?:styles|scripts|assets)\/')
+    worker = worker.replace(r'\/(assets|styles|scripts)\/', rf'\/(?:{edition}\/)?(?:assets|styles|scripts)\/')
+    write('sw.js', worker)
+
+
+if __name__ == '__main__':
+    for edition in ('no-glass', 'liquid-glass'):
+        build(edition)
