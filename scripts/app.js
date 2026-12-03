@@ -98,6 +98,12 @@ const resources = window.JYCatalog.filter(resource => resource.home);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-03-jyos-blue', date: '2026-12-03', type: 'improved', content: {
+    'zh-CN': ['JY//OS 更新蓝色光效与主按钮', ['默认辅助色改为蓝色，首页主按钮采用强调色渐变。头像工坊的「下载 PNG」按钮也调整了配色。']],
+    'zh-TW': ['JY//OS 更新藍色光效與主要按鈕', ['預設輔助色改為藍色，首頁主要按鈕採用強調色漸層。頭像工坊的「下載 PNG」按鈕也調整了配色。']],
+    en: ['JY//OS updates its blue accents and primary buttons', ['The default secondary accent is now blue. The homepage button uses an accent gradient, and the Avatar Studio’s Download PNG button has an updated color.']],
+    ja: ['JY//OSの青い光と主要ボタンを更新', ['既定の補助色を青に変更しました。ホームの主要ボタンにアクセントカラーのグラデーションを採用し、アイコン工房の「PNGをダウンロード」ボタンの色も調整しました。']]
+  } },
   { id: '2026-12-03-jyos-glass', date: '2026-12-03', type: 'improved', content: {
     'zh-CN': ['JY//OS 换上液态玻璃外观', ['资源卡片、下载面板和弹窗采用圆角玻璃设计。分类和平台选择器使用胶囊形滑块。']],
     'zh-TW': ['JY//OS 換上液態玻璃外觀', ['資源卡片、下載面板和彈出視窗採用圓角玻璃設計。分類和平台選擇器使用膠囊形滑塊。']],
