@@ -20,6 +20,20 @@
     if (!storedStyle) write('jy-style', style);
   }
   root.dataset.style = style;
+  // Liquid Glass (beta) lives in its own stylesheet so it can be switched off; on by default.
+  let glass = read('jy-glass') ?? 'on';
+  const glassOn = () => glass !== 'off';
+  function applyGlass() {
+    const on = glassOn();
+    root.dataset.glass = on ? 'on' : 'off';
+    document.querySelectorAll('[data-jy-glass]').forEach(sheet => { sheet.media = on ? 'all' : 'not all'; });
+  }
+  applyGlass();
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    glass = read('jy-glass') ?? glass;
+    applyGlass();
+  });
   const illustrated = ['columbina', 'furina', 'mtf'];
   const strengths = { soft: .5, standard: 1, vivid: 1.35 };
   const levels = {};
@@ -165,6 +179,37 @@
     strengthBlock.innerHTML = '<h3 class="setting-label" id="strength-label"></h3><div class="strength-options" role="group" aria-labelledby="strength-label">' +
       Object.keys(strengths).map(level => '<button type="button" data-strength="' + level + '"></button>').join('') + '</div>';
     section.after(strengthBlock);
+    const glassBlock = document.createElement('section');
+    glassBlock.className = 'setting-block glass-setting';
+    glassBlock.innerHTML = '<h3 class="setting-label" id="glass-label"></h3><div class="segmented glass-switch" role="group" aria-labelledby="glass-label" style="--items:2">' +
+      '<button type="button" data-glass="on"></button><button type="button" data-glass="off"></button></div>';
+    strengthBlock.after(glassBlock);
+    const glassCopy = {
+      'zh-CN': ['液态玻璃（Beta）', '开启', '关闭'],
+      'zh-TW': ['液態玻璃（Beta）', '開啟', '關閉'],
+      en: ['Liquid Glass (Beta)', 'On', 'Off'],
+      ja: ['リキッドグラス（ベータ）', 'オン', 'オフ']
+    };
+    function syncGlass() {
+      const labels = glassCopy[root.lang] || glassCopy['zh-CN'];
+      const on = glassOn();
+      glassBlock.hidden = style !== 'tech';
+      glassBlock.querySelector('h3').textContent = labels[0];
+      glassBlock.querySelector('.glass-switch').style.setProperty('--active-index', on ? 0 : 1);
+      glassBlock.querySelectorAll('[data-glass]').forEach((button, index) => {
+        button.textContent = labels[index + 1];
+        button.classList.toggle('active', (button.dataset.glass === 'on') === on);
+        button.setAttribute('aria-pressed', String((button.dataset.glass === 'on') === on));
+      });
+    }
+    glassBlock.addEventListener('click', event => {
+      const button = event.target.closest('[data-glass]');
+      if (!button) return;
+      glass = button.dataset.glass;
+      write('jy-glass', glass);
+      applyGlass();
+      syncGlass();
+    });
     const controlsCopy = {
       'zh-CN': ['更换风格', '收起', '背景浓度', '淡雅', '标准', '鲜明'],
       'zh-TW': ['更換風格', '收合', '背景濃度', '淡雅', '標準', '鮮明'],
@@ -344,6 +389,7 @@
       syncFurina(text);
       syncMtf(text);
       syncPicker();
+      syncGlass();
       section.querySelectorAll('[data-style-text]').forEach(element => { element.textContent = text[element.dataset.styleText]; });
       section.querySelectorAll('[data-style-choice]').forEach(button => {
         button.setAttribute('aria-pressed', String(button.dataset.styleChoice === style));

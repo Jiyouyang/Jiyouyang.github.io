@@ -810,7 +810,7 @@
         }).join('') + '</div></section>' : '';
       const modes = $$('[data-mode]'), accents = $$('[data-accent-choice]'), langs = $$('[data-language]'), views = $$('[data-library-view]');
       if (!settingsExtras.parentElement) body.prepend(settingsExtras);
-      if (settingsBody) settingsExtras.append(...$$('.style-setting, .backdrop-setting', settingsBody));
+      if (settingsBody) settingsExtras.append(...$$('.style-setting, .backdrop-setting, .glass-setting', settingsBody));
 
       let groups = $('.js-settings-groups', body);
       if (!groups) {
