@@ -98,6 +98,12 @@ const resources = window.JYCatalog.filter(resource => resource.home);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-03-jyos-glass', date: '2026-12-03', type: 'improved', content: {
+    'zh-CN': ['JY//OS 换上液态玻璃外观', ['资源卡片、下载面板和弹窗采用圆角玻璃设计。分类和平台选择器使用胶囊形滑块。']],
+    'zh-TW': ['JY//OS 換上液態玻璃外觀', ['資源卡片、下載面板和彈出視窗採用圓角玻璃設計。分類和平台選擇器使用膠囊形滑塊。']],
+    en: ['Liquid Glass for JY//OS', ['Resource cards, download panels and dialogs now use rounded glass surfaces. Category and platform selectors have pill-shaped indicators.']],
+    ja: ['JY//OSにリキッドグラスを採用', ['リソースカード、ダウンロードパネル、ダイアログに丸みのあるガラス調のデザインを採用しました。カテゴリやプラットフォームの選択位置はカプセル形で表示します。']]
+  } },
   { id: '2026-12-02-jyos-contrast', date: '2026-12-02', type: 'improved', content: {
     'zh-CN': ['JY//OS 文字与下载地址更清晰', ['浅色模式增强了强调文字的对比度，并对齐卡片箭头。页面切到后台时，背景光效与首页滚动入口暂停。']],
     'zh-TW': ['JY//OS 文字與下載網址更清晰', ['淺色模式加強了強調文字的對比度，並對齊卡片箭頭。頁面切到背景時，背景光效與首頁捲動入口暫停。']],
