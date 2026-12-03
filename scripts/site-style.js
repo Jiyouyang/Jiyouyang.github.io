@@ -185,10 +185,10 @@
       '<button type="button" data-glass="on"></button><button type="button" data-glass="off"></button></div>';
     strengthBlock.after(glassBlock);
     const glassCopy = {
-      'zh-CN': ['液态玻璃（Beta）', '开启', '关闭'],
-      'zh-TW': ['液態玻璃（Beta）', '開啟', '關閉'],
-      en: ['Liquid Glass (Beta)', 'On', 'Off'],
-      ja: ['リキッドグラス（ベータ）', 'オン', 'オフ']
+      'zh-CN': ['液态玻璃（测试版，默认关闭）', '开启', '关闭'],
+      'zh-TW': ['液態玻璃（測試版，預設關閉）', '開啟', '關閉'],
+      en: ['Liquid Glass (Beta, off by default)', 'On', 'Off'],
+      ja: ['リキッドグラス（ベータ版、初期設定はオフ）', 'オン', 'オフ']
     };
     function syncGlass() {
       const labels = glassCopy[root.lang] || glassCopy['zh-CN'];
