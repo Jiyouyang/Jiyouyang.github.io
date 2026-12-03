@@ -20,9 +20,9 @@
     if (!storedStyle) write('jy-style', style);
   }
   root.dataset.style = style;
-  // Liquid Glass (beta) lives in its own stylesheet so it can be switched off; on by default.
-  let glass = read('jy-glass') ?? 'on';
-  const glassOn = () => glass !== 'off';
+  // Liquid Glass (beta) lives in its own stylesheet so it can be switched off; off until enabled in Settings.
+  let glass = read('jy-glass');
+  const glassOn = () => glass === 'on';
   function applyGlass() {
     const on = glassOn();
     root.dataset.glass = on ? 'on' : 'off';

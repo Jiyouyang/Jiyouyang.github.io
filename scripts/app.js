@@ -98,11 +98,17 @@ const resources = window.JYCatalog.filter(resource => resource.home);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-03-jyos-glass-default-off', date: '2026-12-03', type: 'improved', content: {
+    'zh-CN': ['JY//OS 液态玻璃默认关闭', ['可在设置中手动开启「液态玻璃（Beta）」，浏览器会记住你的选择。']],
+    'zh-TW': ['JY//OS 液態玻璃預設關閉', ['可在設定中手動開啟「液態玻璃（Beta）」，瀏覽器會記住你的選擇。']],
+    en: ['JY//OS Liquid Glass is off by default', ['Enable Liquid Glass (Beta) in Settings. Your browser remembers your choice.']],
+    ja: ['JY//OSのリキッドグラスを初期状態でオフに変更', ['設定から「リキッドグラス（ベータ）」をオンにできます。選択内容はブラウザーに保存されます。']]
+  } },
   { id: '2026-12-03-jyos-glass-switch', date: '2026-12-03', type: 'improved', content: {
-    'zh-CN': ['JY//OS 液态玻璃可切换', ['在网站设置中打开或关闭「液态玻璃（Beta）」。默认开启，关闭后恢复切角样式。']],
-    'zh-TW': ['JY//OS 液態玻璃可切換', ['在網站設定中開啟或關閉「液態玻璃（Beta）」。預設開啟，關閉後恢復切角樣式。']],
-    en: ['Liquid Glass toggle for JY//OS', ['Turn Liquid Glass (Beta) on or off in Settings. It starts on, and turning it off restores chamfered cards.']],
-    ja: ['JY//OSのリキッドグラスを切り替え', ['設定の「リキッドグラス（ベータ）」で切り替えられます。初期状態ではオンで、オフにすると角を落としたカードに戻ります。']]
+    'zh-CN': ['JY//OS 液态玻璃可切换', ['在网站设置中打开或关闭「液态玻璃（Beta）」。关闭后恢复切角样式。']],
+    'zh-TW': ['JY//OS 液態玻璃可切換', ['在網站設定中開啟或關閉「液態玻璃（Beta）」。關閉後恢復切角樣式。']],
+    en: ['Liquid Glass toggle for JY//OS', ['Turn Liquid Glass (Beta) on or off in Settings. Turning it off restores chamfered cards.']],
+    ja: ['JY//OSのリキッドグラスを切り替え', ['設定の「リキッドグラス（ベータ）」で切り替えられます。オフにすると角を落としたカードに戻ります。']]
   } },
   { id: '2026-12-03-jyos-blue', date: '2026-12-03', type: 'improved', content: {
     'zh-CN': ['JY//OS 更新蓝色光效与主按钮', ['默认辅助色改为蓝色，首页主按钮采用强调色渐变。头像工坊的「下载 PNG」按钮也调整了配色。']],
