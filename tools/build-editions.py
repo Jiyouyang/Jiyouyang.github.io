@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = sorted(path.name for path in ROOT.glob('*.html'))
-VERSION = '20261204-editions1'
+VERSION = '20261204-editions2'
 LOCAL_PAGES = re.compile(r"""(?<=['"])/(?=(?:%s)(?:[?#'"]))""" %
                          '|'.join(map(re.escape, PAGES + ['sw.js', 'site.webmanifest'])))
 
@@ -31,7 +31,7 @@ def build(edition):
         page = page.replace('<html ', f'<html data-edition="{edition}" ', 1)
         page = page.replace('/scripts/tech.js?', prefix + '/scripts/tech.js?')
         page = page.replace('/scripts/resource-catalog.js?', prefix + '/scripts/resource-catalog.js?')
-        page = re.sub(r'(/scripts/(?:tech|resource-catalog)\.js\?v=)[\w-]+',
+        page = re.sub(r'(/scripts/(?:tech|resource-catalog|site-style)\.js\?v=)[\w-]+',
                       rf'\g<1>{VERSION}', page)
         styles = f'<link rel="stylesheet" href="/styles/edition-list.css?v={VERSION}">'
         if edition == 'liquid-glass':
