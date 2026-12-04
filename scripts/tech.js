@@ -542,7 +542,10 @@
 
     /* Press feedback: a light sweep across whatever was just pressed, plus a short haptic tick. */
     function wireSweep() {
-      const targets = '.hero-action,.featured-card,.resource-card,.hub-card,.library-copy-download,.library-text-button,.platform-tabs button,.filters button,.jy-dock button,.settings-trigger,#search-jump';
+      let targets = '.hero-action,.featured-card,.resource-card,.hub-card,.library-copy-download,.library-text-button,.platform-tabs button,.filters button,.jy-dock button,.settings-trigger,#search-jump';
+      if (!originalStyle) {
+        targets += ',.library-icon,.favorite-link,.jy-star,.jy-cmd,.jp-item,.js-chip,.js-opt,.style-choice,.style-picker-toggle,.strength-options button,.settings-panel .segmented button';
+      }
       listen(document, 'click', event => {
         const host = event.target.closest?.(targets);
         if (!host || host.disabled || reducedMotion.matches) return;
@@ -1179,7 +1182,7 @@
       if (originalStyle) addAurora();
       addTicker();
       watchScrolled();
-      if (originalStyle) watchIdle();
+      watchIdle();
       wireConsole();
       wireSweep();
       wireTransitions();

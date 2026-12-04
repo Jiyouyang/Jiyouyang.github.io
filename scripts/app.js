@@ -98,6 +98,12 @@ const resources = window.JYCatalog.filter(resource => resource.home);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-04-theme-interactions', date: '2026-12-04', type: 'improved', content: {
+    'zh-CN': ['六套主题同步交互细节', ['收藏和设置控件增加按压反馈，选中项、键盘焦点和深色文字更易辨认。页面切到后台时暂停滚动入口。']],
+    'zh-TW': ['六套主題同步互動細節', ['收藏和設定控制項增加按壓回饋，選取項目、鍵盤焦點和深色文字更容易辨識。頁面切到背景時暫停捲動入口。']],
+    en: ['Interaction updates for six themes', ['Saved items and settings now give more press feedback. Selection, keyboard focus and dark-mode text are easier to see. Scrolling shortcuts pause in background tabs.']],
+    ja: ['6つのテーマで操作感を改善', ['お気に入りや設定に押したときの反応を追加し、選択状態、キーボードのフォーカス、ダークモードの文字を見やすくしました。タブが非表示の間はショートカットの動きを停止します。']]
+  } },
   { id: '2026-12-04-jyos-readability', date: '2026-12-04', type: 'improved', content: {
     'zh-CN': ['JY//OS 深色可读性与玻璃材质', ['深色模式的小字、选中项和键盘焦点更清楚。玻璃材质仅用于公告、状态面板和设置。']],
     'zh-TW': ['JY//OS 深色可讀性與玻璃材質', ['深色模式的小字、選取項目和鍵盤焦點更清楚。玻璃材質僅用於公告、狀態面板和設定。']],

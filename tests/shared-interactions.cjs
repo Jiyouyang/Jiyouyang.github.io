@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { chromium } = require('playwright');
-const { openSettings, closeSettings, selectStyle } = require('./select-style.cjs');
+const { openSettings, closeSettings, selectStyle, selectSetting } = require('./select-style.cjs');
 
 const styles = ['classic', 'mecha', 'blackgold', 'columbina', 'furina', 'mtf', 'tech'];
 const downloadPages = fs.readdirSync('.').filter(file =>
@@ -21,6 +21,14 @@ const base = process.argv[2] || 'http://127.0.0.1:8767';
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await openSettings(page);
       await selectStyle(page, '[data-style-choice="' + style + '"]');
+      if (style !== 'tech') {
+        const feedback = await page.locator('[data-style-choice="' + style + '"]').evaluate(button => {
+          button.click();
+          return getComputedStyle(button.querySelector('.jy-sweep')).animationName;
+        });
+        assert.equal(feedback, 'jy-sweep');
+        await selectSetting(page, '[data-mode=dark]');
+      }
       await closeSettings(page);
       assert.equal(await page.locator('html').getAttribute('data-style'), style);
       assert.equal(await page.locator('.hud').count(), Number(style === 'tech'));
@@ -28,6 +36,18 @@ const base = process.argv[2] || 'http://127.0.0.1:8767';
       const links = page.locator('.jt-set:first-child a');
       assert.deepEqual(await links.evaluateAll(items => items.map(el => el.getAttribute('href'))),
         await page.evaluate(() => window.JYCatalog.filter(item => item.home).map(item => item.url)));
+      const playState = () => page.locator('.jt-track').evaluate(el => getComputedStyle(el).animationPlayState);
+      await page.evaluate(() => {
+        Object.defineProperty(document, 'hidden', { value: true, configurable: true });
+        document.dispatchEvent(new Event('visibilitychange'));
+      });
+      assert.equal(await playState(), 'paused');
+      await page.evaluate(() => {
+        delete document.hidden;
+        document.dispatchEvent(new Event('visibilitychange'));
+      });
+      await page.mouse.move(0, 0);
+      assert.equal(await playState(), 'running');
       await links.first().focus();
       assert.equal(await page.locator('.jt-track').evaluate(el => getComputedStyle(el).animationPlayState), 'paused');
       const card = page.locator('#resource-grid .resource-card').first();
@@ -43,6 +63,12 @@ const base = process.argv[2] || 'http://127.0.0.1:8767';
       assert.equal(sweep, 'jy-sweep');
       await page.keyboard.press('Control+k');
       assert.ok(await page.locator('#jy-palette').isVisible());
+      if (style !== 'tech') {
+        const paletteFocus = await page.locator('#jy-palette .jp-item[aria-selected="true"]').evaluate(el => getComputedStyle(el).outlineStyle);
+        assert.equal(paletteFocus, 'solid');
+        const placeholder = await page.locator('#jy-palette-input').evaluate(el => getComputedStyle(el, '::placeholder').color);
+        assert.match(placeholder, /color\(srgb/);
+      }
       await page.keyboard.press('Escape');
 
       await page.setViewportSize({ width: 320, height: 790 });
@@ -63,6 +89,10 @@ const base = process.argv[2] || 'http://127.0.0.1:8767';
           const visible = page.locator('.download-button[href]:visible');
           assert.equal(Number((await bar.locator('[data-k="n"]').innerText()).match(/\d+/)[0]), await visible.count(), style + '/' + file);
           if (tab) assert.equal(await bar.locator('[data-k="p"]').innerText(), (await tab.getAttribute('data-platform')).toUpperCase());
+          if (tab && style !== 'tech') {
+            const selectedLine = await tab.evaluate(el => getComputedStyle(el).boxShadow);
+            assert.match(selectedLine, /inset/);
+          }
           assert.ok(await visible.evaluateAll(links => links.every(a => {
             const host = new URL(a.href).hostname.replace(/^www\./, '');
             const box = a.getBoundingClientRect();
