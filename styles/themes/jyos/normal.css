@@ -1021,3 +1021,44 @@ html[data-style="tech"] .jy-ticker:focus-within .jt-track {
   html[data-style="tech"] .hud-led { box-shadow: none; }
   html[data-style="tech"] { scroll-behavior: auto; }
 }
+
+/* ==========================================================================
+   Hub cards: icon tile on the left, text on the right (about half the height)
+   ========================================================================== */
+html[data-style="tech"] .hub-card { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: stretch; }
+html[data-style="tech"] .hub-visual { height: auto; min-height: 0; padding: 0; justify-content: center; border-bottom: 0; border-right: 1px solid var(--line); }
+html[data-style="tech"] .hub-mark { width: 64px; height: 64px; font-size: 21px; }
+html[data-style="tech"] .hub-body { min-width: 0; padding: 18px 20px 16px; }
+html[data-style="tech"] :is(.hub-topline, .hub-body h3) { padding-right: 100px; }
+html[data-style="tech"] .hub-arrow { display: none; }
+html[data-style="tech"] .hub-body h3 { font-size: 19px; margin: 8px 0 6px; }
+html[data-style="tech"] .hub-body p { line-height: 1.65; }
+@media (max-width: 700px) {
+  html[data-style="tech"] .hub-card { grid-template-columns: 84px minmax(0, 1fr); }
+  html[data-style="tech"] .hub-mark { width: 52px; height: 52px; font-size: 17px; }
+  html[data-style="tech"] .hub-body { padding: 14px 14px 12px; }
+  html[data-style="tech"] :is(.hub-topline, .hub-body h3) { padding-right: 100px; }
+  html[data-style="tech"] .hub-body h3 { font-size: 17px; }
+}
+@media (max-width: 420px) {
+  html[data-style="tech"] :is(.hub-topline, .hub-body h3) { padding-right: 108px; }
+}
+
+/* Download cards on phones: slim the platform art so the download buttons come into view sooner */
+@media (max-width: 700px) {
+  html[data-style="tech"] .platform-art { min-height: 80px; height: 80px; }
+  html[data-style="tech"] .platform-art svg { width: 44px; height: 44px; }
+}
+
+/* The Japanese study cards place their link label outside the card body. */
+html[data-style="tech"] .hub-card:has(> .hub-domain) > .hub-visual { grid-row: span 2; }
+html[data-style="tech"] .hub-card > .hub-domain { grid-column: 2; margin: 0 20px 16px; }
+@media (max-width: 700px) {
+  html[data-style="tech"] .hub-card > .hub-domain { margin: 0 14px 12px; }
+}
+
+/* Keep long titles and labels within the space reserved beside card actions. */
+html[data-style="tech"] .library-entry > .hub-card :is(.hub-body h3, .hub-tag) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

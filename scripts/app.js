@@ -98,6 +98,12 @@ const resources = window.JYCatalog.filter(resource => resource.home);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-04-jyos-compact-cards', date: '2026-12-04', type: 'improved', content: {
+    'zh-CN': ['JY//OS 专区与下载卡片更新', ['专区卡片改为左侧图标、右侧文字。手机上的下载平台插图更紧凑。']],
+    'zh-TW': ['JY//OS 專區與下載卡片更新', ['專區卡片改為左側圖示、右側文字。手機上的下載平台插圖更緊湊。']],
+    en: ['Updated JY//OS hub and download cards', ['Hub cards place icons beside their descriptions. Platform artwork takes up less space on phones.']],
+    ja: ['JY//OSの特集・ダウンロードカードを更新', ['特集カードはアイコンと説明文を横に並べました。スマートフォンではダウンロード先のイラストがよりコンパクトになります。']]
+  } },
   { id: '2026-12-04-glass-all-themes', date: '2026-12-04', type: 'improved', content: {
     'zh-CN': ['七套主题均可开启玻璃材质', ['玻璃效果跟随所选主题的配色。各主题默认关闭，并分别记住手动选择。']],
     'zh-TW': ['七套主題均可開啟玻璃材質', ['玻璃效果跟隨所選主題的配色。各主題預設關閉，並分別記住手動選擇。']],
