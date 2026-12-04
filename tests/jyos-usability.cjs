@@ -136,15 +136,15 @@ async function layout(page) {
     for (const style of ['classic', 'mecha', 'blackgold', 'columbina', 'furina', 'mtf']) {
       await openSettings(page);
       await selectStyle(page, '[data-style-choice=' + style + ']');
-      assert.equal(await page.locator('.glass-setting').isVisible(), false);
+      assert.equal(await page.locator('.glass-setting').isVisible(), true);
       assert.ok(await page.locator('#hero-top .hero-action[href="#resources"]').isVisible());
       await closeSettings(page);
       await page.keyboard.press('Control+k');
       assert.ok(await page.locator('#jy-palette').isVisible());
       await page.keyboard.press('Escape');
     }
-    const originalCSS = fs.readFileSync('styles/tech-glass.css', 'utf8');
-    await page.route('**/styles/tech-glass.css?*', route => route.fulfill({
+    const originalCSS = fs.readFileSync('styles/themes/liquid-glass.css', 'utf8');
+    await page.route('**/styles/themes/liquid-glass.css?*', route => route.fulfill({
       body: originalCSS.replace(/@supports [^{]+/, '@supports (unknown-property: unsupported) '),
       contentType: 'text/css'
     }));

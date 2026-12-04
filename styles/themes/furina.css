@@ -167,3 +167,11 @@ html[data-style="furina"][data-theme="light"] .swatch[data-accent-choice="orange
 @media (prefers-reduced-motion: reduce) {
   html[data-style="furina"] *, html[data-style="furina"] *::before, html[data-style="furina"] *::after { animation: none !important; transition: none !important; }
 }
+
+/* Theme previews in Settings. */
+.style-choice[data-style-choice="furina"] .style-choice-title { gap: 4px; font-size: 13px; overflow-wrap: anywhere; }
+.style-preview-furina { background: radial-gradient(ellipse at 60% 100%, #2f578b, #0b172c); border: 1px solid #c8aa72; border-radius: 13px 13px 5px 5px; }
+.style-preview-furina i:first-child { background: #132641; border: 1px solid #c8aa72; border-radius: 5px; box-shadow: none; }
+.style-preview-furina i:nth-child(2) { background: #97cbff; height: 3px; }
+.style-preview-furina i:last-child { background: #1c3757; border-color: #c8aa72; border-radius: 20px 20px 4px 4px; }
+.style-preview-furina::after { content: "◇"; position: absolute; right: 10px; top: 21px; color: #e8c783; font-size: 14px; }

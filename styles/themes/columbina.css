@@ -182,3 +182,11 @@ html[data-style="columbina"][data-theme="dark"] .swatch[data-accent-choice="oran
 @media (prefers-reduced-motion: reduce) {
   html[data-style="columbina"] *, html[data-style="columbina"] *::before, html[data-style="columbina"] *::after { animation: none !important; transition: none !important; }
 }
+
+/* Theme previews in Settings. */
+.style-choice[data-style-choice="columbina"] .style-choice-title { gap: 4px; font-size: 13px; overflow-wrap: anywhere; }
+.style-preview-columbina { background: linear-gradient(140deg, #9bd2ee, #eaf6ff 60%, #c7bde8); border-color: #b0d1e9; border-radius: 15px 5px 15px 5px; }
+.style-preview-columbina i:first-child { background: #ffffffb3; border: 1px solid #fff; box-shadow: none; }
+.style-preview-columbina i:nth-child(2) { background: #397caa; height: 3px; }
+.style-preview-columbina i:last-child { background: #f4faffde; border-color: #fff; }
+.style-preview-columbina::after { content: ""; position: absolute; right: 10px; top: 19px; width: 18px; height: 18px; border-radius: 50%; box-shadow: -5px 3px 0 #fff; transform: rotate(-20deg); }

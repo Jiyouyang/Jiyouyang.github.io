@@ -1,7 +1,7 @@
 # CODEX 项目交接文档
 
 > 更新：2026-12-04 · 仓库：`Jiyouyang/Jiyouyang.github.io` · 分支：`main`
-> 网站：https://jiyouyang.github.io/ · 最近网站更新：六套主题同步交互细节
+> 网站：https://jiyouyang.github.io/ · 最近网站更新：主题归类与共用玻璃材质
 
 本文集中保存现行规则、网站现状和维护入口。精简前全文（含全部需求演变、备份 SHA、时间、测试与部署记录）[原样归档](docs/history/CODEX_HANDOFF-2026-11-11-original.md)；[本次全部整理说明](docs/HANDOFF_SIMPLIFICATION.md)。历史方案若已被后续要求取代，只作追溯，不按旧记录恢复网站。
 
@@ -73,9 +73,12 @@
 | `scripts/app.js` | 首页字典、公告时间线、目录筛选、原主题/设置逻辑 |
 | `styles/card-controls.css` | 共用卡片图区、下载平台/渠道滑块及几何修复；`20261022-bugfix1` |
 | `scripts/site-style.js` / `styles/site-style.css` | 风格设置、有效偏好清理/后退恢复、主题预览；JS / CSS `20261130-light` |
-| `styles/mecha.css` / `styles/blackgold.css` | 科技 / 黑金典藏独立视觉；`20261018-mecha1` / `20261018-blackgold1` |
-| `styles/columbina.css` / `styles/furina.css` | 两角色独立视觉；`20261121-picker1` / `20261121-picker1` |
-| `styles/mtf.css` | 独立 MTF 蓝粉白全屏旗帜背景与五色/深浅/响应式；`20261121-picker1` |
+| `styles/themes/mecha.css` / `styles/themes/blackgold.css` | 科技 / 黑金典藏独立视觉与设置缩略图 |
+| `styles/themes/columbina.css` / `styles/themes/furina.css` | 两角色独立视觉与设置缩略图 |
+| `styles/themes/mtf.css` | MTF 旗帜背景、响应式、设置缩略图 |
+| `styles/themes/jyos/normal.css` / `styles/themes/classic.css` | JY//OS 普通外观 / 经典缩略图（经典以页面基础样式为底） |
+| `styles/themes/shared.css` / `styles/themes/liquid-glass.css` | 共用控件和动效 / 可选玻璃材质 |
+| `scripts/theme-effects.js` | 七套主题共用交互，由独立版构建脚本改写内部路由 |
 | `assets/themes/{columbina,furina,mtf}/` | 角色图/同字节备用及 MTF 公有领域旗帜；来源、许可、哈希见各目录 README |
 | `assets/fonts/` | Apple 字符后备字体、原许可及来源 |
 | `assets/site-cover.jpg` / `site.webmanifest` | 网站/桌面图标与 standalone PWA 信息 |
@@ -636,3 +639,11 @@ Chromium 模拟手机视口验证深浅色滑块实际底色、首页与搜索�
 - 其余六套主题通过 `styles/theme-interactions.css` 增加选中平台和设置项的下划线、命令面板选中项及实线焦点。说明文字与占位符在深色时用该主题已有的文字色混合。系统启用「减少动态效果」时停用相应过渡并保留手动滚动。
 - JY//OS 样式保持原版本，各主题保留原有配色、版式和专属内容。更新首页四语言公告、离线版本及两个独立入口。
 - Chromium 验证六套主题的设置按压、命令面板选中态、深色占位符、后台暂停及全部下载平台。七套主题的模拟横滑和数字键、JY//OS 对照、两个独立版本的 42 个离线页面均通过。Safari 和实体 iPhone 未测。
+
+### 2026-12-04 · 主题归类与共用玻璃材质
+
+- 远端完整备份分支 `backup/pre-change-2026-12-04_11-41-08_UTC` 和带注释标签 `backup-2026-12-04_11-41-08_UTC` 均指向 `60462ae86dc91495e2d043a4be05a8757b64491d`。
+- 主题样式与缩略图整理到 `styles/themes/`，JY//OS 普通样式与独立版列表样式位于 `jyos/`。共用控件和交互合入 `shared.css`，交互脚本改名为 `scripts/theme-effects.js`。无引用的两份旧交互脚本移入 `archive/legacy/`。
+- 玻璃材质独立为 `styles/themes/liquid-glass.css`，沿用公告条、HUD 和桌面／手机设置的作用范围。六套接入主题从各自的主题色取面板颜色。主站和玻璃版按主题分别记忆选择且默认关闭，原 JY//OS 偏好键沿用。无玻璃版构建时省去材质链接和开关。
+- 21 个正式页面同步缓存版本，重建两个独立版，更新 README 与四语言公告。
+- Chromium 比对玻璃关闭时 84 组页面、主题、深浅模式与屏宽组合，抽查样式一致。七套主题通过 390px 与 1366px 的玻璃开关、面板材质范围、偏好隔离和刷新测试。两个独立版的 42 页通过离线访问。Safari 和实体 iPhone 未测。

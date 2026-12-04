@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = sorted(path.name for path in ROOT.glob('*.html'))
-VERSION = '20261204-shared2'
+VERSION = '20261204-themeorg1'
 LOCAL_PAGES = re.compile(r"""(?<=['"])/(?=(?:%s)(?:[?#'"]))""" %
                          '|'.join(map(re.escape, PAGES + ['sw.js', 'site.webmanifest'])))
 
@@ -29,12 +29,12 @@ def build(edition):
     for name in PAGES:
         page = localize(read(name)).replace('href="/"', f'href="{prefix}/"')
         page = page.replace('<html ', f'<html data-edition="{edition}" ', 1)
-        page = page.replace('/scripts/tech.js?', prefix + '/scripts/tech.js?')
+        page = page.replace('/scripts/theme-effects.js?', prefix + '/scripts/theme-effects.js?')
         page = page.replace('/scripts/resource-catalog.js?', prefix + '/scripts/resource-catalog.js?')
-        page = re.sub(r'(/scripts/(?:tech|resource-catalog|site-style)\.js\?v=)[\w-]+',
+        page = re.sub(r'(/scripts/(?:theme-effects|resource-catalog|site-style)\.js\?v=)[\w-]+',
                       rf'\g<1>{VERSION}', page)
-        styles = f'<link rel="stylesheet" href="/styles/edition-list.css?v={VERSION}">'
-        glass_link = r'<link rel="stylesheet" href="/styles/tech-glass\.css[^\n]+'
+        styles = f'<link rel="stylesheet" href="/styles/themes/jyos/edition-list.css?v={VERSION}">'
+        glass_link = r'<link rel="stylesheet" href="/styles/themes/liquid-glass\.css[^\n]+'
         page, count = re.subn(glass_link,
                               lambda match: styles + ('\n' + match[0] if edition == 'liquid-glass' else ''),
                               page)
@@ -42,7 +42,7 @@ def build(edition):
             raise ValueError(f'Missing glass stylesheet link in {name}')
         write(name, page)
 
-    for name in ['tech.js', 'resource-catalog.js']:
+    for name in ['theme-effects.js', 'resource-catalog.js']:
         path = 'scripts/' + name
         write(path, localize(read(path)))
 

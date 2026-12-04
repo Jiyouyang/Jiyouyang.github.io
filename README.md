@@ -54,7 +54,11 @@ Minecraft 正式入口为 `minecraft.html`，子页面是 `minecraft-download.ht
 
 ## 部署
 
-全部 21 个正式页面加载 `scripts/site-style.js` 并读取当前风格。带网站设置的 20 页同时加载 `styles/site-style.css`、`styles/mecha.css`、`styles/blackgold.css`、`styles/columbina.css`、`styles/furina.css` 与 `styles/mtf.css`。脚本在首屏绘制前恢复风格并在设置中加入四语言切换器；六份样式文件分别以对应的 `data-style` 隔离视觉覆盖，共享的风格预览控件放在 `site-style.css` 中。新增页面还须按现有页面顺序加载 `scripts/tech.js`、`styles/tech.css` 和 `styles/theme-interactions.css`。后者仅匹配六套接入主题，使用当前主题的颜色变量。运行 `tests/shared-interactions.cjs` 可核对主题切换、移动导航及各下载平台的交互。新增组件须验证七套风格及滑块边界。不要删除各页原有设置处理函数，风格切换会复用它们。已移除的风格不会保留隐藏入口、图片或样式，旧选择自动回到经典风格并清理无效的独立风格偏好，不影响其余数据。
+每套主题的样式和设置缩略图位于 `styles/themes/`。经典以页面基础样式为底，JY//OS 的普通样式位于 `styles/themes/jyos/normal.css`。共用控件、动效和焦点位于 `styles/themes/shared.css`，主题设置界面由 `styles/site-style.css` 提供。
+
+`styles/themes/liquid-glass.css` 为公告、首页状态面板和设置面板提供可选材质。主站与液态玻璃版的七套主题均可开启并分别记住选择。无玻璃版省去开关及材质样式。各版默认关闭测试材质。
+
+`scripts/site-style.js` 在首屏绘制前恢复主题和材质偏好。`scripts/theme-effects.js` 提供共用交互。修改正式页面或这两版的内部链接脚本后，运行 `python tools/build-editions.py` 重新生成两个目录。GitHub Pages 直接服务这些文件。用 `tests/theme-material.cjs` 验证七套主题的材质范围、默认值和偏好。
 
 哥伦比娅主题只在选中时加载本地角色图片，并在页脚展示四语言来源与非官方说明；来源入口指向中国大陆米游社官方页面，页面运行时不依赖海外图片地址。切换其他风格后图片与说明隐藏。素材原图、来源及版权记录位于 `assets/themes/columbina/`，图片不可用时仍有纯 CSS 月亮背景，正常功能不依赖图片。
 

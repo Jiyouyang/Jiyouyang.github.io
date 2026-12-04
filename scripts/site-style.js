@@ -3,7 +3,9 @@
   'use strict';
   const root = document.documentElement;
   const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
-  const write = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
+  const write = (key, value) => {
+    try { localStorage.setItem(key, value); return true; } catch { return false; }
+  };
   const styles = ['tech', 'classic', 'mecha', 'blackgold', 'columbina', 'furina', 'mtf'];
   const storedStyle = read('jy-style');
   let style = storedStyle === null ? 'tech' : styles.includes(storedStyle) ? storedStyle : 'classic';
@@ -23,8 +25,10 @@
   const glassEdition = root.dataset.edition === 'liquid-glass';
   const hasGlass = root.dataset.edition !== 'no-glass';
   const glassKey = glassEdition ? 'jy-glass-edition' : 'jy-glass';
-  let glass = hasGlass ? read(glassKey) : 'off';
-  const glassOn = () => glass === 'on';
+  // Keep the existing JY//OS keys. Other themes opt in independently within each edition.
+  const glassKeyForStyle = () => style === 'tech' ? glassKey : glassKey + '-' + style;
+  const localGlass = new Map();
+  const glassOn = () => hasGlass && (localGlass.get(style) ?? read(glassKeyForStyle())) === 'on';
   function applyGlass() {
     const on = glassOn();
     root.dataset.glass = on ? 'on' : 'off';
@@ -33,7 +37,6 @@
   applyGlass();
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
-    if (hasGlass) glass = read(glassKey) ?? glass;
     applyGlass();
   });
   const illustrated = ['columbina', 'furina', 'mtf'];
@@ -178,7 +181,6 @@
     const [offButton, onButton] = glassBlock.querySelectorAll('[data-glass]');
     function syncGlass() {
       const [heading, description, off, on] = glassCopy[root.lang] || glassCopy['zh-CN'];
-      glassBlock.hidden = style !== 'tech';
       glassBlock.querySelector('h3').textContent = heading;
       glassBlock.querySelector('p').textContent = description;
       offButton.lastElementChild.textContent = off;
@@ -189,8 +191,9 @@
     glassBlock.addEventListener('click', event => {
       const button = event.target.closest('[data-glass]');
       if (!button) return;
-      glass = button.dataset.glass;
-      write(glassKey, glass);
+      const value = button.dataset.glass;
+      if (write(glassKeyForStyle(), value)) localGlass.delete(style);
+      else localGlass.set(style, value);
       applyGlass();
       syncGlass();
     });
@@ -420,6 +423,7 @@
       style = button.dataset.styleChoice;
       const next = savedPreferences(style);
       root.dataset.style = style;
+      applyGlass();
       applyStrength();
       write('jy-style', style);
       // Reuse existing handlers to keep their in-memory state, ARIA and storage in sync.
@@ -447,6 +451,7 @@
       style = styles.includes(storedStyle) ? storedStyle : 'classic';
       if (storedStyle !== style) write('jy-style', style);
       root.dataset.style = style;
+      applyGlass();
       applyStrength();
       const next = savedPreferences(style, true);
       document.querySelector('[data-accent-choice="' + next.accent + '"]')?.click();

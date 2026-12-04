@@ -98,6 +98,12 @@ const resources = window.JYCatalog.filter(resource => resource.home);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-04-glass-all-themes', date: '2026-12-04', type: 'improved', content: {
+    'zh-CN': ['七套主题均可开启玻璃材质', ['玻璃效果跟随所选主题的配色。各主题默认关闭，并分别记住手动选择。']],
+    'zh-TW': ['七套主題均可開啟玻璃材質', ['玻璃效果跟隨所選主題的配色。各主題預設關閉，並分別記住手動選擇。']],
+    en: ['Glass material for all seven themes', ['The effect uses the active theme’s colors. It starts off and remembers your choice separately for each theme.']],
+    ja: ['7種類のテーマでガラス素材に対応', ['選択中のテーマの色を反映します。初期状態ではオフで、選択はテーマごとに保存されます。']]
+  } },
   { id: '2026-12-04-theme-interactions', date: '2026-12-04', type: 'improved', content: {
     'zh-CN': ['六套主题同步交互细节', ['收藏和设置控件增加按压反馈，选中项、键盘焦点和深色文字更易辨认。页面切到后台时暂停滚动入口。']],
     'zh-TW': ['六套主題同步互動細節', ['收藏和設定控制項增加按壓回饋，選取項目、鍵盤焦點和深色文字更容易辨識。頁面切到背景時暫停捲動入口。']],
