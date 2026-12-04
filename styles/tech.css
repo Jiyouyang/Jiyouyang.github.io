@@ -29,13 +29,17 @@ html[data-style="tech"] {
   --tint-strong: color-mix(in srgb, var(--sig) 22%, transparent);
   --soft: color-mix(in srgb, var(--sig) 14%, transparent);
   --cut: 10px;
+  --focus-ink: var(--sig-ink);
+  --material-solid: #e8f0f7;
+  --material-edge: #91a9c0;
+  --material-rim: rgba(255, 255, 255, .8);
 }
 html[data-style="tech"][data-theme="dark"] {
   --bg: #05070b;
   --surface: #0a0f17;
   --glass: #0a0f17;
   --ink: #e8eff9;
-  --muted: #8493a9;
+  --muted: #b6c4d6;
   --line: rgba(130, 175, 235, .17);
   --line-strong: rgba(130, 195, 255, .42);
   --wash: #101826;
@@ -43,6 +47,10 @@ html[data-style="tech"][data-theme="dark"] {
   --sig: #27d3f0;
   --sig2: #4f8cff;
   --sig-ink: var(--sig);
+  --focus-ink: #e4efff;
+  --material-solid: #182534;
+  --material-edge: #566d85;
+  --material-rim: rgba(224, 241, 255, .22);
 }
 /* The accent swatch also tints the signal colour (graphite keeps cyan). */
 html[data-style="tech"][data-accent="blue"] { --sig: #2563eb; --sig2: #06b6d4; }
@@ -79,7 +87,7 @@ html[data-style="tech"][data-theme="light"] body::after { opacity: .25; }
 html[data-style="tech"] ::selection { background: var(--tint-strong); color: var(--ink); }
 html[data-style="tech"] button:focus-visible,
 html[data-style="tech"] a:focus-visible,
-html[data-style="tech"] input:focus-visible { outline: 2px solid var(--sig); outline-offset: 3px; border-radius: 2px; }
+html[data-style="tech"] input:focus-visible { outline: 2px solid var(--focus-ink); outline-offset: 3px; border-radius: 2px; }
 html[data-style="tech"] :is(.search, .quick-input-wrap) input:focus-visible { outline: none; }
 html[data-style="tech"] .wrap { width: min(1080px, calc(100% - 48px)); }
 
@@ -647,7 +655,7 @@ html[data-style="tech"] .featured-card { --cut: 30px; border-radius: 0; clip-pat
   background: linear-gradient(to top right, transparent calc(50% - .6px), var(--sig) calc(50% - .6px), var(--sig) calc(50% + .6px), transparent calc(50% + .6px)) 100% 0 / var(--cut) var(--cut) no-repeat, color-mix(in srgb, var(--surface) 88%, transparent);
   transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: border-color .25s, transform .5s cubic-bezier(.2, .8, .2, 1); }
 html[data-style="tech"] .favorite-entry { --cut: 12px; }
-html[data-style="tech"] :is(.resource-card, .hub-card, .featured-card, .favorite-entry):focus-visible { outline: 2px solid var(--sig); outline-offset: -4px; }
+html[data-style="tech"] :is(.resource-card, .hub-card, .featured-card, .favorite-entry):focus-visible { outline: 2px solid var(--focus-ink); outline-offset: -5px; }
 
 @media (hover: hover) {
   html[data-style="tech"] :is(.resource-card, .hub-card, .favorite-entry, .featured-card):hover {
@@ -1340,3 +1348,81 @@ html[data-style="tech"] .jy-dock button:active svg { scale: .84; transition: sca
 /* Arrows: same box for → and ↗ so mixed internal/external cards keep one baseline */
 html[data-style="tech"] :is(.resource-arrow, .hub-arrow) { display: inline-flex; align-items: center; justify-content: flex-end; height: 20px; line-height: 1; }
 html[data-style="tech"] a[href^="http"]:hover > .resource-body .resource-arrow, html[data-style="tech"] a[href^="http"].hub-card:hover .hub-arrow { transform: translate(3px, -3px); }
+
+/* Focus, dark-mode contrast, and JY//OS material controls. */
+html[data-style="tech"] :is(.hero-action, .download-button):focus-visible {
+  outline-color: currentColor; outline-offset: -5px;
+}
+html[data-style="tech"] :is(.search, .js-search, .jp-bar):focus-within {
+  border-color: var(--focus-ink);
+  box-shadow: inset 0 0 0 2px var(--focus-ink);
+}
+html[data-style="tech"] :is(.filters, .platform-tabs) button:focus-visible {
+  outline-color: var(--focus-ink); outline-offset: -3px;
+}
+html[data-style="tech"][data-theme="dark"] :is(.resource-card p, .hub-card p, .platform-badge, .platform-tabs button:not(.active), .hud-rows dt) {
+  color: var(--muted);
+}
+html[data-style="tech"][data-theme="dark"] :is(.search input, #jy-palette-input, .js-search input)::placeholder {
+  color: var(--muted); opacity: 1;
+}
+html[data-style="tech"][data-theme="dark"] :is(.filters, .platform-tabs) button:is(.active,[aria-selected="true"],[aria-pressed="true"]) {
+  color: var(--ink); box-shadow: inset 0 -2px 0 var(--focus-ink) !important;
+}
+html[data-style="tech"][data-theme="dark"] .jy-ink,
+html[data-style="tech"][data-theme="dark"] .platform-tabs::before { box-shadow: none; }
+html[data-style="tech"][data-theme="dark"] .jp-item[aria-selected="true"] {
+  border-color: var(--focus-ink); box-shadow: none;
+}
+html[data-style="tech"][data-theme="dark"] .platform-tabs button[data-key]::before { opacity: 1; }
+
+html[data-style="tech"] :is(.announcement, .hud, #settings) {
+  background-color: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html[data-style="tech"] .glass-description { color: var(--muted); margin: 0 0 10px; font-size: .875rem; line-height: 1.55; }
+html[data-style="tech"] .glass-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+html[data-style="tech"] .glass-switch button {
+  display: grid; gap: 6px; min-width: 0; min-height: 64px; padding: 8px;
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong);
+  border-radius: var(--r); font: 600 13px var(--mono); cursor: pointer;
+}
+html[data-style="tech"] .glass-switch button[aria-pressed="true"] {
+  border-color: var(--focus-ink); background: var(--wash); box-shadow: inset 0 -2px 0 var(--focus-ink);
+}
+html[data-style="tech"] .material-sample {
+  display: grid; overflow: hidden; position: relative; min-height: 25px; border: 1px solid var(--line);
+  background: repeating-linear-gradient(132deg, var(--wash) 0 12px, var(--surface) 12px 23px);
+}
+html[data-style="tech"] .material-sample::after {
+  content: ""; position: absolute; inset: 4px 12%; border: 1px solid var(--line-strong);
+  border-radius: var(--r); background-color: var(--surface);
+}
+html[data-style="tech"] [data-glass="on"] .material-sample::after {
+  background-color: var(--material-solid); border-color: var(--material-edge);
+  box-shadow: inset 0 1px 0 var(--material-rim);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  html[data-style="tech"] [data-glass="on"] .material-sample::after {
+    background-color: color-mix(in srgb, var(--material-solid) 76%, transparent);
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  html[data-style="tech"] [data-glass="on"] .material-sample::after {
+    background-color: var(--material-solid); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+
+html[data-style="tech"] .jy-ticker:focus-within {
+  overflow-x: auto; -webkit-mask-image: none; mask-image: none;
+}
+html[data-style="tech"] .jy-ticker:focus-within .jt-track {
+  animation-play-state: paused; transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-style="tech"] .jy-ticker .jt-set[aria-hidden="true"] { display: none; }
+  html[data-style="tech"] #hero-top h1 span + span::after { box-shadow: none; }
+  html[data-style="tech"] .jy-aurora { visibility: hidden; }
+  html[data-style="tech"] .hud-led { box-shadow: none; }
+  html[data-style="tech"] { scroll-behavior: auto; }
+}

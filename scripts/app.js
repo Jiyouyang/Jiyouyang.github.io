@@ -98,6 +98,12 @@ const resources = window.JYCatalog.filter(resource => resource.home);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-04-jyos-readability', date: '2026-12-04', type: 'improved', content: {
+    'zh-CN': ['JY//OS 深色可读性与玻璃材质', ['深色模式的小字、选中项和键盘焦点更清楚。玻璃材质仅用于公告、状态面板和设置。']],
+    'zh-TW': ['JY//OS 深色可讀性與玻璃材質', ['深色模式的小字、選取項目和鍵盤焦點更清楚。玻璃材質僅用於公告、狀態面板和設定。']],
+    en: ['JY//OS dark mode and glass material', ['Dark mode improves contrast for small text, selected controls and keyboard focus. Glass material applies to announcements, the HUD and Settings.']],
+    ja: ['JY//OSのダークモードとガラス素材を更新', ['ダークモードで小さな文字、選択状態、キーボードのフォーカスが見やすくなりました。ガラス素材はお知らせ、HUD、設定に適用されます。']]
+  } },
   { id: '2026-12-03-jyos-editions', date: '2026-12-03', type: 'added', content: {
     'zh-CN': ['JY//OS 发布两个独立版本', ['两个版本默认使用切角外观。液态玻璃版可在设置中手动开启玻璃效果。']],
     'zh-TW': ['JY//OS 發布兩個獨立版本', ['兩個版本預設使用切角外觀。液態玻璃版可在設定中手動開啟玻璃效果。']],

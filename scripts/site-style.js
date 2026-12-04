@@ -65,7 +65,7 @@
       tech: 'JY//OS', techDescription: 'HUD · 霓虹网格',
       mtfCredit: '配色参考跨性别骄傲旗 · 公有领域图形 · 来源：Wikimedia Commons',
       artCredit: '角色美术 © miHoYo · 来源：米游社 · 非官方网站',
-      classicDescription: '柔和留白 · 液态玻璃',
+      classicDescription: '柔和留白 · 简洁圆角',
       hint: '即时切换，全站生效。每种风格分别记住配色与深浅模式。'
     },
     'zh-TW': {
@@ -79,7 +79,7 @@
       tech: 'JY//OS', techDescription: 'HUD · 霓虹網格',
       mtfCredit: '配色參考跨性別驕傲旗 · 公有領域圖形 · 來源：Wikimedia Commons',
       artCredit: '角色美術 © miHoYo · 來源：米遊社 · 非官方網站',
-      classicDescription: '柔和留白 · 液態玻璃',
+      classicDescription: '柔和留白 · 簡潔圓角',
       hint: '即時切換，全站套用。每種風格分別記住配色與深淺模式。'
     },
     en: {
@@ -93,7 +93,7 @@
       tech: 'JY//OS', techDescription: 'HUD · Neon grid',
       mtfCredit: 'Trans Pride flag colors · Public-domain flag artwork · Source: Wikimedia Commons',
       artCredit: 'Character art © miHoYo · Source: Miyoushe · Unofficial fan theme',
-      classicDescription: 'Soft space · Liquid glass',
+      classicDescription: 'Soft spacing · Rounded corners',
       hint: 'Switch instantly across the site. Each style remembers its own color and appearance mode.'
     },
     ja: {
@@ -107,7 +107,7 @@
       tech: 'JY//OS', techDescription: 'HUD · ネオングリッド',
       mtfCredit: 'トランスジェンダー・プライドの配色 · 旗の図はパブリックドメイン · 出典：Wikimedia Commons',
       artCredit: 'キャラクターアート © miHoYo · 出典：米遊社 · 非公式ファンテーマ',
-      classicDescription: 'ゆとりの余白・ガラス',
+      classicDescription: 'ゆとりの余白・丸みのある形',
       hint: 'すぐに切り替わり、サイト全体に適用されます。配色と表示モードはスタイルごとに保存されます。'
     }
   };
@@ -163,26 +163,28 @@
   function mountGlass(strengthBlock) {
     const glassBlock = document.createElement('section');
     glassBlock.className = 'setting-block glass-setting';
-    glassBlock.innerHTML = '<h3 class="setting-label" id="glass-label"></h3><div class="segmented glass-switch" role="group" aria-labelledby="glass-label" style="--items:2">' +
-      '<button type="button" data-glass="on"></button><button type="button" data-glass="off"></button></div>';
+    glassBlock.innerHTML = '<h3 class="setting-label" id="glass-label"></h3>' +
+      '<p class="glass-description" id="glass-description"></p>' +
+      '<div class="glass-switch" role="group" aria-labelledby="glass-label" aria-describedby="glass-description">' +
+      '<button type="button" data-glass="off"><span class="material-sample" aria-hidden="true"></span><span></span></button>' +
+      '<button type="button" data-glass="on"><span class="material-sample" aria-hidden="true"></span><span></span></button></div>';
     strengthBlock.after(glassBlock);
     const glassCopy = {
-      'zh-CN': ['液态玻璃（测试版，默认关闭）', '开启', '关闭'],
-      'zh-TW': ['液態玻璃（測試版，預設關閉）', '開啟', '關閉'],
-      en: ['Liquid Glass (Beta, off by default)', 'On', 'Off'],
-      ja: ['リキッドグラス（ベータ版、初期設定はオフ）', 'オン', 'オフ']
+      'zh-CN': ['玻璃材质（Beta）', '只改变部分面板的材质，不改变主题布局', '关闭', '开启'],
+      'zh-TW': ['玻璃材質（Beta）', '只改變部分面板的材質，不改變主題版面配置', '關閉', '開啟'],
+      en: ['Glass material (Beta)', 'Changes the finish of selected panels only. The theme layout stays the same.', 'Off', 'On'],
+      ja: ['ガラス素材（ベータ版）', '一部のパネルの質感だけを変更します。テーマのレイアウトはそのままです。', 'オフ', 'オン']
     };
+    const [offButton, onButton] = glassBlock.querySelectorAll('[data-glass]');
     function syncGlass() {
-      const labels = glassCopy[root.lang] || glassCopy['zh-CN'];
-      const on = glassOn();
+      const [heading, description, off, on] = glassCopy[root.lang] || glassCopy['zh-CN'];
       glassBlock.hidden = style !== 'tech';
-      glassBlock.querySelector('h3').textContent = labels[0];
-      glassBlock.querySelector('.glass-switch').style.setProperty('--active-index', on ? 0 : 1);
-      glassBlock.querySelectorAll('[data-glass]').forEach((button, index) => {
-        button.textContent = labels[index + 1];
-        button.classList.toggle('active', (button.dataset.glass === 'on') === on);
-        button.setAttribute('aria-pressed', String((button.dataset.glass === 'on') === on));
-      });
+      glassBlock.querySelector('h3').textContent = heading;
+      glassBlock.querySelector('p').textContent = description;
+      offButton.lastElementChild.textContent = off;
+      onButton.lastElementChild.textContent = on;
+      offButton.setAttribute('aria-pressed', String(!glassOn()));
+      onButton.setAttribute('aria-pressed', String(glassOn()));
     }
     glassBlock.addEventListener('click', event => {
       const button = event.target.closest('[data-glass]');

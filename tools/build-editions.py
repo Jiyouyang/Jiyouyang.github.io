@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = sorted(path.name for path in ROOT.glob('*.html'))
-VERSION = '20261204-editions2'
+VERSION = '20261204-readability1'
 LOCAL_PAGES = re.compile(r"""(?<=['"])/(?=(?:%s)(?:[?#'"]))""" %
                          '|'.join(map(re.escape, PAGES + ['sw.js', 'site.webmanifest'])))
 
@@ -34,10 +34,10 @@ def build(edition):
         page = re.sub(r'(/scripts/(?:tech|resource-catalog|site-style)\.js\?v=)[\w-]+',
                       rf'\g<1>{VERSION}', page)
         styles = f'<link rel="stylesheet" href="/styles/edition-list.css?v={VERSION}">'
-        if edition == 'liquid-glass':
-            styles += f'\n<link rel="stylesheet" href="/styles/edition-glass.css?v={VERSION}" media="not all" data-jy-glass>'
-        page, count = re.subn(r'<link rel="stylesheet" href="/styles/tech-glass\.css[^\n]+',
-                              styles, page)
+        glass_link = r'<link rel="stylesheet" href="/styles/tech-glass\.css[^\n]+'
+        page, count = re.subn(glass_link,
+                              lambda match: styles + ('\n' + match[0] if edition == 'liquid-glass' else ''),
+                              page)
         if count != 1:
             raise ValueError(f'Missing glass stylesheet link in {name}')
         write(name, page)
