@@ -99,6 +99,12 @@ const groupedResources = window.JYCatalog.filter(resource => resource.group);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-05-phone-platforms', date: '2026-12-05', type: 'improved', content: {
+    'zh-CN': ['手机工具按 iOS 与 Android 分区', ['页首可跳到对应平台，原有小分组归在各自的平台下。']],
+    'zh-TW': ['手機工具依 iOS 與 Android 分區', ['頁首可跳到對應平台，原有小分組歸在各自的平台下。']],
+    en: ['Phone Tools grouped into iOS and Android', ['Jump to either platform from the top of the page and browse its resource groups.']],
+    ja: ['スマートフォンツールをiOSとAndroidに分類', ['ページ上部からOS別のセクションへ移動し、各用途のツールを探せます。']]
+  } },
   { id: '2026-12-05-pc-platforms', date: '2026-12-05', type: 'improved', content: {
     'zh-CN': ['电脑工具按平台分组', ['页首可跳到 Mac、Windows 或通用工具。']],
     'zh-TW': ['電腦工具依平台分組', ['頁首可跳到 Mac、Windows 或通用工具。']],

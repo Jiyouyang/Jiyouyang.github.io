@@ -58,34 +58,36 @@
     return node;
   }
 
+  const phonePlatforms = new Map([...mount.querySelectorAll(':scope > [data-phone-platform]')].map(section =>
+    [section.dataset.phonePlatform, section]));
+  const phonePage = phonePlatforms.size > 0;
+
   let navigation;
-  if (document.body.dataset.catalogPage) {
+  if (document.body.dataset.catalogPage && !phonePage) {
     navigation = element('nav', 'catalog-nav');
     const names = { 'zh-CN': '专区分组', 'zh-TW': '專區分組', en: 'Resource groups', ja: 'リソースの分類' };
     translate.push(language => navigation.setAttribute('aria-label', names[language]));
     mount.append(navigation);
   }
 
-  const phonePlatforms = { 'ios-device': 'iOS', 'android-root': 'Android' };
-  const phonePage = parent.id === 'phone-tools';
-
   function section(group) {
     if (sections.has(group)) return sections.get(group);
     const container = element('section', 'hub-section catalog-section');
     const head = element('div', 'hub-head');
-    const title = element('h2', '');
+    const title = element(phonePage ? 'h3' : 'h2', '');
     const grid = element('div', 'hub-grid');
     title.id = group;
     container.setAttribute('aria-labelledby', group);
     head.append(title);
     container.append(head, grid);
-    mount.append(container);
+    const platform = phonePlatforms.get(group.split('-', 1)[0]);
+    (platform || mount).append(container);
     sections.set(group, grid);
-    if (navigation && (!phonePage || phonePlatforms[group])) {
+    if (navigation) {
       const link = element('a', '');
       link.href = '#' + group;
       navigation.append(link);
-      translate.push(language => { link.textContent = phonePage ? phonePlatforms[group] : labels[group][language]; });
+      translate.push(language => { link.textContent = labels[group][language]; });
     }
     translate.push(language => { title.textContent = labels[group][language]; });
     return grid;
@@ -102,6 +104,8 @@
     visual.append(element('span', 'hub-mark', item.glyph));
     const body = element('div', 'hub-body');
     const title = element('h3', '');
+    // Keep the existing card typography while nesting under the platform and group headings.
+    if (phonePage) title.setAttribute('aria-level', '4');
     const description = element('p', '');
     const domain = element('div', 'hub-domain', item.domain + ' ↗');
     body.append(title, description, domain);

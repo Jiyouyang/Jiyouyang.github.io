@@ -1,5 +1,8 @@
 /* Each entry is ordered zh-CN, zh-TW, en, ja. */
 window.JYStudyCopy = {
+  "phone.platforms": ["手机工具平台", "手機工具平台", "Phone tool platforms", "スマートフォンツールの対応OS"],
+  "phone.ios": ["iOS 工具", "iOS 工具", "iOS Tools", "iOSツール"],
+  "phone.android": ["Android 工具", "Android 工具", "Android Tools", "Androidツール"],
   "hub.calculator": ["打开估分", "開啟估分", "Open calculator", "得点推定を開く"],
   "score.title": ["JLPT 模考估分", "JLPT 模考估分", "JLPT Mock Score Calculator", "JLPT模試の得点推定"],
   "score.intro": ["选择 N5 到 N1，按部分或大题填入题数和错题数，即时估算分数。", "選擇 N5 到 N1，依部分或大題填入題數和錯題數，即時估算分數。", "Choose N5 to N1 and enter question and mistake counts by section or question group.", "N5〜N1を選び、区分または大問ごとの問題数と誤答数から得点を推定します。"],
