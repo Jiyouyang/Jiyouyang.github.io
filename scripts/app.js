@@ -99,6 +99,12 @@ const groupedResources = window.JYCatalog.filter(resource => resource.group);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-05-android-root', date: '2026-12-05', type: 'added', content: {
+    'zh-CN': ['电脑工具专区新增 Android Root 工具', ['收录七个备份、文件、日志、应用管理与网络工具，分别标注需要 Root、Root 可选或依赖特定方案。']],
+    'zh-TW': ['電腦工具專區新增 Android Root 工具', ['收錄七個備份、檔案、日誌、應用管理與網路工具，分別標示需要 Root、Root 可選或依賴特定方案。']],
+    en: ['Android Root Tools added to PC Tools', ['Seven backup, file, log, app management and network tools are labeled Root required, Root optional, or Specific setup required.']],
+    ja: ['PCツールにAndroid Rootツールを追加', ['バックアップ、ファイル、ログ、アプリ管理、ネットワーク用の7件にRootの要否や構成条件を表示します。']]
+  } },
   { id: '2026-12-05-ios-apps', date: '2026-12-05', type: 'added', content: {
     'zh-CN': ['电脑工具专区新增 11 个 iOS 玩机入口', ['按侧载、备份与排查、iPhone 应用和模拟器归类。卡片标注安装方式、电脑要求和 iOS 27 验证状态。']],
     'zh-TW': ['電腦工具專區新增 11 個 iOS 玩家資源', ['依側載、備份與疑難排解、iPhone 應用和模擬器分類。卡片標示安裝方式、電腦需求和 iOS 27 驗證狀態。']],

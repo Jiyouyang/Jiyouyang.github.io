@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const labels = {
+    "android-root": {"zh-CN": "Android Root 工具", "zh-TW": "Android Root 工具", "en": "Android Root Tools", "ja": "Android Rootツール"},
     "ios-sideload": {"zh-CN": "iOS 玩机 · 侧载与应用市场", "zh-TW": "iOS 玩家 · 側載與應用市集", "en": "iOS · Sideloading and marketplaces", "ja": "iOS · サイドロードとアプリマーケット"},
     "ios-backup": {"zh-CN": "iOS 玩机 · 备份与排查", "zh-TW": "iOS 玩家 · 備份與疑難排解", "en": "iOS · Backups and troubleshooting", "ja": "iOS · バックアップとトラブル対応"},
     "ios-direct": {"zh-CN": "iPhone 应用", "zh-TW": "iPhone 應用程式", "en": "iPhone apps", "ja": "iPhoneアプリ"},

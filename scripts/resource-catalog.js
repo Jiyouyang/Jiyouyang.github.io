@@ -3112,5 +3112,145 @@ window.JYCatalog = [
     "parent": "computer",
     "group": "ios-emulators",
     "installMethod": "delta"
+  },
+  {
+    "id": "neo-backup",
+    "category": "tools",
+    "url": "https://github.com/NeoApplications/Neo-Backup",
+    "domain": "github.com",
+    "glyph": "NB",
+    "content": {
+      "zh-CN": ["Neo Backup", "备份单个 Android 应用及其私有数据，需要 Root。"],
+      "zh-TW": ["Neo Backup", "備份個別 Android 應用程式及其私有資料，需要 Root。"],
+      "en": ["Neo Backup", "Back up individual Android apps and their private data. Requires root."],
+      "ja": ["Neo Backup", "Androidアプリとそのプライベートデータを個別にバックアップします。Rootが必要です。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["android"],
+    "aliases": ["Neo Backup", "OAndBackupX", "备份", "備份", "私有数据", "バックアップ"],
+    "parent": "computer",
+    "group": "android-root",
+    "rootAccess": "required"
+  },
+  {
+    "id": "amaze-file-manager",
+    "category": "tools",
+    "url": "https://github.com/TeamAmaze/AmazeFileManager",
+    "domain": "github.com",
+    "glyph": "FM",
+    "content": {
+      "zh-CN": ["Amaze File Manager", "开源文件管理器。普通文件浏览可免 Root，查看 Root 目录和受保护文件的权限需提权。"],
+      "zh-TW": ["Amaze File Manager", "開源檔案管理器。一般瀏覽可免 Root，查看 Root 目錄與受保護檔案的權限須提權。"],
+      "en": ["Amaze File Manager", "Open-source file manager. Basic browsing works without root. Root access is needed for protected paths and permissions."],
+      "ja": ["Amaze File Manager", "オープンソースのファイル管理アプリ。通常の閲覧はRoot不要で、保護されたパスや権限の確認にはRootが必要です。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["android"],
+    "aliases": ["Amaze", "文件管理", "檔案管理", "文件权限", "permissions", "ファイルマネージャー"],
+    "parent": "computer",
+    "group": "android-root",
+    "rootAccess": "optional"
+  },
+  {
+    "id": "logfox",
+    "category": "tools",
+    "url": "https://github.com/F0x1d/LogFox",
+    "domain": "github.com",
+    "glyph": "LOG",
+    "content": {
+      "zh-CN": ["LogFox", "在手机上查看 Logcat，排查闪退。支持 Root、Shizuku 或 ADB 日志访问。"],
+      "zh-TW": ["LogFox", "在手機上查看 Logcat，排查閃退。支援 Root、Shizuku 或 ADB 日誌存取。"],
+      "en": ["LogFox", "Read Logcat on your phone to investigate crashes. Supports root, Shizuku or ADB log access."],
+      "ja": ["LogFox", "端末でLogcatを確認し、クラッシュを調べられます。Root、Shizuku、ADBに対応しています。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["android"],
+    "aliases": ["LogFox", "Logcat", "ADB", "Shizuku", "闪退", "閃退", "クラッシュ"],
+    "parent": "computer",
+    "group": "android-root",
+    "rootAccess": "optional"
+  },
+  {
+    "id": "android-app-manager",
+    "category": "tools",
+    "url": "https://github.com/MuntashirAkon/AppManager",
+    "domain": "github.com",
+    "glyph": "APK",
+    "content": {
+      "zh-CN": ["App Manager", "查看 APK 签名、权限和组件。部分高级管理操作需要 Root 或 ADB 提权。"],
+      "zh-TW": ["App Manager", "查看 APK 簽章、權限和元件。部分進階管理操作需要 Root 或 ADB 提權。"],
+      "en": ["App Manager", "Inspect APK signatures, permissions and components. Some advanced operations require elevated access via root or ADB."],
+      "ja": ["App Manager", "APKの署名、権限、コンポーネントを確認できます。一部の高度な操作にはRootまたはADBの権限が必要です。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["android"],
+    "aliases": ["App Manager", "APK", "签名", "簽章", "权限", "權限", "组件", "署名"],
+    "parent": "computer",
+    "group": "android-root",
+    "rootAccess": "optional"
+  },
+  {
+    "id": "afwall-plus",
+    "category": "tools",
+    "url": "https://github.com/ukanth/afwall",
+    "domain": "github.com",
+    "glyph": "FW",
+    "content": {
+      "zh-CN": ["AFWall+", "按应用限制联网的 Root 防火墙。依赖设备的 iptables 支持，能否生效取决于内核和 ROM。"],
+      "zh-TW": ["AFWall+", "依應用程式限制連線的 Root 防火牆。須有 iptables 支援，能否生效取決於核心和 ROM。"],
+      "en": ["AFWall+", "A root firewall for per-app network access. Requires iptables support and depends on your kernel and ROM."],
+      "ja": ["AFWall+", "アプリごとに通信を制限するRoot用ファイアウォール。iptablesが必要で、動作はカーネルとROMに依存します。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["android"],
+    "aliases": ["AFWall+", "iptables", "防火墙", "防火牆", "应用联网", "firewall"],
+    "parent": "computer",
+    "group": "android-root",
+    "rootAccess": "required"
+  },
+  {
+    "id": "adaway",
+    "category": "tools",
+    "url": "https://adaway.org/",
+    "domain": "adaway.org",
+    "glyph": "AD",
+    "content": {
+      "zh-CN": ["AdAway", "支持免 Root 的本地 VPN 过滤。hosts 模式依赖 Root 环境，项目提供 Magisk Systemless Hosts 说明。"],
+      "zh-TW": ["AdAway", "支援免 Root 的本機 VPN 過濾。hosts 模式依賴 Root 環境，專案提供 Magisk Systemless Hosts 說明。"],
+      "en": ["AdAway", "The local VPN mode works without root. Hosts mode depends on the root environment, and the project documents Magisk Systemless Hosts."],
+      "ja": ["AdAway", "ローカルVPNモードはRoot不要です。hostsモードはRoot環境に依存し、公式サイトにMagisk Systemless Hostsの説明があります。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["android"],
+    "aliases": ["AdAway", "hosts", "Systemless Hosts", "Magisk", "本地 VPN", "廣告過濾"],
+    "parent": "computer",
+    "group": "android-root",
+    "rootAccess": "optional"
+  },
+  {
+    "id": "de-bloater",
+    "category": "tools",
+    "url": "https://github.com/sunilpaulmathew/De-Bloater",
+    "domain": "github.com",
+    "glyph": "DB",
+    "content": {
+      "zh-CN": ["De-Bloater", "进阶。通过模块处理预装应用，需要 Magisk、KernelSU 或 APatch 的模块环境。使用前核对所用版本和应用依赖。"],
+      "zh-TW": ["De-Bloater", "進階。透過模組處理預載應用程式，需要 Magisk、KernelSU 或 APatch 的模組環境。使用前確認版本與應用依賴。"],
+      "en": ["De-Bloater", "Advanced. Manage preinstalled apps through modules. Requires a working Magisk, KernelSU or APatch module environment. Check version support and app dependencies first."],
+      "ja": ["De-Bloater", "上級者向け。モジュールでプリインストールアプリを管理します。Magisk、KernelSU、APatchのいずれかのモジュール環境が必要です。対応バージョンとアプリの依存関係を確認してください。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["android"],
+    "aliases": ["De-Bloater", "Magisk", "KernelSU", "APatch", "预装应用", "預載應用", "进阶", "bloatware"],
+    "parent": "computer",
+    "group": "android-root",
+    "rootAccess": "specific"
   }
 ];
