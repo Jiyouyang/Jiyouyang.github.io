@@ -1,7 +1,7 @@
 # CODEX 项目交接文档
 
-> 更新：2026-12-04 · 仓库：`Jiyouyang/Jiyouyang.github.io` · 分支：`main`
-> 网站：https://jiyouyang.github.io/ · 最近网站更新：JY//OS 专区与下载卡片
+> 更新：2026-12-05 · 仓库：`Jiyouyang/Jiyouyang.github.io` · 分支：`main`
+> 网站：https://jiyouyang.github.io/ · 最近网站更新：制作人公告
 
 本文集中保存现行规则、网站现状和维护入口。精简前全文（含全部需求演变、备份 SHA、时间、测试与部署记录）[原样归档](docs/history/CODEX_HANDOFF-2026-11-11-original.md)；[本次全部整理说明](docs/HANDOFF_SIMPLIFICATION.md)。历史方案若已被后续要求取代，只作追溯，不按旧记录恢复网站。
 
@@ -656,3 +656,10 @@ Chromium 模拟手机视口验证深浅色滑块实际底色、首页与搜索�
 - 在 320px 下复现部分标题和长标签伸进收藏／复制操作区。限制文字在原包预留的宽度中换行，保留原有操作按钮位置。
 - 更新四语言首页公告和缓存，使用 `python tools/build-editions.py` 重建两个独立版。液态玻璃版保留默认关闭和用户偏好，无玻璃版继续省去开关。
 - Chromium 在 390px 与 1366px 验证三个入口中的七个专区与五个下载页，以及日语专区在当前版本内跳转。四种语言在 320px 下通过文字与按钮位置检查。七套主题的导航、平台切换、深浅模式和玻璃设置通过，两个独立版的 42 个页面通过离线访问。Safari 和实体 iPhone 未测。
+
+### 2026-12-05 · 制作人公告
+
+- 远端备份分支 `backup/pre-change-2026-12-05_02-29-43_UTC` 与带注释标签 `backup-2026-12-05_02-29-43_UTC` 均指向 `8be779369b9549420e48fcb4b391f70487d06772`。
+- 按用户要求从 `scripts/app.js` 的制作人置顶公告中移除 Claude Code 署名及其模型信息。简中、繁中、英语、日语的标题和正文均保留 Jiyouyang 与 ChatGPT Codex 的署名及 Codex 原有模型说明。
+- 更新首页脚本与离线缓存版本，通过 `python tools/build-editions.py` 同步两个独立版本。
+- Chromium 核验三个入口的四种语言置顶公告与离线首页刷新。
