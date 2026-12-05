@@ -98,6 +98,12 @@ const resources = window.JYCatalog.filter(resource => resource.home);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-05-shared-card-layouts', date: '2026-12-05', type: 'improved', content: {
+    'zh-CN': ['六套主题同步状态与卡片布局', ['首页可查看状态信息。资源卡和紧凑列表更易扫描，专区与手机下载页更快显示内容和操作。']],
+    'zh-TW': ['六套主題同步狀態與卡片版面', ['首頁可查看狀態資訊。資源卡和緊湊清單更容易瀏覽，專區與手機下載頁更快顯示內容和操作。']],
+    en: ['Site status and card layouts for six themes', ['View site status on the home page, scan resources in more compact layouts, and reach download actions sooner on phones.']],
+    ja: ['6つのテーマでサイト情報とカード配置を更新', ['ホームでサイトの状態を確認しやすくしました。リソース一覧と特集カードを整理し、スマートフォンでダウンロード操作に早くアクセスできます。']]
+  } },
   { id: '2026-12-05-clear-glass', date: '2026-12-05', type: 'improved', content: {
     'zh-CN': ['玻璃材质更通透', ['开启后，公告、状态面板和设置使用更透明的底色和多层边缘高光。']],
     'zh-TW': ['玻璃材質更通透', ['開啟後，公告、狀態面板和設定使用更透明的底色與多層邊緣高光。']],

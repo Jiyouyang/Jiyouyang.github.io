@@ -97,6 +97,10 @@
     Object.assign(WORDS['zh-TW'], { tickerResources: '資源快捷入口', ready: '就緒', linkCount: '{n} 個連結' });
     Object.assign(WORDS.en, { tickerResources: 'Resources', ready: 'Ready', linkCount: '{n} links' });
     Object.assign(WORDS.ja, { tickerResources: 'リソースへのショートカット', ready: '準備完了', linkCount: 'リンク {n} 件' });
+    Object.assign(WORDS['zh-CN'], { siteStatus: '站点状态', siteResources: '资源', siteCategories: '分类', localTime: '本地时间', online: '在线', offline: '离线' });
+    Object.assign(WORDS['zh-TW'], { siteStatus: '網站狀態', siteResources: '資源', siteCategories: '分類', localTime: '本地時間', online: '在線', offline: '離線' });
+    Object.assign(WORDS.en, { siteStatus: 'Site status', siteResources: 'Resources', siteCategories: 'Categories', localTime: 'Local time', online: 'Online', offline: 'Offline' });
+    Object.assign(WORDS.ja, { siteStatus: 'サイトの状態', siteResources: 'リソース', siteCategories: 'カテゴリー', localTime: '現地時刻', online: 'オンライン', offline: 'オフライン' });
     const lang = () => WORDS[root.lang] ? root.lang : 'zh-CN';
     const t = (key, values = {}) => Object.entries(values).reduce((s, [k, v]) => s.replaceAll('{' + k + '}', v), (WORDS[lang()][key] ?? WORDS['zh-CN'][key] ?? key));
 
@@ -1152,28 +1156,55 @@
     }
     function buildHud() {
       const hero = $('#hero-top');
-      if (root.dataset.style !== 'tech' || !hero || hero.querySelector('.hud')) return;
+      if (!hero || hero.querySelector('.hud, .site-status')) return;
       const hud = document.createElement('aside');
-      hud.className = 'hud';
-      hud.setAttribute('aria-hidden', 'true');
+      hud.className = originalStyle ? 'hud' : 'site-status';
+      if (originalStyle) hud.setAttribute('aria-hidden', 'true');
+      else hud.setAttribute('aria-labelledby', 'site-status-heading');
       hud.innerHTML =
-        '<div class="hud-head"><span class="hud-led"></span><span>SYS//STATUS</span><span class="hud-tag">ONLINE</span></div>' +
+        '<div class="hud-head"><span class="hud-led"></span>' +
+        (originalStyle ? '<span>SYS//STATUS</span><span class="hud-tag">ONLINE</span>'
+          : '<span id="site-status-heading">Site status</span><span class="hud-tag"></span>') + '</div>' +
         '<dl class="hud-rows">' +
         '<div><dt>MODULES</dt><dd data-hud="modules">--</dd></div>' +
         '<div><dt>CATEGORIES</dt><dd data-hud="categories">04</dd></div>' +
         '<div><dt>LOCAL.TIME</dt><dd data-hud="time">--:--:--</dd></div>' +
         '<div><dt>THEME</dt><dd data-hud="theme">--</dd></div>' +
-        '</dl><div class="hud-bars">' + '<i></i>'.repeat(26) + '</div>';
+        '</dl>' + (originalStyle ? '<div class="hud-bars">' + '<i></i>'.repeat(26) + '</div>' : '');
       hero.appendChild(hud);
+      onExit(() => hud.remove());
       const modules = $('[data-hud="modules"]', hud), time = $('[data-hud="time"]', hud), theme = $('[data-hud="theme"]', hud);
       const total = $('#resource-total');
       const pad = n => String(n).padStart(2, '0');
       const syncModules = () => { if (total) modules.textContent = pad(total.textContent.trim() || 0); };
-      const syncTheme = () => { theme.textContent = (root.dataset.theme || 'dark').toUpperCase() + ' / ' + (root.dataset.accent === 'graphite' ? 'CYAN' : String(root.dataset.accent || '').toUpperCase()); };
+      const syncTheme = () => {
+        if (originalStyle) {
+          theme.textContent = (root.dataset.theme || 'dark').toUpperCase() + ' / ' + (root.dataset.accent === 'graphite' ? 'CYAN' : String(root.dataset.accent || '').toUpperCase());
+        } else {
+          const accent = $('[data-accent-choice="' + root.dataset.accent + '"]');
+          theme.textContent = [t(root.dataset.theme === 'dark' ? 'dark' : 'light'), accent?.textContent.trim()].filter(Boolean).join(' / ');
+        }
+      };
       const tick = () => { const d = new Date(); time.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()); };
       syncModules(); syncTheme(); tick();
       if (total) observe(MutationObserver, syncModules).observe(total, { childList: true, characterData: true, subtree: true });
       observe(MutationObserver, () => { syncTheme(); syncThemeColor(); }).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-accent'] });
+      if (!originalStyle) {
+        $('[data-hud="categories"]', hud).textContent = pad(new Set(catalog.filter(item => item.home).map(item => item.category)).size);
+        const syncConnection = () => { $('.hud-tag', hud).textContent = t(navigator.onLine ? 'online' : 'offline'); };
+        const syncLabels = () => {
+          $('#site-status-heading', hud).textContent = t('siteStatus');
+          $$('dt', hud).forEach((label, index) => {
+            label.textContent = t(['siteResources', 'siteCategories', 'localTime', 'sAppear'][index]);
+          });
+          syncTheme();
+          syncConnection();
+        };
+        syncLabels();
+        listen(window, 'online', syncConnection);
+        listen(window, 'offline', syncConnection);
+        observe(MutationObserver, syncLabels).observe(root, { attributes: true, attributeFilter: ['lang'] });
+      }
       const clock = setInterval(tick, 1000);
       onExit(() => clearInterval(clock));
     }
@@ -1212,7 +1243,7 @@
       if ($('#jy-help')?.open) { $('#jy-help').close(); document.body.style.overflow = ''; }
       const group = $('.jy-ctl');
       if (group) group.replaceWith($('#settings-trigger', group));
-      $$('.jy-cmd,.jy-dlbar,.jy-sweep,.hud,#jy-progress,#jy-toast,#jy-help,#jy-palette,.jy-ink,.jy-clear').forEach(el => el.remove());
+      $$('.jy-cmd,.jy-dlbar,.jy-sweep,#jy-progress,#jy-toast,#jy-help,#jy-palette,.jy-ink,.jy-clear').forEach(el => el.remove());
       $$('.jy-hit').forEach(mark => mark.replaceWith(mark.textContent));
       root.classList.remove('jy-reveal');
       root.style.removeProperty('--tab-dir');

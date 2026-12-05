@@ -32,6 +32,13 @@ const base = process.argv[2] || 'http://127.0.0.1:8767';
       await closeSettings(page);
       assert.equal(await page.locator('html').getAttribute('data-style'), style);
       assert.equal(await page.locator('.hud').count(), Number(style === 'tech'));
+      assert.equal(await page.locator('.site-status').count(), Number(style !== 'tech'));
+      if (style !== 'tech') {
+        assert.ok(await page.locator('.site-status').isVisible());
+        assert.equal(Number(await page.locator('.site-status [data-hud=modules]').textContent()),
+          await page.evaluate(() => window.JYCatalog.filter(item => item.home).length));
+        assert.match(await page.locator('.site-status [data-hud=time]').textContent(), /^\d{2}:\d{2}:\d{2}$/);
+      }
       assert.equal(await page.locator('.jy-ticker').count(), 1);
       const links = page.locator('.jt-set:first-child a');
       assert.deepEqual(await links.evaluateAll(items => items.map(el => el.getAttribute('href'))),

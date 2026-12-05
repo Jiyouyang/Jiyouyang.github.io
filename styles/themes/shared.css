@@ -177,10 +177,15 @@ html[data-style]:not([data-style="tech"]) :is(.jy-cmd,.jy-clear,.jp-item,.jp-esc
 html[data-style]:not([data-style="tech"]) .jy-cmd { min-width: 44px; min-height: 44px; justify-content: center; }
 @media (prefers-reduced-motion: no-preference) {
   html.jy-reveal:not([data-style="tech"]) .jy-in { animation: jy-shared-enter .62s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--ri,0) * 60ms); }
+  html.jy-reveal:not([data-style="tech"]) .library-entry > .jy-in ~ .entry-actions {
+    animation: jy-shared-actions .3s .15s both;
+  }
   @keyframes jy-shared-enter { from { opacity: 0; translate: 0 calc(var(--ey, 26px) * 14 / 26); } }
+  @keyframes jy-shared-actions { from { opacity: 0; } }
   @media (hover:hover) {
     html:not([data-style="tech"]) :is(.resource-card,.hub-card,.featured-card):hover {
       transform: perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+      translate: 0 -4px;
     }
 }
 }
@@ -440,7 +445,7 @@ html[data-style]:not([data-style="tech"]) {
   html[data-style]:not([data-style="tech"]) {
     & .jt-track { animation: jy-marquee 46s linear infinite; }
     & .jy-ticker:is(:hover,:focus-within) .jt-track { animation-play-state: paused; }
-    & .jy-ticker:focus-within { overflow-x: auto; }
+    & .jy-ticker:focus-within { overflow-x: auto; mask-image: none; }
     & .jy-ticker:focus-within .jt-track { transform: none !important; }
     & .jy-sweep, & .download-button.jy-fire {
       background-image: linear-gradient(100deg, transparent 38%, color-mix(in srgb, currentColor 22%, transparent) 50%, transparent 62%);
@@ -483,7 +488,7 @@ html[data-style]:not([data-style="tech"]) {
       & :is(.resource-card,.hub-card):hover :is(.resource-arrow,.hub-arrow) { translate: 3px 0; }
       & :is(.resource-card,.hub-card)[href^="http"]:hover :is(.resource-arrow,.hub-arrow) { translate: 3px -3px; }
       & .jt-item:hover { translate: 0 -2px; }
-      & .favorite-entry:hover { transform: perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); }
+      & .favorite-entry:hover { transform: perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); translate: 0 -4px; }
       & #resource-grid[data-view="list"] .resource-card:hover { translate: 5px 0; }
       & :is(.resource-card,.hub-card):hover :is(.resource-glyph,.hub-mark) { scale: 1.07; }
     }
@@ -555,5 +560,104 @@ html[data-style] .glass-switch button[data-glass="on"] .material-sample::after {
 @media (prefers-reduced-transparency: reduce) {
   html[data-style] .glass-switch button[data-glass="on"] .material-sample::after {
     background-color: var(--material-solid); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+
+/* Layout and feedback adapted from JY//OS using each theme's existing surfaces. */
+html[data-style]:not([data-style="tech"]) {
+  & #hero-top:has(> .site-status) > .stats { display: none; }
+  & .site-status {
+    width: 100%; max-width: 720px; margin: 24px auto 0; padding: 14px 18px 16px;
+    text-align: start; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--line); border-radius: var(--library-radius);
+  }
+  & .site-status .hud-head {
+    display: flex; align-items: center; gap: 8px; padding-block-end: 10px;
+    font-size: .85rem; font-weight: 700;
+  }
+  & .site-status .hud-led { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  & .site-status .hud-tag { margin-inline-start: auto; color: var(--muted); font-size: .75rem; }
+  & .site-status .hud-rows {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0;
+  }
+  & .site-status .hud-rows > div { padding-block-start: 8px; border-block-start: 1px solid var(--line); }
+  & .site-status dt { color: var(--muted); font-size: .75rem; }
+  & .site-status dd { margin: 4px 0 0; font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+  & .hub-card { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: stretch; }
+  & .hub-visual { height: auto; min-height: 0; padding: 0; justify-content: center; border-block-end: 0; border-inline-end: 1px solid var(--line); }
+  & .hub-mark { width: 64px; height: 64px; font-size: 21px; }
+  & .hub-body { min-width: 0; padding: 18px 20px 16px; }
+  & .hub-body h3 { margin: 8px 0 6px; font-size: clamp(17px, 2vw, 19px); }
+  & .library-entry > .hub-card :is(.hub-topline, h3) { padding-inline-end: 100px; }
+  & .hub-card :is(h3, .hub-tag) { min-width: 0; overflow-wrap: anywhere; }
+  & .hub-card .hub-arrow { display: none; }
+  & .hub-card:has(> .hub-domain) > .hub-visual { grid-row: span 2; }
+  & .hub-card > .hub-domain { grid-column: 2; margin: 0 20px 16px; }
+
+  & #resource-grid[data-view="list"] {
+    gap: 10px;
+    & .library-entry > .resource-card { align-items: center; padding: 14px 120px 14px 18px; min-height: 0; }
+    & .resource-visual { align-self: center; }
+    & .resource-body {
+      display: grid; align-items: center; gap: 1px 16px; grid-template-columns: minmax(0, 1fr) 18px;
+      grid-template-areas: "tag arrow" "title arrow" "desc arrow" "meta arrow" "domain arrow";
+    }
+    & .resource-topline { display: contents; }
+    & .resource-tag { grid-area: tag; justify-self: start; }
+    & .resource-arrow { grid-area: arrow; justify-self: end; }
+    & h3 { grid-area: title; margin: 0; font-size: 17px; }
+    & p { grid-area: desc; margin: 0; -webkit-line-clamp: 1; }
+    & .resource-metadata { grid-area: meta; margin: 4px 0 0; }
+    & .resource-domain { grid-area: domain; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    & .entry-actions { top: 50%; bottom: auto; right: 14px; transform: translateY(-50%); }
+  }
+  & #favorites-section .library-text-button:disabled { display: none; }
+}
+
+@media (min-width: 1000px) {
+  html[data-style]:not([data-style="tech"]) #resource-grid:not([data-view="list"]):has(> .library-entry:nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    & > .library-entry:nth-child(6n+1) { grid-column: span 2; }
+    & > .library-entry:nth-child(6n+1) .resource-card { display: grid; grid-template-columns: minmax(180px, 40%) minmax(0, 1fr); }
+    & > .library-entry:nth-child(6n+1) .resource-visual { height: 100%; min-height: 230px; }
+  }
+}
+@media (min-width: 1101px) {
+  html[data-style]:not([data-style="tech"]) #resource-grid[data-view="list"] .resource-body {
+    grid-template-columns: minmax(0, 1fr) 236px 18px;
+    grid-template-areas: "tag meta arrow" "title meta arrow" "desc domain arrow";
+  }
+}
+@media (max-width: 700px) {
+  html[data-style]:not([data-style="tech"]) {
+    & .site-status .hud-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    & .hub-card { grid-template-columns: 84px minmax(0, 1fr); }
+    & .hub-mark { width: 52px; height: 52px; font-size: 17px; }
+    & .hub-body { padding: 14px 14px 12px; }
+    & .hub-card > .hub-domain { margin: 0 14px 12px; }
+    & .platform-art { min-height: 80px; height: 80px; }
+    & .platform-art svg { width: 44px; height: 44px; }
+    & #resource-grid[data-view="list"] {
+      & .library-entry > .resource-card { align-items: start; padding: 14px; }
+      & .resource-visual { align-self: start; }
+      & .resource-body { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tag" "title" "desc" "meta"; }
+      & :is(.resource-tag, h3) { padding-inline-end: 92px; }
+      & :is(.resource-arrow, .resource-domain) { display: none; }
+      & .entry-actions { top: 10px; right: 10px; transform: none; }
+    }
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html[data-style]:not([data-style="tech"]) {
+    & :is(.resource-glyph, .hub-mark) { transition: scale .3s cubic-bezier(.3,1.4,.5,1); }
+    & :is(.resource-domain, .hub-domain) { position: relative; }
+    & :is(.resource-domain, .hub-domain)::after {
+      content: ""; position: absolute; inset: 0 0 auto; height: 1px; pointer-events: none;
+      background: var(--accent); transform: scaleX(0); transform-origin: left;
+      transition: transform .5s cubic-bezier(.2,.8,.2,1);
+    }
+    & :is(.resource-card, .hub-card):is(:hover, :focus-visible) :is(.resource-domain, .hub-domain)::after { transform: scaleX(1); }
   }
 }
