@@ -7,6 +7,7 @@
   const byURL = new Map(catalog.map(item => [new URL(item.url, location.href).href, item]));
   const words = {
     'zh-CN': {
+      installation: "安装方式：", computer: "需要电脑：", verified: "iOS 27 验证：", initial: "电脑侧载", altserver: "AltServer 侧载", marketplace: "官网安装第三方市场", desktopApp: "官网下载", macApp: "Mac App Store", appStore: "App Store", delta: "App Store 或 AltStore PAL（按地区）", firstSetup: "仅首次配置", macOrWindows: "Mac／Windows", mac: "Mac", onlyPhone: "无需", untested: "暂无实测记录", refreshCase: "iOS 27.0 个案已验证", desktopVerification: "不适用（电脑端）",
       favorites: '我的常用', favoritesHint: '收藏常用入口，下次直接找到。', local: '保存在当前浏览器，不跨设备同步。', temporary: '浏览器未允许保存，当前页面仍可使用。',
       empty: '还没有收藏。点击卡片上的星标，把常用入口放到这里。', browse: '去挑选资源', organize: '调整顺序', done: '完成', add: '收藏 {title}', remove: '取消收藏 {title}', saved: '已加入我的常用', removed: '已取消收藏', earlier: '将 {title} 前移', later: '将 {title} 后移', moved: '已调整收藏顺序',
       view: '资源显示方式', cards: '大卡片', list: '紧凑列表', copy: '复制链接', copyFor: '复制 {title} 的链接', copied: '链接已复制', copyManual: '请手动复制链接', copyHint: '自动复制不可用，请长按或选中下方链接复制。', close: '关闭',
@@ -16,6 +17,7 @@
       pinned: '置顶公告', updates: '更新日志', latest: '最新', added: '新增', improved: '优化', fixed: '修复', updatesCount: '{n} 条更新', returnLibrary: '返回资源库'
     },
     'zh-TW': {
+      installation: "安裝方式：", computer: "需要電腦：", verified: "iOS 27 驗證：", initial: "電腦側載", altserver: "AltServer 側載", marketplace: "官網安裝第三方市集", desktopApp: "官網下載", macApp: "Mac App Store", appStore: "App Store", delta: "App Store 或 AltStore PAL（依地區）", firstSetup: "僅首次設定", macOrWindows: "Mac／Windows", mac: "Mac", onlyPhone: "無需", untested: "暫無實測紀錄", refreshCase: "iOS 27.0 個案已驗證", desktopVerification: "不適用（電腦端）",
       favorites: '我的常用', favoritesHint: '收藏常用入口，下次直接找到。', local: '儲存在目前瀏覽器，不跨裝置同步。', temporary: '瀏覽器未允許儲存，目前頁面仍可使用。',
       empty: '還沒有收藏。點擊卡片上的星號，把常用入口放到這裡。', browse: '去挑選資源', organize: '調整順序', done: '完成', add: '收藏 {title}', remove: '取消收藏 {title}', saved: '已加入我的常用', removed: '已取消收藏', earlier: '將 {title} 前移', later: '將 {title} 後移', moved: '已調整收藏順序',
       view: '資源顯示方式', cards: '大卡片', list: '精簡列表', copy: '複製連結', copyFor: '複製 {title} 的連結', copied: '連結已複製', copyManual: '請手動複製連結', copyHint: '無法自動複製，請長按或選取下方連結複製。', close: '關閉',
@@ -25,6 +27,7 @@
       pinned: '置頂公告', updates: '更新日誌', latest: '最新', added: '新增', improved: '優化', fixed: '修復', updatesCount: '{n} 則更新', returnLibrary: '返回資源庫'
     },
     en: {
+      installation: "Install: ", computer: "Computer: ", verified: "iOS 27 verification: ", initial: "Computer sideloading", altserver: "AltServer sideloading", marketplace: "Marketplace from official site", desktopApp: "Official website", macApp: "Mac App Store", appStore: "App Store", delta: "App Store or AltStore PAL (by region)", firstSetup: "Initial setup only", macOrWindows: "Mac or Windows", mac: "Mac", onlyPhone: "None", untested: "No device test recorded", refreshCase: "One iOS 27.0 refresh verified", desktopVerification: "N/A (desktop app)",
       favorites: 'Your shortcuts', favoritesHint: 'Keep your everyday resources close.', local: 'Saved in this browser. Not synced across devices.', temporary: 'Storage is unavailable. Changes last for this page only.',
       empty: 'No favorites yet. Star a resource to keep it here.', browse: 'Explore resources', organize: 'Reorder', done: 'Done', add: 'Favorite {title}', remove: 'Unfavorite {title}', saved: 'Added to your shortcuts', removed: 'Removed from favorites', earlier: 'Move {title} earlier', later: 'Move {title} later', moved: 'Favorites reordered',
       view: 'Resource layout', cards: 'Cards', list: 'Compact list', copy: 'Copy link', copyFor: 'Copy link to {title}', copied: 'Link copied', copyManual: 'Copy this link', copyHint: 'Automatic copying is unavailable. Select or hold the link below to copy it.', close: 'Close',
@@ -34,6 +37,7 @@
       pinned: 'Pinned notices', updates: 'Update log', latest: 'Latest', added: 'New', improved: 'Improved', fixed: 'Fixed', updatesCount: '{n} updates', returnLibrary: 'Back to resources'
     },
     ja: {
+      installation: "入手方法：", computer: "パソコン：", verified: "iOS 27の検証：", initial: "PCからサイドロード", altserver: "AltServerでサイドロード", marketplace: "公式サイトからマーケットを入手", desktopApp: "公式サイト", macApp: "Mac App Store", appStore: "App Store", delta: "App StoreまたはAltStore PAL（地域別）", firstSetup: "初回設定のみ", macOrWindows: "MacまたはWindows", mac: "Mac", onlyPhone: "不要", untested: "実機検証の記録なし", refreshCase: "iOS 27.0で更新成功の事例1件", desktopVerification: "対象外（PC用アプリ）",
       favorites: 'よく使うリソース', favoritesHint: 'お気に入りの入口を、すぐ手の届く場所に。', local: 'このブラウザーに保存されます。端末間の同期はありません。', temporary: '保存できないため、このページ内でのみ利用できます。',
       empty: 'まだ登録がありません。カードの星を押すと、ここに追加されます。', browse: 'リソースを探す', organize: '並べ替え', done: '完了', add: '{title} をお気に入りに追加', remove: '{title} をお気に入りから削除', saved: 'お気に入りに追加しました', removed: 'お気に入りから削除しました', earlier: '{title} を前へ移動', later: '{title} を後ろへ移動', moved: '並び順を変更しました',
       view: 'リソースの表示', cards: 'カード', list: '一覧', copy: 'リンクをコピー', copyFor: '{title} のリンクをコピー', copied: 'リンクをコピーしました', copyManual: 'リンクを手動でコピー', copyHint: '自動コピーが使えません。下のリンクを選択するか長押ししてコピーしてください。', close: '閉じる',
@@ -69,8 +73,21 @@
     const haystack = normalize([Object.values(item.content).flat().join(' '), item.domain, item.aliases.join(' '), parent?.aliases.join(' ') || '', item.platforms.map(text).join(' '), text(item.category)].join(' '));
     return parts.every(part => /^[a-z0-9]{1,2}$/.test(part) ? haystack.split(' ').some(word => word.startsWith(part)) : haystack.includes(part));
   }
+  const computerRequirement = { initial: 'firstSetup', altserver: 'macOrWindows', desktopApp: 'macOrWindows', macApp: 'mac' };
+
+  function appTags(method) {
+    if (!method) return '';
+    const computer = computerRequirement[method] || 'onlyPhone';
+    const verification = method === 'initial' ? 'refreshCase' :
+      method === 'desktopApp' || method === 'macApp' ? 'desktopVerification' : 'untested';
+    return [
+      ['installation', method], ['computer', computer], ['verified', verification]
+    ].map(([label, value]) => '<span class="platform-badge" data-app-detail="' + label + '">' +
+      escape(text(label) + text(value)) + '</span>').join('');
+  }
+
   function tags(item) {
-    return '<div class="resource-metadata"><span class="source-badge" data-source="' + item.source + '">' + escape(text(item.source)) + '</span><span class="platform-badge">' + escape(item.platforms.map(text).join(' · ')) + '</span></div>';
+    return '<div class="resource-metadata"><span class="source-badge" data-source="' + item.source + '">' + escape(text(item.source)) + '</span><span class="platform-badge">' + escape(item.platforms.map(text).join(' · ')) + '</span>' + appTags(item.installMethod) + '</div>';
   }
   function notify(message) {
     const toast = $('#library-toast');

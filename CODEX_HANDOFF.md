@@ -1,7 +1,7 @@
 # CODEX 项目交接文档
 
 > 更新：2026-12-05 · 仓库：`Jiyouyang/Jiyouyang.github.io` · 分支：`main`
-> 网站：https://jiyouyang.github.io/ · 最近网站更新：现有专区新增 25 个资源
+> 网站：https://jiyouyang.github.io/ · 最近网站更新：电脑工具新增 11 个 iOS 资源
 
 本文集中保存现行规则、网站现状和维护入口。2026-11-11 精简前的全文[原样归档](docs/history/CODEX_HANDOFF-2026-11-11-original.md)；[该次整理说明](docs/HANDOFF_SIMPLIFICATION.md)。历史方案若已被后续要求取代，只作追溯，不按旧记录恢复网站。
 
@@ -69,7 +69,7 @@
 
 | 文件 | 职责 |
 | --- | --- |
-| `scripts/resource-catalog.js` | `window.JYCatalog`：15 项首页资源（`home: true`）及 90 项专区入口；四语言、来源、平台、别名 |
+| `scripts/resource-catalog.js` | `window.JYCatalog`：15 项首页资源（`home: true`）及 101 项专区入口；四语言、来源、平台、别名 |
 | `scripts/catalog-sections.js` | 按目录的 `parent`、`group` 渲染分组外链并同步语言，共用专区卡片和收藏/复制控件 |
 | `scripts/library-experience.js` / `styles/library-experience.css` | 收藏/排序、复制及降级、快捷搜索/历史、紧凑列表、返回状态、标签与按压反馈 |
 | `scripts/app.js` | 首页字典、公告时间线、目录筛选、原主题/设置逻辑 |
@@ -299,3 +299,5 @@ MTF 专项通过浏览器截图逐行核对手机、桌面和超宽屏的五条�
 - Chromium 核验三入口、五个资源专区及七套主题，包含支持材质的两个入口各自的开/关状态。通过 350 组响应式布局、700 组语言与分组卡片检查、140 项快捷搜索别名匹配，以及三入口的首页别名查找、分组跳转、复制、收藏和 66 页离线访问。通过独立版重复构建和七主题深浅色材质回归，Safari 和实体手机未测。
 - 2026-12-05 扩充现有专区的 25 个入口。首页维持 15 张卡片，复用目录和分组渲染。新资源归入日语学习、电脑工具、Minecraft、原神、崩铁、绝区零、游戏资料与工具及开发资源，新增显示器、社区攻略、复古游戏和设计与可访问性分组。Apple 保修只链接站方查询页。已验证 `Siri／地区／语言`、`基岩版／附加包／Add-On` 等搜索，三个入口均通过 22 页离线访问。25 个来源中 24 个直接响应成功，微软下载页对当前环境返回 403，已用微软官方资料交叉核对。
 - 本次完整备份使用 `backup/pre-change-2026-12-05_08-16-17_UTC` 和带注释的 `backup-2026-12-05_08-16-17_UTC`，远端均核验指向 `d64aec6be9f4450bea1ebf9cc23e4470144da5fa`。
+- 2026-12-05 在电脑工具专区添加 11 个 iOS 资源，分为侧载与应用市场、备份与排查、iPhone 应用、模拟器。首页维持 15 张卡片。`resource-catalog.js` 维护四语言、别名和安装类型，`library-experience.js` 生成安装方式、电脑要求与 iOS 27 验证状态标签。SideStore 的 iOS 27.0 标签仅记录用户提供的一次续签成功。官方说明核对 AltStore PAL 日本区资格和 UTM SE 无 JIT。11 个直达链接均返回成功。
+- 备份分支 `backup/pre-change-2026-12-05_08-31-04_UTC` 与带注释标签 `backup-2026-12-05_08-31-04_UTC` 远端均核验指向 `38942172489118655d0cf1e4dfaa918f37861bd3`。Chromium 通过三入口、七主题、玻璃开关、四语言、320／1366px 布局及标签、别名搜索、66 页离线检查。本轮未在 iPhone 上安装应用。

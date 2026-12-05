@@ -2892,5 +2892,225 @@ window.JYCatalog = [
     "aliases": ["OpenCompass", "司南", "中文评测", "中文評測", "多任务", "benchmark"],
     "parent": "dev-resources",
     "group": "ai"
+  },
+  {
+    "id": "sidestore",
+    "category": "tools",
+    "url": "https://sidestore.io/",
+    "domain": "sidestore.io",
+    "glyph": "SS",
+    "content": {
+      "zh-CN": ["SideStore", "首次配置需要电脑，之后可在手机上续签。记录仅覆盖一次 iOS 27.0 刷新成功。"],
+      "zh-TW": ["SideStore", "首次設定需要電腦，之後可在手機上續簽。紀錄僅涵蓋一次 iOS 27.0 刷新成功。"],
+      "en": ["SideStore", "Use a computer for initial setup, then refresh on the phone. The iOS 27.0 record covers one successful refresh."],
+      "ja": ["SideStore", "初回設定にはPCが必要で、以降は端末で更新できます。iOS 27.0の記録は、更新に成功した1件です。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["ios"],
+    "aliases": ["SideStore", "IPA", "侧载", "側載", "续签", "續簽", "sideload", "refresh"],
+    "parent": "computer",
+    "group": "ios-sideload",
+    "installMethod": "initial"
+  },
+  {
+    "id": "altstore-classic",
+    "category": "tools",
+    "url": "https://faq.altstore.io/",
+    "domain": "faq.altstore.io",
+    "glyph": "AC",
+    "content": {
+      "zh-CN": ["AltStore Classic", "通过 Mac 或 Windows 上的 AltServer 管理个人侧载。"],
+      "zh-TW": ["AltStore Classic", "透過 Mac 或 Windows 上的 AltServer 管理個人側載。"],
+      "en": ["AltStore Classic", "Manage personal sideloading with AltServer on a Mac or Windows PC."],
+      "ja": ["AltStore Classic", "MacまたはWindowsでAltServerを使い、個人向けサイドロードを管理できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["ios"],
+    "aliases": ["AltStore Classic", "AltServer", "IPA", "侧载", "側載", "签名", "sideload"],
+    "parent": "computer",
+    "group": "ios-sideload",
+    "installMethod": "altserver"
+  },
+  {
+    "id": "altstore-pal",
+    "category": "tools",
+    "url": "https://altstore.io/download",
+    "domain": "altstore.io",
+    "glyph": "PAL",
+    "content": {
+      "zh-CN": ["AltStore PAL", "第三方应用市场，仅安装市场上架应用，不能导入任意 IPA。日本区要求实际位于日本，且用于 App Store 的 Apple 账号地区设为日本。"],
+      "zh-TW": ["AltStore PAL", "第三方應用程式市集，僅安裝市集上架的 App，無法匯入任意 IPA。日本區要求本人位於日本，且 App Store 使用的 Apple 帳號地區設為日本。"],
+      "en": ["AltStore PAL", "A third-party marketplace for its listed apps. It does not import arbitrary IPA files. In Japan, you must be physically in Japan and have a Japan-region Apple Account for the App Store."],
+      "ja": ["AltStore PAL", "掲載アプリを入手する第三者のアプリマーケットプレイスです。任意のIPAは取り込めません。日本では実際に日本に滞在し、App Storeで使うApple Accountの地域も日本に設定する必要があります。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["ios"],
+    "aliases": ["AltStore PAL", "日本", "日区", "日區", "应用市场", "應用市集", "marketplace"],
+    "parent": "computer",
+    "group": "ios-sideload",
+    "installMethod": "marketplace"
+  },
+  {
+    "id": "imazing",
+    "category": "tools",
+    "url": "https://imazing.com/",
+    "domain": "imazing.com",
+    "glyph": "iM",
+    "content": {
+      "zh-CN": ["iMazing", "在 Mac 或 Windows 上管理备份、导出数据和查看设备日志，部分功能收费。"],
+      "zh-TW": ["iMazing", "在 Mac 或 Windows 上管理備份、匯出資料和查看裝置記錄，部分功能付費。"],
+      "en": ["iMazing", "Manage backups, export data and view device logs on Mac or Windows. Some features are paid."],
+      "ja": ["iMazing", "MacやWindowsでバックアップ管理、データの書き出し、端末ログの確認ができます。一部機能は有料です。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["macos", "windows"],
+    "aliases": ["iMazing", "备份", "備份", "日志", "記錄", "バックアップ", "device logs"],
+    "parent": "computer",
+    "group": "ios-backup",
+    "installMethod": "desktopApp"
+  },
+  {
+    "id": "apple-configurator",
+    "category": "tools",
+    "url": "https://support.apple.com/guide/apple-configurator-mac/restore-from-backup-cad4bd2f08/mac",
+    "domain": "support.apple.com",
+    "glyph": "AC",
+    "content": {
+      "zh-CN": ["Apple Configurator", "Apple 官方 Mac 设备管理工具，支持备份恢复。恢复可能覆盖设备数据。"],
+      "zh-TW": ["Apple Configurator", "Apple 官方 Mac 裝置管理工具，支援備份回復。回復可能覆寫裝置資料。"],
+      "en": ["Apple Configurator", "Apple’s Mac device management tool supports restoring backups. Restoring may overwrite device data."],
+      "ja": ["Apple Configurator", "Apple公式のMac用デバイス管理ツールです。バックアップの復元では端末のデータが上書きされる場合があります。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["macos"],
+    "aliases": ["Apple Configurator", "苹果配置器", "裝置管理", "备份恢复", "備份回復", "restore"],
+    "parent": "computer",
+    "group": "ios-backup",
+    "installMethod": "macApp"
+  },
+  {
+    "id": "localsend",
+    "category": "tools",
+    "url": "https://localsend.org/",
+    "domain": "localsend.org",
+    "glyph": "LAN",
+    "content": {
+      "zh-CN": ["LocalSend", "在同一局域网内用 iPhone、Mac、Windows 或安卓设备互传文件，无需数据线。"],
+      "zh-TW": ["LocalSend", "在同一區域網路內用 iPhone、Mac、Windows 或 Android 裝置互傳檔案，免接傳輸線。"],
+      "en": ["LocalSend", "Transfer files over a local network between iPhone, Mac, Windows and Android without a cable."],
+      "ja": ["LocalSend", "同じローカルネットワークでiPhone、Mac、Windows、Android間のファイルをケーブルなしで転送できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["ios"],
+    "aliases": ["LocalSend", "局域网", "區域網路", "文件传输", "檔案傳輸", "ファイル転送"],
+    "parent": "computer",
+    "group": "ios-direct",
+    "installMethod": "appStore"
+  },
+  {
+    "id": "a-shell",
+    "category": "tools",
+    "url": "https://holzschu.github.io/a-Shell_iOS/",
+    "domain": "holzschu.github.io",
+    "glyph": ">_",
+    "content": {
+      "zh-CN": ["a-Shell", "在 iPhone 的 iOS 沙盒内用命令行处理文件，运行部分 Python 和 Shell 脚本。"],
+      "zh-TW": ["a-Shell", "在 iPhone 的 iOS 沙盒內用命令列處理檔案，執行部分 Python 和 Shell 指令碼。"],
+      "en": ["a-Shell", "Use a command line to work with files and run some Python or shell scripts within the iOS sandbox."],
+      "ja": ["a-Shell", "iOSのサンドボックス内で、コマンドラインによるファイル処理や一部のPython・シェルスクリプトの実行ができます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["ios"],
+    "aliases": ["a-Shell", "ashell", "终端", "終端", "沙盒", "Python", "Shell", "ターミナル"],
+    "parent": "computer",
+    "group": "ios-direct",
+    "installMethod": "appStore"
+  },
+  {
+    "id": "scriptable",
+    "category": "tools",
+    "url": "https://apps.apple.com/us/app/scriptable/id1405459188",
+    "domain": "apps.apple.com",
+    "glyph": "JS",
+    "content": {
+      "zh-CN": ["Scriptable", "用 JavaScript 创建小组件、调用接口，也可配合快捷指令。"],
+      "zh-TW": ["Scriptable", "用 JavaScript 建立小工具、呼叫 API，也可搭配捷徑。"],
+      "en": ["Scriptable", "Build widgets, call APIs and work with Shortcuts using JavaScript."],
+      "ja": ["Scriptable", "JavaScriptでウィジェットを作成したり、APIを呼び出したり、ショートカットと連携できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["ios"],
+    "aliases": ["Scriptable", "JavaScript", "小组件", "小工具", "快捷指令", "Shortcuts", "widgets"],
+    "parent": "computer",
+    "group": "ios-direct",
+    "installMethod": "appStore"
+  },
+  {
+    "id": "utm-se",
+    "category": "tools",
+    "url": "https://apps.apple.com/us/app/utm-se-retro-pc-emulator/id1564628856",
+    "domain": "apps.apple.com",
+    "glyph": "UTM",
+    "content": {
+      "zh-CN": ["UTM SE", "适合体验轻量老系统的电脑模拟器。App Store 版无 JIT，使用速度较慢的解释器。"],
+      "zh-TW": ["UTM SE", "適合體驗輕量舊系統的電腦模擬器。App Store 版無 JIT，使用較慢的直譯器。"],
+      "en": ["UTM SE", "An emulator for experimenting with lightweight older systems. The App Store edition uses a slower interpreter without JIT."],
+      "ja": ["UTM SE", "軽量な旧OS向けのPCエミュレーター。App Store版はJIT非対応で、低速なインタープリターを使います。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["ios"],
+    "aliases": ["UTM SE", "老电脑", "老電腦", "仿真", "模拟器", "QEMU", "no JIT"],
+    "parent": "computer",
+    "group": "ios-emulators",
+    "installMethod": "appStore"
+  },
+  {
+    "id": "ppsspp",
+    "category": "tools",
+    "url": "https://www.ppsspp.org/",
+    "domain": "ppsspp.org",
+    "glyph": "PSP",
+    "content": {
+      "zh-CN": ["PPSSPP", "专用于 PSP 的模拟器，iPhone 版可通过 App Store 安装。"],
+      "zh-TW": ["PPSSPP", "專用於 PSP 的模擬器，iPhone 版可透過 App Store 安裝。"],
+      "en": ["PPSSPP", "A PSP emulator available for iPhone through the App Store."],
+      "ja": ["PPSSPP", "PSP専用のエミュレーターです。iPhone版はApp Storeで入手できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["ios"],
+    "aliases": ["PPSSPP", "PSP", "模拟器", "模擬器", "エミュレーター", "PlayStation Portable"],
+    "parent": "computer",
+    "group": "ios-emulators",
+    "installMethod": "appStore"
+  },
+  {
+    "id": "delta-emulator",
+    "category": "tools",
+    "url": "https://faq.deltaemulator.com/",
+    "domain": "faq.deltaemulator.com",
+    "glyph": "Δ",
+    "content": {
+      "zh-CN": ["Delta", "以任天堂经典主机和掌机为主，支持存档和手柄。按所在地区选择 App Store 或 AltStore PAL。"],
+      "zh-TW": ["Delta", "以任天堂經典主機與掌機為主，支援存檔和控制器。依所在地區選擇 App Store 或 AltStore PAL。"],
+      "en": ["Delta", "Emulates classic Nintendo consoles and handhelds with saves and controller support. Use the App Store or AltStore PAL depending on region."],
+      "ja": ["Delta", "任天堂の旧世代の据置機と携帯機に対応し、セーブやコントローラーを使えます。地域に応じてApp StoreまたはAltStore PALで入手できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["ios"],
+    "aliases": ["Delta", "Nintendo", "任天堂", "模拟器", "模擬器", "手柄", "コントローラー"],
+    "parent": "computer",
+    "group": "ios-emulators",
+    "installMethod": "delta"
   }
 ];

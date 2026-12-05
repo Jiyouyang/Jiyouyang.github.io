@@ -2,6 +2,10 @@
 (() => {
   'use strict';
   const labels = {
+    "ios-sideload": {"zh-CN": "iOS 玩机 · 侧载与应用市场", "zh-TW": "iOS 玩家 · 側載與應用市集", "en": "iOS · Sideloading and marketplaces", "ja": "iOS · サイドロードとアプリマーケット"},
+    "ios-backup": {"zh-CN": "iOS 玩机 · 备份与排查", "zh-TW": "iOS 玩家 · 備份與疑難排解", "en": "iOS · Backups and troubleshooting", "ja": "iOS · バックアップとトラブル対応"},
+    "ios-direct": {"zh-CN": "iPhone 应用", "zh-TW": "iPhone 應用程式", "en": "iPhone apps", "ja": "iPhoneアプリ"},
+    "ios-emulators": {"zh-CN": "iOS 模拟器", "zh-TW": "iOS 模擬器", "en": "iOS emulators", "ja": "iOSエミュレーター"},
     "display": {"zh-CN": "显示器", "zh-TW": "顯示器", "en": "Displays", "ja": "ディスプレイ"},
     "game-guides": {"zh-CN": "社区攻略", "zh-TW": "社群攻略", "en": "Community guides", "ja": "コミュニティ攻略"},
     "retro": {"zh-CN": "复古游戏", "zh-TW": "復古遊戲", "en": "Retro games", "ja": "レトロゲーム"},

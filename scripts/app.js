@@ -99,6 +99,12 @@ const groupedResources = window.JYCatalog.filter(resource => resource.group);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-05-ios-apps', date: '2026-12-05', type: 'added', content: {
+    'zh-CN': ['电脑工具专区新增 11 个 iOS 玩机入口', ['按侧载、备份与排查、iPhone 应用和模拟器归类。卡片标注安装方式、电脑要求和 iOS 27 验证状态。']],
+    'zh-TW': ['電腦工具專區新增 11 個 iOS 玩家資源', ['依側載、備份與疑難排解、iPhone 應用和模擬器分類。卡片標示安裝方式、電腦需求和 iOS 27 驗證狀態。']],
+    en: ['11 iOS resources added to PC Tools', ['Find sideloading, backup, iPhone apps and emulation resources with installation method, computer requirements and iOS 27 verification.']],
+    ja: ['PCツールにiOS関連のリソースを11件追加', ['サイドロード、バックアップ、iPhoneアプリ、エミュレーターを分類し、入手方法、PCの要否、iOS 27の検証状況を表示します。']]
+  } },
   { id: '2026-12-05-hub-expansion', date: '2026-12-05', type: 'added', content: {
     'zh-CN': ['现有专区新增 25 个资源', ['新增日本留学、设备与显示器、Minecraft 创作、游戏攻略、网页无障碍和本地 AI 资源。可用名称或别名快速查找。']],
     'zh-TW': ['現有專區新增 25 個資源', ['新增日本留學、裝置與顯示器、Minecraft 創作、遊戲攻略、網頁無障礙和本機 AI 資源。可用名稱或別名快速查找。']],
