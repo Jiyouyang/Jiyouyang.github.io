@@ -1,19 +1,4 @@
-/* Optional material for the announcement, status panel, and desktop/mobile settings.
-   Clear-style Liquid Glass: a thin tint, strong refraction-like blur/saturation, and layered rims. */
-html[data-style][data-glass="on"] {
-  --lg-tint: color-mix(in srgb, var(--material-solid) 58%, transparent);
-  --lg-edge: color-mix(in srgb, var(--material-edge) 38%, transparent);
-  --lg-hi: rgba(255, 255, 255, .62);
-  --lg-lo: rgba(255, 255, 255, .16);
-  --lg-shade: rgba(7, 20, 38, .14);
-}
-html[data-style][data-glass="on"][data-theme="dark"] {
-  --lg-tint: color-mix(in srgb, var(--material-solid) 52%, transparent);
-  --lg-edge: color-mix(in srgb, var(--material-edge) 46%, transparent);
-  --lg-hi: rgba(226, 242, 255, .34);
-  --lg-lo: rgba(226, 242, 255, .1);
-  --lg-shade: rgba(0, 0, 0, .34);
-}
+/* Optional material for the announcement, status panel, and desktop/mobile settings. */
 html[data-style][data-glass="on"] :is(.announcement, .hud, #settings, .jy-screen[data-screen="set"]) {
   background-color: var(--material-solid);
   border-color: var(--material-edge);
@@ -21,33 +6,138 @@ html[data-style][data-glass="on"] :is(.announcement, .hud, #settings, .jy-screen
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   html[data-style][data-glass="on"] :is(.announcement, .hud, #settings, .jy-screen[data-screen="set"]) {
-    background-color: var(--lg-tint);
-    background-image: linear-gradient(135deg, var(--lg-lo), transparent 38%, transparent 62%, var(--lg-lo));
-    border-color: var(--lg-edge);
-    -webkit-backdrop-filter: blur(16px) saturate(185%) brightness(1.06);
-    backdrop-filter: blur(16px) saturate(185%) brightness(1.06);
-    box-shadow:
-      inset 0 1px 0 var(--lg-hi),
-      inset 1px 0 0 var(--lg-lo),
-      inset 0 -1px 0 var(--lg-lo),
-      inset 0 0 22px var(--lg-lo),
-      0 18px 44px var(--lg-shade);
-  }
-  /* The dialog backdrop stays clear so the glass has real content to refract. */
-  html[data-style][data-glass="on"] #settings::backdrop {
-    background: color-mix(in srgb, var(--bg) 14%, transparent);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+    background-color: color-mix(in srgb, var(--material-solid) 86%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(125%);
+    backdrop-filter: blur(16px) saturate(125%);
   }
 }
 @media (prefers-reduced-transparency: reduce) {
   html[data-style][data-glass="on"] :is(.announcement, .hud, #settings, .jy-screen[data-screen="set"]) {
     background-color: var(--material-solid);
-    background-image: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  html[data-style][data-glass="on"] #settings::backdrop {
+}
+
+/* ==========================================================================
+   JY//OS clear Liquid Glass (Beta)
+   Thin centre, directional rim, edge thickness. Only the JY//OS theme uses it.
+   Tunable parameters (all on <html>, override here or from DevTools):
+     --lg-opacity        tint strength in the middle of the status/announcement panels
+     --lg-opacity-modal  tint strength for the settings sheet
+     --lg-blur           blur of the status/announcement panels
+     --lg-blur-modal     blur of the settings sheet
+     --lg-saturate       backdrop saturation
+     --lg-bright         backdrop brightness
+     --lg-rim            highlight strength, 0 to 1
+     --lg-edge-w         edge thickness
+   ========================================================================== */
+@property --lg-ang { syntax: "<angle>"; inherits: true; initial-value: 135deg; }
+@keyframes lg-sheen { from { --lg-ang: 112deg; } to { --lg-ang: 168deg; } }
+
+html[data-style="tech"][data-glass="on"] {
+  --lg-opacity: 10%;
+  --lg-opacity-modal: 30%;
+  --lg-blur: 2px;
+  --lg-blur-modal: 16px;
+  --lg-saturate: 140%;
+  --lg-bright: 1.05;
+  --lg-rim: .8;
+  --lg-edge-w: 1.5px;
+  --lg-hi: #fff;
+  --lg-dark: #0a2036;
+  --lg-tint: color-mix(in srgb, var(--material-solid) var(--lg-opacity), transparent);
+  --lg-tint-modal: color-mix(in srgb, var(--material-solid) var(--lg-opacity-modal), transparent);
+  --lg-fallback: color-mix(in srgb, var(--material-solid) 84%, transparent);
+}
+html[data-style="tech"][data-glass="on"][data-theme="dark"] {
+  --lg-opacity: 13%;
+  --lg-opacity-modal: 28%;
+  --lg-saturate: 150%;
+  --lg-bright: 1.08;
+  --lg-rim: .52;
+  --lg-hi: #dff0ff;
+  --lg-dark: #000;
+}
+
+/* Fallback first: a clear, readable translucent panel without backdrop-filter. */
+html[data-style="tech"][data-glass="on"] :is(.announcement, .hud, #settings, .jy-screen[data-screen="set"]) {
+  --lg-rim-hi: color-mix(in srgb, var(--lg-hi) calc(var(--lg-rim) * 100%), transparent);
+  --lg-rim-lo: color-mix(in srgb, var(--lg-hi) calc(var(--lg-rim) * 34%), transparent);
+  --lg-halo: 0 0 5px color-mix(in srgb, var(--material-solid) 80%, transparent),
+             0 0 14px color-mix(in srgb, var(--material-solid) 55%, transparent);
+  background-color: var(--lg-t, var(--lg-fallback));
+  background-image: none;
+  border-color: color-mix(in srgb, var(--material-edge) 34%, transparent);
+  text-shadow: var(--lg-halo);
+  box-shadow:
+    inset var(--lg-edge-w) var(--lg-edge-w) 0 0 var(--lg-rim-hi),
+    inset calc(var(--lg-edge-w) * -1) calc(var(--lg-edge-w) * -1) 0 0 var(--lg-rim-lo),
+    inset 0 0 calc(var(--lg-edge-w) * 7) calc(var(--lg-edge-w) * -1.5) color-mix(in srgb, var(--lg-dark) 30%, transparent),
+    inset 0 calc(var(--lg-edge-w) * 9) calc(var(--lg-edge-w) * 9) calc(var(--lg-edge-w) * -8) var(--lg-rim-lo),
+    0 20px 44px -16px color-mix(in srgb, var(--lg-dark) 40%, transparent);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  html[data-style="tech"][data-glass="on"] :is(.announcement, .hud) { --lg-t: var(--lg-tint); --lg-b: var(--lg-blur); }
+  html[data-style="tech"][data-glass="on"] :is(#settings, .jy-screen[data-screen="set"]) { --lg-t: var(--lg-tint-modal); --lg-b: var(--lg-blur-modal); }
+  /* Same specificity as the shared glass rule above, and later, so these values win. */
+  html[data-style="tech"][data-glass="on"] :is(.announcement, .hud, #settings, .jy-screen[data-screen="set"]) {
+    -webkit-backdrop-filter: blur(var(--lg-b)) saturate(var(--lg-saturate)) brightness(var(--lg-bright));
+    backdrop-filter: blur(var(--lg-b)) saturate(var(--lg-saturate)) brightness(var(--lg-bright));
+  }
+  /* Keep the page behind the sheet visible, so the glass has something to show. */
+  html[data-style="tech"][data-glass="on"] #settings::backdrop {
+    background: color-mix(in srgb, var(--bg) 12%, transparent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Directional rim: bright where light enters, faint where it leaves. Only the edge ring is painted. */
+html[data-style="tech"][data-glass="on"] :is(.announcement, .hud)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  padding: var(--lg-edge-w);
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(130px circle at var(--lg-px, -400px) var(--lg-py, -400px),
+      color-mix(in srgb, var(--lg-hi) calc(var(--lg-rim) * 85%), transparent), transparent 70%),
+    linear-gradient(var(--lg-ang), var(--lg-rim-hi) 0%, transparent 30%, transparent 66%, var(--lg-rim-lo) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+/* The light angle drifts as the panel crosses the viewport (no continuous motion). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-style="tech"][data-glass="on"] :is(.announcement, .hud)::after {
+      animation: lg-sheen linear both;
+      animation-timeline: view();
+    }
+  }
+}
+/* Small text sits on a local, soft plate instead of tinting the whole glass. */
+html[data-style="tech"][data-glass="on"] :is(.hud-rows dt, .hud-tag, .announcement-date, .setting-label, .glass-description) {
+  background: color-mix(in srgb, var(--material-solid) 38%, transparent);
+  box-shadow: 0 0 6px 3px color-mix(in srgb, var(--material-solid) 38%, transparent);
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-style="tech"][data-glass="on"] :is(.announcement, .hud, #settings, .jy-screen[data-screen="set"]) {
+    background-color: var(--material-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    text-shadow: none;
+  }
+  html[data-style="tech"][data-glass="on"] #settings::backdrop {
     background: color-mix(in srgb, var(--bg) 70%, #000 30%);
+  }
+  html[data-style="tech"][data-glass="on"] :is(.hud-rows dt, .hud-tag, .announcement-date, .setting-label, .glass-description) {
+    background: none;
+    box-shadow: none;
   }
 }

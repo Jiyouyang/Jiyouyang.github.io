@@ -40,6 +40,8 @@ def build(edition):
                               page)
         if count != 1:
             raise ValueError(f'Missing glass stylesheet link in {name}')
+        if edition == 'no-glass':
+            page = re.sub(r'^<script [^\n]* data-jy-glass-effects></script>\n', '', page, flags=re.MULTILINE)
         write(name, page)
 
     for name in ['theme-effects.js', 'resource-catalog.js']:
@@ -56,7 +58,9 @@ def build(edition):
     # Keep service worker scopes and cache cleanup independent across editions.
     cache_prefix = f'jyedition-{edition}-'
     worker = localize(read('sw.js')).replace("const PAGES = ['/',", f"const PAGES = ['{prefix}/',")
-    worker = re.sub(r"const VERSION = '[^']+';", f"const VERSION = '{cache_prefix}{VERSION}';", worker)
+    worker = re.sub(r"const VERSION = 'jy-([^']+)';",
+                    lambda match: f"const VERSION = '{cache_prefix}{match[1] if edition == 'liquid-glass' else VERSION}';",
+                    worker)
     worker = worker.replace("key.startsWith('jy-')", f"key.startsWith('{cache_prefix}')")
     worker = worker.replace(r'\/(?:styles|scripts|assets)\/', rf'\/(?:{edition}\/)?(?:styles|scripts|assets)\/')
     worker = worker.replace(r'\/(assets|styles|scripts)\/', rf'\/(?:{edition}\/)?(?:assets|styles|scripts)\/')

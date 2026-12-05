@@ -143,7 +143,10 @@ async function layout(page) {
     }
     const originalCSS = fs.readFileSync('styles/themes/liquid-glass.css', 'utf8');
     await page.route('**/styles/themes/liquid-glass.css?*', route => route.fulfill({
-      body: originalCSS.replace(/@supports [^{]+/, '@supports (unknown-property: unsupported) '),
+      body: originalCSS.replaceAll(
+        '@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))',
+        '@supports (unknown-property: unsupported)'
+      ),
       contentType: 'text/css'
     }));
     await openSettings(page);
