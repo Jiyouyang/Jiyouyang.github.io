@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = sorted(path.name for path in ROOT.glob('*.html'))
-VERSION = '20261205-jyglass'
+VERSION = '20261205-switchrestore'
 LOCAL_PAGES = re.compile(r"""(?<=['"])/(?=(?:%s)(?:[?#'"]))""" %
                          '|'.join(map(re.escape, PAGES + ['sw.js', 'site.webmanifest'])))
 

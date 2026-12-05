@@ -7,7 +7,7 @@
 ## JY//OS 独立版本
 
 - 无玻璃版采用切角卡片，设置中省去液态玻璃开关。[打开无玻璃版](https://jiyouyang.github.io/no-glass/)
-- 液态玻璃版默认显示切角卡片。使用 JY//OS 时，可在网站设置中手动开启「玻璃材质（Beta）」，切换公告、状态面板与设置的材质。[打开液态玻璃版](https://jiyouyang.github.io/liquid-glass/)
+- 液态玻璃版默认显示切角卡片。在网站设置中手动开启「玻璃材质（Beta）」，可切换公告、状态面板与设置的材质。[打开液态玻璃版](https://jiyouyang.github.io/liquid-glass/)
 
 
 网站设置提供七种风格。首次访问默认使用 JY//OS，手机为浅色青蓝网格，宽屏桌面为深色，两者均提供实时状态面板。玻璃材质默认关闭，浏览器会记住手动开启的选择。网站支持用导航栏搜索按钮或 Ctrl/⌘ + K 打开命令面板；资源库分类显示数量，下载卡片支持左右滑动切换；已有选择会继续生效。设置内顺序为 JY//OS、经典、科技、黑金典藏、哥伦比娅、芙宁娜、MTF 跨性别。经典采用柔和留白与圆角，科技采用陶瓷装甲、切角图形和机械接缝，黑金典藏采用墨黑暖金、细线边框、徽章图案与典藏标题排版，哥伦比娅采用月光蓝白、星月羽翼，芙宁娜采用枫丹蓝金、水纹、礼帽与歌剧舞台边框，MTF 采用蓝粉白全屏旗帜背景、折光玻璃与清晰卡片。芙宁娜默认深色蓝，MTF 默认浅色蓝，均支持深浅/跟随系统及其余配色；七套风格分别保存颜色与深浅模式，语言设置通用。
@@ -54,9 +54,9 @@ Minecraft 正式入口为 `minecraft.html`，子页面是 `minecraft-download.ht
 
 每套主题的样式和设置缩略图位于 `styles/themes/`。经典以页面基础样式为底，JY//OS 的普通样式位于 `styles/themes/jyos/normal.css`。共用控件、动效和焦点位于 `styles/themes/shared.css`，主题设置界面由 `styles/site-style.css` 提供。
 
-`styles/themes/liquid-glass.css` 为公告、首页状态面板和设置面板提供可选材质。主站与液态玻璃版仅在 JY//OS 显示玻璃开关。首次访问默认关闭，已有主题材质与已保存的选择照常生效。无玻璃版省去开关及材质样式。
+`styles/themes/liquid-glass.css` 为公告、首页状态面板和设置面板提供可选材质。主站与液态玻璃版的七套主题均可开启并分别记住选择。无玻璃版省去开关及材质样式。各版默认关闭测试材质。
 
-`scripts/site-style.js` 在首屏绘制前恢复主题和材质偏好。`scripts/theme-effects.js` 提供共用交互。修改正式页面或这两版的内部链接脚本后，运行 `python tools/build-editions.py` 重新生成两个目录。GitHub Pages 直接服务这些文件。用 `tests/theme-material.cjs` 验证 JY//OS 的玻璃开关、各主题的已有偏好和独立版本。
+`scripts/site-style.js` 在首屏绘制前恢复主题和材质偏好。`scripts/theme-effects.js` 提供共用交互。修改正式页面或这两版的内部链接脚本后，运行 `python tools/build-editions.py` 重新生成两个目录。GitHub Pages 直接服务这些文件。用 `tests/theme-material.cjs` 验证七套主题的材质范围、默认值和偏好。
 
 哥伦比娅主题只在选中时加载本地角色图片，并在页脚展示四语言来源与非官方说明；来源入口指向中国大陆米游社官方页面，页面运行时不依赖海外图片地址。切换其他风格后图片与说明隐藏。素材原图、来源及版权记录位于 `assets/themes/columbina/`，图片不可用时仍有纯 CSS 月亮背景，正常功能不依赖图片。
 
