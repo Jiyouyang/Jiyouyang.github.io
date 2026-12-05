@@ -99,6 +99,12 @@ const groupedResources = window.JYCatalog.filter(resource => resource.group);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-05-group-spacing', date: '2026-12-05', type: 'improved', content: {
+    'zh-CN': ['缩小资源分组间距', ['上一组末尾与下一组标题之间的留白更短。']],
+    'zh-TW': ['縮小資源分組間距', ['上一組末尾與下一組標題之間的留白更短。']],
+    en: ['Tighter resource group spacing', ['Less space between the end of one group and the next heading.']],
+    ja: ['リソースの分類間隔を調整', ['前のグループ末尾と次の見出しの間隔を短くしました。']]
+  } },
   { id: '2026-12-05-android-tools', date: '2026-12-05', type: 'added', content: {
     'zh-CN': ['Android Root 工具补充 9 个入口', ['新增备份与权限、装包与应用管理、系统设置与进阶工具。卡片注明 Root、ADB 或 Shizuku 的适用条件。']],
     'zh-TW': ['Android Root 工具新增 9 個入口', ['新增備份與權限、安裝與應用管理、系統設定與進階工具。卡片標示 Root、ADB 或 Shizuku 的適用條件。']],

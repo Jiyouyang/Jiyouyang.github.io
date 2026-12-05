@@ -134,3 +134,12 @@ html[data-style] :is(a.resource-card, a.hub-card, a.featured-card, a.download-bu
   html[data-style] :is(a.resource-card, a.hub-card, a.featured-card, a.download-button, a.hero-action, .favorite-link):active,
   .library-icon:not(:disabled):active, .library-text-button:not(:disabled):active { transform: none; }
 }
+
+/* Use one gap between consecutive hub groups, including the original tool grid. */
+main[data-catalog-groups] > .hub-section:has(+ .catalog-section) {
+  padding-bottom: 0;
+}
+
+main[data-catalog-groups] > .hub-section + .catalog-section {
+  padding-top: clamp(24px, 4vw, 32px);
+}

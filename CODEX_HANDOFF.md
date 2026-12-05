@@ -305,3 +305,5 @@ MTF 专项通过浏览器截图逐行核对手机、桌面和超宽屏的五条�
 - 备份分支 `backup/pre-change-2026-12-05_08-43-33_UTC` 与带注释标签 `backup-2026-12-05_08-43-33_UTC` 远端均核验指向 `25ec453145417905e82ad0f4c0a32625b6372eae`。七个外链均直接核对成功。Chromium 验证三入口、七主题、玻璃开关、四语言、320／1366px、首图顺序、Root 分类和搜索；66 页离线回归通过。未实测 Android 安装或 ROM 兼容性。
 - 2026-12-05 Android Root 工具补充九项，分为备份与权限、装包与应用管理、系统设置与进阶工具。保留原七项及 Neo Backup 首位，首页保持 15 张。新资源均有四语言、别名与原有 Root 分类标签。DataBackup 标需要 Root，其余八项标 Root 可选并逐项写明授权需求。Droid-ify 的暂停时间来自 [Codeberg 主仓库](https://codeberg.org/droidify/client)。九个直达链接均返回成功，未实测 Android 安装。
 - 本轮备份分支 `backup/pre-change-2026-12-05_10-40-37_UTC` 与带注释标签 `backup-2026-12-05_10-40-37_UTC` 均核验指向 `f02738febfcdd3a0db3f72765aa60986c2cf6dd4`。Chromium 核验三入口、七主题、四语言、玻璃开关、320／1366px、16 张 Android 卡片、别名搜索及 66 页离线访问。
+- 2026-12-05 收紧资源相邻分组间距。在 `styles/library-experience.css` 限定于带目录分组的专区，移除上一组叠加的底部内边距，下一组顶部留 24–32px。Chromium 在 390px 的 JY//OS 电脑工具页测得 110px 降至 24px。三版通过七主题、八个分组专区、手机与桌面宽度及 66 页离线检查。
+- 本轮备份分支 `backup/pre-change-2026-12-05_23-42-49_UTC` 与带注释标签 `backup-2026-12-05_23-42-49_UTC` 均核验指向 `56f298ca73d527dcc672129e622a6be967f2d630`。
