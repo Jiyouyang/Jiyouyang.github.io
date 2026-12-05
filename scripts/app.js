@@ -99,6 +99,12 @@ const groupedResources = window.JYCatalog.filter(resource => resource.group);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-05-pc-platforms', date: '2026-12-05', type: 'improved', content: {
+    'zh-CN': ['电脑工具按平台分组', ['页首可跳到 Mac、Windows 或通用工具。']],
+    'zh-TW': ['電腦工具依平台分組', ['頁首可跳到 Mac、Windows 或通用工具。']],
+    en: ['PC Tools grouped by platform', ['Jump to Mac, Windows or shared tools from the top of the page.']],
+    ja: ['PCツールを環境別に分類', ['ページ上部からMac、Windows、共通ツールへ移動できます。']]
+  } },
   { id: '2026-12-05-phone-tools', date: '2026-12-05', type: 'improved', content: {
     'zh-CN': ['新增手机工具专区', ['iOS 和 Android 资源从电脑工具迁入，首页「工具」分类可直接进入。']],
     'zh-TW': ['新增手機工具專區', ['iOS 和 Android 資源從電腦工具移入，可從首頁「工具」分類直接進入。']],

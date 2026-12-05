@@ -1,7 +1,7 @@
 # CODEX 项目交接文档
 
 > 更新：2026-12-05 · 仓库：`Jiyouyang/Jiyouyang.github.io` · 分支：`main`
-> 网站：https://jiyouyang.github.io/ · 最近网站更新：拆出手机工具专区
+> 网站：https://jiyouyang.github.io/ · 最近网站更新：电脑工具按平台分组
 
 本文集中保存现行规则、网站现状和维护入口。2026-11-11 精简前的全文[原样归档](docs/history/CODEX_HANDOFF-2026-11-11-original.md)；[该次整理说明](docs/HANDOFF_SIMPLIFICATION.md)。历史方案若已被后续要求取代，只作追溯，不按旧记录恢复网站。
 
@@ -52,7 +52,7 @@
 | `jlpt-score.html` | N5–N1 模考估分 | `jlpt-score.js` |
 | `japanese.html` / `japanese-mock-exams.html` | 日语学习专区 / 模考对比、错题与复习计划 | `japanese-copy.js` / `japanese-study.js` / `japanese-exams.js` |
 | `game-resources.html` / `dev-resources.html` | 游戏资料与工具 / 网页开发、图片与 SVG、AI | `catalog-sections.js` / `japanese-study.js`（复用页面设置） |
-| `computer-tools.html` | 十张原工具卡及七张 Apple 通用服务、Mac、Windows 和显示器外链 | `computer-tools.js` |
+| `computer-tools.html` | 17 张 Mac、Windows 及通用工具外链 | `computer-tools.js` |
 | `phone-tools.html` | iPhone 设备服务、iOS 玩机、Android Root | `catalog-sections.js` / `japanese-study.js`（复用页面设置） |
 | `minecraft.html` | 六张 Minecraft 站内入口与五张资料、创作或服务端外链 | `minecraft-hub.js` |
 | `minecraft-download.html` | 基岩版 Windows / Android | `minecraft-download.js` |
@@ -311,3 +311,5 @@ MTF 专项通过浏览器截图逐行核对手机、桌面和超宽屏的五条�
 - 2026-12-05 增设 `phone-tools.html`。迁移 iOS 玩机 11 项、iPhone 专用服务 4 项及 Android Root 16 项，共 31 项。原资源 ID、外链、说明、标签和别名随卡片保留。首页工具分类新增手机工具，总计 16 张。Mac、Windows、显示器和跨平台 Apple 通用服务留在电脑工具。
 - 手机工具页可直接跳到 iOS 或 Android。旧电脑工具分组锚点按同一版本跳转，并保留查询参数。资源目录、四语公告、README、分版构建与服务工作线程已同步。Chromium 验证三入口、七主题、两种宽度、四语言、玻璃开关、旧锚点迁移、搜索和 69 页离线访问。
 - 本轮备份分支 `backup/pre-change-2026-12-05_23-47-38_UTC` 与带注释标签 `backup-2026-12-05_23-47-38_UTC` 均核验指向 `1b85dcfdf8c05a4b977db8b95e9b3d5f63f93261`。
+- 2026-12-05 电脑工具按 Mac（4 项）、Windows（5 项）及通用工具（8 项）分组。页首三项跳转共用既有目录导航样式，保留紧凑分组间距。原卡片、ID 和外链均保留，旧 `#apple`、`#display`、`#hub-title` 锚点接入新分组。
+- 本轮备份分支 `backup/pre-change-2026-12-05_23-51-35_UTC` 与带注释标签 `backup-2026-12-05_23-51-35_UTC` 均核验指向 `f636d1cbef524cf2cd07dafef24ea0d4ceabaed0`。Chromium 通过三入口、七主题、四语言、玻璃开关、手机和桌面布局、17 项分组、旧锚点及 69 页离线检查。

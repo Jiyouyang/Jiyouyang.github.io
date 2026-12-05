@@ -1966,7 +1966,7 @@ window.JYCatalog = [
     "platforms": ["web"],
     "aliases": ["Apple", "iCloud", "App Store", "宕机", "服務狀態", "outage"],
     "parent": "computer",
-    "group": "apple"
+    "group": "mac"
   },
   {
     "id": "apple-security",
@@ -1985,7 +1985,7 @@ window.JYCatalog = [
     "platforms": ["web"],
     "aliases": ["Apple", "iOS", "macOS", "安全更新", "セキュリティ", "CVE"],
     "parent": "computer",
-    "group": "apple"
+    "group": "mac"
   },
   {
     "id": "homebrew",
@@ -2650,7 +2650,7 @@ window.JYCatalog = [
     "platforms": ["web"],
     "aliases": ["TestUFO", "UFO", "刷新率", "更新率", "顯示器", "显示器", "refresh rate"],
     "parent": "computer",
-    "group": "display"
+    "group": "common"
   },
   {
     "id": "mojang-bedrock-samples",

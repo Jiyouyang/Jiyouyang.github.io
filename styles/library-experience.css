@@ -143,3 +143,24 @@ main[data-catalog-groups] > .hub-section:has(+ .catalog-section) {
 main[data-catalog-groups] > .hub-section + .catalog-section {
   padding-top: clamp(24px, 4vw, 32px);
 }
+
+.catalog-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.catalog-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--library-control-radius, 12px);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+[data-catalog-group] {
+  scroll-margin-top: 112px;
+}

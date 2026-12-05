@@ -270,23 +270,6 @@ html[data-style="tech"] .study-button.primary {
 html:not([data-style="columbina"]):not([data-style="furina"]):not([data-style="mtf"]) .study-art-credits,
 .study-art-credits:empty { display: none; }
 
-.catalog-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-}
-
-.catalog-nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding-inline: 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--library-control-radius, 12px);
-  background: var(--surface);
-  color: var(--ink);
-}
-
 .catalog-section { scroll-margin-top: 112px; }
 
 [data-catalog-page="phone-tools"] .catalog-section h2 {

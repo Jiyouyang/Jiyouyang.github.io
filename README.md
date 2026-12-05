@@ -40,7 +40,7 @@
 ## 资源专区
 
 - [日语学习](https://jiyouyang.github.io/japanese.html) 收录阅读、词汇、听力和日本留学资源。
-- 电脑工具包含跨平台 Apple 服务、Mac、Windows 和显示器相关资源。[电脑工具](https://jiyouyang.github.io/computer-tools.html)
+- 电脑工具按 Mac、Windows 和通用工具分组，页首可直接跳转。[电脑工具](https://jiyouyang.github.io/computer-tools.html)
 - 手机工具包含 iPhone 设备服务、iOS 侧载与备份、手机应用与模拟器，以及 Android Root 工具。[手机工具](https://jiyouyang.github.io/phone-tools.html)
 - [Minecraft](https://jiyouyang.github.io/minecraft.html) 按游戏资料、创作开发和专用服务端归类。
 - [游戏资料与工具](https://jiyouyang.github.io/game-resources.html) 收录攻略、系列资料、比价和兼容性报告。

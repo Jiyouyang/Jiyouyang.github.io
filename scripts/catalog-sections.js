@@ -11,13 +11,11 @@
     "ios-backup": {"zh-CN": "iOS 玩机 · 备份与排查", "zh-TW": "iOS 玩家 · 備份與疑難排解", "en": "iOS · Backups and troubleshooting", "ja": "iOS · バックアップとトラブル対応"},
     "ios-direct": {"zh-CN": "iPhone 应用", "zh-TW": "iPhone 應用程式", "en": "iPhone apps", "ja": "iPhoneアプリ"},
     "ios-emulators": {"zh-CN": "iOS 模拟器", "zh-TW": "iOS 模擬器", "en": "iOS emulators", "ja": "iOSエミュレーター"},
-    "display": {"zh-CN": "显示器", "zh-TW": "顯示器", "en": "Displays", "ja": "ディスプレイ"},
     "game-guides": {"zh-CN": "社区攻略", "zh-TW": "社群攻略", "en": "Community guides", "ja": "コミュニティ攻略"},
     "retro": {"zh-CN": "复古游戏", "zh-TW": "復古遊戲", "en": "Retro games", "ja": "レトロゲーム"},
     "accessibility": {"zh-CN": "设计与可访问性", "zh-TW": "設計與無障礙", "en": "Design and accessibility", "ja": "デザインとアクセシビリティ"},
     "reading": {"zh-CN": "阅读、词汇与听力", "zh-TW": "閱讀、詞彙與聽力", "en": "Reading, vocabulary and listening", "ja": "読解・語彙・聞き取り"},
     "study-abroad": {"zh-CN": "日本留学", "zh-TW": "日本留學", "en": "Study in Japan", "ja": "日本留学"},
-    "apple": {"zh-CN": "Apple 设备与服务", "zh-TW": "Apple 裝置與服務", "en": "Apple devices and services", "ja": "Appleのデバイスとサービス"},
     "mac": {"zh-CN": "Mac 工具与进阶指南", "zh-TW": "Mac 工具與進階指南", "en": "Mac tools and advanced guides", "ja": "Macツールと上級者向けガイド"},
     "windows": {"zh-CN": "Windows 工具", "zh-TW": "Windows 工具", "en": "Windows tools", "ja": "Windowsツール"},
     "mc-reference": {"zh-CN": "游戏资料", "zh-TW": "遊戲資料", "en": "Game reference", "ja": "ゲーム資料"},
@@ -34,17 +32,23 @@
   const parent = window.JYCatalog.find(item => item.internal && new URL(item.url, location.href).pathname === location.pathname);
   if (!parent) return;
   if (parent.id === 'computer') {
-    const redirectMobileGroup = () => {
+    const followLegacyGroup = () => {
       const group = location.hash.slice(1);
+      const renamedGroup = { apple: 'mac', display: 'common', 'hub-title': 'common' }[group];
+      if (typeof renamedGroup === 'string') {
+        location.replace('#' + renamedGroup);
+        return;
+      }
       if (!group || !window.JYCatalog.some(item => item.parent === 'phone-tools' && item.group === group)) return;
       const phoneHub = window.JYCatalog.find(item => item.id === 'phone-tools');
       location.replace(phoneHub.url + location.search + location.hash);
     };
-    redirectMobileGroup();
-    window.addEventListener('hashchange', redirectMobileGroup);
+    followLegacyGroup();
+    window.addEventListener('hashchange', followLegacyGroup);
   }
   const entries = window.JYCatalog.filter(item => item.group && item.parent === parent.id);
-  const sections = new Map();
+  const sections = new Map([...mount.querySelectorAll(':scope > [data-catalog-group]')].map(section =>
+    [section.dataset.catalogGroup, section.querySelector('.hub-grid')]));
   const translate = [];
 
   function element(tag, className, text = '') {
