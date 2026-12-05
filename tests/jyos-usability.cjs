@@ -134,7 +134,8 @@ async function layout(page) {
     for (const style of ['classic', 'mecha', 'blackgold', 'columbina', 'furina', 'mtf']) {
       await openSettings(page);
       await selectStyle(page, '[data-style-choice=' + style + ']');
-      assert.equal(await page.locator('.glass-setting').isVisible(), true);
+      assert.equal(await page.locator('.glass-setting').count(), 0);
+      assert.equal(await page.locator('html').getAttribute('data-glass'), 'off');
       assert.ok(await page.locator('#hero-top .hero-action[href="#resources"]').isVisible());
       await closeSettings(page);
       await page.keyboard.press('Control+k');

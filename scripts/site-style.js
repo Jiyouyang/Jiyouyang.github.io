@@ -25,7 +25,7 @@
   const glassEdition = root.dataset.edition === 'liquid-glass';
   const hasGlass = root.dataset.edition !== 'no-glass';
   const glassKey = glassEdition ? 'jy-glass-edition' : 'jy-glass';
-  // Keep the existing JY//OS keys. Other themes opt in independently within each edition.
+  // Keep the existing keys for JY//OS and saved choices in other themes.
   const glassKeyForStyle = () => style === 'tech' ? glassKey : glassKey + '-' + style;
   const localGlass = new Map();
   const glassOn = () => hasGlass && (localGlass.get(style) ?? read(glassKeyForStyle())) === 'on';
@@ -171,7 +171,6 @@
       '<div class="glass-switch" role="group" aria-labelledby="glass-label" aria-describedby="glass-description">' +
       '<button type="button" data-glass="off"><span class="material-sample" aria-hidden="true"></span><span></span></button>' +
       '<button type="button" data-glass="on"><span class="material-sample" aria-hidden="true"></span><span></span></button></div>';
-    strengthBlock.after(glassBlock);
     const glassCopy = {
       'zh-CN': ['玻璃材质（Beta）', '只改变部分面板的材质，不改变主题布局', '关闭', '开启'],
       'zh-TW': ['玻璃材質（Beta）', '只改變部分面板的材質，不改變主題版面配置', '關閉', '開啟'],
@@ -180,6 +179,11 @@
     };
     const [offButton, onButton] = glassBlock.querySelectorAll('[data-glass]');
     function syncGlass() {
+      if (style !== 'tech') {
+        glassBlock.remove();
+        return;
+      }
+      if (!glassBlock.isConnected) strengthBlock.after(glassBlock);
       const [heading, description, off, on] = glassCopy[root.lang] || glassCopy['zh-CN'];
       glassBlock.querySelector('h3').textContent = heading;
       glassBlock.querySelector('p').textContent = description;
@@ -190,7 +194,7 @@
     }
     glassBlock.addEventListener('click', event => {
       const button = event.target.closest('[data-glass]');
-      if (!button) return;
+      if (!button || style !== 'tech') return;
       const value = button.dataset.glass;
       if (write(glassKeyForStyle(), value)) localGlass.delete(style);
       else localGlass.set(style, value);

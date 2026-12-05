@@ -98,6 +98,12 @@ const resources = window.JYCatalog.filter(resource => resource.home);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-05-jyos-glass-switch', date: '2026-12-05', type: 'improved', content: {
+    'zh-CN': ['玻璃材质开关仅在 JY//OS 显示', ['在主站和液态玻璃版切换至 JY//OS，可在设置中找到此开关。']],
+    'zh-TW': ['玻璃材質開關僅在 JY//OS 顯示', ['在主站與液態玻璃版切換至 JY//OS，可在設定中找到此開關。']],
+    en: ['Glass switch shown in JY//OS', ['On the main site and in the Liquid Glass edition, select JY//OS to find the switch in Settings.']],
+    ja: ['ガラス素材のスイッチは JY//OS に表示', ['メインサイトとリキッドグラス版で JY//OS を選ぶと、設定にスイッチが表示されます。']]
+  } },
   { id: '2026-12-05-clear-glass', date: '2026-12-05', type: 'improved', content: {
     'zh-CN': ['玻璃材质更通透', ['开启后，公告、状态面板和设置使用更透明的底色和多层边缘高光。']],
     'zh-TW': ['玻璃材質更通透', ['開啟後，公告、狀態面板和設定使用更透明的底色與多層邊緣高光。']],
@@ -109,12 +115,6 @@ const announcements = [
     'zh-TW': ['JY//OS 專區與下載卡片更新', ['專區卡片改為左側圖示、右側文字。手機上的下載平台插圖更緊湊。']],
     en: ['Updated JY//OS hub and download cards', ['Hub cards place icons beside their descriptions. Platform artwork takes up less space on phones.']],
     ja: ['JY//OSの特集・ダウンロードカードを更新', ['特集カードはアイコンと説明文を横に並べました。スマートフォンではダウンロード先のイラストがよりコンパクトになります。']]
-  } },
-  { id: '2026-12-04-glass-all-themes', date: '2026-12-04', type: 'improved', content: {
-    'zh-CN': ['七套主题均可开启玻璃材质', ['玻璃效果跟随所选主题的配色。各主题默认关闭，并分别记住手动选择。']],
-    'zh-TW': ['七套主題均可開啟玻璃材質', ['玻璃效果跟隨所選主題的配色。各主題預設關閉，並分別記住手動選擇。']],
-    en: ['Glass material for all seven themes', ['The effect uses the active theme’s colors. It starts off and remembers your choice separately for each theme.']],
-    ja: ['7種類のテーマでガラス素材に対応', ['選択中のテーマの色を反映します。初期状態ではオフで、選択はテーマごとに保存されます。']]
   } },
   { id: '2026-12-04-theme-interactions', date: '2026-12-04', type: 'improved', content: {
     'zh-CN': ['六套主题同步交互细节', ['收藏和设置控件增加按压反馈，选中项、键盘焦点和深色文字更易辨认。页面切到后台时暂停滚动入口。']],
