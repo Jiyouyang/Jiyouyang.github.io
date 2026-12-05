@@ -2417,5 +2417,480 @@ window.JYCatalog = [
     "aliases": ["Arena", "LMArena", "Chatbot Arena", "人类偏好", "人類偏好", "排行榜"],
     "parent": "dev-resources",
     "group": "ai"
+  },
+  {
+    "id": "study-in-japan",
+    "category": "learning",
+    "url": "https://www.studyinjapan.go.jp/sc/",
+    "domain": "studyinjapan.go.jp",
+    "glyph": "留",
+    "content": {
+      "zh-CN": ["日本留学官网（简中）", "查留学流程、学校和奖学金。"],
+      "zh-TW": ["日本留學官網（簡中）", "查留學流程、學校和獎學金。"],
+      "en": ["Study in Japan (Simplified Chinese)", "Official guidance on study pathways, schools and scholarships."],
+      "ja": ["Study in Japan（簡体字中国語）", "日本留学の流れ、学校、奨学金を調べられます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["JASSO", "日本留学", "留學", "奖学金", "獎學金", "奨学金", "scholarships"],
+    "parent": "japanese-study",
+    "group": "study-abroad"
+  },
+  {
+    "id": "shonagon",
+    "category": "learning",
+    "url": "https://shonagon.ninjal.ac.jp/",
+    "domain": "shonagon.ninjal.ac.jp",
+    "glyph": "例",
+    "content": {
+      "zh-CN": ["少納言", "用日语书面语料库查真实用例，比较近义表达的用法。"],
+      "zh-TW": ["少納言", "用日語書面語料庫查真實用例，比較近義表達的用法。"],
+      "en": ["Shonagon", "Search real examples in a written Japanese corpus and compare similar expressions."],
+      "ja": ["少納言", "日本語の書き言葉コーパスで実例を探し、近い表現の使い分けを調べられます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["少納言", "少纳言", "语料库", "語料庫", "BCCWJ", "corpus"],
+    "parent": "japanese-study",
+    "group": "reading"
+  },
+  {
+    "id": "youglish-jp",
+    "category": "learning",
+    "url": "https://youglish.com/japanese",
+    "domain": "youglish.com",
+    "glyph": "声",
+    "content": {
+      "zh-CN": ["YouGlish 日语", "在真实视频里听发音，结合前后句看表达怎么用。"],
+      "zh-TW": ["YouGlish 日語", "在真實影片裡聽發音，搭配前後句理解表達方式。"],
+      "en": ["YouGlish Japanese", "Hear pronunciation in real videos and see how expressions are used in context."],
+      "ja": ["YouGlish 日本語", "実際の動画で発音を聞き、前後の文脈から表現の使い方を確認できます。"]
+    },
+    "home": false,
+    "source": "thirdparty",
+    "platforms": ["web"],
+    "aliases": ["YouGlish", "真实视频", "発音", "发音", "發音", "pronunciation"],
+    "parent": "japanese-study",
+    "group": "reading"
+  },
+  {
+    "id": "erin-japanese",
+    "category": "learning",
+    "url": "https://www.erin.jpf.go.jp/",
+    "domain": "erin.jpf.go.jp",
+    "glyph": "聴",
+    "content": {
+      "zh-CN": ["Erin 的日语挑战", "日本国际交流基金的场景短片，可练跟读和情景听力。"],
+      "zh-TW": ["Erin 的日語挑戰", "日本國際交流基金會的情境短片，可練跟讀和情境聽力。"],
+      "en": ["Erin’s Challenge", "Japan Foundation videos for shadowing and listening in everyday situations."],
+      "ja": ["エリンが挑戦！にほんごできます。", "国際交流基金の場面別動画で、シャドーイングや聞き取りを練習できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Erin", "エリン", "跟读", "跟讀", "情景听力", "shadowing"],
+    "parent": "japanese-study",
+    "group": "reading"
+  },
+  {
+    "id": "jlpt-sensei-n2",
+    "category": "learning",
+    "url": "https://jlptsensei.com/jlpt-n2-grammar-list/",
+    "domain": "jlptsensei.com",
+    "glyph": "N2",
+    "content": {
+      "zh-CN": ["JLPT Sensei：N2 语法索引", "按语法查例句和接续。英语界面，非 JLPT 官方。"],
+      "zh-TW": ["JLPT Sensei：N2 文法索引", "依文法查例句和接續。英語介面，非 JLPT 官方。"],
+      "en": ["JLPT Sensei: N2 Grammar Index", "Find examples and grammar patterns. Unofficial, with an English interface."],
+      "ja": ["JLPT Sensei：N2文法一覧", "例文や接続を確認できます。英語の非公式サイトです。"]
+    },
+    "home": false,
+    "source": "thirdparty",
+    "platforms": ["web"],
+    "aliases": ["JLPT Sensei", "N2", "语法", "文法", "接续", "接續", "grammar"],
+    "parent": "japanese-study",
+    "group": "reading"
+  },
+  {
+    "id": "ios-feature-availability",
+    "category": "tools",
+    "url": "https://www.apple.com/ios/feature-availability/",
+    "domain": "apple.com",
+    "glyph": "iOS",
+    "content": {
+      "zh-CN": ["Apple iOS 功能可用性", "按国家、地区和语言查 Siri、Apple Intelligence 等功能的支持情况。"],
+      "zh-TW": ["Apple iOS 功能適用範圍", "依國家、地區和語言查 Siri、Apple Intelligence 等功能的支援情況。"],
+      "en": ["Apple iOS Feature Availability", "Check support for Siri, Apple Intelligence and other features by region and language."],
+      "ja": ["Apple iOSの機能提供状況", "SiriやApple Intelligenceなどの対応地域と言語を確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Siri", "地区", "地區", "语言", "語言", "地域", "Apple Intelligence", "feature availability"],
+    "parent": "computer",
+    "group": "apple"
+  },
+  {
+    "id": "apple-coverage",
+    "category": "tools",
+    "url": "https://checkcoverage.apple.com/",
+    "domain": "checkcoverage.apple.com",
+    "glyph": "保",
+    "content": {
+      "zh-CN": ["Apple 保修状态查询", "前往 Apple 官方页面，输入设备序列号查看保障状态。"],
+      "zh-TW": ["Apple 保固狀態查詢", "前往 Apple 官方頁面，輸入裝置序號查看保固狀態。"],
+      "en": ["Apple Check Coverage", "Enter your device serial number on Apple’s site to check coverage."],
+      "ja": ["Apple 保証状況の確認", "Apple公式ページで製品のシリアル番号を入力し、保証状況を確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["AppleCare", "保修", "保固", "保証", "序列号", "序號", "serial number"],
+    "parent": "computer",
+    "group": "apple"
+  },
+  {
+    "id": "ifixit-iphone",
+    "category": "tools",
+    "url": "https://www.ifixit.com/Device/iPhone",
+    "domain": "ifixit.com",
+    "glyph": "修",
+    "content": {
+      "zh-CN": ["iFixit iPhone 维修指南", "第三方维修指南。按机型查拆解、更换电池和更换屏幕。"],
+      "zh-TW": ["iFixit iPhone 維修指南", "第三方維修指南。依機型查拆解、更換電池和更換螢幕。"],
+      "en": ["iFixit iPhone Repair Guides", "Third-party repair guides for teardown, battery and screen replacement by model."],
+      "ja": ["iFixit iPhone修理ガイド", "第三者の修理ガイド。機種別に分解、バッテリーや画面の交換を調べられます。"]
+    },
+    "home": false,
+    "source": "thirdparty",
+    "platforms": ["web"],
+    "aliases": ["iFixit", "iPhone", "拆解", "换电池", "換電池", "换屏", "repair"],
+    "parent": "computer",
+    "group": "apple"
+  },
+  {
+    "id": "windows11-download",
+    "category": "tools",
+    "url": "https://www.microsoft.com/en-us/software-download/windows11",
+    "domain": "microsoft.com",
+    "glyph": "W11",
+    "content": {
+      "zh-CN": ["微软 Windows 11 官方下载", "从微软获取 Windows 11 ISO 和安装介质创建工具。"],
+      "zh-TW": ["微軟 Windows 11 官方下載", "從微軟取得 Windows 11 ISO 和安裝媒體建立工具。"],
+      "en": ["Microsoft Windows 11 Download", "Get Windows 11 ISO images and installation media tools from Microsoft."],
+      "ja": ["Microsoft Windows 11のダウンロード", "MicrosoftからWindows 11のISOやインストールメディア作成ツールを入手できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["windows"],
+    "aliases": ["Windows 11", "Win11", "ISO", "安装介质", "安裝媒體", "installation media"],
+    "parent": "computer",
+    "group": "windows"
+  },
+  {
+    "id": "testufo",
+    "category": "tools",
+    "url": "https://testufo.com/",
+    "domain": "testufo.com",
+    "glyph": "Hz",
+    "content": {
+      "zh-CN": ["TestUFO", "在浏览器里比较刷新率与运动画面差异，适用于显示器观察。"],
+      "zh-TW": ["TestUFO", "在瀏覽器裡比較更新率與動態畫面差異，適合觀察顯示器。"],
+      "en": ["TestUFO", "Compare refresh rates and motion on your display in a browser."],
+      "ja": ["TestUFO", "ブラウザーでディスプレイのリフレッシュレートや動きの違いを比較できます。"]
+    },
+    "home": false,
+    "source": "thirdparty",
+    "platforms": ["web"],
+    "aliases": ["TestUFO", "UFO", "刷新率", "更新率", "顯示器", "显示器", "refresh rate"],
+    "parent": "computer",
+    "group": "display"
+  },
+  {
+    "id": "mojang-bedrock-samples",
+    "category": "games",
+    "url": "https://github.com/Mojang/bedrock-samples",
+    "domain": "github.com",
+    "glyph": "BE",
+    "content": {
+      "zh-CN": ["Mojang 基岩版示例库", "查看官方附加包示例、行为包和资源包文件。"],
+      "zh-TW": ["Mojang 基岩版範例庫", "查看官方附加套件範例、行為包和資源包檔案。"],
+      "en": ["Mojang Bedrock Samples", "Browse official add-on sample files, behavior packs and resource packs."],
+      "ja": ["Mojang 統合版サンプル集", "公式アドオンのサンプルやビヘイビアーパック、リソースパックの実ファイルを確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["基岩版", "附加包", "Add-On", "Bedrock", "統合版", "アドオン", "behavior pack"],
+    "parent": "minecraft",
+    "group": "mc-creation"
+  },
+  {
+    "id": "misode",
+    "category": "games",
+    "url": "https://misode.github.io/",
+    "domain": "misode.github.io",
+    "glyph": "JSON",
+    "content": {
+      "zh-CN": ["Misode 生成器（Java 版）", "生成 Java 版数据包配置与 JSON，适用于 Java 版数据包格式。"],
+      "zh-TW": ["Misode 產生器（Java 版）", "產生 Java 版資料包設定與 JSON，適用 Java 版資料包格式。"],
+      "en": ["Misode Generators (Java Edition)", "Generate data pack configuration and JSON for Minecraft Java Edition."],
+      "ja": ["Misode ジェネレーター（Java版）", "Java版のデータパック設定とJSONを生成できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["java"],
+    "aliases": ["Misode", "Java 版", "数据包", "資料包", "データパック", "datapack", "JSON"],
+    "parent": "minecraft",
+    "group": "mc-creation"
+  },
+  {
+    "id": "amulet",
+    "category": "games",
+    "url": "https://www.amuletmc.com/",
+    "domain": "amuletmc.com",
+    "glyph": "世界",
+    "content": {
+      "zh-CN": ["Amulet 世界编辑器", "编辑或转换部分 Java 和基岩版世界。先备份、核对版本。"],
+      "zh-TW": ["Amulet 世界編輯器", "編輯或轉換部分 Java 與基岩版世界。請先備份、核對版本。"],
+      "en": ["Amulet World Editor", "Edit or convert some Java and Bedrock worlds. Back up first and check version support."],
+      "ja": ["Amulet ワールドエディター", "一部のJava版と統合版のワールドを編集・変換できます。先にバックアップを取り、対応バージョンを確認してください。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["Amulet", "世界编辑器", "世界編輯器", "存档", "備份", "Java", "Bedrock"],
+    "parent": "minecraft",
+    "group": "mc-creation"
+  },
+  {
+    "id": "mapartcraft",
+    "category": "games",
+    "url": "https://rebane2001.com/mapartcraft/",
+    "domain": "rebane2001.com",
+    "glyph": "図",
+    "content": {
+      "zh-CN": ["MapartCraft", "把图片转成 Minecraft 地图画方案。"],
+      "zh-TW": ["MapartCraft", "將圖片轉成 Minecraft 地圖畫方案。"],
+      "en": ["MapartCraft", "Turn an image into a Minecraft map-art plan."],
+      "ja": ["MapartCraft", "画像をMinecraftのマップアートの設計図に変換できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["MapartCraft", "地图画", "地圖畫", "マップアート", "map art", "schematic"],
+    "parent": "minecraft",
+    "group": "mc-creation"
+  },
+  {
+    "id": "kqm-genshin",
+    "category": "games",
+    "url": "https://keqingmains.com/",
+    "domain": "keqingmains.com",
+    "glyph": "KQM",
+    "content": {
+      "zh-CN": ["KQM 原神攻略", "社区角色培养、武器与配队指南。"],
+      "zh-TW": ["KQM 原神攻略", "社群角色培養、武器與配隊指南。"],
+      "en": ["KQM Genshin Guides", "Community guides for characters, weapons and teams."],
+      "ja": ["KQM 原神攻略", "キャラクターの育成、武器、編成のコミュニティガイドです。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["KQM", "KeqingMains", "原神", "配队", "配隊", "Genshin"],
+    "parent": "genshin",
+    "group": "game-guides"
+  },
+  {
+    "id": "kqm-hsr",
+    "category": "games",
+    "url": "https://hsr.keqingmains.com/",
+    "domain": "hsr.keqingmains.com",
+    "glyph": "KQM",
+    "content": {
+      "zh-CN": ["KQM 崩铁攻略", "查《崩坏：星穹铁道》角色机制和配队。"],
+      "zh-TW": ["KQM 崩鐵攻略", "查《崩壞：星穹鐵道》角色機制和配隊。"],
+      "en": ["KQM Star Rail Guides", "Look up character mechanics and teams for Honkai: Star Rail."],
+      "ja": ["KQM スターレイル攻略", "『崩壊：スターレイル』のキャラクターの仕組みや編成を調べられます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["KQM", "HSR", "崩铁", "崩鐵", "星穹铁道", "Star Rail", "配队"],
+    "parent": "hsr",
+    "group": "game-guides"
+  },
+  {
+    "id": "prydwen-zzz",
+    "category": "games",
+    "url": "https://www.prydwen.gg/zenless",
+    "domain": "prydwen.gg",
+    "glyph": "ZZZ",
+    "content": {
+      "zh-CN": ["Prydwen 绝区零", "非官方资料，提供角色、音擎、配装和社区排行。"],
+      "zh-TW": ["Prydwen 絕區零", "非官方資料，提供角色、音擎、配裝和社群排行。"],
+      "en": ["Prydwen Zenless Zone Zero", "Unofficial character, W-Engine and build guides with community rankings."],
+      "ja": ["Prydwen ゼンレスゾーンゼロ", "エージェント、音動機、装備構成とコミュニティランキングを掲載する非公式サイトです。"]
+    },
+    "home": false,
+    "source": "thirdparty",
+    "platforms": ["web"],
+    "aliases": ["Prydwen", "绝区零", "絕區零", "ゼンゼロ", "音擎", "音擎排行", "tier list"],
+    "parent": "zzz",
+    "group": "game-guides"
+  },
+  {
+    "id": "retroachievements",
+    "category": "games",
+    "url": "https://retroachievements.org/",
+    "domain": "retroachievements.org",
+    "glyph": "RA",
+    "content": {
+      "zh-CN": ["RetroAchievements", "查询老游戏的社区成就和受支持的游戏版本。"],
+      "zh-TW": ["RetroAchievements", "查詢老遊戲的社群成就和支援的遊戲版本。"],
+      "en": ["RetroAchievements", "Find community achievements and supported versions for retro games."],
+      "ja": ["RetroAchievements", "レトロゲームのコミュニティ実績と対応バージョンを確認できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["RetroAchievements", "复古游戏", "復古遊戲", "成就", "レトロゲーム", "achievements"],
+    "parent": "game-resources",
+    "group": "retro"
+  },
+  {
+    "id": "webaim-contrast",
+    "category": "development",
+    "url": "https://webaim.org/resources/contrastchecker/",
+    "domain": "webaim.org",
+    "glyph": "Aa",
+    "content": {
+      "zh-CN": ["WebAIM 对比度检查", "比较文字与底色，检查灰字、深色卡片或玻璃面板的可读性。"],
+      "zh-TW": ["WebAIM 對比度檢查", "比較文字與底色，檢查灰字、深色卡片或玻璃面板的可讀性。"],
+      "en": ["WebAIM Contrast Checker", "Compare text and background colors for readable text, dark cards and glass panels."],
+      "ja": ["WebAIM コントラストチェッカー", "文字色と背景色を比較し、グレーの文字や暗色・ガラス風パネルの読みやすさを確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["WebAIM", "对比度", "對比度", "コントラスト", "WCAG", "contrast"],
+    "parent": "dev-resources",
+    "group": "accessibility"
+  },
+  {
+    "id": "wave-accessibility",
+    "category": "development",
+    "url": "https://wave.webaim.org/",
+    "domain": "wave.webaim.org",
+    "glyph": "A11Y",
+    "content": {
+      "zh-CN": ["WAVE 网页检查", "输入网址，检查缺少替代文本、标签等网页无障碍问题。"],
+      "zh-TW": ["WAVE 網頁檢查", "輸入網址，檢查缺少替代文字、標籤等網頁無障礙問題。"],
+      "en": ["WAVE Web Accessibility Evaluation", "Enter a URL to check for issues such as missing alt text and labels."],
+      "ja": ["WAVE ウェブアクセシビリティ評価", "URLを入力して、代替テキストやラベルの不足などを確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["WAVE", "WebAIM", "替代文本", "替代文字", "可访问性", "無障礙", "accessibility"],
+    "parent": "dev-resources",
+    "group": "accessibility"
+  },
+  {
+    "id": "apple-materials",
+    "category": "development",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/materials",
+    "domain": "developer.apple.com",
+    "glyph": "HIG",
+    "content": {
+      "zh-CN": ["Apple 材质设计指南", "Apple 官方设计参考，说明何时使用透明材质及如何确保文字易读。"],
+      "zh-TW": ["Apple 材質設計指南", "Apple 官方設計參考，說明何時使用透明材質及如何確保文字易讀。"],
+      "en": ["Apple Materials Design Guidelines", "Apple design guidance on transparent materials and keeping text legible."],
+      "ja": ["Apple マテリアルデザインガイド", "透明なマテリアルを使う場面や文字の読みやすさに関するApple公式の設計資料です。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Apple HIG", "材质", "材質", "液态玻璃", "液態玻璃", "Liquid Glass", "マテリアル"],
+    "parent": "dev-resources",
+    "group": "accessibility"
+  },
+  {
+    "id": "simple-icons",
+    "category": "development",
+    "url": "https://simpleicons.org/",
+    "domain": "simpleicons.org",
+    "glyph": "SVG",
+    "content": {
+      "zh-CN": ["Simple Icons", "查找品牌 SVG 图标，公开使用前请核对对应品牌的商标规则。"],
+      "zh-TW": ["Simple Icons", "查找品牌 SVG 圖示，公開使用前請核對各品牌的商標規則。"],
+      "en": ["Simple Icons", "Find brand SVG icons and check the relevant trademark guidelines before public use."],
+      "ja": ["Simple Icons", "ブランドのSVGアイコンを探せます。公開利用の前に各ブランドの商標ガイドラインを確認してください。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["Simple Icons", "品牌图标", "品牌圖示", "商标", "商標", "brand SVG"],
+    "parent": "dev-resources",
+    "group": "media"
+  },
+  {
+    "id": "modelscope",
+    "category": "development",
+    "url": "https://modelscope.cn/models",
+    "domain": "modelscope.cn",
+    "glyph": "模",
+    "content": {
+      "zh-CN": ["ModelScope 魔搭模型库", "查中文模型卡、权重与许可。"],
+      "zh-TW": ["ModelScope 魔搭模型庫", "查中文模型卡、權重與授權。"],
+      "en": ["ModelScope Models", "Browse Chinese-language model cards, weights and licenses."],
+      "ja": ["ModelScope モデルライブラリ", "中国語モデルのカード、重み、ライセンスを確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["ModelScope", "魔搭", "中文模型", "权重", "權重", "许可", "license"],
+    "parent": "dev-resources",
+    "group": "ai"
+  },
+  {
+    "id": "ollama-library",
+    "category": "development",
+    "url": "https://ollama.com/search",
+    "domain": "ollama.com",
+    "glyph": "LLM",
+    "content": {
+      "zh-CN": ["Ollama 模型库", "查本地模型及其不同大小，运行前核对设备内存和模型要求。"],
+      "zh-TW": ["Ollama 模型庫", "查本機模型及不同大小，執行前先核對裝置記憶體和模型需求。"],
+      "en": ["Ollama Model Library", "Find local models and sizes. Check device memory and model requirements before running."],
+      "ja": ["Ollama モデルライブラリ", "ローカルモデルとサイズを探し、実行前にメモリ容量や動作要件を確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Ollama", "本地模型", "本機模型", "Mac", "模型大小", "local LLM"],
+    "parent": "dev-resources",
+    "group": "ai"
+  },
+  {
+    "id": "opencompass",
+    "category": "development",
+    "url": "https://opencompass.org.cn/",
+    "domain": "opencompass.org.cn",
+    "glyph": "評",
+    "content": {
+      "zh-CN": ["OpenCompass 司南", "查看中文与多任务模型评测，按具体任务解读结果。"],
+      "zh-TW": ["OpenCompass 司南", "查看中文與多任務模型評測，依個別任務解讀結果。"],
+      "en": ["OpenCompass", "Explore Chinese-language and multi-task model evaluations by task."],
+      "ja": ["OpenCompass", "中国語や複数のタスクに関するモデル評価を、タスクごとに確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["OpenCompass", "司南", "中文评测", "中文評測", "多任务", "benchmark"],
+    "parent": "dev-resources",
+    "group": "ai"
   }
 ];

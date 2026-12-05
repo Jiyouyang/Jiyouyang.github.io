@@ -2,6 +2,10 @@
 (() => {
   'use strict';
   const labels = {
+    "display": {"zh-CN": "显示器", "zh-TW": "顯示器", "en": "Displays", "ja": "ディスプレイ"},
+    "game-guides": {"zh-CN": "社区攻略", "zh-TW": "社群攻略", "en": "Community guides", "ja": "コミュニティ攻略"},
+    "retro": {"zh-CN": "复古游戏", "zh-TW": "復古遊戲", "en": "Retro games", "ja": "レトロゲーム"},
+    "accessibility": {"zh-CN": "设计与可访问性", "zh-TW": "設計與無障礙", "en": "Design and accessibility", "ja": "デザインとアクセシビリティ"},
     "reading": {"zh-CN": "阅读、词汇与听力", "zh-TW": "閱讀、詞彙與聽力", "en": "Reading, vocabulary and listening", "ja": "読解・語彙・聞き取り"},
     "study-abroad": {"zh-CN": "日本留学", "zh-TW": "日本留學", "en": "Study in Japan", "ja": "日本留学"},
     "apple": {"zh-CN": "Apple 设备与服务", "zh-TW": "Apple 裝置與服務", "en": "Apple devices and services", "ja": "Appleのデバイスとサービス"},

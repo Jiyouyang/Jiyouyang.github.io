@@ -99,6 +99,12 @@ const groupedResources = window.JYCatalog.filter(resource => resource.group);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-05-hub-expansion', date: '2026-12-05', type: 'added', content: {
+    'zh-CN': ['现有专区新增 25 个资源', ['新增日本留学、设备与显示器、Minecraft 创作、游戏攻略、网页无障碍和本地 AI 资源。可用名称或别名快速查找。']],
+    'zh-TW': ['現有專區新增 25 個資源', ['新增日本留學、裝置與顯示器、Minecraft 創作、遊戲攻略、網頁無障礙和本機 AI 資源。可用名稱或別名快速查找。']],
+    en: ['25 new links in existing hubs', ['Find more study-abroad, device, display, Minecraft creation, game guide, accessibility and local AI resources by name or alias.']],
+    ja: ['既存の分野に25件のリソースを追加', ['日本留学、端末・ディスプレイ、Minecraft制作、ゲーム攻略、アクセシビリティ、ローカルAIの資料を名前や別名で探せます。']]
+  } },
   { id: '2026-12-05-resource-hubs', date: '2026-12-05', type: 'added', content: {
     'zh-CN': ['新增 33 个资源入口', ['日语学习、电脑工具和 Minecraft 专区补充新资源。首页新增游戏资料与工具、开发资源两个专区，AI 资源归入开发专区。']],
     'zh-TW': ['新增 33 個資源入口', ['日語學習、電腦工具和 Minecraft 專區補充新資源。首頁新增遊戲資料與工具、開發資源兩個專區，AI 資源歸入開發專區。']],
