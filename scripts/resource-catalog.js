@@ -3252,5 +3252,185 @@ window.JYCatalog = [
     "parent": "computer",
     "group": "android-root",
     "rootAccess": "specific"
+  },
+  {
+    "id": "android-databackup",
+    "category": "tools",
+    "url": "https://github.com/XayahSuSuSu/Android-DataBackup",
+    "domain": "github.com",
+    "glyph": "DB",
+    "content": {
+      "zh-CN": ["DataBackup", "备份与恢复应用数据，支持多用户。项目标注 Android 7.0+，需要 Root，列出 Magisk、KernelSU 和 APatch。"],
+      "zh-TW": ["DataBackup", "備份與還原應用程式資料，支援多使用者。專案標示 Android 7.0+，需 Root，列出 Magisk、KernelSU 和 APatch。"],
+      "en": ["DataBackup", "Back up and restore app data for multiple users. The project lists Android 7.0+, root, and support for Magisk, KernelSU and APatch."],
+      "ja": ["DataBackup", "アプリデータのバックアップと復元に対応し、複数ユーザーを扱えます。公式の要件はAndroid 7.0以上とRootで、Magisk、KernelSU、APatchに対応しています。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["android"],
+    "aliases": ["DataBackup", "应用备份", "應用備份", "多用户", "多使用者", "Magisk", "KernelSU", "APatch"],
+    "parent": "computer",
+    "group": "android-backup-permissions",
+    "rootAccess": "required"
+  },
+  {
+    "id": "permission-manager-x",
+    "category": "tools",
+    "url": "https://github.com/mirfatif/PermissionManagerX",
+    "domain": "github.com",
+    "glyph": "PMX",
+    "content": {
+      "zh-CN": ["Permission Manager X", "集中查看和调整应用权限及 AppOps，完整功能需要 Root 或 ADB。"],
+      "zh-TW": ["Permission Manager X", "集中查看和調整應用程式權限及 AppOps，完整功能需要 Root 或 ADB。"],
+      "en": ["Permission Manager X", "View and adjust app permissions and AppOps in one place. Full functionality requires root or ADB."],
+      "ja": ["Permission Manager X", "アプリ権限とAppOpsをまとめて確認・調整できます。全機能にはRootまたはADBが必要です。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["android"],
+    "aliases": ["Permission Manager X", "PMX", "AppOps", "权限管理", "權限管理", "ADB", "権限"],
+    "parent": "computer",
+    "group": "android-backup-permissions",
+    "rootAccess": "optional"
+  },
+  {
+    "id": "rikka-app-ops",
+    "category": "tools",
+    "url": "https://play.google.com/store/apps/details?id=rikka.appops",
+    "domain": "play.google.com",
+    "glyph": "OPS",
+    "content": {
+      "zh-CN": ["App Ops（Rikka）", "细调应用权限和 AppOps，支持 Root 或 Shizuku，可与 Permission Manager X 对照选择。"],
+      "zh-TW": ["App Ops（Rikka）", "細調應用程式權限和 AppOps，支援 Root 或 Shizuku，可與 Permission Manager X 比較選用。"],
+      "en": ["App Ops (Rikka)", "Fine-tune app permissions and AppOps with root or Shizuku. An alternative to Permission Manager X."],
+      "ja": ["App Ops（Rikka）", "RootまたはShizukuでアプリ権限やAppOpsを細かく調整できます。Permission Manager Xの代替候補です。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["android"],
+    "aliases": ["Rikka", "App Ops", "AppOps", "Shizuku", "权限", "權限", "権限"],
+    "parent": "computer",
+    "group": "android-backup-permissions",
+    "rootAccess": "optional"
+  },
+  {
+    "id": "droidify",
+    "category": "tools",
+    "url": "https://github.com/Droid-ify/client",
+    "domain": "github.com",
+    "glyph": "FD",
+    "content": {
+      "zh-CN": ["Droid-ify", "F-Droid 客户端，支持后台更新。可选普通安装、Root 或 Shizuku。维护者公告开发暂停至 2026 年底，可能延至 2027 年第一季度。"],
+      "zh-TW": ["Droid-ify", "F-Droid 用戶端，支援背景更新。可選一般安裝、Root 或 Shizuku。維護者公告開發暫停至 2026 年底，可能延至 2027 年第一季。"],
+      "en": ["Droid-ify", "F-Droid client with background updates and standard, root or Shizuku installation. The maintainer announced a development pause through 2026, possibly extending into early 2027."],
+      "ja": ["Droid-ify", "バックグラウンド更新に対応するF-Droidクライアント。通常、Root、Shizukuの導入方式が選べます。開発は2026年いっぱい休止予定で、2027年第1四半期まで延びる可能性があります。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["android"],
+    "aliases": ["Droid-ify", "Droidify", "F-Droid", "Shizuku", "后台更新", "背景更新", "バックグラウンド更新"],
+    "parent": "computer",
+    "group": "android-app-tools",
+    "rootAccess": "optional"
+  },
+  {
+    "id": "vinstall",
+    "category": "tools",
+    "url": "https://github.com/vinstall/VInstall",
+    "domain": "github.com",
+    "glyph": "APK",
+    "content": {
+      "zh-CN": ["VInstall", "安装 APK、APKS、APKM、XAPK。普通安装可免 Root，静默安装需要 Root 或 Shizuku。"],
+      "zh-TW": ["VInstall", "安裝 APK、APKS、APKM、XAPK。一般安裝可免 Root，靜默安裝需要 Root 或 Shizuku。"],
+      "en": ["VInstall", "Install APK, APKS, APKM and XAPK packages. Standard installation works without root, while silent installation requires root or Shizuku."],
+      "ja": ["VInstall", "APK、APKS、APKM、XAPKをインストールできます。通常はRoot不要で、サイレントインストールにはRootまたはShizukuが必要です。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["android"],
+    "aliases": ["VInstall", "APK", "APKS", "APKM", "XAPK", "静默安装", "靜默安裝", "Shizuku"],
+    "parent": "computer",
+    "group": "android-app-tools",
+    "rootAccess": "optional"
+  },
+  {
+    "id": "inure",
+    "category": "tools",
+    "url": "https://github.com/Hamza417/Inure",
+    "domain": "github.com",
+    "glyph": "IN",
+    "content": {
+      "zh-CN": ["Inure", "图形化应用管理器，查看组件和使用统计，内置终端。可选 Root 或 Shizuku，与 App Manager 同类。"],
+      "zh-TW": ["Inure", "圖形化應用程式管理器，可查看元件和使用統計，內建終端機。可選 Root 或 Shizuku，與 App Manager 同類。"],
+      "en": ["Inure", "A graphical app manager with component inspection, usage statistics and a built-in terminal. Supports optional root or Shizuku, like App Manager."],
+      "ja": ["Inure", "コンポーネント、使用状況、内蔵ターミナルを備えたGUIアプリ管理ツールです。App Managerと同系統で、RootやShizukuを任意で利用できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["android"],
+    "aliases": ["Inure", "App Manager", "应用组件", "應用程式元件", "使用统计", "使用統計", "terminal", "Shizuku"],
+    "parent": "computer",
+    "group": "android-app-tools",
+    "rootAccess": "optional"
+  },
+  {
+    "id": "systemui-tuner",
+    "category": "tools",
+    "url": "https://play.google.com/store/apps/details?id=com.zacharee1.systemuituner",
+    "domain": "play.google.com",
+    "glyph": "UI",
+    "content": {
+      "zh-CN": ["SystemUI Tuner", "用 Root 或 ADB 调整系统界面选项。厂商移除的选项无法靠提权恢复。"],
+      "zh-TW": ["SystemUI Tuner", "用 Root 或 ADB 調整系統介面選項。廠商移除的選項無法靠提權恢復。"],
+      "en": ["SystemUI Tuner", "Adjust system interface settings using root or ADB. Elevated access cannot restore options removed by the device maker."],
+      "ja": ["SystemUI Tuner", "RootまたはADBでシステム画面の設定を調整できます。メーカーが削除した項目は、権限を付与しても復元できません。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["android"],
+    "aliases": ["SystemUI Tuner", "System UI Tuner", "系统界面", "系統介面", "ADB", "ステータスバー"],
+    "parent": "computer",
+    "group": "android-system-tools",
+    "rootAccess": "optional"
+  },
+  {
+    "id": "root-activity-launcher",
+    "category": "tools",
+    "url": "https://github.com/zacharee/RootActivityLauncher",
+    "domain": "github.com",
+    "glyph": "ACT",
+    "content": {
+      "zh-CN": ["Root Activity Launcher", "查看并尝试打开应用组件，用于排查设置页或应用入口。部分功能需提权，能否打开取决于系统和应用限制。"],
+      "zh-TW": ["Root Activity Launcher", "查看並嘗試開啟應用程式元件，用於排查設定頁或應用程式入口。部分功能須提權，能否開啟取決於系統和應用程式限制。"],
+      "en": ["Root Activity Launcher", "Inspect app components and try opening them to diagnose a settings page or entry point. Some features require elevated access, and launchability depends on system and app restrictions."],
+      "ja": ["Root Activity Launcher", "設定画面やアプリの入口を調べるため、コンポーネントを確認して起動を試せます。一部の機能には権限昇格が必要で、起動可否はシステムとアプリの制約に依存します。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["android"],
+    "aliases": ["Root Activity Launcher", "Activity", "应用组件", "元件", "设置页", "Shizuku"],
+    "parent": "computer",
+    "group": "android-system-tools",
+    "rootAccess": "optional"
+  },
+  {
+    "id": "sysadmindoc-fileexplorer",
+    "category": "tools",
+    "url": "https://github.com/SysAdminDoc/FileExplorer",
+    "domain": "github.com",
+    "glyph": "FE",
+    "content": {
+      "zh-CN": ["FileExplorer", "支持 Root 文件浏览、压缩包管理、局域网文件访问和空间分析。普通文件管理无需 Root。"],
+      "zh-TW": ["FileExplorer", "支援 Root 檔案瀏覽、壓縮檔管理、區域網路檔案存取和空間分析。一般檔案管理不需 Root。"],
+      "en": ["FileExplorer", "Browse root files, manage archives, access network shares and analyze storage. Ordinary file management works without root."],
+      "ja": ["FileExplorer", "Root領域の閲覧、アーカイブ管理、ネットワーク共有へのアクセス、ストレージ分析に対応します。通常のファイル管理はRoot不要です。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["android"],
+    "aliases": ["FileExplorer", "SysAdminDoc", "Root 文件", "Root 檔案", "压缩包", "壓縮檔", "SMB", "空间分析"],
+    "parent": "computer",
+    "group": "android-system-tools",
+    "rootAccess": "optional"
   }
 ];

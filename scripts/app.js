@@ -99,6 +99,12 @@ const groupedResources = window.JYCatalog.filter(resource => resource.group);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-05-android-tools', date: '2026-12-05', type: 'added', content: {
+    'zh-CN': ['Android Root 工具补充 9 个入口', ['新增备份与权限、装包与应用管理、系统设置与进阶工具。卡片注明 Root、ADB 或 Shizuku 的适用条件。']],
+    'zh-TW': ['Android Root 工具新增 9 個入口', ['新增備份與權限、安裝與應用管理、系統設定與進階工具。卡片標示 Root、ADB 或 Shizuku 的適用條件。']],
+    en: ['Nine more Android Root tools', ['Explore backup, permissions, app installation and system tools with Root, ADB and Shizuku requirements shown on the cards.']],
+    ja: ['Android Rootツールを9件追加', ['バックアップ、権限、アプリ管理、システム設定のツールにRoot、ADB、Shizukuの利用条件を表示します。']]
+  } },
   { id: '2026-12-05-android-root', date: '2026-12-05', type: 'added', content: {
     'zh-CN': ['电脑工具专区新增 Android Root 工具', ['收录七个备份、文件、日志、应用管理与网络工具，分别标注需要 Root、Root 可选或依赖特定方案。']],
     'zh-TW': ['電腦工具專區新增 Android Root 工具', ['收錄七個備份、檔案、日誌、應用管理與網路工具，分別標示需要 Root、Root 可選或依賴特定方案。']],

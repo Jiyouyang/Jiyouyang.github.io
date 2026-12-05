@@ -1,7 +1,7 @@
 # CODEX 项目交接文档
 
 > 更新：2026-12-05 · 仓库：`Jiyouyang/Jiyouyang.github.io` · 分支：`main`
-> 网站：https://jiyouyang.github.io/ · 最近网站更新：Android Root 工具
+> 网站：https://jiyouyang.github.io/ · 最近网站更新：Android Root 工具补充九项
 
 本文集中保存现行规则、网站现状和维护入口。2026-11-11 精简前的全文[原样归档](docs/history/CODEX_HANDOFF-2026-11-11-original.md)；[该次整理说明](docs/HANDOFF_SIMPLIFICATION.md)。历史方案若已被后续要求取代，只作追溯，不按旧记录恢复网站。
 
@@ -69,7 +69,7 @@
 
 | 文件 | 职责 |
 | --- | --- |
-| `scripts/resource-catalog.js` | `window.JYCatalog`：15 项首页资源（`home: true`）及 108 项专区入口；四语言、来源、平台、别名 |
+| `scripts/resource-catalog.js` | `window.JYCatalog`：15 项首页资源（`home: true`）及 117 项专区入口；四语言、来源、平台、别名 |
 | `scripts/catalog-sections.js` | 按目录的 `parent`、`group` 渲染分组外链并同步语言，共用专区卡片和收藏/复制控件 |
 | `scripts/library-experience.js` / `styles/library-experience.css` | 收藏/排序、复制及降级、快捷搜索/历史、紧凑列表、返回状态、标签与按压反馈 |
 | `scripts/app.js` | 首页字典、公告时间线、目录筛选、原主题/设置逻辑 |
@@ -303,3 +303,5 @@ MTF 专项通过浏览器截图逐行核对手机、桌面和超宽屏的五条�
 - 备份分支 `backup/pre-change-2026-12-05_08-31-04_UTC` 与带注释标签 `backup-2026-12-05_08-31-04_UTC` 远端均核验指向 `38942172489118655d0cf1e4dfaa918f37861bd3`。Chromium 通过三入口、七主题、玻璃开关、四语言、320／1366px 布局及标签、别名搜索、66 页离线检查。本轮未在 iPhone 上安装应用。
 - 2026-12-05 在电脑工具专区增设「Android Root 工具」。七个入口按需要 Root、Root 可选或依赖特定方案标记，Neo Backup 首位，文件管理器选开源 Amaze。AFWall+ 注明 iptables 及 ROM 依赖，AdAway 区分 hosts 与本地 VPN，De-Bloater 说明高级模块环境要求。资源目录、分组与标签提供四语言及别名，首页仍为 15 张卡片。
 - 备份分支 `backup/pre-change-2026-12-05_08-43-33_UTC` 与带注释标签 `backup-2026-12-05_08-43-33_UTC` 远端均核验指向 `25ec453145417905e82ad0f4c0a32625b6372eae`。七个外链均直接核对成功。Chromium 验证三入口、七主题、玻璃开关、四语言、320／1366px、首图顺序、Root 分类和搜索；66 页离线回归通过。未实测 Android 安装或 ROM 兼容性。
+- 2026-12-05 Android Root 工具补充九项，分为备份与权限、装包与应用管理、系统设置与进阶工具。保留原七项及 Neo Backup 首位，首页保持 15 张。新资源均有四语言、别名与原有 Root 分类标签。DataBackup 标需要 Root，其余八项标 Root 可选并逐项写明授权需求。Droid-ify 的暂停时间来自 [Codeberg 主仓库](https://codeberg.org/droidify/client)。九个直达链接均返回成功，未实测 Android 安装。
+- 本轮备份分支 `backup/pre-change-2026-12-05_10-40-37_UTC` 与带注释标签 `backup-2026-12-05_10-40-37_UTC` 均核验指向 `f02738febfcdd3a0db3f72765aa60986c2cf6dd4`。Chromium 核验三入口、七主题、四语言、玻璃开关、320／1366px、16 张 Android 卡片、别名搜索及 66 页离线访问。

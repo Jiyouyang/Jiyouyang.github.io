@@ -2,6 +2,9 @@
 (() => {
   'use strict';
   const labels = {
+    "android-backup-permissions": {"zh-CN": "Android Root · 备份与权限", "zh-TW": "Android Root · 備份與權限", "en": "Android Root · Backups and permissions", "ja": "Android Root · バックアップと権限"},
+    "android-app-tools": {"zh-CN": "Android Root · 装包与应用管理", "zh-TW": "Android Root · 安裝與應用管理", "en": "Android Root · App installation and management", "ja": "Android Root · インストールとアプリ管理"},
+    "android-system-tools": {"zh-CN": "Android Root · 系统设置与进阶工具", "zh-TW": "Android Root · 系統設定與進階工具", "en": "Android Root · System settings and advanced tools", "ja": "Android Root · システム設定と上級者向けツール"},
     "android-root": {"zh-CN": "Android Root 工具", "zh-TW": "Android Root 工具", "en": "Android Root Tools", "ja": "Android Rootツール"},
     "ios-sideload": {"zh-CN": "iOS 玩机 · 侧载与应用市场", "zh-TW": "iOS 玩家 · 側載與應用市集", "en": "iOS · Sideloading and marketplaces", "ja": "iOS · サイドロードとアプリマーケット"},
     "ios-backup": {"zh-CN": "iOS 玩机 · 备份与排查", "zh-TW": "iOS 玩家 · 備份與疑難排解", "en": "iOS · Backups and troubleshooting", "ja": "iOS · バックアップとトラブル対応"},
