@@ -98,6 +98,12 @@ const resources = window.JYCatalog.filter(resource => resource.home);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-05-clear-glass', date: '2026-12-05', type: 'improved', content: {
+    'zh-CN': ['玻璃材质更通透', ['开启后，公告、状态面板和设置使用更透明的底色和多层边缘高光。']],
+    'zh-TW': ['玻璃材質更通透', ['開啟後，公告、狀態面板和設定使用更透明的底色與多層邊緣高光。']],
+    en: ['Clearer glass material', ['When enabled, announcements, the status panel, and Settings use a more transparent tint and layered edge highlights.']],
+    ja: ['ガラス素材の透明感を向上', ['オンにすると、お知らせ、ステータスパネル、設定の背景がより透明になり、縁に重ねたハイライトが表示されます。']]
+  } },
   { id: '2026-12-04-jyos-compact-cards', date: '2026-12-04', type: 'improved', content: {
     'zh-CN': ['JY//OS 专区与下载卡片更新', ['专区卡片改为左侧图标、右侧文字。手机上的下载平台插图更紧凑。']],
     'zh-TW': ['JY//OS 專區與下載卡片更新', ['專區卡片改為左側圖示、右側文字。手機上的下載平台插圖更緊湊。']],
