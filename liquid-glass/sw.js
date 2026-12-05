@@ -1,6 +1,6 @@
 /* Offline support: after the first visit every page, style and script is available without a network.
    HTML is network-first (so updates show up immediately), assets are stale-while-revalidate. */
-const VERSION = 'jyedition-liquid-glass-20261205-sharedexperience';
+const VERSION = 'jyedition-liquid-glass-20261205-studycredits';
 const PAGES = ['/liquid-glass/', '/liquid-glass/index.html', '/liquid-glass/computer-tools.html', '/liquid-glass/endfield-download.html', '/liquid-glass/endfield.html', '/liquid-glass/genshin-download.html', '/liquid-glass/genshin.html',
   '/liquid-glass/hsr-download.html', '/liquid-glass/hsr.html', '/liquid-glass/japanese.html', '/liquid-glass/jlpt-score.html', '/liquid-glass/japanese-mock-exams.html', '/liquid-glass/minecraft-china.html', '/liquid-glass/minecraft-download.html', '/liquid-glass/minecraft-launchers.html', '/liquid-glass/minecraft-mobile.html',
   '/liquid-glass/minecraft-mods.html', '/liquid-glass/minecraft-seed.html', '/liquid-glass/minecraft.html', '/liquid-glass/zzz-download.html', '/liquid-glass/zzz.html'];

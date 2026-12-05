@@ -265,3 +265,7 @@ html[data-style="tech"] .study-button.primary {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
+
+/* Only the three illustrated themes add source credits to the study pages. */
+html:not([data-style="columbina"]):not([data-style="furina"]):not([data-style="mtf"]) .study-art-credits,
+.study-art-credits:empty { display: none; }

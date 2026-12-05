@@ -7,7 +7,12 @@ const { chromium } = require('playwright');
 const base = process.argv[2] || 'http://127.0.0.1:8765';
 const revision = process.argv[3];
 assert.ok(revision, 'Supply the pre-change Git revision as the third argument');
-const old = Object.fromEntries(['scripts/site-style.js', 'styles/site-style.css', 'styles/mecha.css', 'styles/blackgold.css', 'styles/columbina.css', 'styles/furina.css'].map(file => [file, execFileSync('git', ['show', revision + ':' + file], { encoding: 'utf8' })]));
+const themeFiles = ['mecha.css', 'blackgold.css', 'columbina.css', 'furina.css'];
+const paths = new Set(execFileSync('git', ['ls-tree', '-r', '--name-only', revision], { encoding: 'utf8' }).trim().split('\n'));
+const baselineFiles = ['scripts/site-style.js', 'styles/site-style.css', ...themeFiles.map(name =>
+  paths.has('styles/themes/' + name) ? 'styles/themes/' + name : 'styles/' + name)];
+const old = Object.fromEntries(baselineFiles.map(file => [path.basename(file),
+  execFileSync('git', ['show', revision + ':' + file], { encoding: 'utf8' })]));
 const pages = fs.readdirSync(path.join(__dirname, '..')).filter(file => file.endsWith('.html'));
 
 (async () => {
@@ -23,14 +28,11 @@ const pages = fs.readdirSync(path.join(__dirname, '..')).filter(file => file.end
         localStorage.setItem('jy-style', style); localStorage.setItem('jy-theme', 'light'); localStorage.setItem('jy-accent', 'graphite');
         }, style);
       }
-      await baseline.route('**/site-style.*', route => {
-        const file = new URL(route.request().url()).pathname.slice(1);
-        return route.fulfill({ body: old[file], contentType: file.endsWith('.css') ? 'text/css' : 'text/javascript' });
-      });
-      await baseline.route('**/mecha.css*', route => route.fulfill({ body: old['styles/mecha.css'], contentType: 'text/css' }));
-      await baseline.route('**/blackgold.css*', route => route.fulfill({ body: old['styles/blackgold.css'], contentType: 'text/css' }));
-      await baseline.route('**/columbina.css*', route => route.fulfill({ body: old['styles/columbina.css'], contentType: 'text/css' }));
-      await baseline.route('**/furina.css*', route => route.fulfill({ body: old['styles/furina.css'], contentType: 'text/css' }));
+      for (const [name, body] of Object.entries(old)) {
+        await baseline.route('**/' + name + '*', route => route.fulfill({
+          body, contentType: name.endsWith('.css') ? 'text/css' : 'text/javascript'
+        }));
+      }
       const a = await current.newPage(), b = await baseline.newPage();
       for (const file of pages) {
         await Promise.all([a.goto(base + '/' + file), b.goto(base + '/' + file)]);
@@ -57,6 +59,6 @@ const pages = fs.readdirSync(path.join(__dirname, '..')).filter(file => file.end
       }
       await current.close(); await baseline.close();
     }
-    console.log('PASS', comparisons, 'page/style/palette comparisons: existing six styles unchanged');
+    console.log('PASS', comparisons, 'page/style/palette comparisons: existing styles unchanged');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

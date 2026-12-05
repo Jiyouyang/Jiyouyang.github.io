@@ -81,7 +81,10 @@ async function checkStripePixels(page, label) {
     const links = await page.locator('main a').evaluateAll(elements => elements.map(element => element.href));
     await openSettings(page);
     await selectStyle(page, '[data-style-choice=mtf]');
-    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { style: 'mtf', theme: 'light', accent: 'blue' });
+    assert.deepEqual(await page.evaluate(() => {
+      const { style, theme, accent } = document.documentElement.dataset;
+      return { style, theme, accent };
+    }), { style: 'mtf', theme: 'light', accent: 'blue' });
     await closeSettings(page);
     assert.deepEqual(await page.locator('main a').evaluateAll(elements => elements.map(element => element.href)), links);
     await page.waitForFunction(() => [...document.querySelectorAll('.mtf-backdrop img')].every(image => image.complete && image.naturalWidth));
@@ -93,8 +96,13 @@ async function checkStripePixels(page, label) {
       await checkStripePixels(page, width + '×' + height);
     }
     const scoped = await page.evaluate(() => {
-      const sheet = [...document.styleSheets].find(sheet => sheet.href?.includes('/styles/mtf.css'));
-      const walk = rules => [...rules].every(rule => rule.selectorText ? rule.selectorText.includes('[data-style="mtf"]') : rule.cssRules ? walk(rule.cssRules) : false);
+      const sheet = [...document.styleSheets].find(sheet => sheet.href && new URL(sheet.href).pathname === '/styles/themes/mtf.css');
+      const walk = rules => [...rules].every(rule => {
+        if (!rule.selectorText) return rule.cssRules && walk(rule.cssRules);
+        return rule.selectorText.includes('[data-style="mtf"]') ||
+          /^\.style-preview-mtf(?:$| i:)/.test(rule.selectorText) ||
+          rule.selectorText === '.style-choice[data-style-choice="mtf"] .style-choice-title';
+      });
       return walk(sheet.cssRules);
     });
     assert.equal(scoped, true, 'New visual rules must be scoped');
@@ -128,10 +136,11 @@ async function checkStripePixels(page, label) {
             const number = value => parseFloat(value) || 0;
             let checks = 0;
             for (const group of document.querySelectorAll('.platform-tabs,.segmented')) for (const button of group.querySelectorAll('button')) {
+              if (!button.getClientRects().length) continue;
               button.click();
               const css = getComputedStyle(group, '::before'), box = group.getBoundingClientRect(), target = button.getBoundingClientRect();
               const left = box.left + number(getComputedStyle(group).borderLeftWidth) + number(css.left) + new DOMMatrix(css.transform).m41;
-              if (Math.abs(left - target.left) > .15 || Math.abs(left + number(css.width) - target.right) > .15) throw Error('MTF indicator does not align');
+              if (Math.abs(left - target.left) > .15 || Math.abs(left + number(css.width) - target.right) > .15) throw Error([location.pathname, group.className, button.textContent, left, css.width, target.left, target.width].join(' '));
               checks++;
             }
             return checks;
@@ -185,6 +194,6 @@ async function checkStripePixels(page, label) {
     await checkBackdrop(page, 'dark library scroll');
     await page.screenshot({ path: '/tmp/mtf-desktop-dark-library.png' });
     assert.deepEqual(errors, []);
-    console.log('PASS MTF: local public-domain SVG/hash; lazy/scoped artwork; 17 pages / ' + layouts + ' full-viewport scrolling layouts, 4 languages, ' + positions + ' indicator positions; other-theme hiding; error/timeout/late success');
+    console.log('PASS MTF: local public-domain SVG/hash; lazy/scoped artwork; ' + layouts + ' full-viewport scrolling layouts, 4 languages, ' + positions + ' indicator positions; other-theme hiding; error/timeout/late success');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -98,6 +98,12 @@ const resources = window.JYCatalog.filter(resource => resource.home);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-05-study-art-credits', date: '2026-12-05', type: 'fixed', content: {
+    'zh-CN': ['补全日语学习页面的素材来源', ['使用哥伦比娅、芙宁娜或 MTF 主题时，页脚显示对应的素材来源。']],
+    'zh-TW': ['補全日語學習頁面的素材來源', ['使用哥倫比婭、芙寧娜或 MTF 主題時，頁尾顯示對應的素材來源。']],
+    en: ['Artwork credits on Japanese study pages', ['The footer now shows the artwork source for the Columbina, Furina and MTF themes.']],
+    ja: ['日本語学習ページに素材の出典を表示', ['コロンビーナ、フリーナ、MTF の各テーマでは、フッターから素材の出典を確認できます。']]
+  } },
   { id: '2026-12-05-shared-card-layouts', date: '2026-12-05', type: 'improved', content: {
     'zh-CN': ['六套主题同步状态与卡片布局', ['首页可查看状态信息。资源卡和紧凑列表更易扫描，专区与手机下载页更快显示内容和操作。']],
     'zh-TW': ['六套主題同步狀態與卡片版面', ['首頁可查看狀態資訊。資源卡和緊湊清單更容易瀏覽，專區與手機下載頁更快顯示內容和操作。']],

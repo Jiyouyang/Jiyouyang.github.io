@@ -28,7 +28,7 @@ async function closeSettings(page) {
   if (await page.locator(mobileSettings).isVisible()) {
     await page.locator('[data-dock="home"]').click();
     await page.locator(mobileSettings).waitFor({ state: 'hidden' });
-  } else {
+  } else if (await page.locator('#settings[open]').isVisible()) {
     await page.locator('#close-settings').click();
   }
 }
