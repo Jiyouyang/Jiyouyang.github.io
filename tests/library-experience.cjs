@@ -21,9 +21,9 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
   const before = { window: {} };
   vm.runInNewContext(old.slice(old.indexOf('const resources = ['), old.indexOf('// Add future update')) + '; window.entries = resources;', before);
   const extra = ['home', 'source', 'platforms', 'aliases', 'parent'];
-  const home = catalog.filter(item => item.home && !['japanese-study', 'game-resources', 'dev-resources'].includes(item.id)).map(item => Object.fromEntries(Object.entries(item).filter(([key]) => !extra.includes(key))));
+  const home = catalog.filter(item => item.home && !['japanese-study', 'game-resources', 'dev-resources', 'phone-tools'].includes(item.id)).map(item => Object.fromEntries(Object.entries(item).filter(([key]) => !extra.includes(key))));
   assert.deepEqual(home, JSON.parse(JSON.stringify(before.window.entries)).filter(item => !["jlpt", "jisho"].includes(item.id)));
-  assert.equal(catalog.length, 132);
+  assert.equal(catalog.length, 133);
   assert.equal(new Set(catalog.map(item => item.id)).size, catalog.length);
   for (const item of catalog) for (const language of languages) assert.equal(item.content[language].length, 2);
 
@@ -39,7 +39,7 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
     page.on('response', response => { if (response.url().startsWith(base) && response.status() >= 400) errors.push(response.status() + ' ' + response.url()); });
     const favorite = id => page.locator('#resource-grid .library-entry[data-entry-id="' + id + '"] [data-library-action=favorite]');
     await page.goto(base + '/');
-    assert.equal(await page.locator('.resource-card').count(), 15);
+    assert.equal(await page.locator('.resource-card').count(), 16);
     assert.equal(await page.locator('a[href="/avatar.html"]').count(), 0);
     const homeURL = page.url();
     await favorite('mdn').click(); await favorite('genshin').click();
@@ -89,7 +89,7 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
 
     // Match every mirrored hub resource and all translations against the real cards.
     let hubChecks = 0;
-    for (const file of ['minecraft.html', 'computer-tools.html', 'genshin.html', 'zzz.html', 'hsr.html', 'endfield.html', 'japanese.html', 'game-resources.html', 'dev-resources.html']) {
+    for (const file of ['minecraft.html', 'computer-tools.html', 'phone-tools.html', 'genshin.html', 'zzz.html', 'hsr.html', 'endfield.html', 'japanese.html', 'game-resources.html', 'dev-resources.html']) {
       await page.goto(base + '/' + file);
       for (const language of languages) {
         await page.evaluate(language => document.querySelector('[data-language="' + language + '"]').click(), language);
@@ -174,6 +174,6 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
     assert.match(await blocked.locator('.favorites-storage').textContent(), /未允许保存/);
     await denied.close();
     assert.deepEqual(errors, []);
-    console.log('PASS library: 15 home entries + 117 hub entries,', hubChecks, 'translated hub cards, favorites/reorder/persistence, shortcut/history/return state,', copies, 'live platform copies, manual fallback,', layouts, 'theme/mode/language/layout combinations, storage denied');
+    console.log('PASS library: 16 home entries + 117 hub entries,', hubChecks, 'translated hub cards, favorites/reorder/persistence, shortcut/history/return state,', copies, 'live platform copies, manual fallback,', layouts, 'theme/mode/language/layout combinations, storage denied');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

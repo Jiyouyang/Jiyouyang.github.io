@@ -1,7 +1,7 @@
 /* Offline support: after the first visit every page, style and script is available without a network.
    HTML is network-first (so updates show up immediately), assets are stale-while-revalidate. */
-const VERSION = 'jy-20261205-group-spacing';
-const PAGES = ['/', '/index.html', '/computer-tools.html', '/dev-resources.html', '/endfield-download.html', '/endfield.html', '/genshin-download.html', '/genshin.html', '/game-resources.html',
+const VERSION = 'jy-20261205-phone-tools';
+const PAGES = ['/', '/index.html', '/computer-tools.html', '/phone-tools.html', '/dev-resources.html', '/endfield-download.html', '/endfield.html', '/genshin-download.html', '/genshin.html', '/game-resources.html',
   '/hsr-download.html', '/hsr.html', '/japanese.html', '/jlpt-score.html', '/japanese-mock-exams.html', '/minecraft-china.html', '/minecraft-download.html', '/minecraft-launchers.html', '/minecraft-mobile.html',
   '/minecraft-mods.html', '/minecraft-seed.html', '/minecraft.html', '/zzz-download.html', '/zzz.html'];
 const LOCAL_ASSET = /(?:href|src)="(\/(?:styles|scripts|assets)\/[^"]+)"/g;

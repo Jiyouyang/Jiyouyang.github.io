@@ -20,11 +20,11 @@ const base = process.argv[2] || 'http://127.0.0.1:8765';
       assert.equal(await page.locator('[data-category]').count(), 5);
       await page.locator('[data-category=tools]').click();
       assert.deepEqual(await page.locator('.resource-card').evaluateAll(es => es.map(e => e.getAttribute('href')).sort()),
-        ['/computer-tools.html', 'https://caniuse.com/'].sort());
+        ['/computer-tools.html', '/phone-tools.html', 'https://caniuse.com/'].sort());
       await page.locator('[data-category=all]').click();
       assert.deepEqual(await page.locator('.resource-card').evaluateAll(es => es.map(e => e.getAttribute('href')).sort()), destinations);
     }
-    assert.equal(destinations.length, 15, 'All remaining home resources stay available');
+    assert.equal(destinations.length, 16, 'All remaining home resources stay available');
 
     let downloadPages = 0;
     for (const file of fs.readdirSync('.').filter(file => file.endsWith('.html'))) {

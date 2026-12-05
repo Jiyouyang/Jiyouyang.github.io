@@ -288,3 +288,7 @@ html:not([data-style="columbina"]):not([data-style="furina"]):not([data-style="m
 }
 
 .catalog-section { scroll-margin-top: 112px; }
+
+[data-catalog-page="phone-tools"] .catalog-section h2 {
+  scroll-margin-top: 112px;
+}

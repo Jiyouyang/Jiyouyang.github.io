@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const labels = {
+    "ios-device": {"zh-CN": "iPhone 设备与服务", "zh-TW": "iPhone 裝置與服務", "en": "iPhone devices and services", "ja": "iPhoneの端末とサービス"},
     "android-backup-permissions": {"zh-CN": "Android Root · 备份与权限", "zh-TW": "Android Root · 備份與權限", "en": "Android Root · Backups and permissions", "ja": "Android Root · バックアップと権限"},
     "android-app-tools": {"zh-CN": "Android Root · 装包与应用管理", "zh-TW": "Android Root · 安裝與應用管理", "en": "Android Root · App installation and management", "ja": "Android Root · インストールとアプリ管理"},
     "android-system-tools": {"zh-CN": "Android Root · 系统设置与进阶工具", "zh-TW": "Android Root · 系統設定與進階工具", "en": "Android Root · System settings and advanced tools", "ja": "Android Root · システム設定と上級者向けツール"},
@@ -32,6 +33,16 @@
   const mount = document.querySelector('[data-catalog-groups]');
   const parent = window.JYCatalog.find(item => item.internal && new URL(item.url, location.href).pathname === location.pathname);
   if (!parent) return;
+  if (parent.id === 'computer') {
+    const redirectMobileGroup = () => {
+      const group = location.hash.slice(1);
+      if (!group || !window.JYCatalog.some(item => item.parent === 'phone-tools' && item.group === group)) return;
+      const phoneHub = window.JYCatalog.find(item => item.id === 'phone-tools');
+      location.replace(phoneHub.url + location.search + location.hash);
+    };
+    redirectMobileGroup();
+    window.addEventListener('hashchange', redirectMobileGroup);
+  }
   const entries = window.JYCatalog.filter(item => item.group && item.parent === parent.id);
   const sections = new Map();
   const translate = [];
@@ -51,6 +62,9 @@
     mount.append(navigation);
   }
 
+  const phonePlatforms = { 'ios-device': 'iOS', 'android-root': 'Android' };
+  const phonePage = parent.id === 'phone-tools';
+
   function section(group) {
     if (sections.has(group)) return sections.get(group);
     const container = element('section', 'hub-section catalog-section');
@@ -63,11 +77,11 @@
     container.append(head, grid);
     mount.append(container);
     sections.set(group, grid);
-    if (navigation) {
+    if (navigation && (!phonePage || phonePlatforms[group])) {
       const link = element('a', '');
       link.href = '#' + group;
       navigation.append(link);
-      translate.push(language => { link.textContent = labels[group][language]; });
+      translate.push(language => { link.textContent = phonePage ? phonePlatforms[group] : labels[group][language]; });
     }
     translate.push(language => { title.textContent = labels[group][language]; });
     return grid;

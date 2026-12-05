@@ -1,7 +1,7 @@
 # CODEX 项目交接文档
 
 > 更新：2026-12-05 · 仓库：`Jiyouyang/Jiyouyang.github.io` · 分支：`main`
-> 网站：https://jiyouyang.github.io/ · 最近网站更新：Android Root 工具补充九项
+> 网站：https://jiyouyang.github.io/ · 最近网站更新：拆出手机工具专区
 
 本文集中保存现行规则、网站现状和维护入口。2026-11-11 精简前的全文[原样归档](docs/history/CODEX_HANDOFF-2026-11-11-original.md)；[该次整理说明](docs/HANDOFF_SIMPLIFICATION.md)。历史方案若已被后续要求取代，只作追溯，不按旧记录恢复网站。
 
@@ -42,7 +42,7 @@
 
 纯静态 HTML/CSS/原生 JavaScript，无框架、后端或账户同步；GitHub Pages 从 `main` 根目录发布，`.nojekyll` 保留。网站只做资源分享，不恢复已移除的博客。正式 HTML 保留根目录 URL；新 JS 放 `scripts/`、共享 CSS 放 `styles/`、维护文档优先放 `docs/`、图片/字体放 `assets/`。
 
-### 22 个正式页面
+### 23 个正式页面
 
 下表脚本路径均位于 `scripts/`；各页仍维护自身基础样式、翻译、设置和弹窗，不能漏改同类页面。
 
@@ -52,7 +52,8 @@
 | `jlpt-score.html` | N5–N1 模考估分 | `jlpt-score.js` |
 | `japanese.html` / `japanese-mock-exams.html` | 日语学习专区 / 模考对比、错题与复习计划 | `japanese-copy.js` / `japanese-study.js` / `japanese-exams.js` |
 | `game-resources.html` / `dev-resources.html` | 游戏资料与工具 / 网页开发、图片与 SVG、AI | `catalog-sections.js` / `japanese-study.js`（复用页面设置） |
-| `computer-tools.html` | 十张原工具卡及六张新增 Apple、Mac、Windows 外链 | `computer-tools.js` |
+| `computer-tools.html` | 十张原工具卡及七张 Apple 通用服务、Mac、Windows 和显示器外链 | `computer-tools.js` |
+| `phone-tools.html` | iPhone 设备服务、iOS 玩机、Android Root | `catalog-sections.js` / `japanese-study.js`（复用页面设置） |
 | `minecraft.html` | 六张 Minecraft 站内入口与五张资料、创作或服务端外链 | `minecraft-hub.js` |
 | `minecraft-download.html` | 基岩版 Windows / Android | `minecraft-download.js` |
 | `minecraft-china.html` | 国服 Android / iOS / Windows | `minecraft-china.js` |
@@ -69,7 +70,7 @@
 
 | 文件 | 职责 |
 | --- | --- |
-| `scripts/resource-catalog.js` | `window.JYCatalog`：15 项首页资源（`home: true`）及 117 项专区入口；四语言、来源、平台、别名 |
+| `scripts/resource-catalog.js` | `window.JYCatalog`：16 项首页资源（`home: true`）及 117 项专区入口；四语言、来源、平台、别名 |
 | `scripts/catalog-sections.js` | 按目录的 `parent`、`group` 渲染分组外链并同步语言，共用专区卡片和收藏/复制控件 |
 | `scripts/library-experience.js` / `styles/library-experience.css` | 收藏/排序、复制及降级、快捷搜索/历史、紧凑列表、返回状态、标签与按压反馈 |
 | `scripts/app.js` | 首页字典、公告时间线、目录筛选、原主题/设置逻辑 |
@@ -87,7 +88,7 @@
 | `archive/legacy/minecraft.js` / `archive/legacy/preview.html` | 已标记遗留、正式页面不引用；只归档，不擅自删除 |
 | `README.md` / `docs/ROLLBACK.md` | 项目入口概览 / 历史备份与网站文件回滚说明 |
 
-22 页均加载共享样式和风格脚本。`site-style.js` 在 `<head>`、正文绘制前恢复风格；底部先加载资源目录，再加载增强脚本，最后原页面脚本。运行资源版本以实际引用为准；改哪个运行文件就同步更新所有引用页的版本，新页面也须接入。根目录的页面与共享源码是维护入口。执行 `python tools/build-editions.py` 生成并提交 `liquid-glass/` 与 `no-glass/` 两版；内部链接、清单、离线缓存及其作用域由脚本分别生成。独立版共享脚本和列表样式的查询版本由 `SHARED_ASSET_VERSION` 控制。无玻璃版离线缓存使用 `NO_GLASS_CACHE_VERSION`，主站和玻璃版使用根 `sw.js` 版本。更新受影响版本即可。删除页面时同步调整目录与根服务工作线程的页面清单，重新生成两版。
+23 页均加载共享样式和风格脚本。`site-style.js` 在 `<head>`、正文绘制前恢复风格；底部先加载资源目录，再加载增强脚本，最后原页面脚本。运行资源版本以实际引用为准；改哪个运行文件就同步更新所有引用页的版本，新页面也须接入。根目录的页面与共享源码是维护入口。执行 `python tools/build-editions.py` 生成并提交 `liquid-glass/` 与 `no-glass/` 两版；内部链接、清单、离线缓存及其作用域由脚本分别生成。独立版共享脚本和列表样式的查询版本由 `SHARED_ASSET_VERSION` 控制。无玻璃版离线缓存使用 `NO_GLASS_CACHE_VERSION`，主站和玻璃版使用根 `sw.js` 版本。更新受影响版本即可。删除页面时同步调整目录与根服务工作线程的页面清单，重新生成两版。
 
 旧全面升级的 `site.css`、`site.js`、`scripts/verify-ui.cjs` 已回滚移除；现行共享文件不是把那套升级恢复。未经用户再次要求，不自行引回旧共用体系。
 
@@ -96,8 +97,8 @@
 ### 首页与资源库
 
 - 品牌 Jiyouyang，首页固定液态玻璃导航中央留白，进入站内页后在顶部显示层级路径，上级可点击。首页保留品牌、搜索和齿轮“网站设置”（不再叫“外观”）；搜索与设置留距离，手机两按钮点按区域均为 44px，窄屏设置可只显示齿轮但保留可访问名称。
-- 首页 15 项资源：Minecraft、原神、绝区零、崩坏：星穹铁道、明日方舟：终末地、电脑工具、MDN、GitHub、Apple Developer、freeCodeCamp、日语学习、Can I use、SteamDB、游戏资料与工具、开发资源。原有五个游戏入口均进入站内专区；简介反映实际内容，并保留“崩铁”“终末地”等检索词。
-- 分类为“全部、开发、学习、工具、游戏”，实际四类；`tools` 包含电脑工具与 Can I use。首页分类叫“工具”，专区和卡片仍叫“电脑工具”，后续可扩展手机工具。
+- 首页 16 项资源：Minecraft、原神、绝区零、崩坏：星穹铁道、明日方舟：终末地、电脑工具、MDN、GitHub、Apple Developer、freeCodeCamp、日语学习、Can I use、SteamDB、游戏资料与工具、开发资源、手机工具。原有五个游戏入口均进入站内专区；简介反映实际内容，并保留“崩铁”“终末地”等检索词。
+- 分类为“全部、开发、学习、工具、游戏”，实际四类。首页分类叫“工具”，`tools` 下有电脑工具、手机工具与 Can I use。
 - 首页搜索栏即时筛选名称、用途/简介、域名、分类；导航搜索打开全站面板，支持 MC 等别名、分类结果、收藏/推荐、最近六条已执行搜索。Ctrl/⌘+K 或 / 打开，上下键选择、Enter 打开、Esc 关闭并恢复滚动/焦点；不叠在设置弹窗上。
 - 卡片收藏/复制控件放在链接外，避免嵌套交互；“我的常用”支持取消与排序，不足两项退出排序。来源/平台标签区分站内专区、站内选择、官方、第三方和社区项目；不将非官方项目标成官方。
 - 首页大卡片/紧凑列表可切换；收藏、顺序与布局刷新后保留，跨页/标签页同步。复制下载链接随当前可见平台按钮的地址、文字与数量更新，点击时读实际链接；复制失败提供可选中的手动复制链接。返回资源库恢复筛选、词和位置，反馈与按压尊重减少动态效果。
@@ -307,3 +308,6 @@ MTF 专项通过浏览器截图逐行核对手机、桌面和超宽屏的五条�
 - 本轮备份分支 `backup/pre-change-2026-12-05_10-40-37_UTC` 与带注释标签 `backup-2026-12-05_10-40-37_UTC` 均核验指向 `f02738febfcdd3a0db3f72765aa60986c2cf6dd4`。Chromium 核验三入口、七主题、四语言、玻璃开关、320／1366px、16 张 Android 卡片、别名搜索及 66 页离线访问。
 - 2026-12-05 收紧资源相邻分组间距。在 `styles/library-experience.css` 限定于带目录分组的专区，移除上一组叠加的底部内边距，下一组顶部留 24–32px。Chromium 在 390px 的 JY//OS 电脑工具页测得 110px 降至 24px。三版通过七主题、八个分组专区、手机与桌面宽度及 66 页离线检查。
 - 本轮备份分支 `backup/pre-change-2026-12-05_23-42-49_UTC` 与带注释标签 `backup-2026-12-05_23-42-49_UTC` 均核验指向 `56f298ca73d527dcc672129e622a6be967f2d630`。
+- 2026-12-05 增设 `phone-tools.html`。迁移 iOS 玩机 11 项、iPhone 专用服务 4 项及 Android Root 16 项，共 31 项。原资源 ID、外链、说明、标签和别名随卡片保留。首页工具分类新增手机工具，总计 16 张。Mac、Windows、显示器和跨平台 Apple 通用服务留在电脑工具。
+- 手机工具页可直接跳到 iOS 或 Android。旧电脑工具分组锚点按同一版本跳转，并保留查询参数。资源目录、四语公告、README、分版构建与服务工作线程已同步。Chromium 验证三入口、七主题、两种宽度、四语言、玻璃开关、旧锚点迁移、搜索和 69 页离线访问。
+- 本轮备份分支 `backup/pre-change-2026-12-05_23-47-38_UTC` 与带注释标签 `backup-2026-12-05_23-47-38_UTC` 均核验指向 `1b85dcfdf8c05a4b977db8b95e9b3d5f63f93261`。
