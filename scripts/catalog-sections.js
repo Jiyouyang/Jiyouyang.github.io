@@ -1,0 +1,94 @@
+/* Render grouped hub cards from the same records used by site search. */
+(() => {
+  'use strict';
+  const labels = {
+    "reading": {"zh-CN": "阅读、词汇与听力", "zh-TW": "閱讀、詞彙與聽力", "en": "Reading, vocabulary and listening", "ja": "読解・語彙・聞き取り"},
+    "study-abroad": {"zh-CN": "日本留学", "zh-TW": "日本留學", "en": "Study in Japan", "ja": "日本留学"},
+    "apple": {"zh-CN": "Apple 设备与服务", "zh-TW": "Apple 裝置與服務", "en": "Apple devices and services", "ja": "Appleのデバイスとサービス"},
+    "mac": {"zh-CN": "Mac 工具与进阶指南", "zh-TW": "Mac 工具與進階指南", "en": "Mac tools and advanced guides", "ja": "Macツールと上級者向けガイド"},
+    "windows": {"zh-CN": "Windows 工具", "zh-TW": "Windows 工具", "en": "Windows tools", "ja": "Windowsツール"},
+    "mc-reference": {"zh-CN": "游戏资料", "zh-TW": "遊戲資料", "en": "Game reference", "ja": "ゲーム資料"},
+    "mc-creation": {"zh-CN": "创作与开发", "zh-TW": "創作與開發", "en": "Creation and development", "ja": "制作・開発"},
+    "mc-server": {"zh-CN": "专用服务端", "zh-TW": "專用伺服器", "en": "Dedicated server", "ja": "専用サーバー"},
+    "gaming-reference": {"zh-CN": "攻略与系列资料", "zh-TW": "攻略與系列資料", "en": "Guides and series information", "ja": "攻略・シリーズ情報"},
+    "gaming-utilities": {"zh-CN": "比价与兼容性", "zh-TW": "比價與相容性", "en": "Prices and compatibility", "ja": "価格比較・互換性"},
+    "webdev": {"zh-CN": "网页开发", "zh-TW": "網頁開發", "en": "Web development", "ja": "Web開発"},
+    "media": {"zh-CN": "图片与 SVG", "zh-TW": "圖片與 SVG", "en": "Images and SVG", "ja": "画像とSVG"},
+    "ai": {"zh-CN": "AI", "zh-TW": "AI", "en": "AI", "ja": "AI"},
+  };
+  const root = document.documentElement;
+  const mount = document.querySelector('[data-catalog-groups]');
+  const parent = window.JYCatalog.find(item => item.internal && new URL(item.url, location.href).pathname === location.pathname);
+  if (!parent) return;
+  const entries = window.JYCatalog.filter(item => item.group && item.parent === parent.id);
+  const sections = new Map();
+  const translate = [];
+
+  function element(tag, className, text = '') {
+    const node = document.createElement(tag);
+    node.className = className;
+    node.textContent = text;
+    return node;
+  }
+
+  let navigation;
+  if (document.body.dataset.catalogPage) {
+    navigation = element('nav', 'catalog-nav');
+    const names = { 'zh-CN': '专区分组', 'zh-TW': '專區分組', en: 'Resource groups', ja: 'リソースの分類' };
+    translate.push(language => navigation.setAttribute('aria-label', names[language]));
+    mount.append(navigation);
+  }
+
+  function section(group) {
+    if (sections.has(group)) return sections.get(group);
+    const container = element('section', 'hub-section catalog-section');
+    const head = element('div', 'hub-head');
+    const title = element('h2', '');
+    const grid = element('div', 'hub-grid');
+    title.id = group;
+    container.setAttribute('aria-labelledby', group);
+    head.append(title);
+    container.append(head, grid);
+    mount.append(container);
+    sections.set(group, grid);
+    if (navigation) {
+      const link = element('a', '');
+      link.href = '#' + group;
+      navigation.append(link);
+      translate.push(language => { link.textContent = labels[group][language]; });
+    }
+    translate.push(language => { title.textContent = labels[group][language]; });
+    return grid;
+  }
+
+  for (const item of entries) {
+    const card = element('a', 'hub-card');
+    card.href = item.url;
+    card.target = '_blank';
+    card.rel = 'noopener noreferrer';
+
+    const visual = element('div', 'hub-visual');
+    visual.setAttribute('aria-hidden', 'true');
+    visual.append(element('span', 'hub-mark', item.glyph));
+    const body = element('div', 'hub-body');
+    const title = element('h3', '');
+    const description = element('p', '');
+    const domain = element('div', 'hub-domain', item.domain + ' ↗');
+    body.append(title, description, domain);
+    card.append(visual, body);
+    section(item.group).append(card);
+
+    translate.push(language => {
+      const [name, summary] = item.content[language];
+      title.textContent = name;
+      description.textContent = summary;
+    });
+  }
+
+  function update() {
+    const language = ['zh-CN', 'zh-TW', 'en', 'ja'].includes(root.lang) ? root.lang : 'zh-CN';
+    translate.forEach(localize => localize(language));
+  }
+  update();
+  new MutationObserver(update).observe(root, { attributes: true, attributeFilter: ['lang'] });
+})();

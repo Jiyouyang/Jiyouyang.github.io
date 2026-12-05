@@ -8,9 +8,15 @@
   const accents = ['graphite', 'blue', 'violet', 'green', 'orange'];
   const system = matchMedia('(prefers-color-scheme: dark)');
   const page = document.body.dataset.studyPage;
-  const isHub = page === 'hub';
-  const titleKey = { hub: 'hub.title', score: 'score.title', tracker: 'hub.tracker' }[page];
-  const introKey = { hub: 'hub.intro', score: 'score.intro', tracker: 'tracker.intro' }[page];
+  const catalogPage = window.JYCatalog.find(item => item.id === document.body.dataset.catalogPage);
+  const isHub = page === 'hub' || Boolean(catalogPage);
+  const titleKey = catalogPage ? 'catalog.title' : { hub: 'hub.title', score: 'score.title', tracker: 'hub.tracker' }[page];
+  const introKey = catalogPage ? 'catalog.intro' : { hub: 'hub.intro', score: 'score.intro', tracker: 'tracker.intro' }[page];
+
+  if (catalogPage) {
+    window.JYStudyCopy[titleKey] = languages.map(language => catalogPage.content[language][0]);
+    window.JYStudyCopy[introKey] = languages.map(language => catalogPage.content[language][1]);
+  }
 
   function read(key) {
     try { return localStorage.getItem(key); } catch { return null; }

@@ -1750,5 +1750,672 @@ window.JYCatalog = [
     ],
     "internal": true,
     "parent": "japanese-study"
+  },
+  {
+    "id": "game-resources",
+    "category": "games",
+    "url": "/game-resources.html",
+    "domain": "jiyouyang.github.io",
+    "glyph": "G",
+    "x": "78%",
+    "y": "20%",
+    "content": {
+      "zh-CN": ["游戏资料与工具", "查游戏攻略、系列官方资料、PC 折扣和 Steam Deck 兼容性。"],
+      "zh-TW": ["遊戲資料與工具", "查遊戲攻略、系列官方資料、PC 折扣和 Steam Deck 相容性。"],
+      "en": ["Game Resources", "Find guides, official series information, PC deals and Steam Deck compatibility reports."],
+      "ja": ["ゲーム資料・ツール", "攻略、シリーズ公式情報、PCゲームの割引、Steam Deckの動作情報を探せます。"]
+    },
+    "home": true,
+    "source": "hub",
+    "platforms": ["web"],
+    "aliases": ["游戏", "攻略", "比价", "Steam Deck", "ゲーム", "gaming guides"],
+    "internal": true
+  },
+  {
+    "id": "dev-resources",
+    "category": "development",
+    "url": "/dev-resources.html",
+    "domain": "jiyouyang.github.io",
+    "glyph": "DEV",
+    "x": "78%",
+    "y": "20%",
+    "content": {
+      "zh-CN": ["开发资源", "查网页开发、性能检测、素材处理与 AI 研究、发布及评测。"],
+      "zh-TW": ["開發資源", "查網頁開發、效能檢測、素材處理與 AI 研究、發布及評測。"],
+      "en": ["Development Resources", "Find web development, performance and asset tools, plus AI research, releases and evaluations."],
+      "ja": ["開発リソース", "Web開発、性能診断、素材処理のほか、AIの研究・リリース・評価を探せます。"]
+    },
+    "home": true,
+    "source": "hub",
+    "platforms": ["web"],
+    "aliases": ["开发", "開發", "Web", "AI", "素材", "网页", "開発"],
+    "internal": true
+  },
+  {
+    "id": "tadoku",
+    "category": "learning",
+    "url": "https://tadoku.org/japanese/free-books/",
+    "domain": "tadoku.org",
+    "glyph": "読",
+    "content": {
+      "zh-CN": ["Tadoku 免费日语读物", "按难度挑选免费短篇，练习阅读日语原文。"],
+      "zh-TW": ["Tadoku 免費日語讀物", "依難度挑選免費短篇，練習閱讀日語原文。"],
+      "en": ["Tadoku Free Japanese Readers", "Choose free short reads by level and practise reading in Japanese."],
+      "ja": ["たどく 無料の読みもの", "レベル別に無料の短い読みものを選び、日本語の多読を練習できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["Tadoku", "たどく", "多读", "多讀", "graded readers"],
+    "parent": "japanese-study",
+    "group": "reading"
+  },
+  {
+    "id": "ojad",
+    "category": "learning",
+    "url": "https://www.gavo.t.u-tokyo.ac.jp/ojad/",
+    "domain": "gavo.t.u-tokyo.ac.jp",
+    "glyph": "音",
+    "content": {
+      "zh-CN": ["OJAD 日语音调词典", "东京大学项目，可查单词与活用形式的音调。"],
+      "zh-TW": ["OJAD 日語音調詞典", "東京大學計畫，可查單字與活用形式的音調。"],
+      "en": ["OJAD Japanese Accent Dictionary", "A University of Tokyo project for looking up pitch accent in words and inflected forms."],
+      "ja": ["OJAD オンライン日本語アクセント辞書", "東京大学のプロジェクト。単語や活用形のアクセントを調べられます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["OJAD", "音调", "音調", "アクセント", "pitch accent", "东京大学"],
+    "parent": "japanese-study",
+    "group": "reading"
+  },
+  {
+    "id": "jasso-eju",
+    "category": "learning",
+    "url": "https://www.jasso.go.jp/ryugaku/eju/examinee/pastpaper_sample/",
+    "domain": "jasso.go.jp",
+    "glyph": "試",
+    "content": {
+      "zh-CN": ["JASSO 留考官方样题", "查日本留学试验（EJU）样题，理科包含化学。"],
+      "zh-TW": ["JASSO 留考官方樣題", "查日本留學試驗（EJU）樣題，理科包含化學。"],
+      "en": ["JASSO EJU Sample Questions", "Get official EJU sample questions, including chemistry in the science section."],
+      "ja": ["JASSO 日本留学試験の過去問題サンプル", "日本留学試験（EJU）の公式サンプル。理科には化学も含まれます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["JASSO", "EJU", "留考", "化学", "化學", "日本留学試験", "chemistry"],
+    "parent": "japanese-study",
+    "group": "study-abroad"
+  },
+  {
+    "id": "irodori",
+    "category": "learning",
+    "url": "https://www.irodori.jpf.go.jp/",
+    "domain": "irodori.jpf.go.jp",
+    "glyph": "彩",
+    "content": {
+      "zh-CN": ["Irodori 生活日语", "日本国际交流基金的生活日语教材，用于练习日常表达和听力。"],
+      "zh-TW": ["Irodori 生活日語", "日本國際交流基金會的生活日語教材，用於練習日常表達與聽力。"],
+      "en": ["Irodori Japanese for Life in Japan", "Japan Foundation materials for everyday expression and listening practice."],
+      "ja": ["いろどり 生活の日本語", "国際交流基金の教材で、日常表現と聞き取りを練習できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Irodori", "いろどり", "生活日语", "生活日語", "听力", "聽力", "リスニング"],
+    "parent": "japanese-study",
+    "group": "reading"
+  },
+  {
+    "id": "kanshudo",
+    "category": "learning",
+    "url": "https://www.kanshudo.com/",
+    "domain": "kanshudo.com",
+    "glyph": "漢",
+    "content": {
+      "zh-CN": ["Kanshudo", "查汉字、词汇及语法。界面为英语，部分功能付费。"],
+      "zh-TW": ["Kanshudo", "查漢字、詞彙及文法。介面為英語，部分功能付費。"],
+      "en": ["Kanshudo", "Look up kanji, vocabulary and grammar. English interface with some paid features."],
+      "ja": ["Kanshudo", "漢字・語彙・文法を確認できます。英語の画面で、一部機能は有料です。"]
+    },
+    "home": false,
+    "source": "thirdparty",
+    "platforms": ["web"],
+    "aliases": ["Kanshudo", "汉字", "漢字", "kanji", "grammar"],
+    "parent": "japanese-study",
+    "group": "reading"
+  },
+  {
+    "id": "iphone-compare",
+    "category": "tools",
+    "url": "https://www.apple.com.cn/iphone/compare/",
+    "domain": "apple.com.cn",
+    "glyph": "比",
+    "content": {
+      "zh-CN": ["Apple iPhone 机型对比", "并排比较 iPhone 配置、屏幕和相机。"],
+      "zh-TW": ["Apple iPhone 機型比較", "並排比較 iPhone 規格、螢幕和相機。"],
+      "en": ["Apple iPhone Compare", "Compare iPhone specifications, displays and cameras side by side."],
+      "ja": ["Apple iPhoneモデルの比較", "iPhoneの仕様、ディスプレイ、カメラを並べて比較できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["iPhone", "苹果", "蘋果", "机型对比", "機型比較", "specs"],
+    "parent": "computer",
+    "group": "apple"
+  },
+  {
+    "id": "apple-system-status",
+    "category": "tools",
+    "url": "https://www.apple.com.cn/support/systemstatus/",
+    "domain": "apple.com.cn",
+    "glyph": "●",
+    "content": {
+      "zh-CN": ["Apple 系统状态", "查看 iCloud、App Store 等服务的运行状态。"],
+      "zh-TW": ["Apple 系統狀態", "查看 iCloud、App Store 等服務的運作狀態。"],
+      "en": ["Apple System Status", "Check availability of Apple services such as iCloud and the App Store."],
+      "ja": ["Apple システム状況", "iCloudやApp Storeなどの稼働状況を確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Apple", "iCloud", "App Store", "宕机", "服務狀態", "outage"],
+    "parent": "computer",
+    "group": "apple"
+  },
+  {
+    "id": "apple-security",
+    "category": "tools",
+    "url": "https://support.apple.com/en-us/100100",
+    "domain": "support.apple.com",
+    "glyph": "盾",
+    "content": {
+      "zh-CN": ["Apple 安全更新记录", "查 iOS、macOS 等系统安全更新及发布日期。"],
+      "zh-TW": ["Apple 安全性更新記錄", "查 iOS、macOS 等系統安全性更新及發布日期。"],
+      "en": ["Apple Security Releases", "Find security updates and release dates for iOS, macOS and other Apple software."],
+      "ja": ["Apple セキュリティリリース", "iOSやmacOSなどのセキュリティ更新と公開日を確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Apple", "iOS", "macOS", "安全更新", "セキュリティ", "CVE"],
+    "parent": "computer",
+    "group": "apple"
+  },
+  {
+    "id": "homebrew",
+    "category": "tools",
+    "url": "https://brew.sh/",
+    "domain": "brew.sh",
+    "glyph": ">_",
+    "content": {
+      "zh-CN": ["Homebrew", "在 macOS 和 Linux 上通过命令行安装和管理软件。"],
+      "zh-TW": ["Homebrew", "在 macOS 和 Linux 上透過命令列安裝與管理軟體。"],
+      "en": ["Homebrew", "Install and manage software from the command line on macOS and Linux."],
+      "ja": ["Homebrew", "macOSとLinuxでコマンドラインからソフトウェアを導入・管理できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["macos", "linux"],
+    "aliases": ["brew", "Homebrew", "包管理", "套件管理", "package manager"],
+    "parent": "computer",
+    "group": "mac"
+  },
+  {
+    "id": "opencore-guide",
+    "category": "tools",
+    "url": "https://dortania.github.io/OpenCore-Install-Guide/",
+    "domain": "dortania.github.io",
+    "glyph": "OC",
+    "content": {
+      "zh-CN": ["Dortania OpenCore 指南", "进阶 · 社区维护的 OpenCore 安装与配置指南。"],
+      "zh-TW": ["Dortania OpenCore 指南", "進階 · 社群維護的 OpenCore 安裝與設定指南。"],
+      "en": ["Dortania OpenCore Install Guide", "Advanced · Community-maintained instructions for installing and configuring OpenCore."],
+      "ja": ["Dortania OpenCore インストールガイド", "上級者向け · コミュニティによるOpenCoreの導入・設定ガイド。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["desktop"],
+    "aliases": ["Dortania", "OpenCore", "Hackintosh", "黑苹果", "黑蘋果", "进阶"],
+    "parent": "computer",
+    "group": "mac"
+  },
+  {
+    "id": "powertoys",
+    "category": "tools",
+    "url": "https://learn.microsoft.com/en-us/windows/powertoys/",
+    "domain": "learn.microsoft.com",
+    "glyph": "PT",
+    "content": {
+      "zh-CN": ["Microsoft PowerToys", "微软的 Windows 工具集，包含窗口布局、批量重命名等。"],
+      "zh-TW": ["Microsoft PowerToys", "微軟的 Windows 工具集，包含視窗配置與批次重新命名等。"],
+      "en": ["Microsoft PowerToys", "Microsoft utilities for Windows, including window layouts and batch renaming."],
+      "ja": ["Microsoft PowerToys", "ウィンドウ配置や一括リネームなどを備えたMicrosoftのWindowsツール集。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["windows"],
+    "aliases": ["Microsoft", "PowerToys", "FancyZones", "PowerRename", "批量重命名"],
+    "parent": "computer",
+    "group": "windows"
+  },
+  {
+    "id": "minecraft-wiki",
+    "category": "games",
+    "url": "https://minecraft.wiki/",
+    "domain": "minecraft.wiki",
+    "glyph": "MC",
+    "content": {
+      "zh-CN": ["Minecraft Wiki", "查机制、红石和版本差异，留意条目适用 Java 版还是基岩版。"],
+      "zh-TW": ["Minecraft Wiki", "查機制、紅石及版本差異，留意條目適用 Java 版還是基岩版。"],
+      "en": ["Minecraft Wiki", "Look up mechanics, redstone and version differences. Check each entry’s edition."],
+      "ja": ["Minecraft Wiki", "仕様やレッドストーン、バージョン差を確認できます。Java版と統合版の区別に注意してください。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["Minecraft Wiki", "MC", "红石", "紅石", "レッドストーン", "Java", "Bedrock"],
+    "parent": "minecraft",
+    "group": "mc-reference"
+  },
+  {
+    "id": "bedrock-creator",
+    "category": "games",
+    "url": "https://learn.microsoft.com/en-us/minecraft/creator/",
+    "domain": "learn.microsoft.com",
+    "glyph": "API",
+    "content": {
+      "zh-CN": ["微软基岩版创作者文档", "查询基岩版命令、附加包及脚本 API。"],
+      "zh-TW": ["微軟基岩版創作者文件", "查詢基岩版指令、附加套件及指令碼 API。"],
+      "en": ["Microsoft Bedrock Creator Docs", "Reference for Bedrock commands, add-ons and the Script API."],
+      "ja": ["Microsoft 統合版クリエイター向けドキュメント", "統合版のコマンド、アドオン、スクリプトAPIを調べられます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["基岩版", "Bedrock", "命令", "脚本", "指令", "腳本", "統合版", "Script API"],
+    "parent": "minecraft",
+    "group": "mc-creation"
+  },
+  {
+    "id": "bedrock-wiki",
+    "category": "games",
+    "url": "https://wiki.bedrock.dev/",
+    "domain": "wiki.bedrock.dev",
+    "glyph": "BW",
+    "content": {
+      "zh-CN": ["Bedrock Wiki", "用社区教程和案例学习基岩版附加包与脚本。"],
+      "zh-TW": ["Bedrock Wiki", "用社群教學與範例學習基岩版附加套件及指令碼。"],
+      "en": ["Bedrock Wiki", "Learn about Bedrock add-ons and scripting through community guides and examples."],
+      "ja": ["Bedrock Wiki", "コミュニティの解説と実例で統合版のアドオンやスクリプトを学べます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["Bedrock Wiki", "基岩版", "附加包", "アドオン", "add-ons", "脚本"],
+    "parent": "minecraft",
+    "group": "mc-creation"
+  },
+  {
+    "id": "blockbench",
+    "category": "games",
+    "url": "https://blockbench.net/",
+    "domain": "blockbench.net",
+    "glyph": "BB",
+    "content": {
+      "zh-CN": ["Blockbench", "制作 Minecraft 风格的模型、材质和动画。"],
+      "zh-TW": ["Blockbench", "製作 Minecraft 風格的模型、材質和動畫。"],
+      "en": ["Blockbench", "Create Minecraft-style models, textures and animations."],
+      "ja": ["Blockbench", "Minecraft風のモデル、テクスチャ、アニメーションを制作できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["Blockbench", "建模", "材质", "材質", "动画", "モデリング", "3D"],
+    "parent": "minecraft",
+    "group": "mc-creation"
+  },
+  {
+    "id": "bedrock-server",
+    "category": "games",
+    "url": "https://www.minecraft.net/en-us/download/server/bedrock",
+    "domain": "minecraft.net",
+    "glyph": "BDS",
+    "content": {
+      "zh-CN": ["基岩版专用服务端", "从 Minecraft 官网获取 Windows 或 Ubuntu 的专用服务端。"],
+      "zh-TW": ["基岩版專用伺服器", "從 Minecraft 官網取得 Windows 或 Ubuntu 的專用伺服器。"],
+      "en": ["Bedrock Dedicated Server", "Download the official dedicated server for Windows or Ubuntu."],
+      "ja": ["統合版専用サーバー", "Minecraft公式サイトからWindowsまたはUbuntu向け専用サーバーを取得できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["windows", "linux"],
+    "aliases": ["Bedrock Dedicated Server", "BDS", "基岩版", "服务端", "伺服器", "サーバー"],
+    "parent": "minecraft",
+    "group": "mc-server"
+  },
+  {
+    "id": "pcgamingwiki",
+    "category": "games",
+    "url": "https://www.pcgamingwiki.com/wiki/Main_Page",
+    "domain": "pcgamingwiki.com",
+    "glyph": "PC",
+    "content": {
+      "zh-CN": ["PCGamingWiki", "查 PC 游戏的配置文件、宽屏支持和常见故障。"],
+      "zh-TW": ["PCGamingWiki", "查 PC 遊戲的設定檔、寬螢幕支援與常見問題。"],
+      "en": ["PCGamingWiki", "Look up PC game config files, widescreen support and common fixes."],
+      "ja": ["PCGamingWiki", "PCゲームの設定ファイル、ワイド画面対応、不具合の対処法を調べられます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["PCGW", "PCGamingWiki", "宽屏", "寬螢幕", "显卡", "配置文件", "fixes"],
+    "parent": "game-resources",
+    "group": "gaming-reference"
+  },
+  {
+    "id": "zelda-botw-map",
+    "category": "games",
+    "url": "https://www.zeldadungeon.net/breath-of-the-wild-interactive-map/",
+    "domain": "zeldadungeon.net",
+    "glyph": "Z",
+    "content": {
+      "zh-CN": ["Zelda Dungeon：旷野之息地图", "含探索剧透 · 查看神庙、呀哈哈等位置。"],
+      "zh-TW": ["Zelda Dungeon：曠野之息地圖", "含探索劇透 · 查看神廟、克洛格等位置。"],
+      "en": ["Zelda Dungeon: Breath of the Wild Map", "Exploration spoilers · Locate shrines, Koroks and more."],
+      "ja": ["Zelda Dungeon：ブレス オブ ザ ワイルド地図", "探索ネタバレあり · 祠やコログなどの場所を確認できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["Zelda", "BOTW", "塞尔达", "薩爾達", "塞爾達", "呀哈哈", "コログ"],
+    "parent": "game-resources",
+    "group": "gaming-reference"
+  },
+  {
+    "id": "capcom-biohazard",
+    "category": "games",
+    "url": "https://game.capcom.com/residentevil/ja/",
+    "domain": "game.capcom.com",
+    "glyph": "RE",
+    "content": {
+      "zh-CN": ["Capcom 生化危机门户", "卡普空日语官方门户，汇总 BIOHAZARD 系列资料和消息。"],
+      "zh-TW": ["Capcom 惡靈古堡入口", "卡普空日語官方入口，彙整 BIOHAZARD 系列資料與消息。"],
+      "en": ["Capcom BIOHAZARD Portal", "Capcom’s Japanese portal for series information and announcements."],
+      "ja": ["CAPCOM バイオハザード ポータル", "カプコン公式のシリーズ情報・ニュースをまとめたポータルです。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Capcom", "BIOHAZARD", "Resident Evil", "生化危机", "惡靈古堡", "バイオハザード"],
+    "parent": "game-resources",
+    "group": "gaming-reference"
+  },
+  {
+    "id": "isthereanydeal",
+    "category": "games",
+    "url": "https://isthereanydeal.com/",
+    "domain": "isthereanydeal.com",
+    "glyph": "％",
+    "content": {
+      "zh-CN": ["IsThereAnyDeal", "比较 PC 商店折扣，追踪价格历史和降价提醒。"],
+      "zh-TW": ["IsThereAnyDeal", "比較 PC 商店折扣，追蹤價格歷史並設定降價提醒。"],
+      "en": ["IsThereAnyDeal", "Compare PC store discounts, track price history and set alerts."],
+      "ja": ["IsThereAnyDeal", "PCゲームストアの割引を比較し、価格履歴の確認や値下げ通知の設定ができます。"]
+    },
+    "home": false,
+    "source": "thirdparty",
+    "platforms": ["web"],
+    "aliases": ["ITAD", "比价", "比價", "折扣", "史低", "price history"],
+    "parent": "game-resources",
+    "group": "gaming-utilities"
+  },
+  {
+    "id": "protondb",
+    "category": "games",
+    "url": "https://www.protondb.com/",
+    "domain": "protondb.com",
+    "glyph": "PDB",
+    "content": {
+      "zh-CN": ["ProtonDB", "查看 Steam Deck 和 Linux 上的游戏兼容性社区报告。"],
+      "zh-TW": ["ProtonDB", "查看 Steam Deck 和 Linux 上的遊戲相容性社群回報。"],
+      "en": ["ProtonDB", "Read community game compatibility reports for Steam Deck and Linux."],
+      "ja": ["ProtonDB", "Steam DeckやLinuxでのゲーム動作をコミュニティの報告から確認できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["linux"],
+    "aliases": ["ProtonDB", "Steam Deck", "Linux", "Proton", "兼容性", "相容性"],
+    "parent": "game-resources",
+    "group": "gaming-utilities"
+  },
+  {
+    "id": "pagespeed-insights",
+    "category": "development",
+    "url": "https://pagespeed.web.dev/",
+    "domain": "pagespeed.web.dev",
+    "glyph": "PSI",
+    "content": {
+      "zh-CN": ["PageSpeed Insights", "输入网址，查看移动端和桌面的性能诊断。设备兼容性仍需真机验证。"],
+      "zh-TW": ["PageSpeed Insights", "輸入網址，查看行動裝置和桌面效能診斷。裝置相容性仍需實機驗證。"],
+      "en": ["PageSpeed Insights", "Diagnose mobile and desktop page performance. Use real devices to verify compatibility."],
+      "ja": ["PageSpeed Insights", "URLからモバイルとデスクトップの性能を診断できます。端末との互換性は実機で確認してください。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["PSI", "Lighthouse", "性能", "效能", "Core Web Vitals"],
+    "parent": "dev-resources",
+    "group": "webdev"
+  },
+  {
+    "id": "nu-html-checker",
+    "category": "development",
+    "url": "https://validator.w3.org/nu/",
+    "domain": "validator.w3.org",
+    "glyph": "NU",
+    "content": {
+      "zh-CN": ["Nu HTML Checker", "检查 HTML 结构、元素和属性错误。"],
+      "zh-TW": ["Nu HTML Checker", "檢查 HTML 結構、元素與屬性錯誤。"],
+      "en": ["Nu HTML Checker", "Check HTML structure, elements and attributes for errors."],
+      "ja": ["Nu HTML Checker", "HTMLの構造、要素、属性のエラーを確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Nu", "VNU", "W3C", "HTML Validator", "标签", "標籤", "検証"],
+    "parent": "dev-resources",
+    "group": "webdev"
+  },
+  {
+    "id": "webkit-blog",
+    "category": "development",
+    "url": "https://webkit.org/blog/",
+    "domain": "webkit.org",
+    "glyph": "WK",
+    "content": {
+      "zh-CN": ["WebKit Blog", "跟进 Safari 和 WebKit 的网页能力、兼容性与版本变化。"],
+      "zh-TW": ["WebKit Blog", "追蹤 Safari 和 WebKit 的網頁功能、相容性及版本變化。"],
+      "en": ["WebKit Blog", "Follow Safari and WebKit web features, compatibility and releases."],
+      "ja": ["WebKit Blog", "SafariとWebKitのWeb機能、互換性、リリース情報を確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["WebKit", "Safari", "浏览器", "瀏覽器", "液态玻璃", "液態玻璃"],
+    "parent": "dev-resources",
+    "group": "webdev"
+  },
+  {
+    "id": "squoosh",
+    "category": "development",
+    "url": "https://squoosh.app/",
+    "domain": "squoosh.app",
+    "glyph": "SQ",
+    "content": {
+      "zh-CN": ["Squoosh", "在浏览器中压缩图片，预览画质和体积的变化。"],
+      "zh-TW": ["Squoosh", "在瀏覽器中壓縮圖片，預覽畫質與檔案大小變化。"],
+      "en": ["Squoosh", "Compress images in the browser and compare quality and file size."],
+      "ja": ["Squoosh", "ブラウザーで画像を圧縮し、画質とファイルサイズを比較できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["Squoosh", "图片压缩", "圖片壓縮", "WebP", "AVIF", "画像圧縮"],
+    "parent": "dev-resources",
+    "group": "media"
+  },
+  {
+    "id": "svgomg",
+    "category": "development",
+    "url": "https://jakearchibald.github.io/svgomg/",
+    "domain": "jakearchibald.github.io",
+    "glyph": "SVG",
+    "content": {
+      "zh-CN": ["SVGOMG", "用网页界面压缩 SVG 图标和插画，可预览结果。"],
+      "zh-TW": ["SVGOMG", "透過網頁介面壓縮 SVG 圖示與插圖，並預覽結果。"],
+      "en": ["SVGOMG", "Optimize SVG icons and illustrations in a browser and preview the output."],
+      "ja": ["SVGOMG", "ブラウザーでSVGアイコンやイラストを最適化し、結果をプレビューできます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["SVGOMG", "SVGO", "SVG", "矢量", "向量", "图标", "アイコン"],
+    "parent": "dev-resources",
+    "group": "media"
+  },
+  {
+    "id": "github-pages-docs",
+    "category": "development",
+    "url": "https://docs.github.com/en/pages",
+    "domain": "docs.github.com",
+    "glyph": "GH",
+    "content": {
+      "zh-CN": ["GitHub Pages 文档", "查静态站点发布、自定义域名和 404 配置。"],
+      "zh-TW": ["GitHub Pages 文件", "查靜態網站發布、自訂網域與 404 設定。"],
+      "en": ["GitHub Pages Docs", "Read about static site publishing, custom domains and 404 pages."],
+      "ja": ["GitHub Pages ドキュメント", "静的サイトの公開、カスタムドメイン、404ページの設定を確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["GitHub Pages", "自定义域名", "自訂網域", "部署", "404"],
+    "parent": "dev-resources",
+    "group": "webdev"
+  },
+  {
+    "id": "openai-research",
+    "category": "development",
+    "url": "https://openai.com/research/",
+    "domain": "openai.com",
+    "glyph": "AI",
+    "content": {
+      "zh-CN": ["OpenAI 研究", "浏览 OpenAI 发布的研究及项目。"],
+      "zh-TW": ["OpenAI 研究", "瀏覽 OpenAI 發布的研究及專案。"],
+      "en": ["OpenAI Research", "Browse research and projects published by OpenAI."],
+      "ja": ["OpenAI Research", "OpenAIが公開する研究やプロジェクトを確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["OpenAI", "ChatGPT", "研究", "research", "论文"],
+    "parent": "dev-resources",
+    "group": "ai"
+  },
+  {
+    "id": "openai-release-notes",
+    "category": "development",
+    "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+    "domain": "help.openai.com",
+    "glyph": "RL",
+    "content": {
+      "zh-CN": ["OpenAI 模型更新记录", "查 OpenAI 已公开的模型更新和发布说明。"],
+      "zh-TW": ["OpenAI 模型更新記錄", "查 OpenAI 已公開的模型更新與發行說明。"],
+      "en": ["OpenAI Model Release Notes", "Check publicly announced OpenAI model updates and release notes."],
+      "ja": ["OpenAI モデルのリリースノート", "OpenAIが公開したモデルの更新やリリース情報を確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["OpenAI", "ChatGPT", "更新日志", "發行說明", "モデル", "Model Release Notes"],
+    "parent": "dev-resources",
+    "group": "ai"
+  },
+  {
+    "id": "anthropic-news",
+    "category": "development",
+    "url": "https://www.anthropic.com/news",
+    "domain": "anthropic.com",
+    "glyph": "AN",
+    "content": {
+      "zh-CN": ["Anthropic Newsroom", "查看 Anthropic 官方发布的 Claude 产品公告和公司消息。"],
+      "zh-TW": ["Anthropic Newsroom", "查看 Anthropic 官方發布的 Claude 產品公告與公司消息。"],
+      "en": ["Anthropic Newsroom", "Read official Claude product announcements and company news from Anthropic."],
+      "ja": ["Anthropic Newsroom", "Claudeの製品発表やAnthropicの公式ニュースを確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Anthropic", "Claude", "官方公告", "ニュース", "Newsroom"],
+    "parent": "dev-resources",
+    "group": "ai"
+  },
+  {
+    "id": "hugging-face-models",
+    "category": "development",
+    "url": "https://huggingface.co/models",
+    "domain": "huggingface.co",
+    "glyph": "HF",
+    "content": {
+      "zh-CN": ["Hugging Face 模型库", "按任务或许可查找公开模型，使用前核对各模型的许可条款。"],
+      "zh-TW": ["Hugging Face 模型庫", "依任務或授權查找公開模型，使用前確認各模型的授權條款。"],
+      "en": ["Hugging Face Models", "Browse public models by task or license and check each model’s license before use."],
+      "ja": ["Hugging Face モデル一覧", "タスクやライセンスで公開モデルを探し、利用前に各モデルの条件を確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Hugging Face", "HF", "模型库", "模型庫", "权重", "權重", "ライセンス"],
+    "parent": "dev-resources",
+    "group": "ai"
+  },
+  {
+    "id": "artificial-analysis",
+    "category": "development",
+    "url": "https://artificialanalysis.ai/",
+    "domain": "artificialanalysis.ai",
+    "glyph": "AA",
+    "content": {
+      "zh-CN": ["Artificial Analysis", "查看第三方模型评测、速度和 API 价格对比。"],
+      "zh-TW": ["Artificial Analysis", "查看第三方模型評測、速度與 API 價格比較。"],
+      "en": ["Artificial Analysis", "Compare third-party model evaluations, speed and API pricing."],
+      "ja": ["Artificial Analysis", "第三者によるモデル評価、速度、API料金を比較できます。"]
+    },
+    "home": false,
+    "source": "thirdparty",
+    "platforms": ["web"],
+    "aliases": ["Artificial Analysis", "模型评测", "模型評測", "速度", "价格", "benchmark"],
+    "parent": "dev-resources",
+    "group": "ai"
+  },
+  {
+    "id": "arena-leaderboard",
+    "category": "development",
+    "url": "https://arena.ai/leaderboard",
+    "domain": "arena.ai",
+    "glyph": "榜",
+    "content": {
+      "zh-CN": ["Arena 榜单", "按任务查看人类偏好排名，结合具体用途解读榜单。"],
+      "zh-TW": ["Arena 排行榜", "依任務查看人類偏好排名，並依具體用途解讀榜單。"],
+      "en": ["Arena Leaderboard", "See human-preference rankings by task and interpret them for your use case."],
+      "ja": ["Arena リーダーボード", "タスク別に人間の好みに基づく順位を確認し、用途に合わせて参照できます。"]
+    },
+    "home": false,
+    "source": "thirdparty",
+    "platforms": ["web"],
+    "aliases": ["Arena", "LMArena", "Chatbot Arena", "人类偏好", "人類偏好", "排行榜"],
+    "parent": "dev-resources",
+    "group": "ai"
   }
 ];

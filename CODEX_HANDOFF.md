@@ -1,7 +1,7 @@
 # CODEX 项目交接文档
 
 > 更新：2026-12-05 · 仓库：`Jiyouyang/Jiyouyang.github.io` · 分支：`main`
-> 网站：https://jiyouyang.github.io/ · 最近网站更新：主题体验补齐
+> 网站：https://jiyouyang.github.io/ · 最近网站更新：33 个分类资源
 
 本文集中保存现行规则、网站现状和维护入口。2026-11-11 精简前的全文[原样归档](docs/history/CODEX_HANDOFF-2026-11-11-original.md)；[该次整理说明](docs/HANDOFF_SIMPLIFICATION.md)。历史方案若已被后续要求取代，只作追溯，不按旧记录恢复网站。
 
@@ -42,7 +42,7 @@
 
 纯静态 HTML/CSS/原生 JavaScript，无框架、后端或账户同步；GitHub Pages 从 `main` 根目录发布，`.nojekyll` 保留。网站只做资源分享，不恢复已移除的博客。正式 HTML 保留根目录 URL；新 JS 放 `scripts/`、共享 CSS 放 `styles/`、维护文档优先放 `docs/`、图片/字体放 `assets/`。
 
-### 20 个正式页面
+### 22 个正式页面
 
 下表脚本路径均位于 `scripts/`；各页仍维护自身基础样式、翻译、设置和弹窗，不能漏改同类页面。
 
@@ -51,8 +51,9 @@
 | `index.html` | 首页、筛选、精选、公告与设置 | `app.js` |
 | `jlpt-score.html` | N5–N1 模考估分 | `jlpt-score.js` |
 | `japanese.html` / `japanese-mock-exams.html` | 日语学习专区 / 模考对比、错题与复习计划 | `japanese-copy.js` / `japanese-study.js` / `japanese-exams.js` |
-| `computer-tools.html` | 十张工具整卡外链 | `computer-tools.js` |
-| `minecraft.html` | 六张 Minecraft 站内入口 | `minecraft-hub.js` |
+| `game-resources.html` / `dev-resources.html` | 游戏资料与工具 / 网页开发、图片与 SVG、AI | `catalog-sections.js` / `japanese-study.js`（复用页面设置） |
+| `computer-tools.html` | 十张原工具卡及六张新增 Apple、Mac、Windows 外链 | `computer-tools.js` |
+| `minecraft.html` | 六张 Minecraft 站内入口与五张资料、创作或服务端外链 | `minecraft-hub.js` |
 | `minecraft-download.html` | 基岩版 Windows / Android | `minecraft-download.js` |
 | `minecraft-china.html` | 国服 Android / iOS / Windows | `minecraft-china.js` |
 | `minecraft-mods.html` | CurseForge / Modrinth 渠道 | `minecraft-mods.js` |
@@ -68,7 +69,8 @@
 
 | 文件 | 职责 |
 | --- | --- |
-| `scripts/resource-catalog.js` | `window.JYCatalog`：13 项首页资源（`home: true`）及 32 项专区镜像；四语言、来源、平台、别名 |
+| `scripts/resource-catalog.js` | `window.JYCatalog`：15 项首页资源（`home: true`）及 65 项专区入口；四语言、来源、平台、别名 |
+| `scripts/catalog-sections.js` | 按目录的 `parent`、`group` 渲染分组外链并同步语言，共用专区卡片和收藏/复制控件 |
 | `scripts/library-experience.js` / `styles/library-experience.css` | 收藏/排序、复制及降级、快捷搜索/历史、紧凑列表、返回状态、标签与按压反馈 |
 | `scripts/app.js` | 首页字典、公告时间线、目录筛选、原主题/设置逻辑 |
 | `styles/card-controls.css` | 共用卡片图区、下载平台/渠道滑块及几何修复 |
@@ -85,7 +87,7 @@
 | `archive/legacy/minecraft.js` / `archive/legacy/preview.html` | 已标记遗留、正式页面不引用；只归档，不擅自删除 |
 | `README.md` / `docs/ROLLBACK.md` | 项目入口概览 / 历史备份与网站文件回滚说明 |
 
-20 页均加载共享样式和风格脚本。`site-style.js` 在 `<head>`、正文绘制前恢复风格；底部先加载资源目录，再加载增强脚本，最后原页面脚本。运行资源版本以实际引用为准；改哪个运行文件就同步更新所有引用页的版本，新页面也须接入。根目录的页面与共享源码是维护入口。执行 `python tools/build-editions.py` 生成并提交 `liquid-glass/` 与 `no-glass/` 两版；内部链接、清单、离线缓存及其作用域由脚本分别生成。独立版共享脚本和列表样式的查询版本由 `SHARED_ASSET_VERSION` 控制。无玻璃版离线缓存使用 `NO_GLASS_CACHE_VERSION`，主站和玻璃版使用根 `sw.js` 版本。更新受影响版本即可。删除页面时同步调整目录与根服务工作线程的页面清单，重新生成两版。
+22 页均加载共享样式和风格脚本。`site-style.js` 在 `<head>`、正文绘制前恢复风格；底部先加载资源目录，再加载增强脚本，最后原页面脚本。运行资源版本以实际引用为准；改哪个运行文件就同步更新所有引用页的版本，新页面也须接入。根目录的页面与共享源码是维护入口。执行 `python tools/build-editions.py` 生成并提交 `liquid-glass/` 与 `no-glass/` 两版；内部链接、清单、离线缓存及其作用域由脚本分别生成。独立版共享脚本和列表样式的查询版本由 `SHARED_ASSET_VERSION` 控制。无玻璃版离线缓存使用 `NO_GLASS_CACHE_VERSION`，主站和玻璃版使用根 `sw.js` 版本。更新受影响版本即可。删除页面时同步调整目录与根服务工作线程的页面清单，重新生成两版。
 
 旧全面升级的 `site.css`、`site.js`、`scripts/verify-ui.cjs` 已回滚移除；现行共享文件不是把那套升级恢复。未经用户再次要求，不自行引回旧共用体系。
 
@@ -94,11 +96,15 @@
 ### 首页与资源库
 
 - 品牌 Jiyouyang，首页固定液态玻璃导航中央留白，进入站内页后在顶部显示层级路径，上级可点击。首页保留品牌、搜索和齿轮“网站设置”（不再叫“外观”）；搜索与设置留距离，手机两按钮点按区域均为 44px，窄屏设置可只显示齿轮但保留可访问名称。
-- 首页 13 项资源：Minecraft、原神、绝区零、崩坏：星穹铁道、明日方舟：终末地、电脑工具、MDN、GitHub、Apple Developer、freeCodeCamp、日语学习、Can I use、SteamDB。五个游戏入口均进入站内专区；简介反映实际内容，并保留“崩铁”“终末地”等检索词。
+- 首页 15 项资源：Minecraft、原神、绝区零、崩坏：星穹铁道、明日方舟：终末地、电脑工具、MDN、GitHub、Apple Developer、freeCodeCamp、日语学习、Can I use、SteamDB、游戏资料与工具、开发资源。原有五个游戏入口均进入站内专区；简介反映实际内容，并保留“崩铁”“终末地”等检索词。
 - 分类为“全部、开发、学习、工具、游戏”，实际四类；`tools` 包含电脑工具与 Can I use。首页分类叫“工具”，专区和卡片仍叫“电脑工具”，后续可扩展手机工具。
 - 首页搜索栏即时筛选名称、用途/简介、域名、分类；导航搜索打开全站面板，支持 MC 等别名、分类结果、收藏/推荐、最近六条已执行搜索。Ctrl/⌘+K 或 / 打开，上下键选择、Enter 打开、Esc 关闭并恢复滚动/焦点；不叠在设置弹窗上。
 - 卡片收藏/复制控件放在链接外，避免嵌套交互；“我的常用”支持取消与排序，不足两项退出排序。来源/平台标签区分站内专区、站内选择、官方、第三方和社区项目；不将非官方项目标成官方。
 - 首页大卡片/紧凑列表可切换；收藏、顺序与布局刷新后保留，跨页/标签页同步。复制下载链接随当前可见平台按钮的地址、文字与数量更新，点击时读实际链接；复制失败提供可选中的手动复制链接。返回资源库恢复筛选、词和位置，反馈与按压尊重减少动态效果。
+
+### 新增资源归类
+
+33 个外部资源归入日语学习（5，JASSO 位于日本留学）、电脑工具（6）、Minecraft（5）、游戏资料与工具（5）、开发资源（12，其中 AI 为 `#ai` 分组）。区分发布方官方入口、社区项目与第三方。保持原游戏本体下载与基岩版专用服务端独立，标注 OpenCore 进阶和《旷野之息》地图探索剧透。四语言标题、简介和跨语言搜索别名统一维护于资源目录；主站、液态玻璃版和无玻璃版的七套主题共用。
 
 ### Minecraft：六项入口及名称
 
@@ -288,3 +294,6 @@ MTF 专项通过浏览器截图逐行核对手机、桌面和超宽屏的五条�
 - 日语学习、模考追踪和 JLPT 估分原先没有素材署名容器。三页补上后，沿用哥伦比娅、芙宁娜和 MTF 主题的既有署名与翻译，其他主题隐藏空页脚。三版同步构建，更新四语公告及离线缓存。
 - 验证：复测构建残页清理、保留手工文件和重复生成一致性。Chromium 核验三入口、三页、七主题、四语言共 252 组署名显示；MTF 专项通过 200 组全屏滚动布局、192 个滑块位置及图片失败、超时、迟到恢复。测试脚本已适配现行主题路径、设置预览和手机面板。Safari 与实体手机本轮未测。
 - 2026-12-05 文档复核：补回“新页面也须接入”，记录无损精简要求。备份分支 `backup/pre-change-2026-12-05_07-41-39_UTC` 与注释标签 `backup-2026-12-05_07-41-39_UTC` 均指向 `a4b82c1b02b091f3c7c611fb54e058b322d98063`。
+- 2026-12-05 新增 33 个外链资源与两个专区。源数据、来源类型及别名见 `scripts/resource-catalog.js`，分组渲染见 `scripts/catalog-sections.js`。首页按别名匹配所属专区，快捷搜索可打开具体资源。PCGamingWiki、Zelda Dungeon、Capcom 与 IsThereAnyDeal 在当前环境直接访问返回 403，以站方索引或官方公告核对入口。Capcom 使用日语门户首页，Blockbench 使用其跳转后的主域。
+- 本次完整备份使用 `backup/pre-change-2026-12-05_07-48-14_UTC` 和带注释的 `backup-2026-12-05_07-48-14_UTC`，远端均核验指向 `13ca6f755008cf2df7ccb4ef9f7e0286b68fa5be`。
+- Chromium 核验三入口、五个资源专区及七套主题，包含支持材质的两个入口各自的开/关状态。通过 350 组响应式布局、700 组语言与分组卡片检查、140 项快捷搜索别名匹配，以及三入口的首页别名查找、分组跳转、复制、收藏和 66 页离线访问。通过独立版重复构建和七主题深浅色材质回归，Safari 和实体手机未测。

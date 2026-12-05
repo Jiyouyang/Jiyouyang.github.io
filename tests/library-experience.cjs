@@ -21,9 +21,9 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
   const before = { window: {} };
   vm.runInNewContext(old.slice(old.indexOf('const resources = ['), old.indexOf('// Add future update')) + '; window.entries = resources;', before);
   const extra = ['home', 'source', 'platforms', 'aliases', 'parent'];
-  const home = catalog.filter(item => item.home && item.id !== 'japanese-study').map(item => Object.fromEntries(Object.entries(item).filter(([key]) => !extra.includes(key))));
+  const home = catalog.filter(item => item.home && !['japanese-study', 'game-resources', 'dev-resources'].includes(item.id)).map(item => Object.fromEntries(Object.entries(item).filter(([key]) => !extra.includes(key))));
   assert.deepEqual(home, JSON.parse(JSON.stringify(before.window.entries)).filter(item => !["jlpt", "jisho"].includes(item.id)));
-  assert.equal(catalog.length, 45);
+  assert.equal(catalog.length, 80);
   assert.equal(new Set(catalog.map(item => item.id)).size, catalog.length);
   for (const item of catalog) for (const language of languages) assert.equal(item.content[language].length, 2);
 
@@ -39,7 +39,7 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
     page.on('response', response => { if (response.url().startsWith(base) && response.status() >= 400) errors.push(response.status() + ' ' + response.url()); });
     const favorite = id => page.locator('#resource-grid .library-entry[data-entry-id="' + id + '"] [data-library-action=favorite]');
     await page.goto(base + '/');
-    assert.equal(await page.locator('.resource-card').count(), 13);
+    assert.equal(await page.locator('.resource-card').count(), 15);
     assert.equal(await page.locator('a[href="/avatar.html"]').count(), 0);
     const homeURL = page.url();
     await favorite('mdn').click(); await favorite('genshin').click();
@@ -56,28 +56,27 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
     await page.reload();
     assert.equal(await page.locator('#resource-grid').getAttribute('data-view'), 'list');
 
-    await page.locator('#search-jump').click();
-    await page.locator('#quick-search-input').fill('MC');
-    assert.ok((await page.locator('.quick-result').count()) >= 6);
+    await page.keyboard.press('/');
+    const palette = page.locator('#jy-palette');
+    const search = page.locator('#jy-palette-input');
+    await search.fill('MC');
+    assert.ok((await palette.locator('a.jp-item').count()) >= 6);
     await page.keyboard.press('ArrowDown');
-    assert.equal(await page.locator('#quick-search-input').getAttribute('aria-activedescendant'), 'quick-option-0');
+    assert.equal(await search.getAttribute('aria-activedescendant'), 'jp-opt-1');
+    await page.keyboard.press('ArrowUp');
     await page.keyboard.press('Enter');
     await page.waitForURL('**/minecraft.html');
     assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('jy-search-history'))), ['MC']);
     await page.goto(base + '/');
-    await page.locator('.hero h1').click();
     await page.keyboard.press('/');
-    assert.equal(await page.locator('#quick-search').evaluate(el => el.open), true);
-    assert.equal(await page.locator('[data-history-index]').first().textContent(), 'MC');
-    await page.locator('#clear-search-history').click();
-    assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('jy-search-history'))), []);
+    assert.equal(await palette.evaluate(el => el.open), true);
     await page.keyboard.press('Escape');
-    await page.waitForFunction(() => !document.querySelector('#quick-search').open && document.body.style.overflow === '');
-    assert.equal(await page.evaluate(() => document.body.style.overflow), '');
+    await page.waitForFunction(() => !document.querySelector('#jy-palette').open && document.body.style.overflow === '');
     await openSettings(page);
     await page.keyboard.press('Control+k');
-    assert.equal(await page.locator('#quick-search').evaluate(el => el.open), false, 'Do not open stacked search over settings');
+    assert.equal(await palette.evaluate(el => el.open), false, 'Do not open stacked search over settings');
     await page.keyboard.press('Escape');
+    await page.locator('.jy-screen[data-screen="set"][data-pos="center"]').waitFor({ state: 'hidden' });
 
     await page.locator('[data-category=tools]').click();
     await page.locator('#search').fill('电脑');
@@ -90,7 +89,7 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
 
     // Match every mirrored hub resource and all translations against the real cards.
     let hubChecks = 0;
-    for (const file of ['minecraft.html', 'computer-tools.html', 'genshin.html', 'zzz.html', 'hsr.html', 'endfield.html', 'japanese.html']) {
+    for (const file of ['minecraft.html', 'computer-tools.html', 'genshin.html', 'zzz.html', 'hsr.html', 'endfield.html', 'japanese.html', 'game-resources.html', 'dev-resources.html']) {
       await page.goto(base + '/' + file);
       for (const language of languages) {
         await page.evaluate(language => document.querySelector('[data-language="' + language + '"]').click(), language);
@@ -104,7 +103,7 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
         }
       }
     }
-    assert.equal(hubChecks, 128);
+    assert.equal(hubChecks, 260);
 
     let copies = 0;
     for (const file of fs.readdirSync('.').filter(file => file.endsWith('.html'))) {
@@ -150,19 +149,19 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
         await page.locator('[data-library-view=' + view + ']').click();
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, [style, mode, language, width, view].join(' '));
         await page.keyboard.press('Control+k');
-        await page.locator('#quick-search-input').fill('原神');
-        assert.ok(await page.locator('.quick-result').count());
-        assert.equal(await page.locator('#quick-search').evaluate(el => el.scrollWidth > el.clientWidth + 1), false);
+        await page.locator('#jy-palette-input').fill('原神');
+        assert.ok(await page.locator('a.jp-item').count());
+        assert.equal(await page.locator('#jy-palette').evaluate(el => el.scrollWidth > el.clientWidth + 1), false);
         await page.keyboard.press('Escape');
-        await page.waitForFunction(() => !document.querySelector('#quick-search').open && document.body.style.overflow === '');
+        await page.waitForFunction(() => !document.querySelector('#jy-palette').open && document.body.style.overflow === '');
         layouts++;
       }
     }
     await page.evaluate(() => { document.querySelector('[data-style-choice=classic]').click(); document.querySelector('[data-mode=light]').click(); document.querySelector('[data-language="zh-CN"]').click(); });
     await page.setViewportSize({ width: 390, height: 844 });
     await page.screenshot({ path: '/tmp/library-final-mobile.png', fullPage: true });
-    await page.locator('#search-jump').click();
-    await page.locator('#quick-search-input').fill('MC');
+    await page.keyboard.press('Control+k');
+    await page.locator('#jy-palette-input').fill('MC');
     await page.screenshot({ path: '/tmp/library-final-search.png' });
 
     const denied = await browser.newContext({ viewport: { width: 390, height: 844 } });
@@ -175,6 +174,6 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
     assert.match(await blocked.locator('.favorites-storage').textContent(), /未允许保存/);
     await denied.close();
     assert.deepEqual(errors, []);
-    console.log('PASS library: 13 home entries + 32 mirrored entries,', hubChecks, 'translated hub cards, favorites/reorder/persistence, shortcut/history/return state,', copies, 'live platform copies, manual fallback,', layouts, 'theme/mode/language/layout combinations, storage denied');
+    console.log('PASS library: 15 home entries + 65 hub entries,', hubChecks, 'translated hub cards, favorites/reorder/persistence, shortcut/history/return state,', copies, 'live platform copies, manual fallback,', layouts, 'theme/mode/language/layout combinations, storage denied');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

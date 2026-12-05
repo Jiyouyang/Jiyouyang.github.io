@@ -11,7 +11,7 @@ const i18n = {
     'featured.devTag': '开发 · 权威文档', 'featured.learnTag': '学习',
     'featured.mdn': '从 HTML、CSS 到 JavaScript，可靠而完整的 Web 开发参考。',
     'featured.japaneseTitle': '日语学习', 'featured.japanese': '模考估分、成绩追踪、JLPT 官方信息和日语词典。',
-    'library.title': '全部资源。', 'library.subtitle': '开发、学习、工具与游戏，都是认真筛选过的入口。',
+    'library.title': '全部资源。', 'library.subtitle': '开发、学习、工具与游戏资源按专区整理，支持按名称或别名搜索。',
     'library.categories': '资源分类', 'library.search': '搜索资源名称或用途', 'library.count': '{n} 个资源',
     'library.empty': '没有找到匹配的资源，试试其他关键词。',
     'category.all': '全部', 'category.development': '开发', 'category.learning': '学习', 'category.tools': '工具', 'category.computer': '工具', 'category.games': '游戏',
@@ -34,7 +34,7 @@ const i18n = {
     'featured.devTag': '開發 · 權威文件', 'featured.learnTag': '學習',
     'featured.mdn': '從 HTML、CSS 到 JavaScript，可靠而完整的 Web 開發參考。',
     'featured.japaneseTitle': '日語學習', 'featured.japanese': '模考估分、成績追蹤、JLPT 官方資訊及日語辭典。',
-    'library.title': '全部資源。', 'library.subtitle': '開發、學習、工具與遊戲，都是認真篩選過的入口。',
+    'library.title': '全部資源。', 'library.subtitle': '開發、學習、工具與遊戲資源依專區整理，支援依名稱或別名搜尋。',
     'library.categories': '資源分類', 'library.search': '搜尋資源名稱或用途', 'library.count': '{n} 個資源',
     'library.empty': '沒有找到相符的資源，試試其他關鍵字。',
     'category.all': '全部', 'category.development': '開發', 'category.learning': '學習', 'category.tools': '工具', 'category.computer': '工具', 'category.games': '遊戲',
@@ -57,7 +57,7 @@ const i18n = {
     'featured.devTag': 'DEVELOPMENT · REFERENCE', 'featured.learnTag': 'LEARNING',
     'featured.mdn': 'A dependable, complete reference for HTML, CSS, JavaScript, and the open web.',
     'featured.japaneseTitle': 'Japanese Study', 'featured.japanese': 'Estimate mock scores, track results, and open official JLPT resources and a Japanese dictionary.',
-    'library.title': 'All resources.', 'library.subtitle': 'Carefully selected resources for development, learning, utilities, and games.',
+    'library.title': 'All resources.', 'library.subtitle': 'Browse development, learning, tools, and games by hub, or search by name or alias.',
     'library.categories': 'Resource categories', 'library.search': 'Search by name or purpose', 'library.count': '{n} resources',
     'library.empty': 'No matching resources. Try another keyword.',
     'category.all': 'All', 'category.development': 'Dev', 'category.learning': 'Learn', 'category.tools': 'Tools', 'category.computer': 'Tools', 'category.games': 'Games',
@@ -80,7 +80,7 @@ const i18n = {
     'featured.devTag': '開発 · リファレンス', 'featured.learnTag': '学習',
     'featured.mdn': 'HTML、CSS、JavaScript からオープン Web までを網羅する信頼できるリファレンス。',
     'featured.japaneseTitle': '日本語学習', 'featured.japanese': '模試の得点推定・記録、JLPT公式情報、日本語辞書。',
-    'library.title': 'すべてのリソース。', 'library.subtitle': '開発、学習、ツール、ゲームから、丁寧に選んだ入口です。',
+    'library.title': 'すべてのリソース。', 'library.subtitle': '開発・学習・ツール・ゲームのリソースを分野別に閲覧し、名前や別名で検索できます。',
     'library.categories': 'リソースカテゴリー', 'library.search': '名前や用途から検索', 'library.count': '{n} 件',
     'library.empty': '該当するリソースがありません。別の言葉で検索してみてください。',
     'category.all': 'すべて', 'category.development': '開発', 'category.learning': '学習', 'category.tools': 'ツール', 'category.computer': 'ツール', 'category.games': 'ゲーム',
@@ -94,10 +94,17 @@ const i18n = {
 };
 
 const resources = window.JYCatalog.filter(resource => resource.home);
+const groupedResources = window.JYCatalog.filter(resource => resource.group);
 
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-05-resource-hubs', date: '2026-12-05', type: 'added', content: {
+    'zh-CN': ['新增 33 个资源入口', ['日语学习、电脑工具和 Minecraft 专区补充新资源。首页新增游戏资料与工具、开发资源两个专区，AI 资源归入开发专区。']],
+    'zh-TW': ['新增 33 個資源入口', ['日語學習、電腦工具和 Minecraft 專區補充新資源。首頁新增遊戲資料與工具、開發資源兩個專區，AI 資源歸入開發專區。']],
+    en: ['33 new resource links', ['Explore more Japanese study, PC tools and Minecraft links, plus new Game Resources and Development Resources hubs. AI is grouped under Development.']],
+    ja: ['33件のリソースを追加', ['日本語学習・PCツール・Minecraftに加え、ゲーム資料と開発リソースの専用ページを公開しました。AIは開発リソースにまとめています。']]
+  } },
   { id: '2026-12-05-study-art-credits', date: '2026-12-05', type: 'fixed', content: {
     'zh-CN': ['补全日语学习页面的素材来源', ['使用哥伦比娅、芙宁娜或 MTF 主题时，页脚显示对应的素材来源。']],
     'zh-TW': ['補全日語學習頁面的素材來源', ['使用哥倫比婭、芙寧娜或 MTF 主題時，頁尾顯示對應的素材來源。']],
@@ -771,9 +778,12 @@ function rotateAnnouncementSummary() {
 
 function renderResources() {
   const query = $('#search').value.trim().toLocaleLowerCase();
-  const list = resources.filter(resource => {
-    return (category === 'all' || resource.category === category) && window.JYLibrary.matches(resource, query);
-  });
+  const matches = resource => window.JYLibrary.matches(resource, query);
+  const matchingHubs = new Set(query ? groupedResources.filter(matches).map(resource => resource.parent) : []);
+  const list = resources.filter(resource =>
+    (category === 'all' || resource.category === category) &&
+    (matches(resource) || matchingHubs.has(resource.id))
+  );
   $('#count').textContent = t('library.count', { n: String(list.length) });
   $('#resource-grid').innerHTML = list.length ? list.map(resource => {
     const [title, description] = localized(resource);

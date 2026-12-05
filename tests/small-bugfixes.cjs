@@ -24,7 +24,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8765';
       await page.locator('[data-category=all]').click();
       assert.deepEqual(await page.locator('.resource-card').evaluateAll(es => es.map(e => e.getAttribute('href')).sort()), destinations);
     }
-    assert.equal(destinations.length, 13, 'All remaining home resources stay available');
+    assert.equal(destinations.length, 15, 'All remaining home resources stay available');
 
     let downloadPages = 0;
     for (const file of fs.readdirSync('.').filter(file => file.endsWith('.html'))) {
