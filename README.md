@@ -1,6 +1,6 @@
 # Jiyouyang · 资源分享
 
-在 Jiyouyang 的资源分享站，可以查找游戏和电脑工具、制作头像，或在日语学习专区追踪模考成绩、估算 N5 至 N1 的分数。网站支持七套主题、四种语言和离线浏览。
+在 Jiyouyang 的资源分享站，可以查找游戏和电脑工具，或在日语学习专区追踪模考成绩、估算 N5 至 N1 的分数。网站支持七套主题、四种语言和离线浏览。
 
 [打开网站](https://jiyouyang.github.io/) · [日语学习](https://jiyouyang.github.io/japanese.html) · [电脑工具](https://jiyouyang.github.io/computer-tools.html)
 
@@ -14,9 +14,7 @@
 
 ## 功能
 
-- 首页导航中央留白。进入专区、头像工坊或下一级详情页后，顶部显示可点击的层级路径。
-
-- 首页资源库「全部」与「工具」中的「头像工坊」卡片进入独立编辑页，支持全幅旗帜背景、本地透明图合成、相连纯色背景移除、前景移动缩放和原尺寸 PNG 导出。
+- 首页导航中央留白。进入专区或下一级详情页后，顶部显示可点击的层级路径。
 
 - 首页资源库「学习」中的「日语学习」卡片可打开模考成绩与错题追踪。支持独立记录实际得分和估算分、按题型统计、历次对比、错题复习计划及 JSON 导入导出。
 - 首页“电脑工具”卡片进入独立专区，专区内可整卡前往 Google Chrome、Python、Steam、图吧工具箱、IDM、Watt 工具箱和 v2rayN 的官方页面，以及 IDM_Cracker GitHub 项目、The Pirate Bay 和 Nyaa 的原站
@@ -30,7 +28,7 @@
 - 七套主题的首页都有滚动资源快捷入口，鼠标悬停或键盘聚焦时暂停。手机可在底部导航切换首页、搜索、常用和设置。
 - 各主题的下载卡片显示所选平台、可用链接数和目标域名。可通过触屏横滑、方向键或数字键切换平台，并复制对应的下载链接。
 - 七套主题支持卡片随滚动入场、指针与按压反馈，以及浏览器支持的前进和返回转场。开启系统「减少动态效果」时，资源快捷入口可手动横向滚动。每套主题沿用自己的配色、字体、背景和卡片造型。选中项和键盘焦点有独立标记，切到后台时暂停滚动入口。
-- 首次在线缓存完成后支持离线浏览 21 个站内页面，包括头像工坊和日语学习。外部资源链接和第三方下载需要联网。
+- 首次在线缓存完成后支持离线浏览 20 个站内页面，包括日语学习。外部资源链接和第三方下载需要联网。
 - Minecraft 专区：基岩版与国服下载、Java 版模组、桌面端启动器、移动端入口与双网站种子查询；国服下载页提供 Android、电脑和 iOS 官方入口
 - 原神专区：国际版 Android / iOS / Windows 下载入口、国服官网直达卡片及可用兑换码查询
 - 绝区零专区：国际版 Android / iOS / Windows 下载入口、国服官网直达卡片及可用兑换码查询
@@ -40,15 +38,15 @@
 
 ## 内容维护
 
-共享资源目录位于 `scripts/resource-catalog.js` 的 `window.JYCatalog`，包括 14 项首页资源（`home: true`）与 32 项专区卡片。首页 `scripts/app.js` 从目录筛出首页资源，公告仍位于该文件的 `announcements` 数组。每项资源包含链接、域名、分类、封面字符、四语言标题/说明、来源类型、平台及别名。专区卡片文案修改时，同步更新目录镜像；`tests/library-experience.cjs` 核对四语言一致性。
+共享资源目录位于 `scripts/resource-catalog.js` 的 `window.JYCatalog`，包括 13 项首页资源（`home: true`）与 32 项专区卡片。首页 `scripts/app.js` 从目录筛出首页资源，公告仍位于该文件的 `announcements` 数组。每项资源包含链接、域名、分类、封面字符、四语言标题/说明、来源类型、平台及别名。专区卡片文案修改时，同步更新目录镜像；`tests/library-experience.cjs` 核对四语言一致性。
 
 `scripts/library-experience.js` 负责收藏、排序、复制链接、快捷搜索、搜索历史、紧凑列表与返回位置恢复；视觉补充集中在 `styles/library-experience.css`。20 页均先加载资源目录、再加载增强脚本、最后加载原页面脚本。收藏与偏好只存于当前浏览器，不涉及账号或外部同步；禁止存储时降级为本页临时使用，自动复制失败时提供可选中的链接。复制下载链接会跟随当前平台与可见按钮更新。
 
-首页筛选共四类：开发、学习、工具、游戏（另有“全部”）。工具类统一包含头像工坊、电脑工具专区与 Can I use，避免同名筛选分散资源。下载页平台/渠道栏支持左右方向键、Home/End 与单一 Tab 焦点入口；原有鼠标及触屏交互不变。iOS 图标继续使用原生 Apple 字符和镂空样式，非 Apple 字体环境由 `assets/fonts/` 中的 OFL 单字形字体兼容。
+首页筛选共四类：开发、学习、工具、游戏（另有“全部”）。工具类包含电脑工具专区与 Can I use。下载页平台/渠道栏支持左右方向键、Home/End 与单一 Tab 焦点入口；原有鼠标及触屏交互不变。iOS 图标继续使用原生 Apple 字符和镂空样式，非 Apple 字体环境由 `assets/fonts/` 中的 OFL 单字形字体兼容。
 
 Minecraft 正式入口为 `minecraft.html`，子页面是 `minecraft-download.html`、`minecraft-china.html`、`minecraft-mods.html`、`minecraft-launchers.html`、`minecraft-mobile.html` 和 `minecraft-seed.html`。国服下载页的 Android、Windows 与 iOS 选项卡只切换内容，下载按钮分别前往网易官方下载入口与中国区 App Store。种子查询页不设选项卡，两个并列按钮分别前往 Minecraft Search 与 Chunkbase。对应逻辑集中在 `scripts/`（专区使用 `scripts/minecraft-hub.js`，国服下载页使用 `scripts/minecraft-china.js`，种子查询页使用 `scripts/minecraft-seed.js`）。电脑工具专区位于 `computer-tools.html`，四语言与设置逻辑位于 `scripts/computer-tools.js`。原神、绝区零、崩铁与终末地专区及下载页逻辑同样位于 `scripts/`。旧版 `minecraft.js` 与 `preview.html` 已归档到 `archive/legacy/`，不参与正式页面。详细维护约定见 `CODEX_HANDOFF.md`。
 
-21 个正式页面共用 `styles/card-controls.css` 中的卡片图片区样式；首页“每周精选”在其中使用单块浅色底板与右上角图形布局，资源库普通卡片不受该规则影响。新的浅色玻璃选择器只用于下载页面的 `.platform-tabs` 平台/渠道选择，不覆盖主页分类或设置面板等其他分段控件。页面其余基础样式仍在各自 HTML 中。修改这份共享样式后，须同步更新全部正式页面的 CSS 缓存版本号。
+20 个正式页面共用 `styles/card-controls.css` 中的卡片图片区样式；首页“每周精选”在其中使用单块浅色底板与右上角图形布局，资源库普通卡片不受该规则影响。新的浅色玻璃选择器只用于下载页面的 `.platform-tabs` 平台/渠道选择，不覆盖主页分类或设置面板等其他分段控件。页面其余基础样式仍在各自 HTML 中。修改这份共享样式后，须同步更新全部正式页面的 CSS 缓存版本号。
 
 日语学习入口为 `japanese.html`，追踪页位于 `japanese-mock-exams.html`。追踪页公开展示两轮 N2 模考，访客新增或编辑的记录保存在当前浏览器。可使用「导出备份」和「导入 JSON」迁移到另一台设备。
 

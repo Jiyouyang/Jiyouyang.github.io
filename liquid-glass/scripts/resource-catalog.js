@@ -4,45 +4,6 @@
    source describes the destination, never an endorsement of an internal hub. */
 window.JYCatalog = [
   {
-    "id": "avatar-studio",
-    "category": "tools",
-    "url": "/liquid-glass/avatar.html",
-    "domain": "jiyouyang.github.io",
-    "glyph": "◎",
-    "x": "50%",
-    "y": "50%",
-    "content": {
-      "zh-CN": [
-        "头像工坊",
-        "将旗帜铺满头像背景，按原图尺寸保存 PNG。"
-      ],
-      "zh-TW": [
-        "頭像工坊",
-        "將旗幟鋪滿頭像背景，依原圖尺寸儲存 PNG。"
-      ],
-      "en": [
-        "Avatar Studio",
-        "Place your portrait over a full flag background and save a full-resolution PNG."
-      ],
-      "ja": [
-        "アイコン工房",
-        "旗を背景に画像を重ねて、元のサイズの PNG で保存。"
-      ]
-    },
-    "home": true,
-    "source": "hub",
-    "platforms": [
-      "web"
-    ],
-    "aliases": [
-      "跨旗",
-      "头像",
-      "avatar",
-      "pride"
-    ],
-    "internal": true
-  },
-  {
     "id": "mdn",
     "category": "development",
     "url": "https://developer.mozilla.org/zh-CN/",

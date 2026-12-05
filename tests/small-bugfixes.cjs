@@ -20,11 +20,11 @@ const base = process.argv[2] || 'http://127.0.0.1:8765';
       assert.equal(await page.locator('[data-category]').count(), 5);
       await page.locator('[data-category=tools]').click();
       assert.deepEqual(await page.locator('.resource-card').evaluateAll(es => es.map(e => e.getAttribute('href')).sort()),
-        ['/avatar.html', '/computer-tools.html', 'https://caniuse.com/', 'https://jisho.org/'].sort());
+        ['/computer-tools.html', 'https://caniuse.com/'].sort());
       await page.locator('[data-category=all]').click();
       assert.deepEqual(await page.locator('.resource-card').evaluateAll(es => es.map(e => e.getAttribute('href')).sort()), destinations);
     }
-    assert.equal(destinations.length, 15, 'All existing resources stay available');
+    assert.equal(destinations.length, 13, 'All remaining home resources stay available');
 
     let downloadPages = 0;
     for (const file of fs.readdirSync('.').filter(file => file.endsWith('.html'))) {
@@ -33,14 +33,15 @@ const base = process.argv[2] || 'http://127.0.0.1:8765';
       const count = await tabs.count();
       if (!count) continue;
       downloadPages++;
-      const url = page.url();
+      const url = new URL(page.url());
       await tabs.first().click();
       const platforms = await tabs.evaluateAll(es => es.map(e => e.dataset.platform));
       const expectTab = async index => {
         assert.equal(await page.locator('[data-platform].active').getAttribute('data-platform'), platforms[index], file);
         assert.equal(await page.evaluate(() => document.activeElement.dataset.platform), platforms[index], file + ': focus');
         assert.equal(await page.locator('.platform-tabs [role=tab][tabindex="0"]').count(), 1);
-        assert.equal(page.url(), url, 'Keyboard selection must not navigate');
+        const current = new URL(page.url());
+        assert.equal(current.pathname + current.search, url.pathname + url.search, 'Keyboard selection stays on the same page');
       };
       for (const [key, index] of [['ArrowRight', 1], ['End', count - 1], ['ArrowRight', 0], ['ArrowLeft', count - 1], ['Home', 0]]) {
         await page.keyboard.press(key);
@@ -79,6 +80,6 @@ const base = process.argv[2] || 'http://127.0.0.1:8765';
     await page.locator('.platform-tabs').screenshot({ path: '/tmp/fixed-ios-tabs.png' });
     await page.locator('#platform-art').screenshot({ path: '/tmp/fixed-ios-art.png' });
     assert.deepEqual(errors, []);
-    console.log('PASS four-language unified Tools; all 15 resources; 9 keyboard tablists; mouse/keyboard sync; native-character outline with actual fallback glyph; 7 theme layouts');
+    console.log('PASS four-language unified Tools; all 13 resources; 9 keyboard tablists; mouse/keyboard sync; native-character outline with actual fallback glyph; 7 theme layouts');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -14,7 +14,7 @@ const initial = { style: testedStyle, ...{
   furina: { theme: 'dark', accent: 'blue' },
   mtf: { theme: 'light', accent: 'blue' }
 }[testedStyle] };
-const pages = fs.readdirSync(path.join(__dirname, '..')).filter(file => file.endsWith('.html') && file !== 'avatar.html');
+const pages = fs.readdirSync(path.join(__dirname, '..')).filter(file => file.endsWith('.html'));
 const problems = [];
 
 async function snapshot(page) {

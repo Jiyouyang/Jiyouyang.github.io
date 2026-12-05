@@ -1,7 +1,7 @@
 const i18n = {
   'zh-CN': {
     'meta.title': 'Jiyouyang · 好用的网站，都放在这里。',
-    'meta.description': 'Jiyouyang 的精选资源分享站。收藏开发、学习、工具与游戏资源。 在首页资源库的「工具」分类中点击头像工坊卡片即可进入。在「学习」中打开日语学习与模考追踪。',
+    'meta.description': 'Jiyouyang 的精选资源分享站。收藏开发、学习、工具与游戏资源。在「学习」中打开日语学习与模考追踪。',
     'nav.label': '主导航', 'nav.search': '搜索资源',
     'announcement.label': '公告',
     'hero.line1': '好用的网站，', 'hero.line2': '都放在这里。',
@@ -24,7 +24,7 @@ const i18n = {
   },
   'zh-TW': {
     'meta.title': 'Jiyouyang · 好用的網站，都放在這裡。',
-    'meta.description': 'Jiyouyang 的精選資源分享站。收藏開發、學習、工具與遊戲資源。 在首頁資源庫的「工具」分類中點選頭像工坊卡片即可進入。在「學習」中開啟日語學習與模考追蹤。',
+    'meta.description': 'Jiyouyang 的精選資源分享站。收藏開發、學習、工具與遊戲資源。在「學習」中開啟日語學習與模考追蹤。',
     'nav.label': '主導覽', 'nav.search': '搜尋資源',
     'announcement.label': '公告',
     'hero.line1': '好用的網站，', 'hero.line2': '都放在這裡。',
@@ -47,7 +47,7 @@ const i18n = {
   },
   en: {
     'meta.title': 'Jiyouyang · Useful sites, all in one place.',
-    'meta.description': 'Jiyouyang’s curated collection of development, learning, utility, and gaming resources. Open the Avatar Studio card under Tools in the homepage library. Find Japanese Study and its mock exam tracker under Learning.',
+    'meta.description': 'Jiyouyang’s curated collection of development, learning, utility, and gaming resources. Find Japanese Study and its mock exam tracker under Learning.',
     'nav.label': 'Main navigation', 'nav.search': 'Search resources',
     'announcement.label': 'Updates',
     'hero.line1': 'Useful sites,', 'hero.line2': 'all in one place.',
@@ -70,7 +70,7 @@ const i18n = {
   },
   ja: {
     'meta.title': 'Jiyouyang · 便利なものを、まとめました。',
-    'meta.description': '開発、学習、ツール、ゲームの厳選リソースを集めた Jiyouyang のサイトです。 ホームのリソース一覧で「ツール」を選び、アイコン工房のカードを開けます。「学習」には日本語学習と模試記録があります。',
+    'meta.description': '開発、学習、ツール、ゲームの厳選リソースを集めた Jiyouyang のサイトです。「学習」には日本語学習と模試記録があります。',
     'nav.label': 'メインナビゲーション', 'nav.search': 'リソースを検索',
     'announcement.label': 'お知らせ',
     'hero.line1': '便利なものを、', 'hero.line2': 'まとめました。',
@@ -141,10 +141,10 @@ const announcements = [
     ja: ['JY//OSのリキッドグラスを切り替え', ['設定の「リキッドグラス（ベータ版、初期設定はオフ）」で切り替えられます。オフにすると角を落としたカードに戻ります。']]
   } },
   { id: '2026-12-03-jyos-blue', date: '2026-12-03', type: 'improved', content: {
-    'zh-CN': ['JY//OS 更新蓝色光效与主按钮', ['默认辅助色改为蓝色，首页主按钮采用强调色渐变。头像工坊的「下载 PNG」按钮也调整了配色。']],
-    'zh-TW': ['JY//OS 更新藍色光效與主要按鈕', ['預設輔助色改為藍色，首頁主要按鈕採用強調色漸層。頭像工坊的「下載 PNG」按鈕也調整了配色。']],
-    en: ['JY//OS updates its blue accents and primary buttons', ['The default secondary accent is now blue. The homepage button uses an accent gradient, and the Avatar Studio’s Download PNG button has an updated color.']],
-    ja: ['JY//OSの青い光と主要ボタンを更新', ['既定の補助色を青に変更しました。ホームの主要ボタンにアクセントカラーのグラデーションを採用し、アイコン工房の「PNGをダウンロード」ボタンの色も調整しました。']]
+    'zh-CN': ['JY//OS 更新蓝色光效与主按钮', ['默认辅助色改为蓝色，首页主按钮采用强调色渐变。']],
+    'zh-TW': ['JY//OS 更新藍色光效與主要按鈕', ['預設輔助色改為藍色，首頁主要按鈕採用強調色漸層。']],
+    en: ['JY//OS updates its blue accents and primary buttons', ['The default secondary accent is now blue. The homepage button uses an accent gradient.']],
+    ja: ['JY//OSの青い光と主要ボタンを更新', ['既定の補助色を青に変更しました。ホームの主要ボタンにアクセントカラーのグラデーションを採用しました。']]
   } },
   { id: '2026-12-03-jyos-glass', date: '2026-12-03', type: 'improved', content: {
     'zh-CN': ['JY//OS 换上液态玻璃外观', ['资源卡片、下载面板和弹窗采用圆角玻璃设计。分类和平台选择器使用胶囊形滑块。']],
@@ -317,14 +317,6 @@ const announcements = [
     }
   },
   {
-    id: '2026-11-26-avatar-background', date: '2026-11-26', type: 'improved', content: {
-      'zh-CN': ['头像工坊支持整幅旗帜背景', ['上传透明底图片，或移除相连的纯色底，再调整前景位置与大小。']],
-      'zh-TW': ['頭像工坊支援整幅旗幟背景', ['上傳透明底圖片，或移除相連的純色底，再調整前景位置與大小。']],
-      en: ['Full flag backgrounds in Avatar Studio', ['Use a transparent image or remove a connected solid background, then position and scale the foreground.']],
-      ja: ['アイコン工房で旗を背景全体に表示', ['透過画像を使うか、つながった単色の背景を消してから、前景の位置と大きさを調整できます。']]
-    }
-  },
-  {
     id: '2026-11-26-section-path', date: '2026-11-26', type: 'added', content: {
       'zh-CN': ['专区顶部显示当前位置', ['进入专区或详情页后，点顶部路径中的首页或专区名即可返回。']],
       'zh-TW': ['專區頂部顯示目前位置', ['進入專區或詳情頁後，點頂部路徑中的首頁或專區名稱即可返回。']],
@@ -332,38 +324,6 @@ const announcements = [
       ja: ['ページ上部に現在地を表示', ['セクションや詳細ページでは、パスのホームまたは親セクションを選ぶと戻れます。']]
     }
   },
-  {
-    "id": "2026-11-26-avatar-card",
-    "date": "2026-11-26",
-    "type": "improved",
-    "content": {
-      "zh-CN": [
-        "头像工坊移入资源库",
-        [
-          "在首页资源库的「工具」分类中点击头像工坊卡片即可进入。"
-        ]
-      ],
-      "zh-TW": [
-        "頭像工坊移入資源庫",
-        [
-          "在首頁資源庫的「工具」分類中點選頭像工坊卡片即可進入。"
-        ]
-      ],
-      "en": [
-        "Avatar Studio moved to the library",
-        [
-          "Open the Avatar Studio card under Tools in the homepage library."
-        ]
-      ],
-      "ja": [
-        "アイコン工房をリソース一覧に移動",
-        [
-          "ホームのリソース一覧で「ツール」を選び、アイコン工房のカードを開けます。"
-        ]
-      ]
-    }
-  },
-  {"id": "2026-11-26-avatar", "date": "2026-11-26", "type": "added", "content": {"zh-CN": ["头像工坊", ["为头像添加旗帜贴纸，按原图尺寸保存 PNG。"]], "zh-TW": ["頭像工坊", ["為頭像加入旗幟貼紙，依原圖尺寸儲存 PNG。"]], "en": ["Avatar Studio", ["Add a flag sticker to a photo and save a full-resolution PNG."]], "ja": ["アイコン工房", ["写真に旗ステッカーを添えて、元のサイズの PNG で保存。"]]}},
   {
     id: '2026-11-21-theme-picker', date: '2026-11-21', type: 'improved', content: {
       'zh-CN': ['手机主题选择器与背景浓度', ['点「更换风格」展开主题。哥伦比娅、芙宁娜和 MTF 各自记住淡雅、标准或鲜明的背景浓度。']],
@@ -498,14 +458,6 @@ const announcements = [
       'zh-TW': ['首頁分類名稱調整', ['首頁篩選列中的「電腦工具」現顯示為「工具」；專區卡片名稱及原有篩選內容維持不變。']],
       en: ['Home category label updated', ['The “PC Tools” filter now displays as “Tools”; the hub card title and filtered content are unchanged.']],
       ja: ['ホームのカテゴリー名を変更', ['「PC ツール」の絞り込み表示を「ツール」に変更しました。専用ページのカード名と絞り込み内容は変わりません。']]
-    }
-  },
-  {
-    id: '2026-10-17-jiyoyang-eghver', date: '2026-10-17', pinned: true, content: {
-      'zh-CN': ['jiyoyang是Eghver恶魔主人喵', ['此公告已置顶，将在首页公告栏每 3 秒循环显示。']],
-      'zh-TW': ['jiyoyang是Eghver惡魔主人喵', ['此公告已置頂，將在首頁公告列每 3 秒循環顯示。']],
-      en: ['jiyoyang is Eghver the demon’s master, meow', ['This pinned notice rotates in the home-page announcement bar every 3 seconds.']],
-      ja: ['jiyoyangは悪魔Eghverのご主人様にゃ', ['この固定お知らせはホームページのお知らせ欄で3秒ごとに切り替わります。']]
     }
   },
   {
@@ -671,22 +623,6 @@ const announcements = [
       'zh-TW': ['已恢復先前的網站外觀', ['網站已回到全面視覺升級前的版本；資源入口、下載連結及語言與主題設定繼續保留。']],
       en: ['Previous site design restored', ['The site has returned to its pre-redesign version. Resource links, download destinations, language, and theme settings remain available.']],
       ja: ['以前のサイトデザインに戻しました', ['全面的なデザイン更新前のバージョンに戻しました。リソース、ダウンロード先、言語とテーマの設定は引き続き利用できます。']]
-    }
-  },
-  {
-    id: '2026-10-13-site-author', date: '2026-10-13', pinned: true, content: {
-      'zh-CN': ['本站作者是可爱傲娇小男娘喵', [
-        '此公告已置顶，将持续显示在首页公告栏的标题位置。'
-      ]],
-      'zh-TW': ['本站作者是可愛傲嬌小男娘喵', [
-        '此公告已置頂，將持續顯示在首頁公告列的標題位置。'
-      ]],
-      en: ['The site author is a cute, tsundere femboy, meow', [
-        'This pinned notice will remain in the title position of the home-page announcement bar.'
-      ]],
-      ja: ['このサイトの作者は可愛いツンデレ男の娘にゃ', [
-        'このお知らせは固定され、ホームページのお知らせ欄のタイトル位置に表示されます。'
-      ]]
     }
   },
   {

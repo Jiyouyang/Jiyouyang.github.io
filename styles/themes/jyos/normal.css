@@ -563,11 +563,7 @@ html[data-style="tech"] #resource-grid[data-view="list"] .resource-glyph { min-w
 .style-preview-tech i:first-child { background: #ffffff; border: 1px solid #b4c8da; border-radius: 2px; }
 .style-preview-tech i:nth-child(2) { background: #0b8fb3; }
 .style-preview-tech i:last-child { background: #f8fbff; border: 1px dashed #5691ab; border-radius: 2px; }
-html[data-style="tech"] .desk { --paper: var(--surface); color: var(--ink); }
-html[data-style="tech"] .desk section { border-radius: var(--r); }
-html[data-style="tech"] .desk .primary { background: var(--sig-ink); color: var(--bg); }
 html[data-style="tech"] .path-bar .crumbs { min-width: 0; }
-html[data-style="tech"] .path-bar:has(+ main), html[data-style="tech"] header > .path-bar { --paper: var(--surface); }
 html[data-style="tech"] { color-scheme: light; }
 html[data-style="tech"][data-theme="dark"] { color-scheme: dark; }
 

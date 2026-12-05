@@ -17,12 +17,12 @@ const base = process.argv[2] || 'http://127.0.0.1:8767';
     assert.doesNotMatch(await page.locator('#hero-top').evaluate(hero => getComputedStyle(hero).gridTemplateAreas), /radar/);
     assert.equal(await page.evaluate(() => localStorage.getItem('jy-theme')), 'light');
     assert.equal(await page.locator('.jy-ink').count(), 2);
-    const favorite = page.locator('#resource-grid [data-library-action="favorite"][data-entry-id="avatar-studio"]');
+    const favorite = page.locator('#resource-grid [data-library-action="favorite"][data-entry-id="computer"]');
     await favorite.click();
     assert.equal(await page.evaluate(() => localStorage.getItem('jy-recent')), null);
-    await page.locator('#favorites-grid a[href="/avatar.html"]').focus();
-    await Promise.all([page.waitForURL('**/avatar.html'), page.keyboard.press('Enter')]);
-    assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('jy-recent'))), ['avatar-studio']);
+    await page.locator('#favorites-grid a[href="/computer-tools.html"]').focus();
+    await Promise.all([page.waitForURL('**/computer-tools.html'), page.keyboard.press('Enter')]);
+    assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('jy-recent'))), ['computer']);
     await page.goto(base);
     for (const filter of await page.locator('.filters [data-category]').all()) {
       await filter.click();

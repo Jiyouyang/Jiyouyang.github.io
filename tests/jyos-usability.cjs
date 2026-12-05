@@ -81,9 +81,7 @@ async function layout(page) {
         await page.waitForFunction(() => document.activeElement.matches('#hero-top .hero-action'));
         await browse.click();
         await page.waitForFunction(() => location.hash === '#resources');
-        await page.locator('.resource-card[href="' + edition + 'avatar.html"]').click();
-        await page.waitForURL(base + edition + 'avatar.html');
-        await page.goBack();
+        assert.equal(await page.locator('.resource-card[href="' + edition + 'avatar.html"]').count(), 0);
         await page.locator('.resource-card[href="' + edition + 'japanese.html"]').click();
         await page.waitForURL(base + edition + 'japanese.html');
         await page.goBack();
