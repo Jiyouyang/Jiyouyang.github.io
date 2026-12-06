@@ -2,6 +2,17 @@
 (() => {
   'use strict';
   const labels = {
+    "android-diagnostics": {"zh-CN": "Android · 连接与排查", "zh-TW": "Android · 連線與疑難排解", "en": "Android · Connection and diagnostics", "ja": "Android · 接続と診断"},
+    "android-root-solutions": {"zh-CN": "Android · Root 方案", "zh-TW": "Android · Root 方案", "en": "Android · Root solutions", "ja": "Android · Root方式"},
+    "ui-design": {"zh-CN": "网页设计与界面", "zh-TW": "網頁設計與介面", "en": "Web and interface design", "ja": "Web・UIデザイン"},
+    "web-testing": {"zh-CN": "测试与验收", "zh-TW": "測試與驗收", "en": "Testing and QA", "ja": "テストと動作確認"},
+    "ai-dev": {"zh-CN": "开发入口", "zh-TW": "開發入口", "en": "Development resources", "ja": "開発者向けリソース"},
+    "ai-local": {"zh-CN": "本地运行", "zh-TW": "本機執行", "en": "Local models", "ja": "ローカル実行"},
+    "ai-research": {"zh-CN": "研究与评测", "zh-TW": "研究與評測", "en": "Research and evaluation", "ja": "研究と評価"},
+    "mc-world-server": {"zh-CN": "存档与联机", "zh-TW": "存檔與連線", "en": "Worlds and multiplayer", "ja": "ワールドとマルチプレイ"},
+    "mc-mod-loaders": {"zh-CN": "Java 版模组加载器", "zh-TW": "Java 版模組載入器", "en": "Java Edition mod loaders", "ja": "Java版MODローダー"},
+    "mc-troubleshooting": {"zh-CN": "排错与服主工具", "zh-TW": "疑難排解與伺服器工具", "en": "Troubleshooting and server tools", "ja": "トラブル対応とサーバーツール"},
+    "endfield-tooling": {"zh-CN": "终末地游戏工具", "zh-TW": "終末地遊戲工具", "en": "Endfield game tools", "ja": "エンドフィールドのゲームツール"},
     "ios-device": {"zh-CN": "iPhone 设备与服务", "zh-TW": "iPhone 裝置與服務", "en": "iPhone devices and services", "ja": "iPhoneの端末とサービス"},
     "android-backup-permissions": {"zh-CN": "Android Root · 备份与权限", "zh-TW": "Android Root · 備份與權限", "en": "Android Root · Backups and permissions", "ja": "Android Root · バックアップと権限"},
     "android-app-tools": {"zh-CN": "Android Root · 装包与应用管理", "zh-TW": "Android Root · 安裝與應用管理", "en": "Android Root · App installation and management", "ja": "Android Root · インストールとアプリ管理"},
@@ -72,18 +83,21 @@
 
   function section(group) {
     if (sections.has(group)) return sections.get(group);
+    const aiSubgroup = group.startsWith('ai-');
     const container = element('section', 'hub-section catalog-section');
+    if (aiSubgroup) container.classList.add('catalog-subgroup');
     const head = element('div', 'hub-head');
-    const title = element(phonePage ? 'h3' : 'h2', '');
+    const title = element(phonePage || aiSubgroup ? 'h3' : 'h2', '');
     const grid = element('div', 'hub-grid');
     title.id = group;
     container.setAttribute('aria-labelledby', group);
     head.append(title);
     container.append(head, grid);
     const platform = phonePlatforms.get(group.split('-', 1)[0]);
-    (platform || mount).append(container);
+    const groupParent = aiSubgroup ? section('ai').parentElement : platform || mount;
+    groupParent.append(container);
     sections.set(group, grid);
-    if (navigation) {
+    if (navigation && !aiSubgroup) {
       const link = element('a', '');
       link.href = '#' + group;
       navigation.append(link);
@@ -105,7 +119,7 @@
     const body = element('div', 'hub-body');
     const title = element('h3', '');
     // Keep the existing card typography while nesting under the platform and group headings.
-    if (phonePage) title.setAttribute('aria-level', '4');
+    if (phonePage || item.group.startsWith('ai-')) title.setAttribute('aria-level', '4');
     const description = element('p', '');
     const domain = element('div', 'hub-domain', item.domain + ' ↗');
     body.append(title, description, domain);

@@ -1,7 +1,7 @@
 # CODEX 项目交接文档
 
-> 更新：2026-12-05 · 仓库：`Jiyouyang/Jiyouyang.github.io` · 分支：`main`
-> 网站：https://jiyouyang.github.io/ · 最近网站更新：电脑工具按平台分组
+> 更新：2026-12-06 · 仓库：`Jiyouyang/Jiyouyang.github.io` · 分支：`main`
+> 网站：https://jiyouyang.github.io/ · 最近网站更新：现有专区新增 78 个资源
 
 本文集中保存现行规则、网站现状和维护入口。2026-11-11 精简前的全文[原样归档](docs/history/CODEX_HANDOFF-2026-11-11-original.md)；[该次整理说明](docs/HANDOFF_SIMPLIFICATION.md)。历史方案若已被后续要求取代，只作追溯，不按旧记录恢复网站。
 
@@ -70,7 +70,7 @@
 
 | 文件 | 职责 |
 | --- | --- |
-| `scripts/resource-catalog.js` | `window.JYCatalog`：16 项首页资源（`home: true`）及 117 项专区入口；四语言、来源、平台、别名 |
+| `scripts/resource-catalog.js` | `window.JYCatalog`：16 项首页资源（`home: true`）及 195 项专区入口；四语言、来源、平台、别名 |
 | `scripts/catalog-sections.js` | 按目录的 `parent`、`group` 渲染分组外链并同步语言，共用专区卡片和收藏/复制控件 |
 | `scripts/library-experience.js` / `styles/library-experience.css` | 收藏/排序、复制及降级、快捷搜索/历史、紧凑列表、返回状态、标签与按压反馈 |
 | `scripts/app.js` | 首页字典、公告时间线、目录筛选、原主题/设置逻辑 |
@@ -315,3 +315,5 @@ MTF 专项通过浏览器截图逐行核对手机、桌面和超宽屏的五条�
 - 本轮备份分支 `backup/pre-change-2026-12-05_23-51-35_UTC` 与带注释标签 `backup-2026-12-05_23-51-35_UTC` 均核验指向 `f636d1cbef524cf2cd07dafef24ea0d4ceabaed0`。Chromium 通过三入口、七主题、四语言、玻璃开关、手机和桌面布局、17 项分组、旧锚点及 69 页离线检查。
 - 2026-12-05 手机工具按 iOS（15 张）和 Android（16 张）拆成顶层区块。平台标题、页首跳转和原小分组提供四语言；原分组锚点、卡片 ID、外链及标签随分组保留。Chromium 已验证三入口、七主题、两种宽度、四语言、玻璃开关、新旧跳转和 69 页离线访问。
 - 本轮备份分支 `backup/pre-change-2026-12-05_23-56-44_UTC` 与带注释标签 `backup-2026-12-05_23-56-44_UTC` 均核验指向 `288d4422392131c5f668b8b455fc1a76ac7ac1d4`。
+- 2026-12-06 在十个现有专区新增 78 项。日语与留考 10、电脑工具 12、手机工具 12、网页设计与测试 11、AI 9、Minecraft 9、原神等游戏与通用资料 15。每项附四语言用途简介、来源、平台和别名，首页仍为 16 张。Bunpro 区分免费查阅和付费练习，JASSO 考纲与样题独立。Android Root 方案、Java 模组加载器单设分组，AI 在同一大组内分开发入口、本地运行、研究评测。旧资源记录与外链保留。
+- 备份分支 `backup/pre-change-2026-12-05_23-59-55_UTC` 和带注释标签 `backup-2026-12-05_23-59-55_UTC` 均核验指向 `19b271d51d266902b65c25bb7475d05520875538`。浏览器验证三入口、全部 78 条四语简介、别名与分组、重点页面的七主题和桌面及手机宽度、69 页离线访问。76 个外链直接返回成功，Deku Deals 与《王国之泪》地图当前环境返回 403，已通过站方页面交叉核对。未做实体设备、应用安装或游戏功能实测。

@@ -2083,6 +2083,25 @@ window.JYCatalog = [
     "group": "mc-creation"
   },
   {
+    "id": "bedrock-molang",
+    "category": "games",
+    "url": "https://learn.microsoft.com/en-us/minecraft/creator/documents/molang/introduction?view=minecraft-bedrock-stable",
+    "domain": "learn.microsoft.com",
+    "glyph": "Mo",
+    "content": {
+      "zh-CN": ["微软 Molang 专页", "基岩版创作者文档的专题，查实体、动画和渲染中使用的表达式及语法。"],
+      "zh-TW": ["微軟 Molang 專頁", "基岩版創作者文件的專題，可查實體、動畫與渲染使用的運算式和語法。"],
+      "en": ["Microsoft Molang Guide", "A Bedrock Creator Docs topic covering expressions and syntax for entities, animations and rendering."],
+      "ja": ["Microsoft Molangガイド", "統合版のクリエイター向け資料で、エンティティ、アニメーション、描画に使う式と構文を確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Molang", "Bedrock", "基岩版", "统一版", "动画", "アニメーション", "实体"],
+    "parent": "minecraft",
+    "group": "mc-creation"
+  },
+  {
     "id": "bedrock-wiki",
     "category": "games",
     "url": "https://wiki.bedrock.dev/",
@@ -2174,6 +2193,25 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["web"],
     "aliases": ["Zelda", "BOTW", "塞尔达", "薩爾達", "塞爾達", "呀哈哈", "コログ"],
+    "parent": "game-resources",
+    "group": "gaming-reference"
+  },
+  {
+    "id": "zelda-totk-map",
+    "category": "games",
+    "url": "https://www.zeldadungeon.net/tears-of-the-kingdom-interactive-map/",
+    "domain": "zeldadungeon.net",
+    "glyph": "Z",
+    "content": {
+      "zh-CN": ["Zelda Dungeon：王国之泪地图", "含探索剧透。筛选神庙、呀哈哈等位置，可与同站《旷野之息》地图一起收藏。"],
+      "zh-TW": ["Zelda Dungeon：王國之淚地圖", "含探索劇透。篩選神廟、克洛格等位置，可與同站《曠野之息》地圖一起收藏。"],
+      "en": ["Zelda Dungeon: Tears of the Kingdom Map", "Exploration spoilers. Filter shrines, Koroks and other points, alongside the site’s Breath of the Wild map."],
+      "ja": ["Zelda Dungeon：ティアーズ オブ ザ キングダム地図", "探索ネタバレあり。祠やコログの位置を絞り込め、同サイトのブレス オブ ザ ワイルド地図と合わせて使えます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["Zelda Dungeon", "王国之泪", "王國之淚", "TOTK", "ティアキン", "呀哈哈"],
     "parent": "game-resources",
     "group": "gaming-reference"
   },
@@ -3476,5 +3514,1449 @@ window.JYCatalog = [
     "parent": "phone-tools",
     "group": "android-system-tools",
     "rootAccess": "optional"
+  },
+  {
+    "id": "nhk-easy-japanese",
+    "category": "learning",
+    "url": "https://www.jpf.go.jp/j/urawa/j_rsorcs/easyjapanese.html",
+    "domain": "jpf.go.jp",
+    "glyph": "NHK",
+    "content": {
+      "zh-CN": ["NHK 日语轻松学", "从国际交流基金的介绍页进入 NHK 课程，用短会话、音频与文本练每日听力。"],
+      "zh-TW": ["NHK 輕鬆學日語", "從國際交流基金介紹頁進入 NHK 課程，搭配短會話、音訊和逐字稿練聽力。"],
+      "en": ["NHK Easy Japanese", "The Japan Foundation links to short NHK dialogues with audio and transcripts for daily listening practice."],
+      "ja": ["NHK やさしい日本語", "国際交流基金の紹介ページから、短い会話・音声・テキストの教材を利用できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["听力", "聽力", "やさしい日本語", "Easy Japanese"],
+    "parent": "japanese-study",
+    "group": "reading"
+  },
+  {
+    "id": "jf-minato",
+    "category": "learning",
+    "url": "https://minato-jf.jp/?lang=ja",
+    "domain": "minato-jf.jp",
+    "glyph": "JF",
+    "content": {
+      "zh-CN": ["JF Minato", "日本国际交流基金的在线日语学习平台，可按级别、主题和学习形式选课。"],
+      "zh-TW": ["JF Minato", "日本國際交流基金的線上日語平台，可依級別、主題和學習方式選課。"],
+      "en": ["JF Minato", "Find Japan Foundation online courses by level, topic and learning format."],
+      "ja": ["JFにほんごeラーニング みなと", "国際交流基金の日本語講座をレベル、テーマ、学習形式から探せます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Minato", "みなと", "JF", "在线日语课", "線上日語課"],
+    "parent": "japanese-study",
+    "group": "reading"
+  },
+  {
+    "id": "marugoto-plus",
+    "category": "learning",
+    "url": "https://marugotoweb.jp/",
+    "domain": "marugotoweb.jp",
+    "glyph": "丸",
+    "content": {
+      "zh-CN": ["Marugoto Plus", "跟着生活场景练会话、听力和表达，适合配合《まるごと》教材学习。"],
+      "zh-TW": ["Marugoto Plus", "跟著生活情境練會話、聽力和表達，可搭配《まるごと》教材。"],
+      "en": ["Marugoto Plus", "Practise conversation, listening and expressions through everyday situations alongside the Marugoto course."],
+      "ja": ["まるごと＋", "生活場面を通して、教材『まるごと』と合わせて会話や聞き取りを練習できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Marugoto", "まるごと", "情景会话", "情境會話", "listening"],
+    "parent": "japanese-study",
+    "group": "reading"
+  },
+  {
+    "id": "bunpro-grammar",
+    "category": "learning",
+    "url": "https://bunpro.jp/grammar_points",
+    "domain": "bunpro.jp",
+    "glyph": "文",
+    "content": {
+      "zh-CN": ["Bunpro 语法库", "免费按 JLPT 级别查文法与部分例句，包括 N2。交互练习和间隔复习属于付费学习功能。"],
+      "zh-TW": ["Bunpro 文法庫", "免費依 JLPT 級別查文法與部分例句，包括 N2。互動練習和間隔複習屬於付費功能。"],
+      "en": ["Bunpro Grammar Library", "Browse grammar and selected examples for free by JLPT level, including N2. Interactive practice and spaced reviews are paid study features."],
+      "ja": ["Bunpro 文法ライブラリ", "N2など級別の文法・一部の例文は無料で閲覧でき、演習や間隔反復は有料の学習機能です。"]
+    },
+    "home": false,
+    "source": "thirdparty",
+    "platforms": ["web"],
+    "aliases": ["Bunpro", "N2", "语法库", "文法庫", "SRS", "grammar"],
+    "parent": "japanese-study",
+    "group": "reading"
+  },
+  {
+    "id": "ninjal-verbs",
+    "category": "learning",
+    "url": "https://www2.ninjal.ac.jp/past-projects/handbook/database/",
+    "domain": "www2.ninjal.ac.jp",
+    "glyph": "動",
+    "content": {
+      "zh-CN": ["国立国语研究所・基本动词手册", "查常见动词的不同义项、搭配和例句，可用来辨析词语用法。"],
+      "zh-TW": ["國立國語研究所・基本動詞手冊", "查常用動詞的各種義項、搭配和例句，適合辨析用法。"],
+      "en": ["NINJAL Basic Verb Handbook", "Look up meanings, collocations and examples of common verbs to distinguish how they are used."],
+      "ja": ["国立国語研究所・基本動詞用法ハンドブック", "基本動詞の語義、組み合わせ、用例を調べ、使い分けを確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["NINJAL", "基本动词", "基本動詞", "多义", "搭配", "verb usage"],
+    "parent": "japanese-study",
+    "group": "reading"
+  },
+  {
+    "id": "kanjipedia",
+    "category": "learning",
+    "url": "https://www.kanjipedia.jp/",
+    "domain": "kanjipedia.jp",
+    "glyph": "漢",
+    "content": {
+      "zh-CN": ["汉字佩迪亚", "日本汉字能力检定协会的汉字词典，可查音读、训读和字义。"],
+      "zh-TW": ["漢字佩迪亞", "日本漢字能力檢定協會的漢字辭典，可查音讀、訓讀和字義。"],
+      "en": ["Kanjipedia", "Look up on-readings, kun-readings and meanings in the Japan Kanji Aptitude Testing Foundation’s dictionary."],
+      "ja": ["漢字ペディア", "日本漢字能力検定協会の辞典で、音読み・訓読みや字義を確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Kanjipedia", "漢字ペディア", "音读", "音讀", "训读", "訓讀", "字义"],
+    "parent": "japanese-study",
+    "group": "reading"
+  },
+  {
+    "id": "aozora-bunko",
+    "category": "learning",
+    "url": "https://www.aozora.gr.jp/",
+    "domain": "aozora.gr.jp",
+    "glyph": "青",
+    "content": {
+      "zh-CN": ["青空文库", "免费阅读日文原著和经典作品，适合进阶阅读并积累书面表达。"],
+      "zh-TW": ["青空文庫", "免費閱讀日文原著與經典作品，適合進階閱讀與累積書面表達。"],
+      "en": ["Aozora Bunko", "Read Japanese literature for free to build advanced reading skills and familiarity with written expressions."],
+      "ja": ["青空文庫", "日本語の原著や名作を無料で読み、読解力と書き言葉の表現を身につけられます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["Aozora", "青空文庫", "日文原著", "进阶阅读", "原文"],
+    "parent": "japanese-study",
+    "group": "reading"
+  },
+  {
+    "id": "jasso-eju-syllabus",
+    "category": "learning",
+    "url": "https://www.jasso.go.jp/ryugaku/eju/examinee/syllabus/index.html",
+    "domain": "jasso.go.jp",
+    "glyph": "試",
+    "content": {
+      "zh-CN": ["JASSO 留考出题范围", "查看日本语、理科、综合科目与数学的官方考纲，再到官方样题页练习。"],
+      "zh-TW": ["JASSO 留考出題範圍", "查閱日語、理科、綜合科目及數學的官方考綱，再到官方樣題頁練習。"],
+      "en": ["JASSO EJU Syllabus", "Check official subject coverage for Japanese, science, Japan and the World, and mathematics. Use the separate sample papers for practice."],
+      "ja": ["JASSO 日本留学試験の出題範囲", "日本語、理科、総合科目、数学の公式シラバスを確認し、過去問題サンプルで練習できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["JASSO", "EJU", "留考", "考纲", "考綱", "出題範囲", "化学", "数学"],
+    "parent": "japanese-study",
+    "group": "study-abroad"
+  },
+  {
+    "id": "phet-chemistry-ja",
+    "category": "learning",
+    "url": "https://phet.colorado.edu/ja/simulations/filter?subjects=chemistry",
+    "domain": "phet.colorado.edu",
+    "glyph": "化",
+    "content": {
+      "zh-CN": ["PhET 化学模拟（日文）", "用日文互动模拟观察分子结构、溶液等概念，可配合 EJU 理科复习。"],
+      "zh-TW": ["PhET 化學模擬（日文）", "以日文互動模擬觀察分子結構、溶液等概念，可搭配 EJU 理科複習。"],
+      "en": ["PhET Chemistry Simulations (Japanese)", "Explore molecules, solutions and other concepts through interactive simulations in Japanese, useful for EJU science review."],
+      "ja": ["PhET 化学シミュレーション（日本語）", "分子の構造や溶液などを日本語のシミュレーションで操作し、EJU理科の復習に活用できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["PhET", "化学模拟", "化學模擬", "化学実験", "溶液", "分子"],
+    "parent": "japanese-study",
+    "group": "study-abroad"
+  },
+  {
+    "id": "desmos-ja",
+    "category": "learning",
+    "url": "https://www.desmos.com/calculator?lang=ja",
+    "domain": "desmos.com",
+    "glyph": "f(x)",
+    "content": {
+      "zh-CN": ["Desmos 图形计算器（日文）", "在日文界面画函数、找交点，用滑块观察参数改变后的曲线。"],
+      "zh-TW": ["Desmos 圖形計算機（日文）", "在日文介面畫函數、找交點，用滑桿觀察參數變動後的曲線。"],
+      "en": ["Desmos Graphing Calculator (Japanese)", "Plot functions, find intersections and use sliders to see how parameter changes affect curves."],
+      "ja": ["Desmos グラフ計算機（日本語）", "関数を描いて交点を確認し、スライダーでパラメータによる曲線の変化を観察できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Desmos", "函数", "函數", "交点", "交點", "グラフ", "slider"],
+    "parent": "japanese-study",
+    "group": "study-abroad"
+  },
+  {
+    "id": "sysinternals",
+    "category": "tools",
+    "url": "https://learn.microsoft.com/en-us/sysinternals/",
+    "domain": "learn.microsoft.com",
+    "glyph": "SYS",
+    "content": {
+      "zh-CN": ["Microsoft Sysinternals", "用 Process Explorer 查进程，用 Autoruns 查开机和登录时加载的项目。"],
+      "zh-TW": ["Microsoft Sysinternals", "用 Process Explorer 查程序，用 Autoruns 查開機與登入時載入的項目。"],
+      "en": ["Microsoft Sysinternals", "Inspect processes with Process Explorer and check startup and sign-in entries with Autoruns."],
+      "ja": ["Microsoft Sysinternals", "Process Explorerでプロセス、Autorunsで起動やログイン時に読み込まれる項目を調べられます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["windows"],
+    "aliases": ["Sysinternals", "Process Explorer", "Autoruns", "进程", "啟動項"],
+    "parent": "computer",
+    "group": "windows"
+  },
+  {
+    "id": "rufus",
+    "category": "tools",
+    "url": "https://rufus.ie/",
+    "domain": "rufus.ie",
+    "glyph": "USB",
+    "content": {
+      "zh-CN": ["Rufus", "把系统 ISO 写入 U 盘，制作单个启动或安装介质。"],
+      "zh-TW": ["Rufus", "把系統 ISO 寫入 USB 隨身碟，製作單一開機或安裝媒體。"],
+      "en": ["Rufus", "Write a system ISO to a USB drive to create a single boot or installation medium."],
+      "ja": ["Rufus", "OSのISOをUSBメモリーに書き込み、単一の起動・インストール用メディアを作成します。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["windows"],
+    "aliases": ["Rufus", "启动盘", "啟動碟", "安装U盘", "ISO", "bootable"],
+    "parent": "computer",
+    "group": "windows"
+  },
+  {
+    "id": "ventoy",
+    "category": "tools",
+    "url": "https://www.ventoy.net/",
+    "domain": "ventoy.net",
+    "glyph": "VTO",
+    "content": {
+      "zh-CN": ["Ventoy", "在一个启动 U 盘中存放多份系统镜像，开机时从菜单选择要启动的镜像。"],
+      "zh-TW": ["Ventoy", "在同一支開機 USB 隨身碟放入多份系統映像，開機時從選單挑選映像。"],
+      "en": ["Ventoy", "Keep multiple system images on one bootable USB drive and choose one from the boot menu."],
+      "ja": ["Ventoy", "1本の起動用USBメモリーに複数のOSイメージを置き、起動時にメニューで選べます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["windows", "linux"],
+    "aliases": ["Ventoy", "多系统", "多系統", "多镜像", "ISO", "USB"],
+    "parent": "computer",
+    "group": "windows"
+  },
+  {
+    "id": "crystaldiskinfo",
+    "category": "tools",
+    "url": "https://crystalmark.info/en/software/crystaldiskinfo/",
+    "domain": "crystalmark.info",
+    "glyph": "SSD",
+    "content": {
+      "zh-CN": ["CrystalDiskInfo", "读取硬盘或 SSD 的 SMART 信息、温度和健康状态，辅助排查存储异常。"],
+      "zh-TW": ["CrystalDiskInfo", "讀取硬碟或 SSD 的 SMART 資料、溫度和健康狀態，輔助排查儲存異常。"],
+      "en": ["CrystalDiskInfo", "Read HDD and SSD SMART data, temperatures and health indicators to investigate storage issues."],
+      "ja": ["CrystalDiskInfo", "HDDやSSDのSMART情報、温度、健康状態を表示し、ストレージの問題調査に役立ちます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["windows"],
+    "aliases": ["CrystalDiskInfo", "SMART", "硬盘", "硬碟", "磁碟", "温度"],
+    "parent": "computer",
+    "group": "windows"
+  },
+  {
+    "id": "windirstat",
+    "category": "tools",
+    "url": "https://windirstat.net/",
+    "domain": "windirstat.net",
+    "glyph": "DISK",
+    "content": {
+      "zh-CN": ["WinDirStat", "用树图查看文件和文件夹占用的磁盘空间，快速定位大文件。"],
+      "zh-TW": ["WinDirStat", "用樹狀圖查看檔案及資料夾占用的磁碟空間，快速找出大檔。"],
+      "en": ["WinDirStat", "Visualize disk usage with a treemap to locate large files and folders."],
+      "ja": ["WinDirStat", "ツリーマップでディスク使用量を表示し、大きなファイルやフォルダーを見つけます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["windows"],
+    "aliases": ["WinDirStat", "磁盘空间", "磁碟空間", "占用", "treemap"],
+    "parent": "computer",
+    "group": "windows"
+  },
+  {
+    "id": "pearcleaner",
+    "category": "tools",
+    "url": "https://github.com/alienator88/Pearcleaner",
+    "domain": "github.com",
+    "glyph": "PC",
+    "content": {
+      "zh-CN": ["Pearcleaner", "卸载 macOS 应用，先查看发现的关联文件，再决定哪些残留要移除。"],
+      "zh-TW": ["Pearcleaner", "解除安裝 macOS 應用程式，先查看找到的關聯檔案，再決定要移除的殘留。"],
+      "en": ["Pearcleaner", "Uninstall macOS apps and review associated files before removing leftovers."],
+      "ja": ["Pearcleaner", "macOSアプリを削除し、関連ファイルを確認してから不要な残存ファイルを取り除けます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["macos"],
+    "aliases": ["Pearcleaner", "卸载", "移除", "残留", "アンインストール"],
+    "parent": "computer",
+    "group": "mac"
+  },
+  {
+    "id": "macos-stats",
+    "category": "tools",
+    "url": "https://github.com/exelban/stats",
+    "domain": "github.com",
+    "glyph": "CPU",
+    "content": {
+      "zh-CN": ["Stats", "在 macOS 菜单栏查看 CPU、内存、网络等负载，适合随时观察系统状态。"],
+      "zh-TW": ["Stats", "在 macOS 選單列查看 CPU、記憶體和網路等負載，隨時掌握系統狀態。"],
+      "en": ["Stats", "Monitor CPU, memory and network activity from the macOS menu bar."],
+      "ja": ["Stats", "macOSのメニューバーからCPU、メモリ、ネットワークなどの負荷を監視できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["macos"],
+    "aliases": ["Stats", "macOS", "菜单栏", "選單列", "CPU", "内存", "記憶體"],
+    "parent": "computer",
+    "group": "mac"
+  },
+  {
+    "id": "maccy",
+    "category": "tools",
+    "url": "https://maccy.app/",
+    "domain": "maccy.app",
+    "glyph": "CLIP",
+    "content": {
+      "zh-CN": ["Maccy", "查看和搜索 Mac 剪贴板历史，方便找回刚复制过的文本或内容。"],
+      "zh-TW": ["Maccy", "查閱與搜尋 Mac 剪貼簿紀錄，方便找回剛複製的文字或內容。"],
+      "en": ["Maccy", "Search and reuse recently copied items from your Mac clipboard history."],
+      "ja": ["Maccy", "Macのクリップボード履歴を検索し、以前コピーした内容を再利用できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["macos"],
+    "aliases": ["Maccy", "剪贴板", "剪貼簿", "复制历史", "clipboard"],
+    "parent": "computer",
+    "group": "mac"
+  },
+  {
+    "id": "flathub",
+    "category": "tools",
+    "url": "https://flathub.org/en",
+    "domain": "flathub.org",
+    "glyph": "FLAT",
+    "content": {
+      "zh-CN": ["Flathub", "浏览 Linux 的 Flatpak 应用目录，并查看对应应用的安装方式。"],
+      "zh-TW": ["Flathub", "瀏覽 Linux 的 Flatpak 應用程式目錄並查看安裝方式。"],
+      "en": ["Flathub", "Find Flatpak apps for Linux and review the installation options for each app."],
+      "ja": ["Flathub", "Linux向けのFlatpakアプリを探し、各アプリのインストール方法を確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["linux"],
+    "aliases": ["Flathub", "Flatpak", "Linux", "应用商店", "應用商店"],
+    "parent": "computer",
+    "group": "common"
+  },
+  {
+    "id": "handbrake",
+    "category": "tools",
+    "url": "https://handbrake.fr/",
+    "domain": "handbrake.fr",
+    "glyph": "HB",
+    "content": {
+      "zh-CN": ["HandBrake", "把视频转成所需格式或压缩体积，可按设备选编码预设。"],
+      "zh-TW": ["HandBrake", "將影片轉成所需格式或壓縮體積，可依裝置選擇編碼預設。"],
+      "en": ["HandBrake", "Convert or compress video with encoding presets for different devices."],
+      "ja": ["HandBrake", "端末別のプリセットで動画を変換したり、ファイルを圧縮したりできます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["windows", "macos", "linux"],
+    "aliases": ["HandBrake", "视频转码", "影片轉碼", "压缩", "圧縮", "transcode"],
+    "parent": "computer",
+    "group": "common"
+  },
+  {
+    "id": "losslesscut",
+    "category": "tools",
+    "url": "https://github.com/mifi/lossless-cut",
+    "domain": "github.com",
+    "glyph": "CUT",
+    "content": {
+      "zh-CN": ["LosslessCut", "尽量保留原始音视频流，快速剪掉多余片段。切点精度取决于素材和关键帧。"],
+      "zh-TW": ["LosslessCut", "盡量保留原始影音串流，快速剪掉多餘片段。剪接精度取決於素材與關鍵影格。"],
+      "en": ["LosslessCut", "Trim footage while keeping the original streams where possible. Cut accuracy depends on the source and keyframes."],
+      "ja": ["LosslessCut", "可能な限り元の映像・音声を再エンコードせずに切り出せます。切断位置の精度は素材やキーフレームに依存します。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["windows", "macos", "linux"],
+    "aliases": ["LosslessCut", "无损剪辑", "無損剪輯", "关键帧", "keyframe"],
+    "parent": "computer",
+    "group": "common"
+  },
+  {
+    "id": "obs-studio",
+    "category": "tools",
+    "url": "https://obsproject.com/",
+    "domain": "obsproject.com",
+    "glyph": "OBS",
+    "content": {
+      "zh-CN": ["OBS Studio", "组合屏幕、窗口、摄像头和音频来源，自定义场景用于录制或直播。"],
+      "zh-TW": ["OBS Studio", "組合螢幕、視窗、攝影機與音訊來源，以自訂場景進行錄製或直播。"],
+      "en": ["OBS Studio", "Combine screen, window, camera and audio sources in scenes for recording or live streaming."],
+      "ja": ["OBS Studio", "画面、ウィンドウ、カメラ、音声をシーンに組み合わせて録画・ライブ配信できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["windows", "macos", "linux"],
+    "aliases": ["OBS Studio", "录屏", "錄影", "直播", "配信", "streaming"],
+    "parent": "computer",
+    "group": "common"
+  },
+  {
+    "id": "apple-beta",
+    "category": "tools",
+    "url": "https://beta.apple.com/",
+    "domain": "beta.apple.com",
+    "glyph": "β",
+    "content": {
+      "zh-CN": ["Apple Beta 软件计划", "查看 Apple 公开测试版计划的参与条件、支持设备和报名入口。"],
+      "zh-TW": ["Apple Beta 版軟體計畫", "查閱 Apple 公開測試版的參與條件、支援裝置和註冊入口。"],
+      "en": ["Apple Beta Software Program", "Check enrollment, eligibility and supported devices for Apple’s public betas."],
+      "ja": ["Apple Beta Software Program", "Appleの公開ベータ版の参加条件、対応端末、登録方法を確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["ios"],
+    "aliases": ["Apple Beta", "iOS beta", "iPadOS", "测试版", "測試版", "ベータ"],
+    "parent": "phone-tools",
+    "group": "ios-device"
+  },
+  {
+    "id": "apple-shortcuts-guide",
+    "category": "tools",
+    "url": "https://support.apple.com/guide/shortcuts/welcome/ios",
+    "domain": "support.apple.com",
+    "glyph": "SC",
+    "content": {
+      "zh-CN": ["Apple 快捷指令指南", "按官方步骤创建快捷指令，把重复操作串起来，也能设置个人自动化。"],
+      "zh-TW": ["Apple 捷徑指南", "依官方步驟建立捷徑，串接重複操作及設定個人自動化。"],
+      "en": ["Apple Shortcuts User Guide", "Learn to build shortcuts for repeated tasks and set up personal automations."],
+      "ja": ["Apple ショートカットユーザガイド", "繰り返しの操作をショートカットにまとめ、個人用オートメーションを設定できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["ios"],
+    "aliases": ["Shortcuts", "快捷指令", "捷徑", "自动化", "自動化", "ショートカット"],
+    "parent": "phone-tools",
+    "group": "ios-direct"
+  },
+  {
+    "id": "apple-diagnostics-mode",
+    "category": "tools",
+    "url": "https://support.apple.com/en-us/101944",
+    "domain": "support.apple.com",
+    "glyph": "診",
+    "content": {
+      "zh-CN": ["Apple 诊断模式指南", "按官方说明进入 iPhone 或 iPad 诊断模式，用于设备诊断。刷机需另走系统恢复流程。"],
+      "zh-TW": ["Apple 診斷模式指南", "依官方說明進入 iPhone 或 iPad 診斷模式進行裝置診斷。重裝系統需另走回復流程。"],
+      "en": ["Apple Diagnostics Mode Guide", "Follow Apple’s guide to put an iPhone or iPad in diagnostics mode for device checks. Reinstalling the system uses a separate restore flow."],
+      "ja": ["Apple 診断モードガイド", "iPhoneやiPadを診断モードに切り替え、端末を診断する公式手順です。システムの再インストールは別の復元手順です。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["ios"],
+    "aliases": ["Apple Diagnostics", "诊断", "診斷", "硬件", "ハードウェア"],
+    "parent": "phone-tools",
+    "group": "ios-device"
+  },
+  {
+    "id": "provenance-emulator",
+    "category": "tools",
+    "url": "https://provenance-emu.com/",
+    "domain": "provenance-emu.com",
+    "glyph": "PV",
+    "content": {
+      "zh-CN": ["Provenance", "iPhone 和 iPad 上的多平台复古模拟器，适合集中管理不同主机的游戏。本站暂无 iOS 27 实测记录。"],
+      "zh-TW": ["Provenance", "iPhone 與 iPad 上的多平台復古模擬器，可集中管理不同主機的遊戲。本站暫無 iOS 27 實測紀錄。"],
+      "en": ["Provenance", "A multi-system retro emulator for iPhone and iPad. This directory has no iOS 27 device test recorded."],
+      "ja": ["Provenance", "iPhoneやiPad向けの複数機種対応レトロエミュレーターです。当サイトにiOS 27実機での検証記録はありません。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["ios"],
+    "aliases": ["Provenance", "复古模拟器", "復古模擬器", "retro emulator", "エミュレーター"],
+    "parent": "phone-tools",
+    "group": "ios-emulators"
+  },
+  {
+    "id": "android-platform-tools",
+    "category": "tools",
+    "url": "https://developer.android.com/tools/releases/platform-tools",
+    "domain": "developer.android.com",
+    "glyph": "ADB",
+    "content": {
+      "zh-CN": ["Android SDK Platform-Tools", "Google 官方 ADB 和 Fastboot 下载，用于电脑连接 Android 设备、调试或查看日志。"],
+      "zh-TW": ["Android SDK Platform-Tools", "Google 官方 ADB 與 Fastboot 下載，可用電腦連接 Android 裝置、偵錯或查看日誌。"],
+      "en": ["Android SDK Platform-Tools", "Download Google’s official ADB and Fastboot tools for connecting to and debugging Android devices from a computer."],
+      "ja": ["Android SDK Platform-Tools", "パソコンからAndroid端末に接続してデバッグやログ確認を行う、Google公式のADB・Fastbootです。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["windows", "macos", "linux"],
+    "aliases": ["Platform-Tools", "ADB", "Fastboot", "日志", "日誌", "Android SDK"],
+    "parent": "phone-tools",
+    "group": "android-diagnostics"
+  },
+  {
+    "id": "shizuku",
+    "category": "tools",
+    "url": "https://shizuku.rikka.app/",
+    "domain": "shizuku.rikka.app",
+    "glyph": "SZ",
+    "content": {
+      "zh-CN": ["Shizuku", "通过 ADB 或 Root 为支持 Shizuku 的应用提供授权，各应用可用功能取决于启动方式。"],
+      "zh-TW": ["Shizuku", "透過 ADB 或 Root 為支援 Shizuku 的應用程式提供授權，可用功能取決於啟動方式。"],
+      "en": ["Shizuku", "Provide permissions to compatible apps via ADB or root. Available functions depend on how Shizuku was started."],
+      "ja": ["Shizuku", "ADBまたはRootで対応アプリに権限を提供します。利用できる機能は起動方法によって異なります。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["android"],
+    "aliases": ["Shizuku", "ADB", "Root", "授权", "授權", "権限"],
+    "parent": "phone-tools",
+    "group": "android-diagnostics"
+  },
+  {
+    "id": "scrcpy",
+    "category": "tools",
+    "url": "https://github.com/Genymobile/scrcpy",
+    "domain": "github.com",
+    "glyph": "投",
+    "content": {
+      "zh-CN": ["scrcpy", "通过 USB 或网络把 Android 画面投到电脑，并用鼠标键盘操控。无需 Root。"],
+      "zh-TW": ["scrcpy", "透過 USB 或網路將 Android 畫面投到電腦，用滑鼠鍵盤操作。無需 Root。"],
+      "en": ["scrcpy", "Mirror and control Android from a computer over USB or a network connection. Root is not required."],
+      "ja": ["scrcpy", "USBまたはネットワーク経由でAndroidの画面をパソコンに表示・操作できます。Rootは不要です。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["windows", "macos", "linux"],
+    "aliases": ["scrcpy", "投屏", "投影", "屏幕镜像", "免Root", "mirroring"],
+    "parent": "phone-tools",
+    "group": "android-diagnostics"
+  },
+  {
+    "id": "google-play-supported-devices",
+    "category": "tools",
+    "url": "https://support.google.com/googleplay/answer/1727131",
+    "domain": "support.google.com",
+    "glyph": "GP",
+    "content": {
+      "zh-CN": ["Google Play 支持设备", "在 Google 官方列表查品牌和机型。设备认证以 Play Protect 认证状态为准。"],
+      "zh-TW": ["Google Play 支援裝置", "在 Google 官方清單查品牌與型號。裝置認證以 Play Protect 狀態為準。"],
+      "en": ["Google Play Supported Devices", "Look up brands and models in Google’s official list. Check Play Protect certification separately on the device."],
+      "ja": ["Google Play対応端末", "Google公式リストでメーカーと機種を調べられます。個別端末の認証はPlay Protectで確認します。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Google Play", "支持设备", "支援裝置", "机型", "認證", "认证"],
+    "parent": "phone-tools",
+    "group": "android-diagnostics"
+  },
+  {
+    "id": "f-droid",
+    "category": "tools",
+    "url": "https://f-droid.org/",
+    "domain": "f-droid.org",
+    "glyph": "FD",
+    "content": {
+      "zh-CN": ["F-Droid", "浏览和安装自由开源 Android 应用，可通过客户端管理仓库和应用更新。"],
+      "zh-TW": ["F-Droid", "瀏覽並安裝自由開源 Android 應用程式，可透過用戶端管理套件庫與更新。"],
+      "en": ["F-Droid", "Find free and open-source Android apps and manage repositories and updates with its client."],
+      "ja": ["F-Droid", "自由・オープンソースのAndroidアプリを探し、クライアントでリポジトリや更新を管理できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["android"],
+    "aliases": ["F-Droid", "开源应用", "開源應用", "Android 应用目录", "FOSS"],
+    "parent": "phone-tools",
+    "group": "android-app-tools"
+  },
+  {
+    "id": "obtainium",
+    "category": "tools",
+    "url": "https://github.com/ImranR98/Obtainium",
+    "domain": "github.com",
+    "glyph": "OB",
+    "content": {
+      "zh-CN": ["Obtainium", "从支持的项目发布源跟踪 Android 应用版本，收到更新提醒后可从来源获取安装包。"],
+      "zh-TW": ["Obtainium", "從支援的專案發布來源追蹤 Android 應用程式版本，收到更新提示後可從來源取得安裝包。"],
+      "en": ["Obtainium", "Track Android app versions from supported upstream release sources and get packages from those sources when updates are available."],
+      "ja": ["Obtainium", "対応する公式配布元のAndroidアプリ更新を追跡し、新しい配布パッケージを取得できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["android"],
+    "aliases": ["Obtainium", "项目源", "專案來源", "应用更新", "GitHub releases"],
+    "parent": "phone-tools",
+    "group": "android-app-tools"
+  },
+  {
+    "id": "magisk",
+    "category": "tools",
+    "url": "https://github.com/topjohnwu/Magisk",
+    "domain": "github.com",
+    "glyph": "MG",
+    "content": {
+      "zh-CN": ["Magisk", "Android Root 方案的官方仓库，收录 Root 授权、模块功能和项目发布。设备适用条件见项目文档。"],
+      "zh-TW": ["Magisk", "Android Root 方案的官方倉庫，收錄 Root 授權、模組功能和專案發布。裝置適用條件見專案文件。"],
+      "en": ["Magisk", "The official project repository for an Android root solution with root authorization and modules. Consult its documentation for device requirements."],
+      "ja": ["Magisk", "Root権限の管理やモジュールに対応するAndroid向けRoot方式の公式リポジトリです。端末要件は公式資料を参照できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["android"],
+    "aliases": ["Magisk", "Root方案", "模块", "模組", "権限", "Systemless"],
+    "parent": "phone-tools",
+    "group": "android-root-solutions"
+  },
+  {
+    "id": "kernelsu",
+    "category": "tools",
+    "url": "https://kernelsu.org/",
+    "domain": "kernelsu.org",
+    "glyph": "KSU",
+    "content": {
+      "zh-CN": ["KernelSU", "基于内核的 Android Root 方案，官方网站提供支持范围、权限管理和模块文档。"],
+      "zh-TW": ["KernelSU", "核心層的 Android Root 方案，官網提供支援範圍、權限管理和模組文件。"],
+      "en": ["KernelSU", "A kernel-based Android root solution. The official site documents compatibility, permission management and modules."],
+      "ja": ["KernelSU", "カーネルベースのAndroid向けRoot方式です。対応環境、権限管理、モジュールを公式サイトで確認できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["android"],
+    "aliases": ["KernelSU", "内核", "核心", "カーネル", "Root方案", "模块"],
+    "parent": "phone-tools",
+    "group": "android-root-solutions"
+  },
+  {
+    "id": "webdev-learn",
+    "category": "development",
+    "url": "https://web.dev/learn",
+    "domain": "web.dev",
+    "glyph": "WEB",
+    "content": {
+      "zh-CN": ["web.dev Learn", "适合系统学习前端，可按课程练 HTML、CSS、JavaScript 和可访问性基础。"],
+      "zh-TW": ["web.dev Learn", "適合有系統地學習前端，可依課程練 HTML、CSS、JavaScript 與無障礙基礎。"],
+      "en": ["web.dev Learn", "Follow structured courses on HTML, CSS, JavaScript and accessibility fundamentals."],
+      "ja": ["web.dev Learn", "HTML、CSS、JavaScript、アクセシビリティの基礎をコースごとに学べます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["web.dev", "Learn", "CSS", "HTML", "JavaScript", "前端课程"],
+    "parent": "dev-resources",
+    "group": "webdev"
+  },
+  {
+    "id": "web-platform-status",
+    "category": "development",
+    "url": "https://webstatus.dev/",
+    "domain": "webstatus.dev",
+    "glyph": "WEB",
+    "content": {
+      "zh-CN": ["Web Platform Status", "查看 Web 标准特性在各浏览器的支持状态和 Baseline 进度，帮助判断何时使用。"],
+      "zh-TW": ["Web Platform Status", "查看 Web 標準功能在各瀏覽器的支援狀態和 Baseline 進度，協助判斷何時採用。"],
+      "en": ["Web Platform Status", "Check browser support and track Baseline availability for web features before adopting them."],
+      "ja": ["Web Platform Status", "Web機能を採用する前に、ブラウザーの対応状況とBaselineの進捗を確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Baseline", "浏览器兼容", "瀏覽器相容", "浏览器支持", "feature support"],
+    "parent": "dev-resources",
+    "group": "webdev"
+  },
+  {
+    "id": "json-schema",
+    "category": "development",
+    "url": "https://json-schema.org/",
+    "domain": "json-schema.org",
+    "glyph": "{}",
+    "content": {
+      "zh-CN": ["JSON Schema", "用关键词定义 JSON 对象结构、必填项与允许值，让数据校验规则可复用。"],
+      "zh-TW": ["JSON Schema", "用關鍵字定義 JSON 物件結構、必填項目與允許值，讓驗證規則可重複使用。"],
+      "en": ["JSON Schema", "Describe JSON shapes, required fields and allowed values with reusable validation rules."],
+      "ja": ["JSON Schema", "JSONの構造、必須項目、許可する値を定義し、検証ルールを再利用できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["JSON Schema", "JSON 校验", "JSON 驗證", "validation", "スキーマ"],
+    "parent": "dev-resources",
+    "group": "webdev"
+  },
+  {
+    "id": "oklch-picker",
+    "category": "development",
+    "url": "https://oklch.com/",
+    "domain": "oklch.com",
+    "glyph": "LCH",
+    "content": {
+      "zh-CN": ["OKLCH Color Picker", "分别调明度、色度与色相，查看色域范围，便于调整主题色和玻璃底色。"],
+      "zh-TW": ["OKLCH Color Picker", "分開調整亮度、彩度和色相並查看色域，方便調整主題色與玻璃底色。"],
+      "en": ["OKLCH Color Picker", "Adjust lightness, chroma and hue independently and check gamut when tuning theme or glass background colors."],
+      "ja": ["OKLCH Color Picker", "明度、彩度、色相を個別に調整し、色域を確認しながらテーマ色やガラス風の背景色を作れます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["OKLCH", "颜色", "顏色", "主题色", "色域", "gamut"],
+    "parent": "dev-resources",
+    "group": "ui-design"
+  },
+  {
+    "id": "css-gradient",
+    "category": "development",
+    "url": "https://cssgradient.io/",
+    "domain": "cssgradient.io",
+    "glyph": "GR",
+    "content": {
+      "zh-CN": ["CSS Gradient", "可视化调背景渐变、色标和高光，预览效果并复制对应 CSS。"],
+      "zh-TW": ["CSS Gradient", "視覺化調整背景漸層、色標和高光，預覽效果並複製 CSS。"],
+      "en": ["CSS Gradient", "Tune stops for backgrounds and highlights, preview the result and copy the CSS."],
+      "ja": ["CSS Gradient", "背景やハイライトのグラデーションを調整し、プレビューからCSSをコピーできます。"]
+    },
+    "home": false,
+    "source": "thirdparty",
+    "platforms": ["web"],
+    "aliases": ["CSS Gradient", "渐变", "漸層", "高光", "グラデーション"],
+    "parent": "dev-resources",
+    "group": "ui-design"
+  },
+  {
+    "id": "lucide",
+    "category": "development",
+    "url": "https://lucide.dev/",
+    "domain": "lucide.dev",
+    "glyph": "L",
+    "content": {
+      "zh-CN": ["Lucide", "查找统一线条风格的界面图标，可用于菜单、按钮和状态提示。"],
+      "zh-TW": ["Lucide", "查找線條風格一致的介面圖示，可用於選單、按鈕和狀態提示。"],
+      "en": ["Lucide", "Find consistent outline icons for menus, buttons and interface states."],
+      "ja": ["Lucide", "メニュー、ボタン、状態表示に使える統一された線画のUIアイコンを探せます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["Lucide", "SVG", "界面图标", "介面圖示", "UI icons", "アイコン"],
+    "parent": "dev-resources",
+    "group": "ui-design"
+  },
+  {
+    "id": "google-fonts",
+    "category": "development",
+    "url": "https://fonts.google.com/",
+    "domain": "fonts.google.com",
+    "glyph": "Aa",
+    "content": {
+      "zh-CN": ["Google Fonts", "按语言和字体风格找字型，预览字重和排版效果。"],
+      "zh-TW": ["Google Fonts", "依語言與字體風格找字型，預覽字重和排版效果。"],
+      "en": ["Google Fonts", "Browse typefaces by language and style and preview weights and typography."],
+      "ja": ["Google Fonts", "言語やスタイルからフォントを探し、ウェイトや組版をプレビューできます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Google Fonts", "字体", "字型", "可变字体", "variable fonts", "フォント"],
+    "parent": "dev-resources",
+    "group": "ui-design"
+  },
+  {
+    "id": "excalidraw",
+    "category": "development",
+    "url": "https://excalidraw.com/",
+    "domain": "excalidraw.com",
+    "glyph": "✎",
+    "content": {
+      "zh-CN": ["Excalidraw", "在白板上画布局草图、页面流程和线框图，可先试排版再实现。"],
+      "zh-TW": ["Excalidraw", "在白板上畫版面草圖、頁面流程和線框圖，可先試排版再實作。"],
+      "en": ["Excalidraw", "Sketch layouts, page flows and wireframes on a whiteboard before implementing them."],
+      "ja": ["Excalidraw", "実装前にホワイトボード上で画面構成、遷移、ワイヤーフレームを描けます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["Excalidraw", "线框图", "線框圖", "白板", "wireframe", "ワイヤーフレーム"],
+    "parent": "dev-resources",
+    "group": "ui-design"
+  },
+  {
+    "id": "playwright",
+    "category": "development",
+    "url": "https://playwright.dev/",
+    "domain": "playwright.dev",
+    "glyph": "PW",
+    "content": {
+      "zh-CN": ["Playwright", "自动测试主题切换、搜索和设置记忆。WebKit 自动化可补充兼容检查，实体 iPhone Safari 需另测。"],
+      "zh-TW": ["Playwright", "自動測試主題切換、搜尋及設定記憶。WebKit 可補充相容性檢查，實體 iPhone Safari 需另測。"],
+      "en": ["Playwright", "Automate theme, search and preference tests. WebKit runs help check compatibility, with physical iPhone Safari tested separately."],
+      "ja": ["Playwright", "テーマ切り替え、検索、設定の保存を自動テストできます。WebKitでの確認に加え、iPhone実機のSafariは別途検証します。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["Playwright", "端到端", "端對端", "WebKit", "自动化", "驗收"],
+    "parent": "dev-resources",
+    "group": "web-testing"
+  },
+  {
+    "id": "storybook",
+    "category": "development",
+    "url": "https://storybook.js.org/",
+    "domain": "storybook.js.org",
+    "glyph": "SB",
+    "content": {
+      "zh-CN": ["Storybook", "在独立环境预览组件的不同状态，方便检查暗色、焦点和加载表现。"],
+      "zh-TW": ["Storybook", "在獨立環境預覽元件不同狀態，方便檢查深色、焦點與載入表現。"],
+      "en": ["Storybook", "Preview components in isolation across states such as dark mode, focus and loading."],
+      "ja": ["Storybook", "コンポーネントを単独で表示して、ダークモード、フォーカス、読み込み中などを確認できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["Storybook", "组件", "元件", "组件预览", "UI states", "コンポーネント"],
+    "parent": "dev-resources",
+    "group": "web-testing"
+  },
+  {
+    "id": "axe-core",
+    "category": "development",
+    "url": "https://github.com/dequelabs/axe-core",
+    "domain": "github.com",
+    "glyph": "A11Y",
+    "content": {
+      "zh-CN": ["axe-core", "把网页无障碍规则接入自动化测试，发现可自动识别的对比度、标签等问题。"],
+      "zh-TW": ["axe-core", "將網頁無障礙規則接入自動化測試，找出可自動識別的對比度與標籤等問題。"],
+      "en": ["axe-core", "Add automated accessibility checks for detectable issues in areas such as contrast and labels."],
+      "ja": ["axe-core", "自動テストにアクセシビリティ検査を組み込み、コントラストやラベルなど検出可能な問題を見つけられます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["axe-core", "Deque", "无障碍", "無障礙", "WCAG", "accessibility"],
+    "parent": "dev-resources",
+    "group": "web-testing"
+  },
+  {
+    "id": "openai-cookbook",
+    "category": "development",
+    "url": "https://developers.openai.com/cookbook",
+    "domain": "developers.openai.com",
+    "glyph": "OA",
+    "content": {
+      "zh-CN": ["OpenAI Cookbook", "用代码示例了解 OpenAI API 的调用方式和常见集成场景。"],
+      "zh-TW": ["OpenAI Cookbook", "用程式碼範例了解 OpenAI API 的呼叫方式與常見整合情境。"],
+      "en": ["OpenAI Cookbook", "Explore code examples for using the OpenAI API in common integrations."],
+      "ja": ["OpenAI Cookbook", "OpenAI APIの呼び出し方やよくある連携方法をコード例で確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["OpenAI Cookbook", "OpenAI API", "代码示例", "程式碼範例", "レシピ"],
+    "parent": "dev-resources",
+    "group": "ai-dev"
+  },
+  {
+    "id": "claude-api-docs",
+    "category": "development",
+    "url": "https://platform.claude.com/docs/en/home",
+    "domain": "platform.claude.com",
+    "glyph": "CL",
+    "content": {
+      "zh-CN": ["Claude 文档", "查 Claude API 的接口、鉴权、参数和官方开发示例。"],
+      "zh-TW": ["Claude 文件", "查閱 Claude API 的介面、驗證方式、參數和官方開發範例。"],
+      "en": ["Claude Documentation", "Look up Claude API endpoints, authentication, parameters and official examples."],
+      "ja": ["Claude ドキュメント", "Claude APIのエンドポイント、認証、パラメータ、公式の実装例を確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Claude API", "Anthropic", "Claude 文档", "Claude 文件", "開発者"],
+    "parent": "dev-resources",
+    "group": "ai-dev"
+  },
+  {
+    "id": "google-ai-studio",
+    "category": "development",
+    "url": "https://aistudio.google.com/welcome",
+    "domain": "aistudio.google.com",
+    "glyph": "AI",
+    "content": {
+      "zh-CN": ["Google AI Studio", "在浏览器里试 Gemini 提示和功能，快速做原型并查看 API 调用示例。"],
+      "zh-TW": ["Google AI Studio", "在瀏覽器試用 Gemini 提示與功能，快速做原型並查看 API 呼叫範例。"],
+      "en": ["Google AI Studio", "Experiment with prompts and Gemini features in a browser and prototype API integrations."],
+      "ja": ["Google AI Studio", "ブラウザーでGeminiのプロンプトや機能を試し、API連携を試作できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Google AI Studio", "Gemini", "原型", "プロトタイプ", "API"],
+    "parent": "dev-resources",
+    "group": "ai-dev"
+  },
+  {
+    "id": "openrouter-models",
+    "category": "development",
+    "url": "https://openrouter.ai/models",
+    "domain": "openrouter.ai",
+    "glyph": "OR",
+    "content": {
+      "zh-CN": ["OpenRouter 模型目录", "对比可调用的模型、上下文长度、模态和价格，方便为应用选择模型。"],
+      "zh-TW": ["OpenRouter 模型目錄", "比較可呼叫模型、上下文長度、模態與價格，方便為應用選型。"],
+      "en": ["OpenRouter Model Catalog", "Compare available models, context windows, modalities and API prices."],
+      "ja": ["OpenRouter モデル一覧", "利用可能なモデル、コンテキスト長、モダリティ、API料金を比較できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["OpenRouter", "模型目录", "模型目錄", "API价格", "上下文", "pricing"],
+    "parent": "dev-resources",
+    "group": "ai-dev"
+  },
+  {
+    "id": "lm-studio",
+    "category": "development",
+    "url": "https://lmstudio.ai/",
+    "domain": "lmstudio.ai",
+    "glyph": "LM",
+    "content": {
+      "zh-CN": ["LM Studio", "用桌面图形界面下载并运行本地模型，可在聊天界面测试。选模型时核对内存需求。"],
+      "zh-TW": ["LM Studio", "用桌面圖形介面下載並執行本機模型，可在聊天介面測試。選模型時確認記憶體需求。"],
+      "en": ["LM Studio", "Download and run local models in a desktop interface and test them in chat. Check memory requirements before choosing a model."],
+      "ja": ["LM Studio", "デスクトップの画面からローカルモデルを入手・実行し、チャットで試せます。モデルごとのメモリ要件を確認してください。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["windows", "macos", "linux"],
+    "aliases": ["LM Studio", "本地模型", "本機模型", "GGUF", "local inference"],
+    "parent": "dev-resources",
+    "group": "ai-local"
+  },
+  {
+    "id": "llama-cpp",
+    "category": "development",
+    "url": "https://github.com/ggml-org/llama.cpp",
+    "domain": "github.com",
+    "glyph": "GGUF",
+    "content": {
+      "zh-CN": ["llama.cpp", "用命令行或本地服务运行 GGUF 模型，适合试量化版本、推理参数和硬件加速。"],
+      "zh-TW": ["llama.cpp", "用命令列或本機服務執行 GGUF 模型，可試量化版本、推論參數與硬體加速。"],
+      "en": ["llama.cpp", "Run GGUF models from the command line or a local service and try quantization, inference settings and hardware acceleration."],
+      "ja": ["llama.cpp", "コマンドラインやローカルサーバーでGGUFモデルを動かし、量子化や推論設定、ハードウェア加速を試せます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["windows", "macos", "linux"],
+    "aliases": ["llama.cpp", "GGUF", "量化", "本地推理", "ローカル推論"],
+    "parent": "dev-resources",
+    "group": "ai-local"
+  },
+  {
+    "id": "apple-mlx",
+    "category": "development",
+    "url": "https://ml-explore.github.io/mlx/build/html/index.html",
+    "domain": "ml-explore.github.io",
+    "glyph": "MLX",
+    "content": {
+      "zh-CN": ["Apple MLX", "面向 Apple 芯片的机器学习框架，可用 Python 编写模型并在支持的 Mac 上运行。"],
+      "zh-TW": ["Apple MLX", "面向 Apple 晶片的機器學習框架，可用 Python 編寫模型並在支援的 Mac 上執行。"],
+      "en": ["Apple MLX", "A machine learning framework for Apple silicon. Build and run models in Python on supported Macs."],
+      "ja": ["Apple MLX", "Appleシリコン向けの機械学習フレームワークです。対応するMacでPythonによるモデル開発・実行ができます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["macos"],
+    "aliases": ["MLX", "Apple Silicon", "苹果芯片", "蘋果晶片", "本地机器学习"],
+    "parent": "dev-resources",
+    "group": "ai-local"
+  },
+  {
+    "id": "stanford-helm",
+    "category": "development",
+    "url": "https://crfm.stanford.edu/helm/",
+    "domain": "crfm.stanford.edu",
+    "glyph": "HELM",
+    "content": {
+      "zh-CN": ["Stanford HELM", "按任务和指标查看模型评测，了解数据集及评估方法如何影响结果。"],
+      "zh-TW": ["Stanford HELM", "依任務與指標查看模型評測，了解資料集及評估方法如何影響結果。"],
+      "en": ["Stanford HELM", "Explore evaluations by task and metric, and see how datasets and methodology shape results."],
+      "ja": ["Stanford HELM", "タスクや指標別にモデル評価を確認し、データセットや評価方法が結果にどう関わるか調べられます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Stanford", "HELM", "评测方法", "評測方法", "benchmark methodology"],
+    "parent": "dev-resources",
+    "group": "ai-research"
+  },
+  {
+    "id": "hf-daily-papers",
+    "category": "development",
+    "url": "https://huggingface.co/papers",
+    "domain": "huggingface.co",
+    "glyph": "HF",
+    "content": {
+      "zh-CN": ["Hugging Face Daily Papers", "追踪每日 AI 论文，按主题浏览摘要并跳到原文。模型权重可另查模型库。"],
+      "zh-TW": ["Hugging Face Daily Papers", "追蹤每日 AI 論文，依主題瀏覽摘要並連到原文，模型權重可另查模型庫。"],
+      "en": ["Hugging Face Daily Papers", "Follow daily AI papers, browse abstracts by topic and open the original work. Model weights live in the separate model catalog."],
+      "ja": ["Hugging Face Daily Papers", "日々のAI論文を追い、概要から原文を開けます。モデルの重みは別のモデル一覧で探せます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Hugging Face Daily Papers", "每日论文", "每日論文", "論文", "AI research"],
+    "parent": "dev-resources",
+    "group": "ai-research"
+  },
+  {
+    "id": "bridge-bedrock",
+    "category": "games",
+    "url": "https://bridge-core.app/",
+    "domain": "bridge-core.app",
+    "glyph": "BR",
+    "content": {
+      "zh-CN": ["bridge.", "在浏览器编辑 Minecraft 基岩版附加包项目，可管理行为包、资源包与项目文件。"],
+      "zh-TW": ["bridge.", "在瀏覽器編輯 Minecraft 基岩版附加套件，可管理行為包、資源包與專案檔案。"],
+      "en": ["bridge.", "Edit Minecraft Bedrock add-on projects in a browser and manage behavior packs, resource packs and project files."],
+      "ja": ["bridge.", "ブラウザーでMinecraft統合版のアドオンを編集し、ビヘイビアーパック、リソースパック、プロジェクトファイルを管理できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["bridge.", "Bedrock", "基岩版", "統合版", "附加包", "アドオン"],
+    "parent": "minecraft",
+    "group": "mc-creation"
+  },
+  {
+    "id": "chunker",
+    "category": "games",
+    "url": "https://www.chunker.app/",
+    "domain": "chunker.app",
+    "glyph": "CH",
+    "content": {
+      "zh-CN": ["Chunker", "在 Java 与基岩版之间转换世界，先保留原始存档，再核对目标版本和转换结果。"],
+      "zh-TW": ["Chunker", "在 Java 與基岩版之間轉換世界，先保留原始存檔，再檢查目標版本與轉換結果。"],
+      "en": ["Chunker", "Convert Minecraft worlds between Java and Bedrock. Back up the original and check the target version and conversion result."],
+      "ja": ["Chunker", "Java版と統合版のワールドを変換できます。元データを保存してから、対象バージョンと結果を確認してください。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["Chunker", "世界转换", "世界轉換", "存档", "存檔", "Java", "Bedrock"],
+    "parent": "minecraft",
+    "group": "mc-world-server"
+  },
+  {
+    "id": "geysermc",
+    "category": "games",
+    "url": "https://geysermc.org/",
+    "domain": "geysermc.org",
+    "glyph": "GY",
+    "content": {
+      "zh-CN": ["GeyserMC", "让基岩版客户端连接支持 Geyser 的 Java 服务端，适合配置跨版本联机。"],
+      "zh-TW": ["GeyserMC", "讓基岩版用戶端連接支援 Geyser 的 Java 伺服器，適合設定跨版本連線。"],
+      "en": ["GeyserMC", "Let Bedrock clients join compatible Java servers equipped with Geyser for cross-edition play."],
+      "ja": ["GeyserMC", "Geyserを導入した対応Java版サーバーへ統合版クライアントから接続できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["GeyserMC", "基岩版联机", "跨版連線", "crossplay", "Java server"],
+    "parent": "minecraft",
+    "group": "mc-world-server"
+  },
+  {
+    "id": "papermc",
+    "category": "games",
+    "url": "https://papermc.io/",
+    "domain": "papermc.io",
+    "glyph": "PM",
+    "content": {
+      "zh-CN": ["PaperMC", "面向 Minecraft Java 版的服务端，提供性能优化和插件生态。"],
+      "zh-TW": ["PaperMC", "面向 Minecraft Java 版的伺服器，提供效能最佳化與外掛生態。"],
+      "en": ["PaperMC", "A Minecraft Java Edition server with performance improvements and plugin support."],
+      "ja": ["PaperMC", "動作改善とプラグイン対応を備えたMinecraft Java版のサーバーです。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["java"],
+    "aliases": ["PaperMC", "Paper", "Java 服务端", "Java 伺服器", "plugins"],
+    "parent": "minecraft",
+    "group": "mc-world-server"
+  },
+  {
+    "id": "fabric-loader",
+    "category": "games",
+    "url": "https://fabricmc.net/",
+    "domain": "fabricmc.net",
+    "glyph": "FB",
+    "content": {
+      "zh-CN": ["Fabric", "为 Minecraft Java 版加载 Fabric 模组，按游戏版本选择相容的加载器和模组。"],
+      "zh-TW": ["Fabric", "為 Minecraft Java 版載入 Fabric 模組，依遊戲版本選擇相容的載入器和模組。"],
+      "en": ["Fabric", "A Java Edition mod loader. Choose Fabric Loader and mods that match your Minecraft version."],
+      "ja": ["Fabric", "Java版のMODローダーです。Minecraftのバージョンに合うFabric LoaderとMODを選べます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["java"],
+    "aliases": ["Fabric", "Fabric Loader", "模组加载器", "模組載入器", "MODローダー"],
+    "parent": "minecraft",
+    "group": "mc-mod-loaders"
+  },
+  {
+    "id": "neoforge-loader",
+    "category": "games",
+    "url": "https://neoforged.net/",
+    "domain": "neoforged.net",
+    "glyph": "NF",
+    "content": {
+      "zh-CN": ["NeoForge", "Minecraft Java 版模组加载器，用于运行标明支持 NeoForge 的模组。"],
+      "zh-TW": ["NeoForge", "Minecraft Java 版模組載入器，用於執行標示支援 NeoForge 的模組。"],
+      "en": ["NeoForge", "A Minecraft Java Edition loader for mods that explicitly support NeoForge."],
+      "ja": ["NeoForge", "NeoForge対応MODを動かすためのMinecraft Java版MODローダーです。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["java"],
+    "aliases": ["NeoForge", "NeoForged", "模组加载器", "模組載入器", "MODローダー"],
+    "parent": "minecraft",
+    "group": "mc-mod-loaders"
+  },
+  {
+    "id": "mojira",
+    "category": "games",
+    "url": "https://bugs.mojang.com/",
+    "domain": "bugs.mojang.com",
+    "glyph": "BUG",
+    "content": {
+      "zh-CN": ["Mojira", "在 Mojang 官方问题追踪器搜索已知缺陷，查看影响的版本与修复状态。"],
+      "zh-TW": ["Mojira", "在 Mojang 官方問題追蹤系統搜尋已知缺陷，查看影響版本與修復狀態。"],
+      "en": ["Mojira", "Search Mojang’s official bug tracker for known issues, affected versions and fix status."],
+      "ja": ["Mojira", "Mojang公式のバグ追跡サイトで、既知の不具合、影響バージョン、修正状況を確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Mojira", "Mojang", "已知问题", "已知問題", "bug tracker", "不具合"],
+    "parent": "minecraft",
+    "group": "mc-troubleshooting"
+  },
+  {
+    "id": "mc-utils",
+    "category": "games",
+    "url": "https://mcutils.com/",
+    "domain": "mcutils.com",
+    "glyph": "MOTD",
+    "content": {
+      "zh-CN": ["MC Utils", "查 Minecraft 服务器状态，预览服务器列表中 MOTD 的颜色和显示效果。"],
+      "zh-TW": ["MC Utils", "查 Minecraft 伺服器狀態，預覽伺服器清單中 MOTD 的顏色和顯示效果。"],
+      "en": ["MC Utils", "Check Minecraft server status and preview how MOTD text and colors appear in server lists."],
+      "ja": ["MC Utils", "Minecraftサーバーの状態と、サーバー一覧でのMOTDの色や表示を確認できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["MC Utils", "服务器状态", "伺服器狀態", "MOTD", "ping"],
+    "parent": "minecraft",
+    "group": "mc-troubleshooting"
+  },
+  {
+    "id": "hoyolab",
+    "category": "games",
+    "url": "https://www.hoyolab.com/",
+    "domain": "hoyolab.com",
+    "glyph": "HY",
+    "content": {
+      "zh-CN": ["HoYoLAB", "HoYoverse 官方社区，可浏览原神公告、攻略讨论及游戏工具入口。"],
+      "zh-TW": ["HoYoLAB", "HoYoverse 官方社群，可瀏覽原神公告、攻略討論與遊戲工具入口。"],
+      "en": ["HoYoLAB", "HoYoverse’s official community for Genshin announcements, player discussions and game tools."],
+      "ja": ["HoYoLAB", "HoYoverse公式コミュニティで、原神のお知らせ、攻略の交流、ゲームツールを探せます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["HoYoLAB", "原神", "米游社", "官方社区", "官方社群"],
+    "parent": "genshin",
+    "group": "game-guides"
+  },
+  {
+    "id": "teyvat-interactive-map",
+    "category": "games",
+    "url": "https://act.hoyolab.com/ys/app/interactive-map/index.html",
+    "domain": "act.hoyolab.com",
+    "glyph": "MAP",
+    "content": {
+      "zh-CN": ["提瓦特互动地图", "用原神官方互动地图筛选神瞳、资源和其他探索点。含探索位置提示。"],
+      "zh-TW": ["提瓦特互動地圖", "用原神官方互動地圖篩選神瞳、資源和其他探索點。含探索位置提示。"],
+      "en": ["Teyvat Interactive Map", "Filter oculi, resources and other exploration points on the official Genshin map. It reveals locations."],
+      "ja": ["テイワットマップ", "原神公式マップで神の瞳、素材、探索地点を絞り込めます。位置情報のネタバレを含みます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["提瓦特", "互动地图", "互動地圖", "Teyvat", "探索点", "テイワット"],
+    "parent": "genshin",
+    "group": "game-guides"
+  },
+  {
+    "id": "enka-network",
+    "category": "games",
+    "url": "https://enka.network/",
+    "domain": "enka.network",
+    "glyph": "EN",
+    "content": {
+      "zh-CN": ["Enka.Network", "用 UID 查看玩家公开展示的角色面板。站内也可切换到崩铁、绝区零和终末地等支持的游戏。"],
+      "zh-TW": ["Enka.Network", "用 UID 查看玩家公開展示的角色面板，也可切換到崩鐵、絕區零和終末地等支援遊戲。"],
+      "en": ["Enka.Network", "Look up publicly showcased character builds by UID. Switch games on Enka for Star Rail, Zenless Zone Zero or Endfield."],
+      "ja": ["Enka.Network", "UIDから公開キャラクターのビルドを確認できます。対応するスターレイル、ゼンレスゾーンゼロ、エンドフィールドにも切り替えられます。"]
+    },
+    "home": false,
+    "source": "thirdparty",
+    "platforms": ["web"],
+    "aliases": ["Enka.Network", "角色面板", "角色面板", "UID", "崩铁", "绝区零", "終末地"],
+    "parent": "genshin",
+    "group": "game-guides"
+  },
+  {
+    "id": "fribbels-hsr",
+    "category": "games",
+    "url": "https://fribbels.github.io/hsr-optimizer/",
+    "domain": "fribbels.github.io",
+    "glyph": "FR",
+    "content": {
+      "zh-CN": ["Fribbels 崩铁配装计算器", "对比不同遗器搭配的属性和输出，辅助筛选《崩坏：星穹铁道》的配装。"],
+      "zh-TW": ["Fribbels 崩鐵配裝計算機", "比較不同遺器搭配的屬性與輸出，協助篩選《崩壞：星穹鐵道》的配裝。"],
+      "en": ["Fribbels Star Rail Optimizer", "Compare relic combinations, stats and damage to plan Honkai: Star Rail builds."],
+      "ja": ["Fribbels スターレイル最適化ツール", "遺物の組み合わせをステータスとダメージで比較し、装備構成を検討できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["Fribbels", "崩铁", "崩鐵", "遗器", "遺器", "遗物", "relic optimizer"],
+    "parent": "hsr",
+    "group": "game-guides"
+  },
+  {
+    "id": "prydwen-hsr",
+    "category": "games",
+    "url": "https://www.prydwen.gg/star-rail",
+    "domain": "prydwen.gg",
+    "glyph": "PR",
+    "content": {
+      "zh-CN": ["Prydwen 崩铁", "社区攻略站，可查角色机制、遗器建议和不同游戏模式的打法。"],
+      "zh-TW": ["Prydwen 崩鐵", "社群攻略站，可查角色機制、遺器建議和各遊戲模式的打法。"],
+      "en": ["Prydwen Star Rail", "Community guides for character mechanics, relic choices and game modes."],
+      "ja": ["Prydwen スターレイル", "キャラクターの仕組み、遺物の選び方、各ゲームモードのコミュニティ攻略を確認できます。"]
+    },
+    "home": false,
+    "source": "thirdparty",
+    "platforms": ["web"],
+    "aliases": ["Prydwen", "崩铁", "崩鐵", "Star Rail", "角色攻略", "模式攻略"],
+    "parent": "hsr",
+    "group": "game-guides"
+  },
+  {
+    "id": "zzz-rng-moe",
+    "category": "games",
+    "url": "https://zzz.rng.moe/en",
+    "domain": "zzz.rng.moe",
+    "glyph": "RNG",
+    "content": {
+      "zh-CN": ["rng.moe 绝区零调频记录", "整理调频历史，按卡池查看抽数与获得记录。"],
+      "zh-TW": ["rng.moe 絕區零調頻紀錄", "整理調頻歷史，依卡池查看抽數與取得紀錄。"],
+      "en": ["rng.moe Zenless Signal Tracker", "Track Signal Search history, pull counts and results by channel."],
+      "ja": ["rng.moe ゼンレスゾーンゼロ変調履歴", "変調履歴を整理し、チャンネルごとの回数と獲得結果を確認できます。"]
+    },
+    "home": false,
+    "source": "thirdparty",
+    "platforms": ["web"],
+    "aliases": ["rng.moe", "绝区零", "絕區零", "调频", "調頻", "抽卡记录", "ガチャ履歴"],
+    "parent": "zzz",
+    "group": "game-guides"
+  },
+  {
+    "id": "zenless-optimizer",
+    "category": "games",
+    "url": "https://frzyc.github.io/zenless-optimizer/",
+    "domain": "frzyc.github.io",
+    "glyph": "ZO",
+    "content": {
+      "zh-CN": ["Zenless Optimizer", "计算驱动盘和装备组合，比较属性与输出，辅助绝区零配装。"],
+      "zh-TW": ["Zenless Optimizer", "計算驅動盤和裝備組合，比較屬性與輸出，協助絕區零配裝。"],
+      "en": ["Zenless Optimizer", "Calculate Drive Disc and gear combinations and compare stats or damage for Zenless Zone Zero builds."],
+      "ja": ["Zenless Optimizer", "ディスクと装備の組み合わせを計算し、ステータスと出力を比較してビルドを検討できます。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["Zenless Optimizer", "驱动盘", "驅動盤", "配装", "配裝", "Drive Disc"],
+    "parent": "zzz",
+    "group": "game-guides"
+  },
+  {
+    "id": "endfield-official-tools",
+    "category": "games",
+    "url": "https://endfield.gryphline.com/en-us/news/9562",
+    "domain": "endfield.gryphline.com",
+    "glyph": "EF",
+    "content": {
+      "zh-CN": ["终末地官方游戏工具说明", "在官方公告里查看终末地游戏工具的入口、功能更新与使用条件。"],
+      "zh-TW": ["終末地官方遊戲工具說明", "在官方公告查看終末地遊戲工具的入口、功能更新與使用條件。"],
+      "en": ["Endfield Official Game Tools Guide", "Open the publisher’s announcement for links, feature updates and access details for Endfield’s tools."],
+      "ja": ["エンドフィールド公式ゲームツールの案内", "公式告知で、ツールへの入口、機能更新、利用条件を確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["终末地", "終末地", "官方工具", "游戏工具", "Endfield Game Tools"],
+    "parent": "endfield",
+    "group": "endfield-tooling"
+  },
+  {
+    "id": "prydwen-endfield",
+    "category": "games",
+    "url": "https://www.prydwen.gg/arknights-endfield",
+    "domain": "prydwen.gg",
+    "glyph": "PR",
+    "content": {
+      "zh-CN": ["Prydwen 终末地", "社区攻略，查角色机制、培养建议与配队参考。"],
+      "zh-TW": ["Prydwen 終末地", "社群攻略，可查角色機制、培養建議與配隊參考。"],
+      "en": ["Prydwen Endfield", "Community guides for operator mechanics, progression and team planning."],
+      "ja": ["Prydwen エンドフィールド", "オペレーターの仕組み、育成や編成を調べられるコミュニティ攻略サイトです。"]
+    },
+    "home": false,
+    "source": "thirdparty",
+    "platforms": ["web"],
+    "aliases": ["Prydwen", "终末地", "終末地", "Endfield", "角色攻略", "干员攻略"],
+    "parent": "endfield",
+    "group": "game-guides"
+  },
+  {
+    "id": "endfieldtools",
+    "category": "games",
+    "url": "https://endfieldtools.dev/",
+    "domain": "endfieldtools.dev",
+    "glyph": "EF",
+    "content": {
+      "zh-CN": ["EndfieldTools", "社区制作的终末地数据和规划工具，可查物品、配方并规划生产。"],
+      "zh-TW": ["EndfieldTools", "社群製作的終末地資料與規劃工具，可查物品和配方並規劃生產。"],
+      "en": ["EndfieldTools", "Community-built Endfield tools for looking up items and recipes and planning production."],
+      "ja": ["EndfieldTools", "アイテムやレシピの検索、生産計画に使えるエンドフィールドのコミュニティツールです。"]
+    },
+    "home": false,
+    "source": "project",
+    "platforms": ["web"],
+    "aliases": ["EndfieldTools", "终末地数据库", "終末地資料庫", "生产规划", "生産計画"],
+    "parent": "endfield",
+    "group": "endfield-tooling"
+  },
+  {
+    "id": "backloggd",
+    "category": "games",
+    "url": "https://backloggd.com/",
+    "domain": "backloggd.com",
+    "glyph": "BG",
+    "content": {
+      "zh-CN": ["Backloggd", "记录玩过、正在玩与待玩的游戏，可整理个人清单和游玩记录。"],
+      "zh-TW": ["Backloggd", "記錄玩過、正在玩和待玩的遊戲，可整理個人清單和遊玩紀錄。"],
+      "en": ["Backloggd", "Track games you’ve played, are playing or want to play and keep personal lists and logs."],
+      "ja": ["Backloggd", "遊んだゲーム、プレイ中のゲーム、今後遊びたいゲームを記録し、リストや履歴を整理できます。"]
+    },
+    "home": false,
+    "source": "thirdparty",
+    "platforms": ["web"],
+    "aliases": ["Backloggd", "游戏清单", "遊戲清單", "待玩", "積みゲー"],
+    "parent": "game-resources",
+    "group": "gaming-utilities"
+  },
+  {
+    "id": "deku-deals",
+    "category": "games",
+    "url": "https://www.dekudeals.com/",
+    "domain": "dekudeals.com",
+    "glyph": "DD",
+    "content": {
+      "zh-CN": ["Deku Deals", "查看 Switch、PlayStation、Xbox 等平台的游戏折扣和历史价格，便于挑选购买时机。"],
+      "zh-TW": ["Deku Deals", "查看 Switch、PlayStation、Xbox 等平台的遊戲折扣與歷史價格，方便挑選購買時機。"],
+      "en": ["Deku Deals", "Compare current discounts and price history for Switch, PlayStation, Xbox and other supported platforms."],
+      "ja": ["Deku Deals", "Switch、PlayStation、Xboxなど対応機種のセールと価格履歴を比較できます。"]
+    },
+    "home": false,
+    "source": "thirdparty",
+    "platforms": ["web"],
+    "aliases": ["Deku Deals", "Switch", "PlayStation", "Xbox", "主机折扣", "主機折扣"],
+    "parent": "game-resources",
+    "group": "gaming-utilities"
+  },
+  {
+    "id": "speedrun-com",
+    "category": "games",
+    "url": "https://www.speedrun.com/",
+    "domain": "speedrun.com",
+    "glyph": "SR",
+    "content": {
+      "zh-CN": ["Speedrun.com", "按游戏和项目查看速通纪录、提交规则及路线资料。"],
+      "zh-TW": ["Speedrun.com", "依遊戲與項目查看速通紀錄、投稿規則與路線資料。"],
+      "en": ["Speedrun.com", "Browse speedrun records, submission rules and route resources by game and category."],
+      "ja": ["Speedrun.com", "ゲームやカテゴリ別にRTA記録、投稿ルール、ルート情報を確認できます。"]
+    },
+    "home": false,
+    "source": "thirdparty",
+    "platforms": ["web"],
+    "aliases": ["Speedrun.com", "速通", "紀錄", "纪录", "leaderboard", "RTA"],
+    "parent": "game-resources",
+    "group": "gaming-reference"
+  },
+  {
+    "id": "rockstar-service-status",
+    "category": "games",
+    "url": "https://support.rockstargames.com/servicestatus",
+    "domain": "support.rockstargames.com",
+    "glyph": "R*",
+    "content": {
+      "zh-CN": ["Rockstar 服务状态", "查看 GTA Online 等服务的官方运行状态，排查连接问题时先确认是否有服务故障。"],
+      "zh-TW": ["Rockstar 服務狀態", "查看 GTA Online 等服務的官方運作狀態，排查連線問題時先確認有無服務故障。"],
+      "en": ["Rockstar Service Status", "Check official status for GTA Online and other Rockstar services before troubleshooting your connection."],
+      "ja": ["Rockstar サービスステータス", "接続の問題を調べる前に、GTA OnlineなどRockstarサービスの公式稼働状況を確認できます。"]
+    },
+    "home": false,
+    "source": "official",
+    "platforms": ["web"],
+    "aliases": ["Rockstar", "GTA Online", "服务状态", "服務狀態", "掉线", "障害情報"],
+    "parent": "game-resources",
+    "group": "gaming-utilities"
   }
 ];

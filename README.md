@@ -48,7 +48,7 @@
 
 ## 内容维护
 
-共享资源目录位于 `scripts/resource-catalog.js` 的 `window.JYCatalog`，包括 16 项首页资源（`home: true`）与 117 项专区卡片。首页 `scripts/app.js` 从目录筛出首页资源，公告仍位于该文件的 `announcements` 数组。每项资源包含链接、域名、分类、封面字符、四语言标题/说明、来源类型、平台及别名。旧静态卡片文案修改时，同步更新目录镜像。带 `group` 的新专区卡片由 `scripts/catalog-sections.js` 直接从目录生成；`tests/library-experience.cjs` 核对四语言一致性。
+共享资源目录位于 `scripts/resource-catalog.js` 的 `window.JYCatalog`，包括 16 项首页资源（`home: true`）与 195 项专区卡片。首页 `scripts/app.js` 从目录筛出首页资源，公告仍位于该文件的 `announcements` 数组。每项资源包含链接、域名、分类、封面字符、四语言标题/说明、来源类型、平台及别名。旧静态卡片文案修改时，同步更新目录镜像。带 `group` 的新专区卡片由 `scripts/catalog-sections.js` 直接从目录生成；`tests/library-experience.cjs` 核对四语言一致性。
 
 `scripts/library-experience.js` 负责收藏、排序、复制链接、快捷搜索、搜索历史、紧凑列表与返回位置恢复；视觉补充集中在 `styles/library-experience.css`。23 页均先加载资源目录、再加载增强脚本、最后加载原页面脚本。收藏与偏好只存于当前浏览器，不涉及账号或外部同步；禁止存储时降级为本页临时使用，自动复制失败时提供可选中的链接。复制下载链接会跟随当前平台与可见按钮更新。
 

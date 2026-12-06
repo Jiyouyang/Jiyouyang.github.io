@@ -99,6 +99,12 @@ const groupedResources = window.JYCatalog.filter(resource => resource.group);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-06-curated-resources', date: '2026-12-06', type: 'added', content: {
+    'zh-CN': ['现有专区新增 78 个资源', ['日语与留考、电脑与手机工具、网页开发与 AI、Minecraft 和游戏专区均有新增。每个入口附用途说明和搜索别名。']],
+    'zh-TW': ['現有專區新增 78 個資源', ['日語與留考、電腦和手機工具、網頁開發與 AI、Minecraft 和遊戲專區均有新增。各入口附用途說明和搜尋別名。']],
+    en: ['78 new resources in existing hubs', ['Find new Japanese and EJU, desktop and phone, web and AI, Minecraft and game resources with short descriptions and search aliases.']],
+    ja: ['既存の分野に78件のリソースを追加', ['日本語・EJU、PC・スマートフォン、Web・AI、Minecraft、ゲームに資料を追加しました。用途と検索用の別名を掲載しています。']]
+  } },
   { id: '2026-12-05-phone-platforms', date: '2026-12-05', type: 'improved', content: {
     'zh-CN': ['手机工具按 iOS 与 Android 分区', ['页首可跳到对应平台，原有小分组归在各自的平台下。']],
     'zh-TW': ['手機工具依 iOS 與 Android 分區', ['頁首可跳到對應平台，原有小分組歸在各自的平台下。']],

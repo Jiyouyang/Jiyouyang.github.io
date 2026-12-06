@@ -23,7 +23,7 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
   const extra = ['home', 'source', 'platforms', 'aliases', 'parent'];
   const home = catalog.filter(item => item.home && !['japanese-study', 'game-resources', 'dev-resources', 'phone-tools'].includes(item.id)).map(item => Object.fromEntries(Object.entries(item).filter(([key]) => !extra.includes(key))));
   assert.deepEqual(home, JSON.parse(JSON.stringify(before.window.entries)).filter(item => !["jlpt", "jisho"].includes(item.id)));
-  assert.equal(catalog.length, 133);
+  assert.equal(catalog.length, 211);
   assert.equal(new Set(catalog.map(item => item.id)).size, catalog.length);
   for (const item of catalog) for (const language of languages) assert.equal(item.content[language].length, 2);
 
@@ -103,7 +103,7 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
         }
       }
     }
-    assert.equal(hubChecks, 468);
+    assert.equal(hubChecks, 780);
 
     let copies = 0;
     for (const file of fs.readdirSync('.').filter(file => file.endsWith('.html'))) {
@@ -174,6 +174,6 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
     assert.match(await blocked.locator('.favorites-storage').textContent(), /未允许保存/);
     await denied.close();
     assert.deepEqual(errors, []);
-    console.log('PASS library: 16 home entries + 117 hub entries,', hubChecks, 'translated hub cards, favorites/reorder/persistence, shortcut/history/return state,', copies, 'live platform copies, manual fallback,', layouts, 'theme/mode/language/layout combinations, storage denied');
+    console.log('PASS library: 16 home entries + 195 hub entries,', hubChecks, 'translated hub cards, favorites/reorder/persistence, shortcut/history/return state,', copies, 'live platform copies, manual fallback,', layouts, 'theme/mode/language/layout combinations, storage denied');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

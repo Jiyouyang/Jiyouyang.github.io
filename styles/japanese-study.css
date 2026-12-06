@@ -303,3 +303,14 @@ html:not([data-style="columbina"]):not([data-style="furina"]):not([data-style="m
   margin: 0;
   scroll-margin-top: 112px;
 }
+
+/* Keep AI subgroups within a single jump destination. */
+main[data-catalog-groups] .catalog-section > .catalog-subgroup {
+  padding-block: clamp(24px, 4vw, 32px) 0;
+  scroll-margin-top: 112px;
+}
+
+.catalog-subgroup .hub-head h3 {
+  font-size: clamp(18px, 2.6vw, 22px);
+  margin: 0;
+}
