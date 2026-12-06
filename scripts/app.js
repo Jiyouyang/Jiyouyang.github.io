@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-06-glass-v6', date: '2026-12-06', type: 'improved', content: {
+    'zh-CN': ['更新 JY//OS 玻璃材质 v6', ['开启玻璃后，手机底栏的搜索和常用按钮加入独立玻璃底板，设置页打开时隐藏下方页面文字。同步调整导航和面板透明度。']],
+    'zh-TW': ['更新 JY//OS 玻璃材質 v6', ['開啟玻璃後，手機底欄的搜尋和常用按鈕加入獨立玻璃底板，設定頁開啟時隱藏下方頁面文字。同步調整導覽和面板透明度。']],
+    en: ['Updated JY//OS glass material to v6', ['With glass enabled, Search and Favorites gain their own glass surfaces in the mobile dock. Mobile settings hide the page text underneath. Navigation and panel transparency have also been adjusted.']],
+    ja: ['JY//OSのガラス素材をv6に更新', ['ガラスをオンにすると、モバイルドックの検索とお気に入りに個別のガラス面が加わります。モバイル設定の表示中は背後のページの文字を隠します。ナビゲーションとパネルの透明度も調整しました。']]
+  } },
   { id: '2026-12-06-glass-v5', date: '2026-12-06', type: 'improved', content: {
     'zh-CN': ['更新 JY//OS 玻璃材质 v5', ['开启玻璃后，顶部导航、筛选、搜索框和手机底栏采用新版材质。支持的 Chromium 浏览器可显示更明显的边缘折射和轻微色散。']],
     'zh-TW': ['更新 JY//OS 玻璃材質 v5', ['開啟玻璃後，頂部導覽、篩選、搜尋框和手機底欄採用新版材質。支援的 Chromium 瀏覽器可顯示更明顯的邊緣折射和輕微色散。']],

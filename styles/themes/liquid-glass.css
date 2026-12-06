@@ -40,9 +40,9 @@ html[data-style][data-glass="on"] :is(.announcement, .hud, #settings, .jy-screen
 @keyframes lg-sheen { from { --lg-ang: 112deg; } to { --lg-ang: 168deg; } }
 
 html[data-style="tech"][data-glass="on"] {
-  --lg-opacity: 7%;
-  --lg-opacity-modal: 30%;
-  --lg-opacity-pop: 34%;
+  --lg-opacity: 4%;
+  --lg-opacity-modal: 20%;
+  --lg-opacity-pop: 24%;
   --lg-blur: 3px;
   --lg-blur-modal: 16px;
   --lg-saturate: 165%;
@@ -59,9 +59,9 @@ html[data-style="tech"][data-glass="on"] {
   --lg-fallback: color-mix(in srgb, var(--material-solid) 84%, transparent);
 }
 html[data-style="tech"][data-glass="on"][data-theme="dark"] {
-  --lg-opacity: 9%;
-  --lg-opacity-modal: 28%;
-  --lg-opacity-pop: 30%;
+  --lg-opacity: 13%;
+  --lg-opacity-modal: 18%;
+  --lg-opacity-pop: 22%;
   --lg-saturate: 175%;
   --lg-bright: 1.1;
   --lg-rim: .62;
@@ -131,7 +131,7 @@ html[data-style="tech"][data-glass="on"] :is(.announcement, .hud)::after {
   }
 }
 /* Small text sits on a local, soft plate instead of tinting the whole glass. */
-html[data-style="tech"][data-glass="on"] :is(.hud-rows dt, .hud-tag, .announcement-date, .setting-label, .glass-description) {
+html[data-style="tech"][data-glass="on"] :is(.hud-rows dt, .hud-tag, .announcement-date, .announcement-label, .setting-label, .glass-description) {
   background: color-mix(in srgb, var(--material-solid) 38%, transparent);
   box-shadow: 0 0 6px 3px color-mix(in srgb, var(--material-solid) 38%, transparent);
   border-radius: 3px;
@@ -168,7 +168,7 @@ html[data-style="tech"][data-glass="on"] .filters button.active {
 }
 html[data-style="tech"][data-glass="on"] .nav,
 html.jy-scrolled[data-style="tech"][data-glass="on"] .nav {
-  background: color-mix(in srgb, var(--material-solid) 30%, transparent);
+  background: color-mix(in srgb, var(--material-solid) 14%, transparent);
   border-bottom-color: color-mix(in srgb, var(--lg-hi) calc(var(--lg-rim) * 40%), transparent);
   box-shadow:
     inset 0 -1px 0 var(--lg-line),
@@ -201,6 +201,43 @@ html.jy-scrolled[data-style="tech"][data-glass="on"] .nav {
   html[data-style="tech"][data-glass="on"] .filters button:active { scale: .92; }
   html[data-style="tech"][data-glass="on"] .search { transition: scale .6s var(--lg-spring), border-color .15s, box-shadow .2s; }
   html[data-style="tech"][data-glass="on"] .search:active { scale: .985; }
+}
+
+/* Phone: clearer dock, a glass plate behind every tab, and a settings screen that
+   no longer shows blurred page text through it. */
+@media (max-width: 700px) {
+  html[data-style="tech"][data-glass="on"]:is([data-theme="light"], [data-theme="dark"]) {
+    --lg-opacity-modal: 12%;
+  }
+  html[data-style="tech"][data-glass="on"]:is([data-theme="light"], [data-theme="dark"]) .jy-dock {
+    --lg-rim-hi: color-mix(in srgb, var(--lg-hi) calc(var(--lg-rim) * 100%), transparent);
+    --lg-rim-lo: color-mix(in srgb, var(--lg-hi) calc(var(--lg-rim) * 34%), transparent);
+    --lg-b: 10px;
+    --lg-saturate: 145%;
+    background: color-mix(in srgb, var(--material-solid) 7%, transparent);
+    box-shadow:
+      inset 0 0 0 1px var(--lg-line),
+      inset 1.5px 1.5px 0 0 var(--lg-rim-hi),
+      inset -1.5px -1.5px 0 0 var(--lg-rim-lo),
+      inset 0 0 24px -6px color-mix(in srgb, var(--lg-hi) 26%, transparent),
+      0 18px 36px -16px color-mix(in srgb, var(--lg-dark) 45%, transparent);
+  }
+  /* Search and Favorites borrow the exact plate of the sliding settings bubble (same gradient,
+     rim and 6px backdrop blur). The active tab keeps the sliding bubble instead. */
+  html[data-style="tech"][data-glass="on"]:is([data-theme="light"], [data-theme="dark"]) .jy-dock button:is([data-dock="search"], [data-dock="fav"]):not(.on) {
+    background: linear-gradient(180deg, color-mix(in srgb, #fff 46%, transparent), color-mix(in srgb, var(--sig) 14%, transparent));
+    box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 90%, transparent), inset 0 0 14px color-mix(in srgb, #fff 30%, transparent), 0 2px 10px color-mix(in srgb, var(--sig) 22%, transparent);
+    -webkit-backdrop-filter: blur(6px) brightness(1.12);
+    backdrop-filter: blur(6px) brightness(1.12);
+  }
+  html[data-style="tech"][data-glass="on"][data-theme="dark"] .jy-dock button:is([data-dock="search"], [data-dock="fav"]):not(.on) {
+    background: linear-gradient(180deg, color-mix(in srgb, #fff 22%, transparent), color-mix(in srgb, var(--sig) 18%, transparent));
+  }
+  /* Settings screen: let the aurora glow show, hide the page text that would smear behind it. */
+  html.jy-screen-open[data-style="tech"][data-glass="on"]:has(.jy-screen[data-screen="set"][data-pos="center"]) :is(.announcement, .hero, main.wrap, footer) {
+    visibility: hidden;
+    transition: visibility 0s linear .35s;
+  }
 }
 
 /* Floating toast: small clear glass, springs in. Text keeps a firmer tint so it stays readable. */
@@ -248,6 +285,16 @@ html[data-style="tech"][data-glass="on"] dialog:not(#settings) {
 }
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  html[data-style="tech"][data-glass="on"][data-theme] .jy-dock {
+    background: var(--material-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html[data-style="tech"][data-glass="on"][data-theme] .jy-dock button:is([data-dock="search"], [data-dock="fav"]):not(.on) {
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
   html[data-style="tech"][data-glass="on"] :is(.filters, .search) {
     background-color: var(--material-solid);
     -webkit-backdrop-filter: none;
@@ -282,7 +329,7 @@ html[data-style="tech"][data-glass="on"] dialog:not(#settings) {
   html[data-style="tech"][data-glass="on"] #settings::backdrop {
     background: color-mix(in srgb, var(--bg) 70%, #000 30%);
   }
-  html[data-style="tech"][data-glass="on"] :is(.hud-rows dt, .hud-tag, .announcement-date, .setting-label, .glass-description) {
+  html[data-style="tech"][data-glass="on"] :is(.hud-rows dt, .hud-tag, .announcement-date, .announcement-label, .setting-label, .glass-description) {
     background: none;
     box-shadow: none;
   }
