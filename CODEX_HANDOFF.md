@@ -1,7 +1,7 @@
 # CODEX 项目交接文档
 
 > 更新：2026-12-06 · 仓库：`Jiyouyang/Jiyouyang.github.io` · 分支：`main`
-> 网站：https://jiyouyang.github.io/ · 最近网站更新：JY//OS 玻璃材质 v4
+> 网站：https://jiyouyang.github.io/ · 最近网站更新：JY//OS 玻璃材质 v5
 
 本文集中保存现行规则、网站现状和维护入口。2026-11-11 精简前的全文[原样归档](docs/history/CODEX_HANDOFF-2026-11-11-original.md)；[该次整理说明](docs/HANDOFF_SIMPLIFICATION.md)。历史方案若已被后续要求取代，只作追溯，不按旧记录恢复网站。
 
@@ -323,3 +323,6 @@ MTF 专项通过浏览器截图逐行核对手机、桌面和超宽屏的五条�
 - 修改前备份分支 `backup/pre-change-2026-12-06_00-28-30_UTC` 和带注释标签 `backup-2026-12-06_00-28-30_UTC` 均核验指向 `4557848cc98b4a17f2c2d0ce28bcacbe8e66a3e0`。Chromium 在三入口复现并复测 500／503、403／404、无缓存、断网恢复、旧手机分组跳转及 69 页离线。用模拟缓存写入失败核验在线页面正常返回。
 - 2026-12-06 接入用户上传的 `Jiyouyang-site-glass-v4.zip`。原包与 `56f298c` 的实质差异为 `styles/themes/liquid-glass.css` 和 `scripts/glass-effects.js`，其余 44 处差异均为玻璃资源版本号。两个运行文件逐字节接入，兼容当前仓库的新版手机工具、资源目录、搜索及缓存。新效果依原包限定 JY//OS 且玻璃开启时生效，Chromium 使用 SVG 边缘折射，未检测到 Chromium 能力时用原包 CSS 玻璃。无玻璃版省去玻璃资源及开关。三版同步四语公告与相关缓存。
 - 修改前备份分支 `backup/pre-change-2026-12-06_04-50-51_UTC` 和带注释标签 `backup-2026-12-06_04-50-51_UTC` 核验指向 `27f7f94bb63cff7ffc7e2fdfdebc26dc4283b4ac`。Chromium 通过开关默认与记忆、七主题隔离、折射截图像素对照、提示浮层、快捷搜索、无折射回退模拟、降低透明度／增强对比度及 69 页离线检查。Safari 与实体 iPhone 未实测。
+- 2026-12-06 接入用户上传的 `Jiyouyang-site-glass-v5.zip`。与 v4 原包相比，实质改动为 `styles/themes/liquid-glass.css` 和 `scripts/glass-effects.js`，其余 44 处为玻璃资源版本号。两个运行文件逐字节接入，仅在 JY//OS 开启玻璃时应用新版材质、RGB 边缘折射与筛选／搜索的玻璃按压反馈。保留其他主题、无玻璃版及现有资源、搜索和缓存回退。三版同步四语公告与缓存版本。
+- 修改前备份分支 `backup/pre-change-2026-12-06_10-33-44_UTC` 和带注释标签 `backup-2026-12-06_10-33-44_UTC` 均核验指向 `0c4f6bfab14fa6410dc4221b034151366e7d61f3`。
+- Chromium 核验桌面与 390px 手机视口、七主题深浅模式、分版本开关记忆、按压动效的减少动态效果设置、折射像素对照、非 Chromium 能力回退模拟、搜索、四语言公告和 69 页离线访问。Safari 与实体 iPhone 未实测。

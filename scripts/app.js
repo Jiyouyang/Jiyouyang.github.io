@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-06-glass-v5', date: '2026-12-06', type: 'improved', content: {
+    'zh-CN': ['更新 JY//OS 玻璃材质 v5', ['开启玻璃后，顶部导航、筛选、搜索框和手机底栏采用新版材质。支持的 Chromium 浏览器可显示更明显的边缘折射和轻微色散。']],
+    'zh-TW': ['更新 JY//OS 玻璃材質 v5', ['開啟玻璃後，頂部導覽、篩選、搜尋框和手機底欄採用新版材質。支援的 Chromium 瀏覽器可顯示更明顯的邊緣折射和輕微色散。']],
+    en: ['Updated JY//OS glass material to v5', ['With glass enabled, the top navigation, filters, search field, and mobile dock use the updated material. Supported Chromium browsers show stronger edge refraction and subtle color dispersion.']],
+    ja: ['JY//OSのガラス素材をv5に更新', ['ガラスをオンにすると、上部ナビゲーション、絞り込み、検索欄、モバイルドックに新しい素材が適用されます。対応するChromiumでは縁の屈折が強まり、わずかな色分散が加わります。']]
+  } },
   { id: '2026-12-06-glass-v4', date: '2026-12-06', type: 'improved', content: {
     'zh-CN': ['更新 JY//OS 玻璃材质', ['开启玻璃后，公告与状态面板边缘加入折射效果，快捷搜索和操作提示使用更新的玻璃边线。折射限支持该效果的 Chromium 浏览器。']],
     'zh-TW': ['更新 JY//OS 玻璃材質', ['開啟玻璃後，公告與狀態面板邊緣加入折射效果，快捷搜尋與操作提示採用更新的玻璃邊線。折射限支援該效果的 Chromium 瀏覽器。']],

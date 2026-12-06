@@ -3,6 +3,7 @@
   'use strict';
   const root = document.documentElement;
   const PANELS = '.announcement, .hud';
+  const LENSES = '.announcement, .hud, .filters, .search, .jy-dock';
   const active = () => root.dataset.glass === 'on' && root.dataset.style === 'tech';
 
   /* ---------- pointer glint (fine pointers only) ---------- */
@@ -37,11 +38,12 @@
      rim, like a thick lens, and leaves the middle untouched. */
   const chromium = !!navigator.userAgentData?.brands?.some(item => item.brand === 'Chromium');
   const quiet = matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)');
-  if (!chromium || !window.ResizeObserver) return;
+  if (!chromium || !window.ResizeObserver || !CSS.supports('backdrop-filter', 'blur(1px)')) return;
 
   const NS = 'http://www.w3.org/2000/svg';
-  const BEZEL = 16;      // px of rim that bends light
-  const STRENGTH = 9;    // px of the strongest displacement
+  const BEZEL = 24;      // px of rim that bends light
+  const STRENGTH = 13;   // px of the strongest displacement
+  const DISPERSION = .1; // red and blue bend slightly differently, like thick glass
   const MAX_AREA = 520000;
   let svg = null;
   let serial = 0;
@@ -58,7 +60,7 @@
     return svg;
   }
 
-  function buildMap(w, h, radius) {
+  function buildMap(w, h, radius, bezelMax) {
     const canvas = document.createElement('canvas');
     canvas.width = w;
     canvas.height = h;
@@ -66,7 +68,7 @@
     const image = ctx.createImageData(w, h);
     const data = image.data;
     const r = Math.max(0, Math.min(radius, w / 2, h / 2));
-    const bezel = Math.min(BEZEL, Math.min(w, h) / 4);
+    const bezel = Math.min(bezelMax, Math.min(w, h) / 3.2);
     const hw = w / 2;
     const hh = h / 2;
     for (let y = 0; y < h; y++) {
@@ -119,7 +121,8 @@
     const h = Math.round(panel.offsetHeight);
     if (w < 40 || h < 40 || w * h > MAX_AREA) { clear(panel); return; }
     const radius = parseFloat(getComputedStyle(panel).borderTopLeftRadius) || 0;
-    const key = w + 'x' + h + 'r' + radius;
+    const bezelMax = panel.matches('.jy-dock, .filters, .search') ? 16 : BEZEL;
+    const key = w + 'x' + h + 'r' + radius + 'b' + bezelMax;
     let state = seen.get(panel);
     if (state && state.key === key) return;
     if (!state) {
@@ -136,13 +139,33 @@
       image.setAttribute('x', '0');
       image.setAttribute('y', '0');
       image.setAttribute('preserveAspectRatio', 'none');
-      const displace = document.createElementNS(NS, 'feDisplacementMap');
-      displace.setAttribute('in', 'SourceGraphic');
-      displace.setAttribute('in2', 'map');
-      displace.setAttribute('scale', String(STRENGTH * 2));
-      displace.setAttribute('xChannelSelector', 'R');
-      displace.setAttribute('yChannelSelector', 'G');
-      filter.append(image, displace);
+      const parts = [image];
+      const channels = [['R', 1 + DISPERSION, '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'],
+                        ['G', 1, '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0'],
+                        ['B', 1 - DISPERSION, '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0']];
+      const displaced = [];
+      for (const [name, factor, matrix] of channels) {
+        const displace = document.createElementNS(NS, 'feDisplacementMap');
+        displace.setAttribute('in', 'SourceGraphic');
+        displace.setAttribute('in2', 'map');
+        displace.setAttribute('scale', String(STRENGTH * 2 * factor));
+        displace.setAttribute('xChannelSelector', 'R');
+        displace.setAttribute('yChannelSelector', 'G');
+        displace.setAttribute('result', 'd' + name);
+        const only = document.createElementNS(NS, 'feColorMatrix');
+        only.setAttribute('in', 'd' + name);
+        only.setAttribute('type', 'matrix');
+        only.setAttribute('values', matrix);
+        only.setAttribute('result', 'c' + name);
+        parts.push(displace, only);
+        displaced.push('c' + name);
+      }
+      const rg = document.createElementNS(NS, 'feBlend');
+      rg.setAttribute('in', displaced[0]); rg.setAttribute('in2', displaced[1]); rg.setAttribute('mode', 'screen'); rg.setAttribute('result', 'rg');
+      const rgb = document.createElementNS(NS, 'feBlend');
+      rgb.setAttribute('in', 'rg'); rgb.setAttribute('in2', displaced[2]); rgb.setAttribute('mode', 'screen');
+      parts.push(rg, rgb);
+      filter.append(...parts);
       mount().append(filter);
       state = { id, filter, image, key: '' };
       seen.set(panel, state);
@@ -150,7 +173,7 @@
     state.key = key;
     state.image.setAttribute('width', String(w));
     state.image.setAttribute('height', String(h));
-    const url = buildMap(w, h, radius);
+    const url = buildMap(w, h, radius, bezelMax);
     state.image.setAttribute('href', url);
     state.image.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', url);
     panel.style.setProperty('--lg-refract', 'url(#' + state.id + ')');
@@ -161,7 +184,7 @@
   });
   const watched = new WeakSet();
   function scan() {
-    document.querySelectorAll(PANELS).forEach(panel => {
+    document.querySelectorAll(LENSES).forEach(panel => {
       if (!watched.has(panel)) { watched.add(panel); resizer.observe(panel); }
       refresh(panel);
     });
