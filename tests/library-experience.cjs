@@ -20,7 +20,7 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
   const old = execFileSync('git', ['show', 'dbe9c44:scripts/app.js'], { encoding: 'utf8' });
   const before = { window: {} };
   vm.runInNewContext(old.slice(old.indexOf('const resources = ['), old.indexOf('// Add future update')) + '; window.entries = resources;', before);
-  const extra = ['home', 'source', 'platforms', 'aliases', 'parent'];
+  const extra = ['home', 'source', 'platforms', 'aliases', 'parent', 'shareAliasesWithChildren'];
   const home = catalog.filter(item => item.home && !['japanese-study', 'game-resources', 'dev-resources', 'phone-tools'].includes(item.id)).map(item => Object.fromEntries(Object.entries(item).filter(([key]) => !extra.includes(key))));
   assert.deepEqual(home, JSON.parse(JSON.stringify(before.window.entries)).filter(item => !["jlpt", "jisho"].includes(item.id)));
   assert.equal(catalog.length, 211);
@@ -56,9 +56,22 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
     await page.reload();
     assert.equal(await page.locator('#resource-grid').getAttribute('data-view'), 'list');
 
-    await page.keyboard.press('/');
+    for (const query of ['PCL', 'CurseForge']) {
+      await page.locator('#search').fill(query);
+      assert.deepEqual(await page.locator('#resource-grid .resource-card').evaluateAll(cards => cards.map(card => card.getAttribute('href'))), ['/minecraft.html']);
+    }
+    await page.locator('#search').fill('');
+    await page.keyboard.press('Control+k');
     const palette = page.locator('#jy-palette');
     const search = page.locator('#jy-palette-input');
+    await search.fill('Chrome');
+    assert.equal(await palette.locator('a.jp-item').first().getAttribute('href'), 'https://www.google.com/chrome/');
+    assert.equal(await palette.locator('a.jp-item[href="https://www.python.org/downloads/"]').count(), 0);
+    assert.equal(await palette.locator('a.jp-item[href="https://retroachievements.org/"]').count(), 0);
+    await search.fill('Chrme');
+    assert.equal(await palette.locator('a.jp-item[href="https://www.google.com/chrome/"]').count(), 1);
+    await search.fill('iOS');
+    assert.equal(await palette.locator('a.jp-item[href="https://github.com/NeoApplications/Neo-Backup"]').count(), 0);
     await search.fill('MC');
     assert.ok((await palette.locator('a.jp-item').count()) >= 6);
     await page.keyboard.press('ArrowDown');
@@ -79,12 +92,12 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
     await page.locator('.jy-screen[data-screen="set"][data-pos="center"]').waitFor({ state: 'hidden' });
 
     await page.locator('[data-category=tools]').click();
-    await page.locator('#search').fill('电脑');
+    await page.locator('#search').fill('图吧工具箱');
     assert.equal(await page.locator('.resource-card').count(), 1);
     await page.locator('.resource-card').click();
     await page.waitForURL('**/computer-tools.html');
     await page.locator('.back').click();
-    await page.waitForFunction(() => document.querySelector('#search')?.value === '电脑');
+    await page.waitForFunction(() => document.querySelector('#search')?.value === '图吧工具箱');
     assert.equal(await page.locator('[data-category=tools]').getAttribute('aria-pressed'), 'true');
 
     // Match every mirrored hub resource and all translations against the real cards.

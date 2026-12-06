@@ -74,7 +74,13 @@
   function matches(item, query) {
     const parts = normalize(query).split(' ').filter(Boolean);
     const parent = byId.get(item.parent);
-    const haystack = normalize([Object.values(item.content).flat().join(' '), item.domain, item.aliases.join(' '), parent?.aliases.join(' ') || '', item.platforms.map(text).join(' '), text(item.category), item.rootAccess ? text('root_' + item.rootAccess) : ''].join(' '));
+    // Hub names provide context. Only share aliases that name the parent game itself.
+    const context = parent ? Object.values(parent.content).map(([title]) => title) : [];
+    if (parent?.shareAliasesWithChildren) context.push(...parent.aliases);
+    const haystack = normalize([
+      ...Object.values(item.content).flat(), item.domain, ...item.aliases, ...context,
+      ...item.platforms.map(text), text(item.category), item.rootAccess ? text('root_' + item.rootAccess) : ''
+    ].join(' '));
     return parts.every(part => /^[a-z0-9]{1,2}$/.test(part) ? haystack.split(' ').some(word => word.startsWith(part)) : haystack.includes(part));
   }
   const computerRequirement = { initial: 'firstSetup', altserver: 'macOrWindows', desktopApp: 'macOrWindows', macApp: 'mac' };

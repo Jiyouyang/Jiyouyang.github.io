@@ -443,6 +443,7 @@ window.JYCatalog = [
   },
   {
     "id": "minecraft",
+    "shareAliasesWithChildren": true,
     "category": "games",
     "url": "/liquid-glass/minecraft.html",
     "domain": "jiyouyang.github.io/minecraft",
@@ -484,6 +485,7 @@ window.JYCatalog = [
   },
   {
     "id": "genshin",
+    "shareAliasesWithChildren": true,
     "category": "games",
     "url": "/liquid-glass/genshin.html",
     "domain": "jiyouyang.github.io/genshin",
@@ -524,6 +526,7 @@ window.JYCatalog = [
   },
   {
     "id": "hsr",
+    "shareAliasesWithChildren": true,
     "category": "games",
     "url": "/liquid-glass/hsr.html",
     "domain": "jiyouyang.github.io/hsr",
@@ -568,6 +571,7 @@ window.JYCatalog = [
   },
   {
     "id": "zzz",
+    "shareAliasesWithChildren": true,
     "category": "games",
     "url": "/liquid-glass/zzz.html",
     "domain": "jiyouyang.github.io/zzz",
@@ -610,6 +614,7 @@ window.JYCatalog = [
   },
   {
     "id": "endfield",
+    "shareAliasesWithChildren": true,
     "category": "games",
     "url": "/liquid-glass/endfield.html",
     "domain": "jiyouyang.github.io/endfield",

@@ -145,11 +145,24 @@
       for (const ch of hay) { if (ch === q[i]) { if (last >= 0 && hay.indexOf(ch, last + 1) !== last + 1) gaps++; last = hay.indexOf(ch, last + 1); i++; if (i === q.length) break; } }
       return i === q.length ? 10 + gaps : -1;
     }
+    // Approximate hits are a fallback for queries with no direct catalogue matches.
+    const fuzzyResourceScore = 5;
     function resourceScore(item, query, nq) {
       const [title] = localized(item), nt = norm(title);
-      if (window.JYLibrary?.matches?.(item, query)) return nt === nq ? 0 : nt.startsWith(nq) ? 1 : nt.includes(nq) ? 2 : 3;
+      if (window.JYLibrary?.matches?.(item, query)) {
+        if (nt === nq) return 0;
+        const isNamedAlias = !item.home || !item.internal || item.shareAliasesWithChildren;
+        if (isNamedAlias && item.aliases.some(alias => norm(alias) === nq)) return 0.5;
+        return nt.startsWith(nq) ? 1 : nt.includes(nq) ? 2 : 3;
+      }
       const f = fuzzy(nt + ' ' + norm(item.domain || ''), nq);
-      return f < 0 ? -1 : 5 + f / 100;
+      return f < 0 ? -1 : fuzzyResourceScore + f / 100;
+    }
+
+    function searchResources(items, query, nq) {
+      const hits = items.map(item => ({ item, s: resourceScore(item, query, nq) }))
+        .filter(hit => hit.s >= 0).sort((a, b) => a.s - b.s);
+      return hits[0]?.s < fuzzyResourceScore ? hits.filter(hit => hit.s < fuzzyResourceScore) : hits;
     }
 
     /* ------------------------------------------------------------ commands */
@@ -261,7 +274,7 @@
         groups.push([t('gCmd'), cmds.map(cmd => ({ cmd }))]);
       } else {
         if (!cmdOnly) {
-          const hits = catalog.map(item => ({ item, s: resourceScore(item, query, nq) })).filter(h => h.s >= 0).sort((a, b) => a.s - b.s).slice(0, 30);
+          const hits = searchResources(catalog, query, nq).slice(0, 30);
           if (hits.length) groups.push([t('gRes'), hits]);
         }
         const hits = cmds.map(cmd => ({ cmd, s: fuzzy(norm(cmd.label + ' ' + cmd.keys), nq) })).filter(h => h.s >= 0).sort((a, b) => a.s - b.s);
@@ -788,7 +801,7 @@
       function fill() {
         const q = searchQuery.trim(), nq = norm(q);
         let items = catalog.filter(item => searchCat === 'all' || item.category === searchCat);
-        if (nq) items = items.map(item => ({ item, s: resourceScore(item, q, nq) })).filter(h => h.s >= 0).sort((a, b) => a.s - b.s).map(h => h.item);
+        if (nq) items = searchResources(items, q, nq).map(hit => hit.item);
         else items = [...items].sort((a, b) => (b.home ? 1 : 0) - (a.home ? 1 : 0));
         list.innerHTML = items.length ? items.slice(0, 60).map(rowHtml).join('') : '<p class="js-empty">' + esc(t('sNoHit')) + '</p>';
       }

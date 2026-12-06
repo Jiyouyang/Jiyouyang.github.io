@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = sorted(path.name for path in ROOT.glob('*.html'))
 SHARED_ASSET_VERSION = '20261205-sharedexperience'
-NO_GLASS_CACHE_VERSION = '20261206-curated-resources'
+NO_GLASS_CACHE_VERSION = '20261206-search-fix'
 LOCAL_PAGES = re.compile(r"""(?<=['"])/(?=(?:%s)(?:[?#'"]))""" %
                          '|'.join(map(re.escape, PAGES + ['sw.js', 'site.webmanifest'])))
 
@@ -32,7 +32,7 @@ def build(edition):
         page = page.replace('<html ', f'<html data-edition="{edition}" ', 1)
         page = page.replace('/scripts/theme-effects.js?', prefix + '/scripts/theme-effects.js?')
         page = page.replace('/scripts/resource-catalog.js?', prefix + '/scripts/resource-catalog.js?')
-        page = re.sub(r'(/scripts/(?:theme-effects|site-style)\.js\?v=)[\w-]+',
+        page = re.sub(r'(/scripts/site-style\.js\?v=)[\w-]+',
                       rf'\g<1>{SHARED_ASSET_VERSION}', page)
         styles = f'<link rel="stylesheet" href="/styles/themes/jyos/edition-list.css?v={SHARED_ASSET_VERSION}">'
         glass_link = r'<link rel="stylesheet" href="/styles/themes/liquid-glass\.css[^\n]+'

@@ -94,11 +94,17 @@ const i18n = {
 };
 
 const resources = window.JYCatalog.filter(resource => resource.home);
-const groupedResources = window.JYCatalog.filter(resource => resource.group);
+const childResources = window.JYCatalog.filter(resource => resource.parent);
 
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-06-search-fix', date: '2026-12-06', type: 'fixed', content: {
+    'zh-CN': ['修复资源搜索匹配', ['首页用 PCL 或 CurseForge 可找到所属专区。快捷搜索减少无关条目，并优先显示名称或别名精确匹配的资源。']],
+    'zh-TW': ['修正資源搜尋比對', ['首頁用 PCL 或 CurseForge 可找到所屬專區。快捷搜尋減少無關項目，優先顯示名稱或別名完全相符的資源。']],
+    en: ['Fixed resource search matching', ['The home filter now finds the appropriate hub for PCL and CurseForge. Quick search reduces unrelated results and prioritizes exact names and aliases.']],
+    ja: ['リソース検索の一致条件を修正', ['ホームでPCLやCurseForgeを検索すると対応するページが表示されます。クイック検索では名称や別名の完全一致を優先します。']]
+  } },
   { id: '2026-12-06-curated-resources', date: '2026-12-06', type: 'added', content: {
     'zh-CN': ['现有专区新增 78 个资源', ['日语与留考、电脑与手机工具、网页开发与 AI、Minecraft 和游戏专区均有新增。每个入口附用途说明和搜索别名。']],
     'zh-TW': ['現有專區新增 78 個資源', ['日語與留考、電腦和手機工具、網頁開發與 AI、Minecraft 和遊戲專區均有新增。各入口附用途說明和搜尋別名。']],
@@ -833,7 +839,7 @@ function rotateAnnouncementSummary() {
 function renderResources() {
   const query = $('#search').value.trim().toLocaleLowerCase();
   const matches = resource => window.JYLibrary.matches(resource, query);
-  const matchingHubs = new Set(query ? groupedResources.filter(matches).map(resource => resource.parent) : []);
+  const matchingHubs = new Set(query ? childResources.filter(matches).map(resource => resource.parent) : []);
   const list = resources.filter(resource =>
     (category === 'all' || resource.category === category) &&
     (matches(resource) || matchingHubs.has(resource.id))
