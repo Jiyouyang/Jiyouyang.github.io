@@ -29,8 +29,11 @@ html[data-style][data-glass="on"] :is(.announcement, .hud, #settings, .jy-screen
      --lg-blur-modal     blur of the settings sheet
      --lg-saturate       backdrop saturation
      --lg-bright         backdrop brightness
-     --lg-rim            highlight strength, 0 to 1
+     --lg-rim            highlight strength, 0 to 1 (dark glass keeps a white rim, light glass stays tonal)
+     --lg-line           hairline that outlines the glass
      --lg-edge-w         edge thickness
+     --lg-opacity-pop    tint strength for the small floating toast
+     --lg-refract        set from scripts/glass-effects.js on Chromium only: SVG edge refraction
    ========================================================================== */
 @property --lg-ang { syntax: "<angle>"; inherits: true; initial-value: 135deg; }
 @keyframes lg-sheen { from { --lg-ang: 112deg; } to { --lg-ang: 168deg; } }
@@ -38,24 +41,30 @@ html[data-style][data-glass="on"] :is(.announcement, .hud, #settings, .jy-screen
 html[data-style="tech"][data-glass="on"] {
   --lg-opacity: 10%;
   --lg-opacity-modal: 30%;
-  --lg-blur: 2px;
+  --lg-opacity-pop: 34%;
+  --lg-blur: 3px;
   --lg-blur-modal: 16px;
   --lg-saturate: 140%;
   --lg-bright: 1.05;
-  --lg-rim: .8;
+  --lg-rim: .6;
+  --lg-line: color-mix(in srgb, var(--lg-dark) 16%, transparent);
   --lg-edge-w: 1.5px;
   --lg-hi: #fff;
   --lg-dark: #0a2036;
   --lg-tint: color-mix(in srgb, var(--material-solid) var(--lg-opacity), transparent);
   --lg-tint-modal: color-mix(in srgb, var(--material-solid) var(--lg-opacity-modal), transparent);
+  --lg-tint-pop: color-mix(in srgb, var(--material-solid) var(--lg-opacity-pop), transparent);
+  --lg-spring: linear(0, .26 6%, .62 13%, .9 21%, 1.06 30%, 1.08 36%, 1.03 47%, .99 58%, 1 72%, 1);
   --lg-fallback: color-mix(in srgb, var(--material-solid) 84%, transparent);
 }
 html[data-style="tech"][data-glass="on"][data-theme="dark"] {
   --lg-opacity: 13%;
   --lg-opacity-modal: 28%;
+  --lg-opacity-pop: 30%;
   --lg-saturate: 150%;
   --lg-bright: 1.08;
-  --lg-rim: .52;
+  --lg-rim: .45;
+  --lg-line: color-mix(in srgb, var(--lg-hi) 14%, transparent);
   --lg-hi: #dff0ff;
   --lg-dark: #000;
 }
@@ -71,6 +80,7 @@ html[data-style="tech"][data-glass="on"] :is(.announcement, .hud, #settings, .jy
   border-color: color-mix(in srgb, var(--material-edge) 34%, transparent);
   text-shadow: var(--lg-halo);
   box-shadow:
+    inset 0 0 0 1px var(--lg-line),
     inset var(--lg-edge-w) var(--lg-edge-w) 0 0 var(--lg-rim-hi),
     inset calc(var(--lg-edge-w) * -1) calc(var(--lg-edge-w) * -1) 0 0 var(--lg-rim-lo),
     inset 0 0 calc(var(--lg-edge-w) * 7) calc(var(--lg-edge-w) * -1.5) color-mix(in srgb, var(--lg-dark) 30%, transparent),
@@ -126,7 +136,61 @@ html[data-style="tech"][data-glass="on"] :is(.hud-rows dt, .hud-tag, .announceme
   border-radius: 3px;
 }
 
-@media (prefers-reduced-transparency: reduce) {
+/* Floating toast: small clear glass, springs in. Text keeps a firmer tint so it stays readable. */
+html[data-style="tech"][data-glass="on"] :is(#jy-toast, #library-toast) {
+  --lg-rim-hi: color-mix(in srgb, var(--lg-hi) calc(var(--lg-rim) * 100%), transparent);
+  --lg-rim-lo: color-mix(in srgb, var(--lg-hi) calc(var(--lg-rim) * 34%), transparent);
+  background: var(--lg-fallback);
+  border-color: color-mix(in srgb, var(--sig) 55%, transparent);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--material-solid) 70%, transparent);
+  box-shadow:
+    inset 0 0 0 1px var(--lg-line),
+    inset 1px 1px 0 0 var(--lg-rim-hi),
+    inset -1px -1px 0 0 var(--lg-rim-lo),
+    0 14px 30px -14px color-mix(in srgb, var(--lg-dark) 45%, transparent);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  html[data-style="tech"][data-glass="on"] :is(#jy-toast, #library-toast) {
+    background: var(--lg-tint-pop);
+    -webkit-backdrop-filter: blur(calc(var(--lg-blur) + 3px)) saturate(var(--lg-saturate)) brightness(var(--lg-bright));
+    backdrop-filter: blur(calc(var(--lg-blur) + 3px)) saturate(var(--lg-saturate)) brightness(var(--lg-bright));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-style="tech"][data-glass="on"] #jy-toast { transition: opacity .2s, transform .55s var(--lg-spring); }
+  html[data-style="tech"][data-glass="on"] #library-toast { transition: opacity .2s, transform .55s var(--lg-spring); }
+}
+
+/* Quick-search dialog keeps its own frosted blur; it only gains the glass edge. */
+html[data-style="tech"][data-glass="on"] dialog:not(#settings) {
+  box-shadow:
+    inset 0 0 0 1px var(--lg-line),
+    inset 1px 1px 0 0 color-mix(in srgb, var(--lg-hi) calc(var(--lg-rim) * 100%), transparent),
+    inset -1px -1px 0 0 color-mix(in srgb, var(--lg-hi) calc(var(--lg-rim) * 34%), transparent),
+    0 0 0 1px color-mix(in srgb, var(--sig) 20%, transparent), 0 30px 90px #0009;
+}
+
+/* Edge refraction (Chromium only). The #id inside :is() only lifts specificity above the shared panel rule.
+   scripts/glass-effects.js builds an SVG displacement map
+   per panel and sets --lg-refract: url(#...). Where it is not set, this rule is not used. */
+@supports (backdrop-filter: blur(1px)) {
+  html[data-style="tech"][data-glass="on"] :is(.announcement, .hud, #jy-refract-weight)[style*="--lg-refract"] {
+    -webkit-backdrop-filter: var(--lg-refract) blur(var(--lg-b)) saturate(var(--lg-saturate)) brightness(var(--lg-bright));
+    backdrop-filter: var(--lg-refract) blur(var(--lg-b)) saturate(var(--lg-saturate)) brightness(var(--lg-bright));
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  html[data-style="tech"][data-glass="on"] :is(#jy-toast, #library-toast) {
+    background: var(--material-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    text-shadow: none;
+  }
+  html[data-style="tech"][data-glass="on"] :is(.announcement, .hud, #jy-refract-weight)[style*="--lg-refract"] {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
   html[data-style="tech"][data-glass="on"] :is(.announcement, .hud, #settings, .jy-screen[data-screen="set"]) {
     background-color: var(--material-solid);
     -webkit-backdrop-filter: none;
@@ -139,5 +203,10 @@ html[data-style="tech"][data-glass="on"] :is(.hud-rows dt, .hud-tag, .announceme
   html[data-style="tech"][data-glass="on"] :is(.hud-rows dt, .hud-tag, .announcement-date, .setting-label, .glass-description) {
     background: none;
     box-shadow: none;
+  }
+}
+@media (prefers-contrast: more) {
+  html[data-style="tech"][data-glass="on"] #settings::backdrop {
+    background: color-mix(in srgb, var(--bg) 70%, #000 30%);
   }
 }

@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-06-glass-v4', date: '2026-12-06', type: 'improved', content: {
+    'zh-CN': ['更新 JY//OS 玻璃材质', ['开启玻璃后，公告与状态面板边缘加入折射效果，快捷搜索和操作提示使用更新的玻璃边线。折射限支持该效果的 Chromium 浏览器。']],
+    'zh-TW': ['更新 JY//OS 玻璃材質', ['開啟玻璃後，公告與狀態面板邊緣加入折射效果，快捷搜尋與操作提示採用更新的玻璃邊線。折射限支援該效果的 Chromium 瀏覽器。']],
+    en: ['Updated JY//OS glass material', ['When glass is enabled, the announcement and status panels gain edge refraction in supported Chromium browsers. Quick search and notifications gain updated glass edges.']],
+    ja: ['JY//OSのガラス素材を更新', ['ガラスをオンにすると、対応するChromiumではお知らせとステータスパネルの縁に屈折効果が加わります。クイック検索と操作通知の縁も更新しました。']]
+  } },
   { id: '2026-12-06-cache-fallback', date: '2026-12-06', type: 'fixed', content: {
     'zh-CN': ['修复页面缓存回退', ['服务器暂时出错时，已缓存的页面仍可打开。']],
     'zh-TW': ['修正頁面快取備援', ['伺服器暫時出錯時，仍可開啟已快取的頁面。']],
