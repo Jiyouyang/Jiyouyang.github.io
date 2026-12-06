@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-06-glass-v7', date: '2026-12-06', type: 'improved', content: {
+    'zh-CN': ['更新 JY//OS 玻璃材质 v7', ['开启玻璃后，手机搜索、常用和设置使用统一的全屏玻璃面板。搜索和常用的玻璃材质从底栏按钮移至对应页面。']],
+    'zh-TW': ['更新 JY//OS 玻璃材質 v7', ['開啟玻璃後，手機搜尋、常用和設定使用統一的全螢幕玻璃面板。搜尋和常用的玻璃材質從底欄按鈕移至對應頁面。']],
+    en: ['Updated JY//OS glass material to v7', ['With glass enabled, mobile Search, Favorites, and Settings use matching full-screen glass panels. Search and Favorites now use glass on their screens instead of on the dock buttons.']],
+    ja: ['JY//OSのガラス素材をv7に更新', ['ガラスをオンにすると、モバイルの検索・お気に入り・設定が統一された全画面ガラスパネルになります。検索とお気に入りのガラス素材をドックのボタンから各画面へ移しました。']]
+  } },
   { id: '2026-12-06-glass-v6', date: '2026-12-06', type: 'improved', content: {
     'zh-CN': ['更新 JY//OS 玻璃材质 v6', ['开启玻璃后，手机底栏的搜索和常用按钮加入独立玻璃底板，设置页打开时隐藏下方页面文字。同步调整导航和面板透明度。']],
     'zh-TW': ['更新 JY//OS 玻璃材質 v6', ['開啟玻璃後，手機底欄的搜尋和常用按鈕加入獨立玻璃底板，設定頁開啟時隱藏下方頁面文字。同步調整導覽和面板透明度。']],
