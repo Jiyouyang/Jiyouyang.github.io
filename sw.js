@@ -1,6 +1,6 @@
 /* Offline support: after the first visit every page, style and script is available without a network.
    HTML is network-first (so updates show up immediately), assets are stale-while-revalidate. */
-const VERSION = 'jy-20261206-search-fix';
+const VERSION = 'jy-20261206-cache-fallback';
 const PAGES = ['/', '/index.html', '/computer-tools.html', '/phone-tools.html', '/dev-resources.html', '/endfield-download.html', '/endfield.html', '/genshin-download.html', '/genshin.html', '/game-resources.html',
   '/hsr-download.html', '/hsr.html', '/japanese.html', '/jlpt-score.html', '/japanese-mock-exams.html', '/minecraft-china.html', '/minecraft-download.html', '/minecraft-launchers.html', '/minecraft-mobile.html',
   '/minecraft-mods.html', '/minecraft-seed.html', '/minecraft.html', '/zzz-download.html', '/zzz.html'];
@@ -41,7 +41,8 @@ self.addEventListener('fetch', event => {
       const cache = await caches.open(VERSION);
       try {
         const fresh = await fetch(request);
-        if (fresh.ok) await cache.put(url.pathname, fresh.clone());
+        if (fresh.status >= 500) return (await cache.match(url.pathname)) || fresh;
+        if (fresh.ok) await cache.put(url.pathname, fresh.clone()).catch(() => {});
         return fresh;
       } catch {
         return (await cache.match(url.pathname)) || Response.error();

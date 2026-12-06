@@ -1,6 +1,6 @@
 /* Offline support: after the first visit every page, style and script is available without a network.
    HTML is network-first (so updates show up immediately), assets are stale-while-revalidate. */
-const VERSION = 'jyedition-no-glass-20261206-search-fix';
+const VERSION = 'jyedition-no-glass-20261206-cache-fallback';
 const PAGES = ['/no-glass/', '/no-glass/index.html', '/no-glass/computer-tools.html', '/no-glass/phone-tools.html', '/no-glass/dev-resources.html', '/no-glass/endfield-download.html', '/no-glass/endfield.html', '/no-glass/genshin-download.html', '/no-glass/genshin.html', '/no-glass/game-resources.html',
   '/no-glass/hsr-download.html', '/no-glass/hsr.html', '/no-glass/japanese.html', '/no-glass/jlpt-score.html', '/no-glass/japanese-mock-exams.html', '/no-glass/minecraft-china.html', '/no-glass/minecraft-download.html', '/no-glass/minecraft-launchers.html', '/no-glass/minecraft-mobile.html',
   '/no-glass/minecraft-mods.html', '/no-glass/minecraft-seed.html', '/no-glass/minecraft.html', '/no-glass/zzz-download.html', '/no-glass/zzz.html'];
@@ -41,7 +41,8 @@ self.addEventListener('fetch', event => {
       const cache = await caches.open(VERSION);
       try {
         const fresh = await fetch(request);
-        if (fresh.ok) await cache.put(url.pathname, fresh.clone());
+        if (fresh.status >= 500) return (await cache.match(url.pathname)) || fresh;
+        if (fresh.ok) await cache.put(url.pathname, fresh.clone()).catch(() => {});
         return fresh;
       } catch {
         return (await cache.match(url.pathname)) || Response.error();

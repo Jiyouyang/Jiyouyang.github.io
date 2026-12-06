@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-06-cache-fallback', date: '2026-12-06', type: 'fixed', content: {
+    'zh-CN': ['修复页面缓存回退', ['服务器暂时出错时，已缓存的页面仍可打开。']],
+    'zh-TW': ['修正頁面快取備援', ['伺服器暫時出錯時，仍可開啟已快取的頁面。']],
+    en: ['Fixed cached page fallback', ['Previously cached pages can still open during temporary server errors.']],
+    ja: ['ページのキャッシュ復帰を修正', ['サーバーの一時的なエラー時に、キャッシュ済みのページを引き続き開けます。']]
+  } },
   { id: '2026-12-06-search-fix', date: '2026-12-06', type: 'fixed', content: {
     'zh-CN': ['修复资源搜索匹配', ['首页用 PCL 或 CurseForge 可找到所属专区。快捷搜索减少无关条目，并优先显示名称或别名精确匹配的资源。']],
     'zh-TW': ['修正資源搜尋比對', ['首頁用 PCL 或 CurseForge 可找到所屬專區。快捷搜尋減少無關項目，優先顯示名稱或別名完全相符的資源。']],
