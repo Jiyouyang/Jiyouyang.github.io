@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-08-tool-categories', date: '2026-12-08', type: 'improved', content: {
+    'zh-CN': ['电脑和手机工具新增独立分类页', ['电脑工具可进入 Windows、Mac 和通用工具，手机工具可进入 iOS 和 Android。打开对应分类即可浏览工具。']],
+    'zh-TW': ['電腦和手機工具新增獨立分類頁', ['電腦工具可進入 Windows、Mac 和通用工具，手機工具可進入 iOS 和 Android。開啟對應分類即可瀏覽工具。']],
+    en: ['Separate categories for PC and phone tools', ['Choose Windows, Mac, or General Computer Tools in PC Tools, or iOS or Android in Phone Tools. Open a category to browse its resources.']],
+    ja: ['PC・スマートフォンツールに分類ページを追加', ['PCツールはWindows・Mac・共通、スマートフォンツールはiOS・Androidから選び、各ページでリソースを確認できます。']]
+  } },
   { id: '2026-12-06-glass-v7', date: '2026-12-06', type: 'improved', content: {
     'zh-CN': ['更新 JY//OS 玻璃材质 v7', ['开启玻璃后，手机搜索、常用和设置使用统一的全屏玻璃面板。搜索和常用的玻璃材质从底栏按钮移至对应页面。']],
     'zh-TW': ['更新 JY//OS 玻璃材質 v7', ['開啟玻璃後，手機搜尋、常用和設定使用統一的全螢幕玻璃面板。搜尋和常用的玻璃材質從底欄按鈕移至對應頁面。']],
@@ -869,7 +875,8 @@ function rotateAnnouncementSummary() {
 function renderResources() {
   const query = $('#search').value.trim().toLocaleLowerCase();
   const matches = resource => window.JYLibrary.matches(resource, query);
-  const matchingHubs = new Set(query ? childResources.filter(matches).map(resource => resource.parent) : []);
+  const matchingHubs = new Set(query ? childResources.filter(matches).flatMap(resource =>
+    window.JYLibrary.ancestors(resource).map(parent => parent.id)) : []);
   const list = resources.filter(resource =>
     (category === 'all' || resource.category === category) &&
     (matches(resource) || matchingHubs.has(resource.id))

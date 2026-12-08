@@ -1,7 +1,7 @@
 # CODEX 项目交接文档
 
-> 更新：2026-12-06 · 仓库：`Jiyouyang/Jiyouyang.github.io` · 分支：`main`
-> 网站：https://jiyouyang.github.io/ · 最近网站更新：JY//OS 玻璃材质 v7
+> 更新：2026-12-08 · 仓库：`Jiyouyang/Jiyouyang.github.io` · 分支：`main`
+> 网站：https://jiyouyang.github.io/ · 最近网站更新：电脑与手机工具独立分类页
 
 本文集中保存现行规则、网站现状和维护入口。2026-11-11 精简前的全文[原样归档](docs/history/CODEX_HANDOFF-2026-11-11-original.md)；[该次整理说明](docs/HANDOFF_SIMPLIFICATION.md)。历史方案若已被后续要求取代，只作追溯，不按旧记录恢复网站。
 
@@ -42,7 +42,7 @@
 
 纯静态 HTML/CSS/原生 JavaScript，无框架、后端或账户同步；GitHub Pages 从 `main` 根目录发布，`.nojekyll` 保留。网站只做资源分享，不恢复已移除的博客。正式 HTML 保留根目录 URL；新 JS 放 `scripts/`、共享 CSS 放 `styles/`、维护文档优先放 `docs/`、图片/字体放 `assets/`。
 
-### 23 个正式页面
+### 28 个正式页面
 
 下表脚本路径均位于 `scripts/`；各页仍维护自身基础样式、翻译、设置和弹窗，不能漏改同类页面。
 
@@ -52,8 +52,8 @@
 | `jlpt-score.html` | N5–N1 模考估分 | `jlpt-score.js` |
 | `japanese.html` / `japanese-mock-exams.html` | 日语学习专区 / 模考对比、错题与复习计划 | `japanese-copy.js` / `japanese-study.js` / `japanese-exams.js` |
 | `game-resources.html` / `dev-resources.html` | 游戏资料与工具 / 网页开发、图片与 SVG、AI | `catalog-sections.js` / `japanese-study.js`（复用页面设置） |
-| `computer-tools.html` | 17 张 Mac、Windows 及通用工具外链 | `computer-tools.js` |
-| `phone-tools.html` | iPhone 设备服务、iOS 玩机、Android Root | `catalog-sections.js` / `japanese-study.js`（复用页面设置） |
+| `computer-tools.html` / `computer-tools-{windows,mac,common}.html` | 分类入口 / 三个独立电脑工具页面，共 29 张工具卡片 | `catalog-sections.js` / `computer-tools.js` |
+| `phone-tools.html` / `phone-tools-{ios,android}.html` | 分类入口 / 两个独立手机工具页面，共 43 张工具卡片 | `catalog-sections.js` / `japanese-study.js`（复用页面设置） |
 | `minecraft.html` | 六张 Minecraft 站内入口与五张资料、创作或服务端外链 | `minecraft-hub.js` |
 | `minecraft-download.html` | 基岩版 Windows / Android | `minecraft-download.js` |
 | `minecraft-china.html` | 国服 Android / iOS / Windows | `minecraft-china.js` |
@@ -70,7 +70,7 @@
 
 | 文件 | 职责 |
 | --- | --- |
-| `scripts/resource-catalog.js` | `window.JYCatalog`：16 项首页资源（`home: true`）及 195 项专区入口；四语言、来源、平台、别名 |
+| `scripts/resource-catalog.js` | `window.JYCatalog`：16 项首页资源（`home: true`）及 200 项专区入口（含五个工具分类）；四语言、来源、平台、别名 |
 | `scripts/catalog-sections.js` | 按目录的 `parent`、`group` 渲染分组外链并同步语言，共用专区卡片和收藏/复制控件 |
 | `scripts/library-experience.js` / `styles/library-experience.css` | 收藏/排序、复制及降级、快捷搜索/历史、紧凑列表、返回状态、标签与按压反馈 |
 | `scripts/app.js` | 首页字典、公告时间线、目录筛选、原主题/设置逻辑 |
@@ -332,3 +332,6 @@ MTF 专项通过浏览器截图逐行核对手机、桌面和超宽屏的五条�
 - 2026-12-06 接入用户上传的 `Jiyouyang-site-glass-v7.zip`。与 v6 原包相比，实质差异仅为 `styles/themes/liquid-glass.css`，其余 44 处为玻璃资源版本号。JY//OS 开启玻璃时，手机搜索、常用和设置共用新版全屏材质与小标题底色。按原包移除搜索和常用按钮的独立玻璃底板，以及设置打开时隐藏背景内容的规则。保留 v6 已修复的底栏无障碍回退，遵循降低透明度和增强对比度；常规玻璃视觉与动效沿用原包。三版同步四语公告与缓存版本。
 - 修改前备份分支 `backup/pre-change-2026-12-06_11-17-43_UTC` 和带注释标签 `backup-2026-12-06_11-17-43_UTC` 均核验指向 `7dc78b331e86b56795f5088d006ba398c7863d62`。
 - Chromium 验证三入口、390px 手机与桌面视口、手机三个全屏面板、搜索与常用、七主题深浅模式、玻璃开关记忆及 69 页离线访问。复现 v7 原包的底栏降低透明度回退问题，并验证接入后底栏与全屏面板在降低透明度、增强对比度时停止模糊。Safari 与实体 iPhone 未实测。
+- 2026-12-08 将电脑工具与手机工具改为两层导航。电脑工具首页展示 Windows、Mac、通用入口，手机工具首页展示 iOS、Android 入口。五个独立页面保留 72 张原工具卡片的链接、ID、四语说明、标签和别名，手机分类保留原有细分组。资源目录接入父子关系，首页搜索沿分类映射到对应专区，旧分组锚点在原访问版本内保留查询参数并跳至新页面。三入口同步构建，更新四语公告、README 和缓存。
+- 修改前备份分支 `backup/pre-change-2026-12-08_12-33-37_UTC` 与带注释标签 `backup-2026-12-08_12-33-37_UTC` 均核验指向 `60b83878918ccb2278377681d9f1bd41b971f87b`。
+- Chromium 验证三个版本、七主题、桌面和 390px 手机宽度、五个分类的资源数量、返回路径、常用收藏、查询与旧锚点重定向，以及 84 页离线访问。资源库回归通过 800 项四语卡片对照和 336 种主题、深浅模式、语言与布局组合。Safari 与实体手机未实测。

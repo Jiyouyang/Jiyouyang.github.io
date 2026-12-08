@@ -6,11 +6,7 @@ const i18n = {
     "nav.title": "电脑工具",
     "hero.title": "电脑工具",
     "hero.intro": "按 Mac、Windows 和通用工具浏览，点击卡片直达对应网站。",
-    "hero.status": "已收录 10 个入口",
-    "group.mac": "Mac 工具",
-    "group.windows": "Windows 工具",
-    "group.common": "通用工具",
-    "group.nav": "电脑工具分组",
+    "hero.status": "已收录 {count} 个入口",
     "chrome.tag": "浏览器 · 官方下载",
     "chrome.title": "Google Chrome",
     "chrome.description": "前往 Google 官方页面，下载适合电脑的 Chrome 浏览器。",
@@ -67,11 +63,7 @@ const i18n = {
     "nav.title": "電腦工具",
     "hero.title": "電腦工具",
     "hero.intro": "依 Mac、Windows 和通用工具瀏覽，點擊卡片前往對應網站。",
-    "hero.status": "已收錄 10 個入口",
-    "group.mac": "Mac 工具",
-    "group.windows": "Windows 工具",
-    "group.common": "通用工具",
-    "group.nav": "電腦工具分組",
+    "hero.status": "已收錄 {count} 個入口",
     "chrome.tag": "瀏覽器 · 官方下載",
     "chrome.title": "Google Chrome",
     "chrome.description": "前往 Google 官方頁面，下載適合電腦的 Chrome 瀏覽器。",
@@ -128,11 +120,7 @@ const i18n = {
     "nav.title": "PC Tools",
     "hero.title": "PC Tools",
     "hero.intro": "Browse Mac, Windows and shared tools. Open a card to go to its website.",
-    "hero.status": "10 links available",
-    "group.mac": "Mac Tools",
-    "group.windows": "Windows Tools",
-    "group.common": "Shared Tools",
-    "group.nav": "PC tool groups",
+    "hero.status": "{count} links available",
     "chrome.tag": "BROWSER · OFFICIAL DOWNLOAD",
     "chrome.title": "Google Chrome",
     "chrome.description": "Get the Chrome browser for your computer from Google’s official page.",
@@ -189,11 +177,7 @@ const i18n = {
     "nav.title": "PC ツール",
     "hero.title": "PC ツール",
     "hero.intro": "Mac、Windows、共通のツールを分類別に閲覧し、カードから各サイトに移動できます。",
-    "hero.status": "リンクを 10 件掲載",
-    "group.mac": "Macツール",
-    "group.windows": "Windowsツール",
-    "group.common": "共通ツール",
-    "group.nav": "PCツールの分類",
+    "hero.status": "リンクを {count} 件掲載",
     "chrome.tag": "ブラウザー · 公式ダウンロード",
     "chrome.title": "Google Chrome",
     "chrome.description": "Google 公式ページからパソコン用 Chrome ブラウザーをダウンロード。",
@@ -244,6 +228,26 @@ const i18n = {
     "mode.dark": "ダーク"
   }
 };
+const toolCategory = document.body.dataset.toolCategory;
+const computerHub = window.JYCatalog.find(item => item.id === 'computer');
+const currentTools = toolCategory ? window.JYCatalog.find(item => item.id === toolCategory) : computerHub;
+const folders = toolCategory ? [toolCategory] :
+  window.JYCatalog.filter(item => item.parent === computerHub.id).map(item => item.id);
+const entryCount = window.JYCatalog.filter(item => folders.includes(item.parent)).length;
+
+for (const [lang, copy] of Object.entries(i18n)) {
+  const [title, description] = currentTools.content[lang];
+  copy['hero.title'] = copy['nav.title'] = copy['nav.label'] = title;
+  copy['meta.title'] = title + ' · Jiyouyang';
+  copy['hero.intro'] = copy['meta.description'] = description;
+  copy['hero.status'] = copy['hero.status'].replace('{count}', String(entryCount));
+  if (toolCategory) {
+    const parentTitle = computerHub.content[lang][0];
+    copy['nav.back'] = { 'zh-CN': '返回' + parentTitle, 'zh-TW': '返回' + parentTitle,
+      en: 'Back to ' + parentTitle, ja: parentTitle + 'へ戻る' }[lang];
+    copy['footer.back'] = copy['nav.back'] + ' ↗';
+  }
+}
 const $=selector=>document.querySelector(selector);
 const settings=$('#settings');
 const systemTheme=matchMedia('(prefers-color-scheme: dark)');

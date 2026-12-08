@@ -326,19 +326,19 @@ window.JYCatalog = [
     "content": {
       "zh-CN": [
         "电脑工具",
-        "进入电脑工具专区，查看 Chrome、Python、Steam、图吧工具箱、IDM、IDM_Cracker、Watt 工具箱、v2rayN、海盗船 BT 下载和 Nyaa BT 下载。"
+        "选择 Windows、Mac 或通用工具，进入对应分类查看资源。"
       ],
       "zh-TW": [
         "電腦工具",
-        "進入電腦工具專區，查看 Chrome、Python、Steam、圖吧工具箱、IDM、IDM_Cracker、Watt 工具箱、v2rayN、海盜船 BT 下載和 Nyaa BT 下載。"
+        "選擇 Windows、Mac 或通用工具，進入對應分類查看資源。"
       ],
       "en": [
         "PC Tools",
-        "Open the PC Tools hub for Chrome, Python, Steam, Tuba Toolbox, IDM, IDM_Cracker, Watt Toolkit, v2rayN, The Pirate Bay, and Nyaa."
+        "Choose Windows, Mac, or General Computer Tools to browse resources by category."
       ],
       "ja": [
         "PC ツール",
-        "PC ツールのページで Chrome、Python、Steam、図吧ツールボックス、IDM、IDM_Cracker、Watt Toolkit、v2rayN、The Pirate Bay、Nyaa を確認できます。"
+        "Windows、Mac、共通PCツールから分類を選び、各ページのリソースを確認できます。"
       ]
     },
     "home": true,
@@ -1355,7 +1355,7 @@ window.JYCatalog = [
   },
   {
     "id": "computer-tools-chrome",
-    "parent": "computer",
+    "parent": "computer-common",
     "category": "tools",
     "url": "https://www.google.com/chrome/",
     "domain": "www.google.com",
@@ -1395,7 +1395,7 @@ window.JYCatalog = [
   },
   {
     "id": "computer-tools-python",
-    "parent": "computer",
+    "parent": "computer-common",
     "category": "tools",
     "url": "https://www.python.org/downloads/",
     "domain": "www.python.org",
@@ -1431,7 +1431,7 @@ window.JYCatalog = [
   },
   {
     "id": "computer-tools-steam",
-    "parent": "computer",
+    "parent": "computer-common",
     "category": "tools",
     "url": "https://store.steampowered.com/",
     "domain": "store.steampowered.com",
@@ -1467,7 +1467,7 @@ window.JYCatalog = [
   },
   {
     "id": "computer-tools-tbtool",
-    "parent": "computer",
+    "parent": "computer-windows",
     "category": "tools",
     "url": "https://www.tbtool.cn/download/index.html",
     "domain": "www.tbtool.cn",
@@ -1503,7 +1503,7 @@ window.JYCatalog = [
   },
   {
     "id": "computer-tools-idm",
-    "parent": "computer",
+    "parent": "computer-windows",
     "category": "tools",
     "url": "https://www.internetdownloadmanager.com/",
     "domain": "www.internetdownloadmanager.com",
@@ -1538,7 +1538,7 @@ window.JYCatalog = [
   },
   {
     "id": "computer-tools-idm-cracker",
-    "parent": "computer",
+    "parent": "computer-windows",
     "category": "tools",
     "url": "https://github.com/YuHuanTin/IDM_Cracker",
     "domain": "github.com",
@@ -1572,7 +1572,7 @@ window.JYCatalog = [
   },
   {
     "id": "computer-tools-watt",
-    "parent": "computer",
+    "parent": "computer-common",
     "category": "tools",
     "url": "https://steampp.net/",
     "domain": "steampp.net",
@@ -1608,7 +1608,7 @@ window.JYCatalog = [
   },
   {
     "id": "computer-tools-v2rayn",
-    "parent": "computer",
+    "parent": "computer-common",
     "category": "tools",
     "url": "https://v2rayn.2dust.link/",
     "domain": "v2rayn.2dust.link",
@@ -1644,7 +1644,7 @@ window.JYCatalog = [
   },
   {
     "id": "computer-tools-pirate",
-    "parent": "computer",
+    "parent": "computer-common",
     "category": "tools",
     "url": "https://thepiratebay.org/",
     "domain": "thepiratebay.org",
@@ -1682,7 +1682,7 @@ window.JYCatalog = [
   },
   {
     "id": "computer-tools-nyaa",
-    "parent": "computer",
+    "parent": "computer-common",
     "category": "tools",
     "url": "https://nyaa.si/",
     "domain": "nyaa.si",
@@ -1951,7 +1951,7 @@ window.JYCatalog = [
     "source": "official",
     "platforms": ["web"],
     "aliases": ["iPhone", "苹果", "蘋果", "机型对比", "機型比較", "specs"],
-    "parent": "phone-tools",
+    "parent": "phone-ios",
     "group": "ios-device"
   },
   {
@@ -1970,7 +1970,7 @@ window.JYCatalog = [
     "source": "official",
     "platforms": ["web"],
     "aliases": ["Apple", "iCloud", "App Store", "宕机", "服務狀態", "outage"],
-    "parent": "computer",
+    "parent": "computer-mac",
     "group": "mac"
   },
   {
@@ -1989,7 +1989,7 @@ window.JYCatalog = [
     "source": "official",
     "platforms": ["web"],
     "aliases": ["Apple", "iOS", "macOS", "安全更新", "セキュリティ", "CVE"],
-    "parent": "computer",
+    "parent": "computer-mac",
     "group": "mac"
   },
   {
@@ -2008,7 +2008,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["macos", "linux"],
     "aliases": ["brew", "Homebrew", "包管理", "套件管理", "package manager"],
-    "parent": "computer",
+    "parent": "computer-mac",
     "group": "mac"
   },
   {
@@ -2027,7 +2027,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["desktop"],
     "aliases": ["Dortania", "OpenCore", "Hackintosh", "黑苹果", "黑蘋果", "进阶"],
-    "parent": "computer",
+    "parent": "computer-mac",
     "group": "mac"
   },
   {
@@ -2046,7 +2046,7 @@ window.JYCatalog = [
     "source": "official",
     "platforms": ["windows"],
     "aliases": ["Microsoft", "PowerToys", "FancyZones", "PowerRename", "批量重命名"],
-    "parent": "computer",
+    "parent": "computer-windows",
     "group": "windows"
   },
   {
@@ -2616,7 +2616,7 @@ window.JYCatalog = [
     "source": "official",
     "platforms": ["web"],
     "aliases": ["Siri", "地区", "地區", "语言", "語言", "地域", "Apple Intelligence", "feature availability"],
-    "parent": "phone-tools",
+    "parent": "phone-ios",
     "group": "ios-device"
   },
   {
@@ -2635,7 +2635,7 @@ window.JYCatalog = [
     "source": "official",
     "platforms": ["web"],
     "aliases": ["AppleCare", "保修", "保固", "保証", "序列号", "序號", "serial number"],
-    "parent": "phone-tools",
+    "parent": "phone-ios",
     "group": "ios-device"
   },
   {
@@ -2654,7 +2654,7 @@ window.JYCatalog = [
     "source": "thirdparty",
     "platforms": ["web"],
     "aliases": ["iFixit", "iPhone", "拆解", "换电池", "換電池", "换屏", "repair"],
-    "parent": "phone-tools",
+    "parent": "phone-ios",
     "group": "ios-device"
   },
   {
@@ -2673,7 +2673,7 @@ window.JYCatalog = [
     "source": "official",
     "platforms": ["windows"],
     "aliases": ["Windows 11", "Win11", "ISO", "安装介质", "安裝媒體", "installation media"],
-    "parent": "computer",
+    "parent": "computer-windows",
     "group": "windows"
   },
   {
@@ -2692,7 +2692,7 @@ window.JYCatalog = [
     "source": "thirdparty",
     "platforms": ["web"],
     "aliases": ["TestUFO", "UFO", "刷新率", "更新率", "顯示器", "显示器", "refresh rate"],
-    "parent": "computer",
+    "parent": "computer-common",
     "group": "common"
   },
   {
@@ -2996,7 +2996,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["ios"],
     "aliases": ["SideStore", "IPA", "侧载", "側載", "续签", "續簽", "sideload", "refresh"],
-    "parent": "phone-tools",
+    "parent": "phone-ios",
     "group": "ios-sideload",
     "installMethod": "initial"
   },
@@ -3016,7 +3016,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["ios"],
     "aliases": ["AltStore Classic", "AltServer", "IPA", "侧载", "側載", "签名", "sideload"],
-    "parent": "phone-tools",
+    "parent": "phone-ios",
     "group": "ios-sideload",
     "installMethod": "altserver"
   },
@@ -3036,7 +3036,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["ios"],
     "aliases": ["AltStore PAL", "日本", "日区", "日區", "应用市场", "應用市集", "marketplace"],
-    "parent": "phone-tools",
+    "parent": "phone-ios",
     "group": "ios-sideload",
     "installMethod": "marketplace"
   },
@@ -3056,7 +3056,7 @@ window.JYCatalog = [
     "source": "official",
     "platforms": ["macos", "windows"],
     "aliases": ["iMazing", "备份", "備份", "日志", "記錄", "バックアップ", "device logs"],
-    "parent": "phone-tools",
+    "parent": "phone-ios",
     "group": "ios-backup",
     "installMethod": "desktopApp"
   },
@@ -3076,7 +3076,7 @@ window.JYCatalog = [
     "source": "official",
     "platforms": ["macos"],
     "aliases": ["Apple Configurator", "苹果配置器", "裝置管理", "备份恢复", "備份回復", "restore"],
-    "parent": "phone-tools",
+    "parent": "phone-ios",
     "group": "ios-backup",
     "installMethod": "macApp"
   },
@@ -3096,7 +3096,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["ios"],
     "aliases": ["LocalSend", "局域网", "區域網路", "文件传输", "檔案傳輸", "ファイル転送"],
-    "parent": "phone-tools",
+    "parent": "phone-ios",
     "group": "ios-direct",
     "installMethod": "appStore"
   },
@@ -3116,7 +3116,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["ios"],
     "aliases": ["a-Shell", "ashell", "终端", "終端", "沙盒", "Python", "Shell", "ターミナル"],
-    "parent": "phone-tools",
+    "parent": "phone-ios",
     "group": "ios-direct",
     "installMethod": "appStore"
   },
@@ -3136,7 +3136,7 @@ window.JYCatalog = [
     "source": "official",
     "platforms": ["ios"],
     "aliases": ["Scriptable", "JavaScript", "小组件", "小工具", "快捷指令", "Shortcuts", "widgets"],
-    "parent": "phone-tools",
+    "parent": "phone-ios",
     "group": "ios-direct",
     "installMethod": "appStore"
   },
@@ -3156,7 +3156,7 @@ window.JYCatalog = [
     "source": "official",
     "platforms": ["ios"],
     "aliases": ["UTM SE", "老电脑", "老電腦", "仿真", "模拟器", "QEMU", "no JIT"],
-    "parent": "phone-tools",
+    "parent": "phone-ios",
     "group": "ios-emulators",
     "installMethod": "appStore"
   },
@@ -3176,7 +3176,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["ios"],
     "aliases": ["PPSSPP", "PSP", "模拟器", "模擬器", "エミュレーター", "PlayStation Portable"],
-    "parent": "phone-tools",
+    "parent": "phone-ios",
     "group": "ios-emulators",
     "installMethod": "appStore"
   },
@@ -3196,7 +3196,7 @@ window.JYCatalog = [
     "source": "official",
     "platforms": ["ios"],
     "aliases": ["Delta", "Nintendo", "任天堂", "模拟器", "模擬器", "手柄", "コントローラー"],
-    "parent": "phone-tools",
+    "parent": "phone-ios",
     "group": "ios-emulators",
     "installMethod": "delta"
   },
@@ -3216,7 +3216,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["android"],
     "aliases": ["Neo Backup", "OAndBackupX", "备份", "備份", "私有数据", "バックアップ"],
-    "parent": "phone-tools",
+    "parent": "phone-android",
     "group": "android-root",
     "rootAccess": "required"
   },
@@ -3236,7 +3236,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["android"],
     "aliases": ["Amaze", "文件管理", "檔案管理", "文件权限", "permissions", "ファイルマネージャー"],
-    "parent": "phone-tools",
+    "parent": "phone-android",
     "group": "android-root",
     "rootAccess": "optional"
   },
@@ -3256,7 +3256,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["android"],
     "aliases": ["LogFox", "Logcat", "ADB", "Shizuku", "闪退", "閃退", "クラッシュ"],
-    "parent": "phone-tools",
+    "parent": "phone-android",
     "group": "android-root",
     "rootAccess": "optional"
   },
@@ -3276,7 +3276,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["android"],
     "aliases": ["App Manager", "APK", "签名", "簽章", "权限", "權限", "组件", "署名"],
-    "parent": "phone-tools",
+    "parent": "phone-android",
     "group": "android-root",
     "rootAccess": "optional"
   },
@@ -3296,7 +3296,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["android"],
     "aliases": ["AFWall+", "iptables", "防火墙", "防火牆", "应用联网", "firewall"],
-    "parent": "phone-tools",
+    "parent": "phone-android",
     "group": "android-root",
     "rootAccess": "required"
   },
@@ -3316,7 +3316,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["android"],
     "aliases": ["AdAway", "hosts", "Systemless Hosts", "Magisk", "本地 VPN", "廣告過濾"],
-    "parent": "phone-tools",
+    "parent": "phone-android",
     "group": "android-root",
     "rootAccess": "optional"
   },
@@ -3336,7 +3336,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["android"],
     "aliases": ["De-Bloater", "Magisk", "KernelSU", "APatch", "预装应用", "預載應用", "进阶", "bloatware"],
-    "parent": "phone-tools",
+    "parent": "phone-android",
     "group": "android-root",
     "rootAccess": "specific"
   },
@@ -3356,7 +3356,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["android"],
     "aliases": ["DataBackup", "应用备份", "應用備份", "多用户", "多使用者", "Magisk", "KernelSU", "APatch"],
-    "parent": "phone-tools",
+    "parent": "phone-android",
     "group": "android-backup-permissions",
     "rootAccess": "required"
   },
@@ -3376,7 +3376,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["android"],
     "aliases": ["Permission Manager X", "PMX", "AppOps", "权限管理", "權限管理", "ADB", "権限"],
-    "parent": "phone-tools",
+    "parent": "phone-android",
     "group": "android-backup-permissions",
     "rootAccess": "optional"
   },
@@ -3396,7 +3396,7 @@ window.JYCatalog = [
     "source": "official",
     "platforms": ["android"],
     "aliases": ["Rikka", "App Ops", "AppOps", "Shizuku", "权限", "權限", "権限"],
-    "parent": "phone-tools",
+    "parent": "phone-android",
     "group": "android-backup-permissions",
     "rootAccess": "optional"
   },
@@ -3416,7 +3416,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["android"],
     "aliases": ["Droid-ify", "Droidify", "F-Droid", "Shizuku", "后台更新", "背景更新", "バックグラウンド更新"],
-    "parent": "phone-tools",
+    "parent": "phone-android",
     "group": "android-app-tools",
     "rootAccess": "optional"
   },
@@ -3436,7 +3436,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["android"],
     "aliases": ["VInstall", "APK", "APKS", "APKM", "XAPK", "静默安装", "靜默安裝", "Shizuku"],
-    "parent": "phone-tools",
+    "parent": "phone-android",
     "group": "android-app-tools",
     "rootAccess": "optional"
   },
@@ -3456,7 +3456,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["android"],
     "aliases": ["Inure", "App Manager", "应用组件", "應用程式元件", "使用统计", "使用統計", "terminal", "Shizuku"],
-    "parent": "phone-tools",
+    "parent": "phone-android",
     "group": "android-app-tools",
     "rootAccess": "optional"
   },
@@ -3476,7 +3476,7 @@ window.JYCatalog = [
     "source": "official",
     "platforms": ["android"],
     "aliases": ["SystemUI Tuner", "System UI Tuner", "系统界面", "系統介面", "ADB", "ステータスバー"],
-    "parent": "phone-tools",
+    "parent": "phone-android",
     "group": "android-system-tools",
     "rootAccess": "optional"
   },
@@ -3496,7 +3496,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["android"],
     "aliases": ["Root Activity Launcher", "Activity", "应用组件", "元件", "设置页", "Shizuku"],
-    "parent": "phone-tools",
+    "parent": "phone-android",
     "group": "android-system-tools",
     "rootAccess": "optional"
   },
@@ -3516,7 +3516,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["android"],
     "aliases": ["FileExplorer", "SysAdminDoc", "Root 文件", "Root 檔案", "压缩包", "壓縮檔", "SMB", "空间分析"],
-    "parent": "phone-tools",
+    "parent": "phone-android",
     "group": "android-system-tools",
     "rootAccess": "optional"
   },
@@ -3726,7 +3726,7 @@ window.JYCatalog = [
     "source": "official",
     "platforms": ["windows"],
     "aliases": ["Sysinternals", "Process Explorer", "Autoruns", "进程", "啟動項"],
-    "parent": "computer",
+    "parent": "computer-windows",
     "group": "windows"
   },
   {
@@ -3745,7 +3745,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["windows"],
     "aliases": ["Rufus", "启动盘", "啟動碟", "安装U盘", "ISO", "bootable"],
-    "parent": "computer",
+    "parent": "computer-windows",
     "group": "windows"
   },
   {
@@ -3764,7 +3764,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["windows", "linux"],
     "aliases": ["Ventoy", "多系统", "多系統", "多镜像", "ISO", "USB"],
-    "parent": "computer",
+    "parent": "computer-windows",
     "group": "windows"
   },
   {
@@ -3783,7 +3783,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["windows"],
     "aliases": ["CrystalDiskInfo", "SMART", "硬盘", "硬碟", "磁碟", "温度"],
-    "parent": "computer",
+    "parent": "computer-windows",
     "group": "windows"
   },
   {
@@ -3802,7 +3802,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["windows"],
     "aliases": ["WinDirStat", "磁盘空间", "磁碟空間", "占用", "treemap"],
-    "parent": "computer",
+    "parent": "computer-windows",
     "group": "windows"
   },
   {
@@ -3821,7 +3821,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["macos"],
     "aliases": ["Pearcleaner", "卸载", "移除", "残留", "アンインストール"],
-    "parent": "computer",
+    "parent": "computer-mac",
     "group": "mac"
   },
   {
@@ -3840,7 +3840,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["macos"],
     "aliases": ["Stats", "macOS", "菜单栏", "選單列", "CPU", "内存", "記憶體"],
-    "parent": "computer",
+    "parent": "computer-mac",
     "group": "mac"
   },
   {
@@ -3859,7 +3859,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["macos"],
     "aliases": ["Maccy", "剪贴板", "剪貼簿", "复制历史", "clipboard"],
-    "parent": "computer",
+    "parent": "computer-mac",
     "group": "mac"
   },
   {
@@ -3878,7 +3878,7 @@ window.JYCatalog = [
     "source": "official",
     "platforms": ["linux"],
     "aliases": ["Flathub", "Flatpak", "Linux", "应用商店", "應用商店"],
-    "parent": "computer",
+    "parent": "computer-common",
     "group": "common"
   },
   {
@@ -3897,7 +3897,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["windows", "macos", "linux"],
     "aliases": ["HandBrake", "视频转码", "影片轉碼", "压缩", "圧縮", "transcode"],
-    "parent": "computer",
+    "parent": "computer-common",
     "group": "common"
   },
   {
@@ -3916,7 +3916,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["windows", "macos", "linux"],
     "aliases": ["LosslessCut", "无损剪辑", "無損剪輯", "关键帧", "keyframe"],
-    "parent": "computer",
+    "parent": "computer-common",
     "group": "common"
   },
   {
@@ -3935,7 +3935,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["windows", "macos", "linux"],
     "aliases": ["OBS Studio", "录屏", "錄影", "直播", "配信", "streaming"],
-    "parent": "computer",
+    "parent": "computer-common",
     "group": "common"
   },
   {
@@ -3954,7 +3954,7 @@ window.JYCatalog = [
     "source": "official",
     "platforms": ["ios"],
     "aliases": ["Apple Beta", "iOS beta", "iPadOS", "测试版", "測試版", "ベータ"],
-    "parent": "phone-tools",
+    "parent": "phone-ios",
     "group": "ios-device"
   },
   {
@@ -3973,7 +3973,7 @@ window.JYCatalog = [
     "source": "official",
     "platforms": ["ios"],
     "aliases": ["Shortcuts", "快捷指令", "捷徑", "自动化", "自動化", "ショートカット"],
-    "parent": "phone-tools",
+    "parent": "phone-ios",
     "group": "ios-direct"
   },
   {
@@ -3992,7 +3992,7 @@ window.JYCatalog = [
     "source": "official",
     "platforms": ["ios"],
     "aliases": ["Apple Diagnostics", "诊断", "診斷", "硬件", "ハードウェア"],
-    "parent": "phone-tools",
+    "parent": "phone-ios",
     "group": "ios-device"
   },
   {
@@ -4011,7 +4011,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["ios"],
     "aliases": ["Provenance", "复古模拟器", "復古模擬器", "retro emulator", "エミュレーター"],
-    "parent": "phone-tools",
+    "parent": "phone-ios",
     "group": "ios-emulators"
   },
   {
@@ -4030,7 +4030,7 @@ window.JYCatalog = [
     "source": "official",
     "platforms": ["windows", "macos", "linux"],
     "aliases": ["Platform-Tools", "ADB", "Fastboot", "日志", "日誌", "Android SDK"],
-    "parent": "phone-tools",
+    "parent": "phone-android",
     "group": "android-diagnostics"
   },
   {
@@ -4049,7 +4049,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["android"],
     "aliases": ["Shizuku", "ADB", "Root", "授权", "授權", "権限"],
-    "parent": "phone-tools",
+    "parent": "phone-android",
     "group": "android-diagnostics"
   },
   {
@@ -4068,7 +4068,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["windows", "macos", "linux"],
     "aliases": ["scrcpy", "投屏", "投影", "屏幕镜像", "免Root", "mirroring"],
-    "parent": "phone-tools",
+    "parent": "phone-android",
     "group": "android-diagnostics"
   },
   {
@@ -4087,7 +4087,7 @@ window.JYCatalog = [
     "source": "official",
     "platforms": ["web"],
     "aliases": ["Google Play", "支持设备", "支援裝置", "机型", "認證", "认证"],
-    "parent": "phone-tools",
+    "parent": "phone-android",
     "group": "android-diagnostics"
   },
   {
@@ -4106,7 +4106,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["android"],
     "aliases": ["F-Droid", "开源应用", "開源應用", "Android 应用目录", "FOSS"],
-    "parent": "phone-tools",
+    "parent": "phone-android",
     "group": "android-app-tools"
   },
   {
@@ -4125,7 +4125,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["android"],
     "aliases": ["Obtainium", "项目源", "專案來源", "应用更新", "GitHub releases"],
-    "parent": "phone-tools",
+    "parent": "phone-android",
     "group": "android-app-tools"
   },
   {
@@ -4144,7 +4144,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["android"],
     "aliases": ["Magisk", "Root方案", "模块", "模組", "権限", "Systemless"],
-    "parent": "phone-tools",
+    "parent": "phone-android",
     "group": "android-root-solutions"
   },
   {
@@ -4163,7 +4163,7 @@ window.JYCatalog = [
     "source": "project",
     "platforms": ["android"],
     "aliases": ["KernelSU", "内核", "核心", "カーネル", "Root方案", "模块"],
-    "parent": "phone-tools",
+    "parent": "phone-android",
     "group": "android-root-solutions"
   },
   {
@@ -4963,5 +4963,165 @@ window.JYCatalog = [
     "aliases": ["Rockstar", "GTA Online", "服务状态", "服務狀態", "掉线", "障害情報"],
     "parent": "game-resources",
     "group": "gaming-utilities"
+  },
+  {
+    "id": "computer-windows",
+    "category": "tools",
+    "url": "/no-glass/computer-tools-windows.html",
+    "domain": "jiyouyang.github.io",
+    "glyph": "WIN",
+    "internal": true,
+    "content": {
+      "zh-CN": [
+        "Windows 工具",
+        "查找 Windows 下载、硬件检查、磁盘管理和系统维护工具。"
+      ],
+      "zh-TW": [
+        "Windows 工具",
+        "查找 Windows 下載、硬體檢查、磁碟管理和系統維護工具。"
+      ],
+      "en": [
+        "Windows Tools",
+        "Find Windows downloads, hardware diagnostics, disk utilities, and system maintenance tools."
+      ],
+      "ja": [
+        "Windowsツール",
+        "Windowsのダウンロード、ハードウェア診断、ディスク管理、システム保守ツールを探せます。"
+      ]
+    },
+    "source": "hub",
+    "platforms": [
+      "windows"
+    ],
+    "aliases": [],
+    "parent": "computer"
+  },
+  {
+    "id": "computer-mac",
+    "category": "tools",
+    "url": "/no-glass/computer-tools-mac.html",
+    "domain": "jiyouyang.github.io",
+    "glyph": "Mac",
+    "internal": true,
+    "content": {
+      "zh-CN": [
+        "Mac 工具",
+        "查找 macOS 软件、菜单栏工具和 Apple 系统服务。"
+      ],
+      "zh-TW": [
+        "Mac 工具",
+        "查找 macOS 軟體、選單列工具和 Apple 系統服務。"
+      ],
+      "en": [
+        "Mac Tools",
+        "Find macOS software, menu bar tools, and Apple system services."
+      ],
+      "ja": [
+        "Macツール",
+        "macOSソフトウェア、メニューバーツール、Appleのシステムサービスを探せます。"
+      ]
+    },
+    "source": "hub",
+    "platforms": [
+      "macos"
+    ],
+    "aliases": [],
+    "parent": "computer"
+  },
+  {
+    "id": "computer-common",
+    "category": "tools",
+    "url": "/no-glass/computer-tools-common.html",
+    "domain": "jiyouyang.github.io",
+    "glyph": "PC",
+    "internal": true,
+    "content": {
+      "zh-CN": [
+        "通用工具",
+        "查找浏览器、编程环境、跨平台影音工具和其他电脑资源。"
+      ],
+      "zh-TW": [
+        "通用工具",
+        "查找瀏覽器、程式設計環境、跨平台影音工具和其他電腦資源。"
+      ],
+      "en": [
+        "General Computer Tools",
+        "Find browsers, programming environments, cross-platform media tools, and other desktop resources."
+      ],
+      "ja": [
+        "共通PCツール",
+        "ブラウザー、プログラミング環境、クロスプラットフォームの動画・音声ツールなどを探せます。"
+      ]
+    },
+    "source": "hub",
+    "platforms": [
+      "desktop"
+    ],
+    "aliases": [],
+    "parent": "computer"
+  },
+  {
+    "id": "phone-ios",
+    "category": "tools",
+    "url": "/no-glass/phone-tools-ios.html",
+    "domain": "jiyouyang.github.io",
+    "glyph": "iOS",
+    "internal": true,
+    "content": {
+      "zh-CN": [
+        "iOS 工具",
+        "查找 iPhone 设备服务、侧载、备份、快捷指令和模拟器。"
+      ],
+      "zh-TW": [
+        "iOS 工具",
+        "查找 iPhone 裝置服務、側載、備份、捷徑和模擬器。"
+      ],
+      "en": [
+        "iOS Tools",
+        "Find iPhone device services, sideloading, backups, Shortcuts, and emulators."
+      ],
+      "ja": [
+        "iOSツール",
+        "iPhoneの端末サービス、サイドロード、バックアップ、ショートカット、エミュレーターを探せます。"
+      ]
+    },
+    "source": "hub",
+    "platforms": [
+      "ios"
+    ],
+    "aliases": [],
+    "parent": "phone-tools"
+  },
+  {
+    "id": "phone-android",
+    "category": "tools",
+    "url": "/no-glass/phone-tools-android.html",
+    "domain": "jiyouyang.github.io",
+    "glyph": "AND",
+    "internal": true,
+    "content": {
+      "zh-CN": [
+        "Android 工具",
+        "查找 Android 连接与排查、装包、权限管理和 Root 工具。"
+      ],
+      "zh-TW": [
+        "Android 工具",
+        "查找 Android 連線與疑難排解、安裝、權限管理和 Root 工具。"
+      ],
+      "en": [
+        "Android Tools",
+        "Find Android diagnostics, app installers, permission managers, and Root tools."
+      ],
+      "ja": [
+        "Androidツール",
+        "Androidの接続診断、アプリのインストール、権限管理、Rootツールを探せます。"
+      ]
+    },
+    "source": "hub",
+    "platforms": [
+      "android"
+    ],
+    "aliases": [],
+    "parent": "phone-tools"
   }
 ];

@@ -272,35 +272,13 @@ html:not([data-style="columbina"]):not([data-style="furina"]):not([data-style="m
 
 .catalog-section { scroll-margin-top: 112px; }
 
-/* Phone tool platforms contain the existing compact card groups. */
-.phone-platform {
-  margin-block-start: clamp(24px, 4vw, 32px);
-  scroll-margin-top: 112px;
-}
-
-.phone-platform:last-child { margin-block-end: 56px; }
-
-.phone-platform-head {
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 0;
-  padding-bottom: 10px;
-}
-
-[data-catalog-groups] .phone-platform > .catalog-section {
-  padding-block: clamp(16px, 4vw, 24px) 0;
-}
-
-.phone-platform .catalog-section + .catalog-section {
-  margin-block-start: 8px;
-}
-
-.phone-platform .catalog-section .hub-head {
+/* Keep compact group headings on the two phone tool category pages. */
+body:is([data-catalog-page="phone-ios"], [data-catalog-page="phone-android"]) .catalog-section .hub-head {
   margin-bottom: 16px;
 }
 
-.phone-platform .catalog-section .hub-head h3 {
+body:is([data-catalog-page="phone-ios"], [data-catalog-page="phone-android"]) .catalog-section .hub-head h2 {
   font-size: clamp(18px, 2.6vw, 22px);
-  margin: 0;
   scroll-margin-top: 112px;
 }
 

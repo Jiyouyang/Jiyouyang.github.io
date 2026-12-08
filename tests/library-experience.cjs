@@ -22,8 +22,14 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
   vm.runInNewContext(old.slice(old.indexOf('const resources = ['), old.indexOf('// Add future update')) + '; window.entries = resources;', before);
   const extra = ['home', 'source', 'platforms', 'aliases', 'parent', 'shareAliasesWithChildren'];
   const home = catalog.filter(item => item.home && !['japanese-study', 'game-resources', 'dev-resources', 'phone-tools'].includes(item.id)).map(item => Object.fromEntries(Object.entries(item).filter(([key]) => !extra.includes(key))));
-  assert.deepEqual(home, JSON.parse(JSON.stringify(before.window.entries)).filter(item => !["jlpt", "jisho"].includes(item.id)));
-  assert.equal(catalog.length, 211);
+  const earlierHome = JSON.parse(JSON.stringify(before.window.entries)).filter(item => !['jlpt', 'jisho'].includes(item.id));
+  // The PC Tools description now introduces the category pages. Check that its other fields stay consistent.
+  function withoutComputerDescription(entries) {
+    return entries.map(item => item.id === 'computer' ?
+      { ...item, content: Object.fromEntries(Object.entries(item.content).map(([locale, [title]]) => [locale, [title]])) } : item);
+  }
+  assert.deepEqual(withoutComputerDescription(home), withoutComputerDescription(earlierHome));
+  assert.equal(catalog.length, 216);
   assert.equal(new Set(catalog.map(item => item.id)).size, catalog.length);
   for (const item of catalog) for (const language of languages) assert.equal(item.content[language].length, 2);
 
@@ -56,9 +62,10 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
     await page.reload();
     assert.equal(await page.locator('#resource-grid').getAttribute('data-view'), 'list');
 
-    for (const query of ['PCL', 'CurseForge']) {
+    for (const [query, path] of [['PCL', '/minecraft.html'], ['CurseForge', '/minecraft.html'],
+      ['Ventoy', '/computer-tools.html'], ['SideStore', '/phone-tools.html'], ['Neo Backup', '/phone-tools.html']]) {
       await page.locator('#search').fill(query);
-      assert.deepEqual(await page.locator('#resource-grid .resource-card').evaluateAll(cards => cards.map(card => card.getAttribute('href'))), ['/minecraft.html']);
+      assert.deepEqual(await page.locator('#resource-grid .resource-card').evaluateAll(cards => cards.map(card => card.getAttribute('href'))), [path]);
     }
     await page.locator('#search').fill('');
     await page.keyboard.press('Control+k');
@@ -102,7 +109,10 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
 
     // Match every mirrored hub resource and all translations against the real cards.
     let hubChecks = 0;
-    for (const file of ['minecraft.html', 'computer-tools.html', 'phone-tools.html', 'genshin.html', 'zzz.html', 'hsr.html', 'endfield.html', 'japanese.html', 'game-resources.html', 'dev-resources.html']) {
+    const hubs = ['minecraft.html', 'computer-tools.html', 'computer-tools-windows.html', 'computer-tools-mac.html',
+      'computer-tools-common.html', 'phone-tools.html', 'phone-tools-ios.html', 'phone-tools-android.html',
+      'genshin.html', 'zzz.html', 'hsr.html', 'endfield.html', 'japanese.html', 'game-resources.html', 'dev-resources.html'];
+    for (const file of hubs) {
       await page.goto(base + '/' + file);
       for (const language of languages) {
         await page.evaluate(language => document.querySelector('[data-language="' + language + '"]').click(), language);
@@ -116,7 +126,7 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
         }
       }
     }
-    assert.equal(hubChecks, 780);
+    assert.equal(hubChecks, 800);
 
     let copies = 0;
     for (const file of fs.readdirSync('.').filter(file => file.endsWith('.html'))) {
@@ -187,6 +197,6 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
     assert.match(await blocked.locator('.favorites-storage').textContent(), /未允许保存/);
     await denied.close();
     assert.deepEqual(errors, []);
-    console.log('PASS library: 16 home entries + 195 hub entries,', hubChecks, 'translated hub cards, favorites/reorder/persistence, shortcut/history/return state,', copies, 'live platform copies, manual fallback,', layouts, 'theme/mode/language/layout combinations, storage denied');
+    console.log('PASS library: 16 home entries + 200 hub entries,', hubChecks, 'translated hub cards, favorites/reorder/persistence, shortcut/history/return state,', copies, 'live platform copies, manual fallback,', layouts, 'theme/mode/language/layout combinations, storage denied');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

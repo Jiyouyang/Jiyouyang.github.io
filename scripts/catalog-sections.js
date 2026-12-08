@@ -40,24 +40,28 @@
   };
   const root = document.documentElement;
   const mount = document.querySelector('[data-catalog-groups]');
-  const parent = window.JYCatalog.find(item => item.internal && new URL(item.url, location.href).pathname === location.pathname);
+  const catalog = window.JYCatalog;
+  const parent = catalog.find(item => item.internal && new URL(item.url, location.href).pathname === location.pathname);
   if (!parent) return;
-  if (parent.id === 'computer') {
+
+  if (parent.id === 'computer' || parent.id === 'phone-tools') {
     const followLegacyGroup = () => {
       const group = location.hash.slice(1);
-      const renamedGroup = { apple: 'mac', display: 'common', 'hub-title': 'common' }[group];
-      if (typeof renamedGroup === 'string') {
-        location.replace('#' + renamedGroup);
-        return;
-      }
-      if (!group || !window.JYCatalog.some(item => item.parent === 'phone-tools' && item.group === group)) return;
-      const phoneHub = window.JYCatalog.find(item => item.id === 'phone-tools');
-      location.replace(phoneHub.url + location.search + location.hash);
+      const pcGroups = new Map([
+        ['windows', 'windows'], ['mac', 'mac'], ['common', 'common'],
+        ['apple', 'mac'], ['display', 'common'], ['hub-title', 'common']
+      ]);
+      const pcGroup = parent.id === 'computer' ? pcGroups.get(group) : undefined;
+      const phoneGroup = catalog.find(item => item.group === group && item.parent?.startsWith('phone-'));
+      const id = pcGroup ? 'computer-' + pcGroup : phoneGroup?.parent ??
+        (parent.id === 'phone-tools' && ['ios', 'android'].includes(group) ? 'phone-' + group : undefined);
+      const category = catalog.find(item => item.id === id);
+      if (category) location.replace(category.url + location.search + '#' + (pcGroup || group));
     };
     followLegacyGroup();
     window.addEventListener('hashchange', followLegacyGroup);
   }
-  const entries = window.JYCatalog.filter(item => item.group && item.parent === parent.id);
+  const entries = catalog.filter(item => item.group && item.parent === parent.id);
   const sections = new Map([...mount.querySelectorAll(':scope > [data-catalog-group]')].map(section =>
     [section.dataset.catalogGroup, section.querySelector('.hub-grid')]));
   const translate = [];
@@ -69,12 +73,17 @@
     return node;
   }
 
-  const phonePlatforms = new Map([...mount.querySelectorAll(':scope > [data-phone-platform]')].map(section =>
-    [section.dataset.phonePlatform, section]));
-  const phonePage = phonePlatforms.size > 0;
+  mount.querySelectorAll('[data-category-card]').forEach(card => {
+    const category = catalog.find(item => item.id === card.dataset.categoryCard);
+    const title = card.querySelector('h3');
+    const description = card.querySelector('p');
+    translate.push(language => {
+      [title.textContent, description.textContent] = category.content[language];
+    });
+  });
 
   let navigation;
-  if (document.body.dataset.catalogPage && !phonePage) {
+  if (document.body.dataset.catalogPage && entries.length) {
     navigation = element('nav', 'catalog-nav');
     const names = { 'zh-CN': '专区分组', 'zh-TW': '專區分組', en: 'Resource groups', ja: 'リソースの分類' };
     translate.push(language => navigation.setAttribute('aria-label', names[language]));
@@ -87,14 +96,13 @@
     const container = element('section', 'hub-section catalog-section');
     if (aiSubgroup) container.classList.add('catalog-subgroup');
     const head = element('div', 'hub-head');
-    const title = element(phonePage || aiSubgroup ? 'h3' : 'h2', '');
+    const title = element(aiSubgroup ? 'h3' : 'h2', '');
     const grid = element('div', 'hub-grid');
     title.id = group;
     container.setAttribute('aria-labelledby', group);
     head.append(title);
     container.append(head, grid);
-    const platform = phonePlatforms.get(group.split('-', 1)[0]);
-    const groupParent = aiSubgroup ? section('ai').parentElement : platform || mount;
+    const groupParent = aiSubgroup ? section('ai').parentElement : mount;
     groupParent.append(container);
     sections.set(group, grid);
     if (navigation && !aiSubgroup) {
@@ -118,8 +126,8 @@
     visual.append(element('span', 'hub-mark', item.glyph));
     const body = element('div', 'hub-body');
     const title = element('h3', '');
-    // Keep the existing card typography while nesting under the platform and group headings.
-    if (phonePage || item.group.startsWith('ai-')) title.setAttribute('aria-level', '4');
+    // AI cards are nested under a subgroup heading.
+    if (item.group.startsWith('ai-')) title.setAttribute('aria-level', '4');
     const description = element('p', '');
     const domain = element('div', 'hub-domain', item.domain + ' ↗');
     body.append(title, description, domain);

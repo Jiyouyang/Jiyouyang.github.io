@@ -71,12 +71,20 @@
   let view = read('jy-library-view', 'cards') === 'list' ? 'list' : 'cards';
   let organizing = false, initialized = false, home, toastTimer, opener, priorOverflow = '', searchIndex = -1;
   const normalize = value => String(value).normalize('NFKC').toLocaleLowerCase().replace(/[\p{P}\p{S}]+/gu, ' ').replace(/\s+/g, ' ').trim();
+  function ancestors(item) {
+    const parents = [];
+    for (let parent = byId.get(item.parent); parent && !parents.includes(parent); parent = byId.get(parent.parent)) {
+      parents.push(parent);
+    }
+    return parents;
+  }
   function matches(item, query) {
     const parts = normalize(query).split(' ').filter(Boolean);
-    const parent = byId.get(item.parent);
-    // Hub names provide context. Only share aliases that name the parent game itself.
-    const context = parent ? Object.values(parent.content).map(([title]) => title) : [];
-    if (parent?.shareAliasesWithChildren) context.push(...parent.aliases);
+    // Hub names provide context. Only share aliases that identify the parent game.
+    const context = ancestors(item).flatMap(parent => [
+      ...Object.values(parent.content).map(([title]) => title),
+      ...(parent.shareAliasesWithChildren ? parent.aliases : [])
+    ]);
     const haystack = normalize([
       ...Object.values(item.content).flat(), item.domain, ...item.aliases, ...context,
       ...item.platforms.map(text), text(item.category), item.rootAccess ? text('root_' + item.rootAccess) : ''
@@ -429,6 +437,6 @@
     initialized = true;
     refresh();
   }
-  window.JYLibrary = { text, matches, tags, openSearch, rememberSearch, toggleFavorite, favoriteIds: () => favorites.slice(), searchHistory: () => recent.slice(), initHome, refresh };
+  window.JYLibrary = { text, matches, ancestors, tags, openSearch, rememberSearch, toggleFavorite, favoriteIds: () => favorites.slice(), searchHistory: () => recent.slice(), initHome, refresh };
   if (document.readyState === 'loading' && !document.getElementById('resource-grid')) document.addEventListener('DOMContentLoaded', init, { once: true }); else init();
 })();

@@ -1,7 +1,8 @@
 /* Offline support: after the first visit every page, style and script is available without a network.
    HTML is network-first (so updates show up immediately), assets are stale-while-revalidate. */
-const VERSION = 'jyedition-liquid-glass-20261206-glass-v7';
-const PAGES = ['/liquid-glass/', '/liquid-glass/index.html', '/liquid-glass/computer-tools.html', '/liquid-glass/phone-tools.html', '/liquid-glass/dev-resources.html', '/liquid-glass/endfield-download.html', '/liquid-glass/endfield.html', '/liquid-glass/genshin-download.html', '/liquid-glass/genshin.html', '/liquid-glass/game-resources.html',
+const VERSION = 'jyedition-liquid-glass-20261208-tool-categories';
+const PAGES = ['/liquid-glass/', '/liquid-glass/index.html', '/liquid-glass/computer-tools.html', '/liquid-glass/computer-tools-windows.html', '/liquid-glass/computer-tools-mac.html', '/liquid-glass/computer-tools-common.html',
+  '/liquid-glass/phone-tools.html', '/liquid-glass/phone-tools-ios.html', '/liquid-glass/phone-tools-android.html', '/liquid-glass/dev-resources.html', '/liquid-glass/endfield-download.html', '/liquid-glass/endfield.html', '/liquid-glass/genshin-download.html', '/liquid-glass/genshin.html', '/liquid-glass/game-resources.html',
   '/liquid-glass/hsr-download.html', '/liquid-glass/hsr.html', '/liquid-glass/japanese.html', '/liquid-glass/jlpt-score.html', '/liquid-glass/japanese-mock-exams.html', '/liquid-glass/minecraft-china.html', '/liquid-glass/minecraft-download.html', '/liquid-glass/minecraft-launchers.html', '/liquid-glass/minecraft-mobile.html',
   '/liquid-glass/minecraft-mods.html', '/liquid-glass/minecraft-seed.html', '/liquid-glass/minecraft.html', '/liquid-glass/zzz-download.html', '/liquid-glass/zzz.html'];
 const LOCAL_ASSET = /(?:href|src)="(\/(?:liquid-glass\/)?(?:styles|scripts|assets)\/[^"]+)"/g;

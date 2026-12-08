@@ -77,7 +77,11 @@
   document.querySelector('.crumbs [aria-current]').dataset.i18n = titleKey;
   document.querySelector('.back').removeAttribute('data-i18n-label');
   const backLabel = isHub ? ['返回资源库','返回資源庫','Back to resources','リソースへ戻る'] : ['返回日语学习','返回日語學習','Back to Japanese Study','日本語学習へ戻る'];
-  window.JYStudyCopy['nav.back'] = backLabel;
+  const catalogParent = catalogPage && window.JYCatalog.find(item => item.id === catalogPage.parent);
+  window.JYStudyCopy['nav.back'] = catalogParent ? languages.map((lang, index) => {
+    const title = catalogParent.content[lang][0];
+    return ['返回' + title, '返回' + title, 'Back to ' + title, title + 'へ戻る'][index];
+  }) : backLabel;
   window.JYStudyCopy['nav.label'] = window.JYStudyCopy[titleKey];
   document.querySelector('.back').dataset.i18nLabel = 'nav.back';
 
