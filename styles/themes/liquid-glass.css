@@ -19,181 +19,178 @@ html[data-style][data-glass="on"] :is(.announcement, .hud, #settings, .jy-screen
   }
 }
 
-/* ==========================================================================
-   JY//OS clear Liquid Glass (Beta)
-   Thin centre, directional rim, edge thickness. Only the JY//OS theme uses it.
-   Tunable parameters (all on <html>, override here or from DevTools):
-     --lg-opacity        tint strength in the middle of the status/announcement panels
-     --lg-opacity-modal  tint strength for the settings sheet
-     --lg-blur           blur of the status/announcement panels
-     --lg-blur-modal     blur of the settings sheet
-     --lg-saturate       backdrop saturation
-     --lg-bright         backdrop brightness
-     --lg-rim            highlight strength, 0 to 1 (dark glass keeps a white rim, light glass stays tonal)
-     --lg-line           hairline that outlines the glass
-     --lg-edge-w         edge thickness
-     --lg-b / --lg-t     blur and tint of each control (set per group)
-     --lg-opacity-pop    tint strength for the small floating toast
-     --lg-refract        set from scripts/glass-effects.js on Chromium only: SVG edge refraction
-   ========================================================================== */
-@property --lg-ang { syntax: "<angle>"; inherits: true; initial-value: 135deg; }
-@keyframes lg-sheen { from { --lg-ang: 112deg; } to { --lg-ang: 168deg; } }
-
+/* Clear glass: neutral tint in the center, directional light at the edge. */
 html[data-style="tech"][data-glass="on"] {
-  --lg-opacity: 4%;
-  --lg-opacity-modal: 20%;
-  --lg-opacity-pop: 24%;
-  --lg-blur: 3px;
-  --lg-blur-modal: 16px;
-  --lg-saturate: 165%;
-  --lg-bright: 1.06;
-  --lg-rim: .72;
-  --lg-line: color-mix(in srgb, var(--lg-dark) 16%, transparent);
-  --lg-edge-w: 1.5px;
-  --lg-hi: #fff;
-  --lg-dark: #0a2036;
-  --lg-tint: color-mix(in srgb, var(--material-solid) var(--lg-opacity), transparent);
-  --lg-tint-modal: color-mix(in srgb, var(--material-solid) var(--lg-opacity-modal), transparent);
-  --lg-tint-pop: color-mix(in srgb, var(--material-solid) var(--lg-opacity-pop), transparent);
+  --lg-neutral: #fcfcfc;
+  --lg-reading: color-mix(in srgb, var(--lg-neutral) 94%, transparent);
+  --lg-fallback: color-mix(in srgb, var(--lg-neutral) 92%, transparent);
+  --lg-hairline: rgb(14 19 24 / .21);
+  --lg-edge-light: rgb(255 255 255 / .9);
+  --lg-edge-shade: rgb(22 26 31 / .18);
+  --lg-panel-tint: 4%;
+  --lg-nav-tint: 7%;
+  --lg-dock-tint: 5%;
   --lg-spring: linear(0, .26 6%, .62 13%, .9 21%, 1.06 30%, 1.08 36%, 1.03 47%, .99 58%, 1 72%, 1);
-  --lg-fallback: color-mix(in srgb, var(--material-solid) 84%, transparent);
 }
 html[data-style="tech"][data-glass="on"][data-theme="dark"] {
-  --lg-opacity: 13%;
-  --lg-opacity-modal: 18%;
-  --lg-opacity-pop: 22%;
-  --lg-saturate: 175%;
-  --lg-bright: 1.1;
-  --lg-rim: .62;
-  --lg-line: color-mix(in srgb, var(--lg-hi) 14%, transparent);
-  --lg-hi: #dff0ff;
-  --lg-dark: #000;
+  --lg-neutral: #18181a;
+  --lg-hairline: rgb(246 246 248 / .23);
+  --lg-edge-light: rgb(248 248 250 / .45);
+  --lg-edge-shade: rgb(0 0 0 / .47);
+  --lg-panel-tint: 8%;
+  --lg-nav-tint: 6%;
+  --lg-dock-tint: 6%;
 }
 
-/* Fallback first: a clear, readable translucent panel without backdrop-filter. */
-html[data-style="tech"][data-glass="on"] :is(.announcement, .hud, #settings, .jy-screen[data-screen="set"], .jy-screen[data-screen="search"], .jy-screen[data-screen="fav"]) {
-  --lg-rim-hi: color-mix(in srgb, var(--lg-hi) calc(var(--lg-rim) * 100%), transparent);
-  --lg-rim-lo: color-mix(in srgb, var(--lg-hi) calc(var(--lg-rim) * 34%), transparent);
-  --lg-halo: 0 0 5px color-mix(in srgb, var(--material-solid) 80%, transparent),
-             0 0 14px color-mix(in srgb, var(--material-solid) 55%, transparent);
-  background-color: var(--lg-t, var(--lg-fallback));
-  background-image: none;
-  border-color: color-mix(in srgb, var(--material-edge) 34%, transparent);
-  text-shadow: var(--lg-halo);
-  box-shadow:
-    inset 0 0 0 1px var(--lg-line),
-    inset var(--lg-edge-w) var(--lg-edge-w) 0 0 var(--lg-rim-hi),
-    inset calc(var(--lg-edge-w) * -1) calc(var(--lg-edge-w) * -1) 0 0 var(--lg-rim-lo),
-    inset 0 0 calc(var(--lg-edge-w) * 7) calc(var(--lg-edge-w) * -1.5) color-mix(in srgb, var(--lg-dark) 30%, transparent),
-    inset 0 calc(var(--lg-edge-w) * 9) calc(var(--lg-edge-w) * 9) calc(var(--lg-edge-w) * -8) var(--lg-rim-lo),
-    0 20px 44px -16px color-mix(in srgb, var(--lg-dark) 40%, transparent);
+/* These are surface colors. Text, icons, and existing corner marks stay opaque. */
+html[data-style="tech"][data-glass="on"] :is(.announcement, .hud, #settings, #jy-palette, .jy-screen, .nav, .filters, .search) {
+  background: var(--lg-fallback);
+  border-color: var(--lg-hairline);
+  box-shadow: 0 7px 18px -13px rgb(0 0 0 / .27);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
-@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  html[data-style="tech"][data-glass="on"] :is(.announcement, .hud) { --lg-t: var(--lg-tint); --lg-b: var(--lg-blur); }
-  html[data-style="tech"][data-glass="on"] :is(#settings, .jy-screen[data-screen="set"], .jy-screen[data-screen="search"], .jy-screen[data-screen="fav"]) { --lg-t: var(--lg-tint-modal); --lg-b: var(--lg-blur-modal); }
-  /* Same specificity as the shared glass rule above, and later, so these values win. */
-  html[data-style="tech"][data-glass="on"] :is(.announcement, .hud, #settings, .jy-screen[data-screen="set"], .jy-screen[data-screen="search"], .jy-screen[data-screen="fav"]) {
-    -webkit-backdrop-filter: blur(var(--lg-b)) saturate(var(--lg-saturate)) brightness(var(--lg-bright));
-    backdrop-filter: blur(var(--lg-b)) saturate(var(--lg-saturate)) brightness(var(--lg-bright));
-  }
-  /* Keep the page behind the sheet visible, so the glass has something to show. */
-  html[data-style="tech"][data-glass="on"] #settings::backdrop {
-    background: color-mix(in srgb, var(--bg) 12%, transparent);
+html.jy-scrolled[data-style="tech"][data-glass="on"] .nav {
+  background: var(--lg-fallback);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-style="tech"][data-glass="on"] :is(#settings, #jy-palette)::backdrop {
+  background: color-mix(in srgb, var(--lg-neutral) 4%, transparent);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-style="tech"][data-glass="on"] #jy-palette::backdrop {
+  background: color-mix(in srgb, var(--lg-neutral) 6%, transparent);
+}
+html[data-style="tech"][data-glass="on"] :is(.announcement, .hud) {
+  --lg-tint: var(--lg-panel-tint);
+  --lg-blur: 2px;
+}
+html[data-style="tech"][data-glass="on"] :is(.filters, .search) {
+  --lg-tint: 8%;
+  --lg-blur: 3px;
+}
+html[data-style="tech"][data-glass="on"] .nav {
+  --lg-tint: var(--lg-nav-tint);
+  --lg-blur: 5px;
+}
+html[data-style="tech"][data-glass="on"] :is(#settings, .jy-screen[data-screen="set"]) {
+  --lg-tint: 9%;
+  --lg-blur: 8px;
+}
+html[data-style="tech"][data-glass="on"] :is(#jy-palette, .jy-screen[data-screen="search"]) {
+  --lg-tint: 12%;
+  --lg-blur: 9px;
+}
+html[data-style="tech"][data-glass="on"] .jy-screen[data-screen="fav"] {
+  --lg-tint: 7%;
+  --lg-blur: 6px;
+}
+
+@media (max-width: 700px) {
+  html[data-style="tech"][data-glass="on"] .jy-dock {
+    --lg-tint: var(--lg-dock-tint);
+    --lg-blur: 4px;
+    background: var(--lg-fallback);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline), 0 7px 18px -13px rgb(0 0 0 / .32);
+  }
+  html[data-style="tech"][data-glass="on"] .jy-dock::after {
+    content: none;
+  }
+  /* Preserve the sliding selector and its pressed geometry. Only change its finish. */
+  html[data-style="tech"][data-glass="on"] .jy-dock::before {
+    background: color-mix(in srgb, var(--lg-neutral) 38%, transparent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline), inset 0 -1px 0 var(--sig);
+  }
+  html[data-style="tech"][data-glass="on"][data-theme="dark"] .jy-dock::before {
+    background: rgb(250 250 250 / .12);
+  }
+  html[data-style="tech"][data-glass="on"] .jy-dock button {
+    color: var(--ink);
+    text-shadow: 0 0 2px var(--lg-neutral), 0 0 2px var(--lg-neutral);
+  }
+  html[data-style="tech"][data-glass="on"] .jy-dock button:is(.on, :active) {
+    color: var(--sig-ink);
+  }
+  html[data-style="tech"][data-glass="on"] .jy-dock button svg {
+    filter: drop-shadow(0 0 1.5px var(--lg-neutral));
+  }
+  html[data-style="tech"][data-glass="on"] .jy-dock button:focus-visible {
+    outline: 2px solid var(--focus-ink);
+    outline-offset: -3px;
   }
 }
 
-/* Directional rim: bright where light enters, faint where it leaves. Only the edge ring is painted. */
-html[data-style="tech"][data-glass="on"] :is(.announcement, .hud)::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  padding: var(--lg-edge-w);
-  border-radius: inherit;
-  pointer-events: none;
-  background:
-    radial-gradient(130px circle at var(--lg-px, -400px) var(--lg-py, -400px),
-      color-mix(in srgb, var(--lg-hi) calc(var(--lg-rim) * 85%), transparent), transparent 70%),
-    linear-gradient(var(--lg-ang), var(--lg-rim-hi) 0%, transparent 30%, transparent 66%, var(--lg-rim-lo) 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-}
-/* The light angle drifts as the panel crosses the viewport (no continuous motion). */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    html[data-style="tech"][data-glass="on"] :is(.announcement, .hud)::after {
-      animation: lg-sheen linear both;
-      animation-timeline: view();
-    }
-  }
-}
-/* Small text sits on a local, soft plate instead of tinting the whole glass. */
-html[data-style="tech"][data-glass="on"] :is(.hud-rows dt, .hud-tag, .announcement-date, .announcement-label, .setting-label, .glass-description, .js-label) {
-  background: color-mix(in srgb, var(--material-solid) 38%, transparent);
-  box-shadow: 0 0 6px 3px color-mix(in srgb, var(--material-solid) 38%, transparent);
-  border-radius: 3px;
-}
-
-/* Controls become real glass too: top bar, filter capsule, search field, mobile dock. */
-html[data-style="tech"][data-glass="on"] :is(.filters, .search) {
-  --lg-rim-hi: color-mix(in srgb, var(--lg-hi) calc(var(--lg-rim) * 100%), transparent);
-  --lg-rim-lo: color-mix(in srgb, var(--lg-hi) calc(var(--lg-rim) * 34%), transparent);
-  --lg-b: 4px;
-  background-color: var(--lg-fallback);
-  border-color: color-mix(in srgb, var(--material-edge) 30%, transparent);
-  box-shadow:
-    inset 0 0 0 1px var(--lg-line),
-    inset 1.5px 1.5px 0 0 var(--lg-rim-hi),
-    inset -1.5px -1.5px 0 0 var(--lg-rim-lo),
-    inset 0 0 12px -2px color-mix(in srgb, var(--lg-dark) 26%, transparent),
-    0 14px 30px -14px color-mix(in srgb, var(--lg-dark) 42%, transparent);
-}
-html[data-style="tech"][data-glass="on"] .search:focus-within {
-  box-shadow:
-    inset 0 0 0 1px var(--lg-line),
-    inset 1.5px 1.5px 0 0 var(--lg-rim-hi),
-    inset -1.5px -1.5px 0 0 var(--lg-rim-lo),
-    0 0 0 3px var(--tint), 0 0 24px color-mix(in srgb, var(--sig) 20%, transparent);
-}
-html[data-style="tech"][data-glass="on"] .filters button.active {
-  background: color-mix(in srgb, var(--lg-hi) 22%, transparent);
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--lg-hi) calc(var(--lg-rim) * 60%), transparent),
-    inset 0 1px 0 0 var(--lg-rim-hi),
-    inset 0 -2px 0 var(--sig),
-    0 4px 12px -4px color-mix(in srgb, var(--lg-dark) 40%, transparent);
-}
-html[data-style="tech"][data-glass="on"] .nav,
-html.jy-scrolled[data-style="tech"][data-glass="on"] .nav {
-  background: color-mix(in srgb, var(--material-solid) 14%, transparent);
-  border-bottom-color: color-mix(in srgb, var(--lg-hi) calc(var(--lg-rim) * 40%), transparent);
-  box-shadow:
-    inset 0 -1px 0 var(--lg-line),
-    0 12px 30px -18px color-mix(in srgb, var(--lg-dark) 45%, transparent);
-}
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  html[data-style="tech"][data-glass="on"] :is(.filters, .search) {
-    background-color: var(--lg-tint);
-    -webkit-backdrop-filter: blur(var(--lg-b)) saturate(var(--lg-saturate)) brightness(var(--lg-bright));
-    backdrop-filter: blur(var(--lg-b)) saturate(var(--lg-saturate)) brightness(var(--lg-bright));
-  }
-  html[data-style="tech"][data-glass="on"] .nav,
+  html[data-style="tech"][data-glass="on"] :is(.announcement, .hud, #settings, #jy-palette, .jy-screen, .nav, .jy-dock, .filters, .search),
   html.jy-scrolled[data-style="tech"][data-glass="on"] .nav {
-    -webkit-backdrop-filter: blur(12px) saturate(var(--lg-saturate)) brightness(var(--lg-bright));
-    backdrop-filter: blur(12px) saturate(var(--lg-saturate)) brightness(var(--lg-bright));
+    background-color: color-mix(in srgb, var(--lg-neutral) var(--lg-tint), transparent);
   }
-  @media (max-width: 700px) {
-    html[data-style="tech"][data-glass="on"] .jy-dock {
-      --lg-b: 5px;
-      -webkit-backdrop-filter: blur(var(--lg-b)) saturate(var(--lg-saturate)) brightness(var(--lg-bright));
-      backdrop-filter: blur(var(--lg-b)) saturate(var(--lg-saturate)) brightness(var(--lg-bright));
-    }
+  /* Filter only the active full-screen sheet, leaving the existing slide transition intact. */
+  html[data-style="tech"][data-glass="on"] :is(.announcement, .hud, #settings, #jy-palette, .jy-screen[data-pos="center"], .nav, .jy-dock, .filters, .search),
+  html.jy-scrolled[data-style="tech"][data-glass="on"] .nav {
+    -webkit-backdrop-filter: blur(var(--lg-blur));
+    backdrop-filter: blur(var(--lg-blur));
+  }
+  /* Optional edge displacement affects the two small panels. CSS supplies their rims. */
+  html[data-style="tech"][data-glass="on"] :is(.announcement, .hud)[style*="--lg-refract"] {
+    backdrop-filter: var(--lg-refract) blur(var(--lg-blur));
   }
 }
-/* Touch feedback: the glass squeezes under the finger and springs back. */
+
+/* Paint only a one-pixel rim. Upper-left light and lower-right shade taper toward the other two corners. */
+@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+  html[data-style="tech"][data-glass="on"] :is(.announcement, .hud, .jy-dock)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(135deg, var(--lg-edge-light), transparent 42% 60%, var(--lg-edge-shade));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 1;
+    mix-blend-mode: normal;
+  }
+}
+
+/* Local reading surfaces over busy backdrops. Existing grid, spacing and card shapes are unchanged. */
+html[data-style="tech"][data-glass="on"] :is(#settings, #jy-palette, .jy-screen) :is(
+  .settings-head, .style-setting, .glass-setting, .settings-block, .js-search, .jp-bar, .jp-item, .jy-star, .js-chip, .js-opt, .js-emptybox, .js-empty
+) {
+  background-color: var(--lg-reading);
+}
+html[data-style="tech"][data-glass="on"] :is(.jy-screen, #settings) :is(.js-head h1, .js-label, .setting-label),
+html[data-style="tech"][data-glass="on"] #jy-palette .jp-group {
+  width: fit-content;
+  max-width: 100%;
+  background-color: var(--lg-reading);
+  color: var(--ink);
+}
+html[data-style="tech"][data-glass="on"] :is(.jy-screen, #jy-palette) :is(.js-chip, .js-opt, .jp-item):is(
+  [aria-pressed="true"], [aria-selected="true"]
+) {
+  background: color-mix(in srgb, var(--lg-neutral) 91%, var(--sig));
+}
+html[data-style="tech"][data-glass="on"] :is(.hud-rows dt, .hud-tag, .announcement-date) {
+  text-shadow: 0 1px 2px var(--lg-neutral), 0 0 3px var(--lg-neutral);
+}
+html[data-style="tech"][data-glass="on"] :is(.jy-screen, #settings, #jy-palette) :is(
+  .js-search input, #jy-palette-input
+)::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+/* Preserve the existing material press feedback and toast behavior. */
 @media (prefers-reduced-motion: no-preference) {
   html[data-style="tech"][data-glass="on"] .filters button {
     transition: color .15s, background .15s, box-shadow .15s, scale .6s var(--lg-spring);
@@ -203,31 +200,18 @@ html.jy-scrolled[data-style="tech"][data-glass="on"] .nav {
   html[data-style="tech"][data-glass="on"] .search:active { scale: .985; }
 }
 
-/* Phone: clearer dock and clearer full-screen sheets. */
-@media (max-width: 700px) {
-  html[data-style="tech"][data-glass="on"]:is([data-theme="light"], [data-theme="dark"]) {
-    --lg-opacity-modal: 20%;
-  }
-  html[data-style="tech"][data-glass="on"]:is([data-theme="light"], [data-theme="dark"]) .jy-dock {
-    --lg-rim-hi: color-mix(in srgb, var(--lg-hi) calc(var(--lg-rim) * 100%), transparent);
-    --lg-rim-lo: color-mix(in srgb, var(--lg-hi) calc(var(--lg-rim) * 34%), transparent);
-    --lg-b: 10px;
-    --lg-saturate: 145%;
-    background: color-mix(in srgb, var(--material-solid) 7%, transparent);
-    box-shadow:
-      inset 0 0 0 1px var(--lg-line),
-      inset 1.5px 1.5px 0 0 var(--lg-rim-hi),
-      inset -1.5px -1.5px 0 0 var(--lg-rim-lo),
-      inset 0 0 24px -6px color-mix(in srgb, var(--lg-hi) 26%, transparent),
-      0 18px 36px -16px color-mix(in srgb, var(--lg-dark) 45%, transparent);
-  }
-}
-
 /* Floating toast: small clear glass, springs in. Text keeps a firmer tint so it stays readable. */
 html[data-style="tech"][data-glass="on"] :is(#jy-toast, #library-toast) {
+  --lg-rim: .72;
+  --lg-hi: #fff;
+  --lg-dark: #0a2036;
+  --lg-line: rgb(10 32 54 / .16);
+  --lg-toast-tint: 24%;
+  --lg-toast-saturation: 165%;
+  --lg-toast-brightness: 1.06;
   --lg-rim-hi: color-mix(in srgb, var(--lg-hi) calc(var(--lg-rim) * 100%), transparent);
   --lg-rim-lo: color-mix(in srgb, var(--lg-hi) calc(var(--lg-rim) * 34%), transparent);
-  background: var(--lg-fallback);
+  background: color-mix(in srgb, var(--material-solid) 84%, transparent);
   border-color: color-mix(in srgb, var(--sig) 55%, transparent);
   text-shadow: 0 0 6px color-mix(in srgb, var(--material-solid) 70%, transparent);
   box-shadow:
@@ -236,11 +220,20 @@ html[data-style="tech"][data-glass="on"] :is(#jy-toast, #library-toast) {
     inset -1px -1px 0 0 var(--lg-rim-lo),
     0 14px 30px -14px color-mix(in srgb, var(--lg-dark) 45%, transparent);
 }
+html[data-style="tech"][data-glass="on"][data-theme="dark"] :is(#jy-toast, #library-toast) {
+  --lg-rim: .62;
+  --lg-hi: #dff0ff;
+  --lg-dark: #000;
+  --lg-line: rgb(223 240 255 / .14);
+  --lg-toast-tint: 22%;
+  --lg-toast-saturation: 175%;
+  --lg-toast-brightness: 1.1;
+}
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   html[data-style="tech"][data-glass="on"] :is(#jy-toast, #library-toast) {
-    background: var(--lg-tint-pop);
-    -webkit-backdrop-filter: blur(calc(var(--lg-blur) + 3px)) saturate(var(--lg-saturate)) brightness(var(--lg-bright));
-    backdrop-filter: blur(calc(var(--lg-blur) + 3px)) saturate(var(--lg-saturate)) brightness(var(--lg-bright));
+    background: color-mix(in srgb, var(--material-solid) var(--lg-toast-tint), transparent);
+    -webkit-backdrop-filter: blur(6px) saturate(var(--lg-toast-saturation)) brightness(var(--lg-toast-brightness));
+    backdrop-filter: blur(6px) saturate(var(--lg-toast-saturation)) brightness(var(--lg-toast-brightness));
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -248,72 +241,21 @@ html[data-style="tech"][data-glass="on"] :is(#jy-toast, #library-toast) {
   html[data-style="tech"][data-glass="on"] #library-toast { transition: opacity .2s, transform .55s var(--lg-spring); }
 }
 
-/* Quick-search dialog keeps its own frosted blur; it only gains the glass edge. */
-html[data-style="tech"][data-glass="on"] dialog:not(#settings) {
-  box-shadow:
-    inset 0 0 0 1px var(--lg-line),
-    inset 1px 1px 0 0 color-mix(in srgb, var(--lg-hi) calc(var(--lg-rim) * 100%), transparent),
-    inset -1px -1px 0 0 color-mix(in srgb, var(--lg-hi) calc(var(--lg-rim) * 34%), transparent),
-    0 0 0 1px color-mix(in srgb, var(--sig) 20%, transparent), 0 30px 90px #0009;
-}
-
-/* Edge refraction (Chromium only). The #id inside :is() only lifts specificity above the shared panel rule.
-   scripts/glass-effects.js builds an SVG displacement map
-   per panel and sets --lg-refract: url(#...). Where it is not set, this rule is not used. */
-@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  html[data-style="tech"][data-glass="on"] :is(.announcement, .hud, .filters, .search, .jy-dock, #jy-refract-weight)[style*="--lg-refract"] {
-    -webkit-backdrop-filter: var(--lg-refract) blur(var(--lg-b, 4px)) saturate(var(--lg-saturate)) brightness(var(--lg-bright));
-    backdrop-filter: var(--lg-refract) blur(var(--lg-b, 4px)) saturate(var(--lg-saturate)) brightness(var(--lg-bright));
-  }
-}
-
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  html[data-style="tech"][data-glass="on"][data-theme] .jy-dock {
-    background: var(--material-solid);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  html[data-style="tech"][data-glass="on"] :is(.filters, .search) {
-    background-color: var(--material-solid);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  html[data-style="tech"][data-glass="on"] .nav,
-  html.jy-scrolled[data-style="tech"][data-glass="on"] .nav {
-    background: var(--material-solid);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  html[data-style="tech"][data-glass="on"] :is(.filters, .search, .jy-dock, #jy-refract-weight)[style*="--lg-refract"] {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  html[data-style="tech"][data-glass="on"] :is(#jy-toast, #library-toast) {
-    background: var(--material-solid);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    text-shadow: none;
-  }
-  html[data-style="tech"][data-glass="on"] :is(.announcement, .hud, #jy-refract-weight)[style*="--lg-refract"] {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  html[data-style="tech"][data-glass="on"] :is(.announcement, .hud, #settings, .jy-screen[data-screen="set"], .jy-screen[data-screen="search"], .jy-screen[data-screen="fav"]) {
+/* Keep a readable opaque path for system accessibility preferences. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  html[data-style="tech"][data-glass="on"] :is(.announcement, .hud, #settings, #jy-palette, .jy-screen, .nav, .jy-dock, .filters, .search, #jy-toast, #library-toast),
+  html.jy-scrolled[data-style="tech"][data-glass="on"] .nav,
+  html[data-style="tech"][data-glass="on"] :is(.announcement, .hud)[style*="--lg-refract"] {
+    --lg-reading: var(--surface);
     background-color: var(--material-solid);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     text-shadow: none;
   }
-  html[data-style="tech"][data-glass="on"] #settings::backdrop {
+  html[data-style="tech"][data-glass="on"] :is(#settings, #jy-palette)::backdrop {
     background: color-mix(in srgb, var(--bg) 70%, #000 30%);
   }
-  html[data-style="tech"][data-glass="on"] :is(.hud-rows dt, .hud-tag, .announcement-date, .announcement-label, .setting-label, .glass-description, .js-label) {
-    background: none;
-    box-shadow: none;
-  }
-}
-@media (prefers-contrast: more) {
-  html[data-style="tech"][data-glass="on"] #settings::backdrop {
-    background: color-mix(in srgb, var(--bg) 70%, #000 30%);
+  html[data-style="tech"][data-glass="on"] :is(.announcement, .hud, .jy-dock)::after {
+    content: none;
   }
 }

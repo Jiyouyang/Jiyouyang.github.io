@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-08-clear-glass', date: '2026-12-08', type: 'improved', glassOnly: true, content: {
+    'zh-CN': ['打磨 JY//OS 清透玻璃', ['开启玻璃后，公告、状态面板和导航更清透。手机搜索、常用和设置分别调整材质，文字与结果使用局部中性衬底。']],
+    'zh-TW': ['打磨 JY//OS 清透玻璃', ['開啟玻璃後，公告、狀態面板和導覽更清透。手機搜尋、常用和設定分別調整材質，文字與結果使用局部中性襯底。']],
+    en: ['Refined JY//OS clear glass', ['With glass enabled, announcements, the status panel, and navigation have clearer surfaces. Mobile Search, Favorites, and Settings use individually tuned glass and local neutral backgrounds for text.']],
+    ja: ['JY//OSのクリアガラスを調整', ['ガラスをオンにすると、お知らせ・ステータス・ナビゲーションの透明感が高まります。モバイルの検索・お気に入り・設定は画面ごとに調整し、文字と検索結果の下に中間色の背景を敷きました。']]
+  } },
   { id: '2026-12-08-tool-order', date: '2026-12-08', type: 'improved', content: {
     'zh-CN': ['调整首页工具入口顺序', ['电脑工具和手机工具相邻排列，放在游戏资源下方。']],
     'zh-TW': ['調整首頁工具入口順序', ['電腦工具和手機工具相鄰排列，放在遊戲資源下方。']],
@@ -832,9 +838,11 @@ function renderAnnouncements() {
   clearInterval(announcementTimer);
   clearTimeout(announcementTransitionTimer);
   $('#announcement-title').classList.remove('is-leaving', 'is-entering');
-  const orderedAnnouncements = [...announcements].sort((left, right) =>
-    Number(Boolean(right.pinned)) - Number(Boolean(left.pinned)) || right.date.localeCompare(left.date)
-  );
+  const orderedAnnouncements = announcements
+    .filter(entry => !entry.glassOnly || document.documentElement.dataset.edition !== 'no-glass')
+    .sort((left, right) =>
+      Number(Boolean(right.pinned)) - Number(Boolean(left.pinned)) || right.date.localeCompare(left.date)
+    );
   const latest = orderedAnnouncements[0];
   if (!latest) { $('#top').hidden = true; $('.brand').href = '#hero-top'; return; }
   $('#top').hidden = false;
