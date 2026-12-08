@@ -589,7 +589,6 @@ html[data-style]:not([data-style="tech"]) {
   & .hub-mark { width: 64px; height: 64px; font-size: 21px; }
   & .hub-body { min-width: 0; padding: 18px 20px 16px; }
   & .hub-body h3 { margin: 8px 0 6px; font-size: clamp(17px, 2vw, 19px); }
-  & .library-entry > .hub-card :is(.hub-topline, h3) { padding-inline-end: 100px; }
   & .hub-card :is(h3, .hub-tag) { min-width: 0; overflow-wrap: anywhere; }
   & .hub-card .hub-arrow { display: none; }
   & .hub-card:has(> .hub-domain) > .hub-visual { grid-row: span 2; }
@@ -639,12 +638,11 @@ html[data-style]:not([data-style="tech"]) {
     & .platform-art { min-height: 80px; height: 80px; }
     & .platform-art svg { width: 44px; height: 44px; }
     & #resource-grid[data-view="list"] {
-      & .library-entry > .resource-card { align-items: start; padding: 14px; }
+      & .library-entry > .resource-card { align-items: start; padding: 14px 14px var(--library-action-room); }
       & .resource-visual { align-self: start; }
       & .resource-body { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tag" "title" "desc" "meta"; }
-      & :is(.resource-tag, h3) { padding-inline-end: 92px; }
       & :is(.resource-arrow, .resource-domain) { display: none; }
-      & .entry-actions { top: 10px; right: 10px; transform: none; }
+      & .entry-actions { inset: auto 10px 8px auto; transform: none; }
     }
   }
 }

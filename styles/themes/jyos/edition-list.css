@@ -31,17 +31,16 @@ html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .entry-a
   html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-metadata { margin-top: 6px; }
 }
 @media (max-width: 700px) {
-  html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-card { align-items: start; padding: 14px; }
+  html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-card { align-items: start; padding: 14px 14px var(--library-action-room); }
   html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-visual { align-self: start; }
   html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-body {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "tag" "title" "desc" "meta";
   }
-  html[data-style="tech"] #resource-grid[data-view="list"] .library-entry :is(.resource-tag, h3) { padding-right: 88px; }
   html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-arrow,
   html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-domain { display: none; }
   html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .resource-metadata { margin-top: 8px; }
-  html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .entry-actions { top: 10px; transform: none; right: 10px; }
+  html[data-style="tech"] #resource-grid[data-view="list"] .library-entry .entry-actions { inset: auto 10px 8px auto; transform: none; }
 }
 
 /* Nothing to reorder yet: hide the ghost button instead of showing a disabled one */

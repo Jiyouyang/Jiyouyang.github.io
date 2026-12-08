@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-08-card-actions', date: '2026-12-08', type: 'fixed', content: {
+    'zh-CN': ['修复卡片按钮遮挡简介', ['专区小卡片、首页精选与窄屏紧凑列表为收藏和复制按钮预留独立空间，按钮不会遮住简介。']],
+    'zh-TW': ['修正卡片按鈕遮擋簡介', ['專區小卡片、首頁精選與窄螢幕緊湊清單為收藏和複製按鈕預留獨立空間，按鈕不會遮住簡介。']],
+    en: ['Card actions no longer cover descriptions', ['Hub cards, featured cards, and compact lists on narrow screens now reserve space for favorite and copy buttons.']],
+    ja: ['カードのボタンが説明文に重なる問題を修正', ['各カテゴリのカード・おすすめカード・狭い画面のコンパクト表示に、お気に入りとコピーのボタン用スペースを確保しました。']]
+  } },
   { id: '2026-12-08-clear-glass', date: '2026-12-08', type: 'improved', glassOnly: true, content: {
     'zh-CN': ['打磨 JY//OS 清透玻璃', ['开启玻璃后，公告、状态面板和导航更清透。手机搜索、常用和设置分别调整材质，文字与结果使用局部中性衬底。']],
     'zh-TW': ['打磨 JY//OS 清透玻璃', ['開啟玻璃後，公告、狀態面板和導覽更清透。手機搜尋、常用和設定分別調整材質，文字與結果使用局部中性襯底。']],

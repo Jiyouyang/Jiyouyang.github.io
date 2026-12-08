@@ -6,7 +6,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = sorted(path.name for path in ROOT.glob('*.html'))
 SHARED_ASSET_VERSION = '20261205-sharedexperience'
-NO_GLASS_CACHE_VERSION = '20261208-tool-order'
+EDITION_LIST_VERSION = '20261208-card-actions'
+NO_GLASS_CACHE_VERSION = '20261208-card-actions'
 LOCAL_PAGES = re.compile(r"""(?<=['"])/(?=(?:%s)(?:[?#'"]))""" %
                          '|'.join(map(re.escape, PAGES + ['sw.js', 'site.webmanifest'])))
 
@@ -34,7 +35,7 @@ def build(edition):
         page = page.replace('/scripts/resource-catalog.js?', prefix + '/scripts/resource-catalog.js?')
         page = re.sub(r'(/scripts/site-style\.js\?v=)[\w-]+',
                       rf'\g<1>{SHARED_ASSET_VERSION}', page)
-        styles = f'<link rel="stylesheet" href="/styles/themes/jyos/edition-list.css?v={SHARED_ASSET_VERSION}">'
+        styles = f'<link rel="stylesheet" href="/styles/themes/jyos/edition-list.css?v={EDITION_LIST_VERSION}">'
         glass_link = r'<link rel="stylesheet" href="/styles/themes/liquid-glass\.css[^\n]+'
         page, count = re.subn(glass_link,
                               lambda match: styles + ('\n' + match[0] if edition == 'liquid-glass' else ''),
