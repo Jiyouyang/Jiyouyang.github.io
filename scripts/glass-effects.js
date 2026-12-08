@@ -1,53 +1,20 @@
-/* JY//OS glass extras: pointer glint on the status panels, and edge refraction on Chromium. */
+/* Optional rim-only refraction for Chromium. Other engines use the CSS glass. */
 (() => {
   'use strict';
   const root = document.documentElement;
-  const PANELS = '.announcement, .hud';
-  const LENSES = '.announcement, .hud, .filters, .search, .jy-dock';
-  const active = () => root.dataset.glass === 'on' && root.dataset.style === 'tech';
-
-  /* ---------- pointer glint (fine pointers only) ---------- */
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    let glintPanel = null;
-    let glintFrame = 0;
-    const clearGlint = () => {
-      cancelAnimationFrame(glintFrame);
-      glintFrame = 0;
-      glintPanel?.style.removeProperty('--lg-px');
-      glintPanel?.style.removeProperty('--lg-py');
-      glintPanel = null;
-    };
-    document.addEventListener('pointermove', event => {
-      const panel = active() && event.pointerType !== 'touch' ? event.target.closest?.(PANELS) : null;
-      if (panel !== glintPanel) clearGlint();
-      if (!panel || glintFrame) return;
-      glintPanel = panel;
-      glintFrame = requestAnimationFrame(() => {
-        glintFrame = 0;
-        const box = panel.getBoundingClientRect();
-        panel.style.setProperty('--lg-px', Math.round(event.clientX - box.left) + 'px');
-        panel.style.setProperty('--lg-py', Math.round(event.clientY - box.top) + 'px');
-      });
-    }, { passive: true });
-    document.addEventListener('pointerleave', clearGlint);
-  }
-
-  /* ---------- edge refraction: Chromium only ----------
-     backdrop-filter: url(#svg-filter) is not implemented by Safari or Firefox, so there the
-     panels simply stay on the plain CSS glass. A displacement map pulls the backdrop at the
-     rim, like a thick lens, and leaves the middle untouched. */
-  const chromium = !!navigator.userAgentData?.brands?.some(item => item.brand === 'Chromium');
-  const quiet = matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)');
+  const selector = '.announcement, .hud';
+  const chromium = navigator.userAgentData?.brands?.some(item => item.brand === 'Chromium');
   if (!chromium || !window.ResizeObserver || !CSS.supports('backdrop-filter', 'blur(1px)')) return;
 
+  const quiet = matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active), (prefers-reduced-motion: reduce)');
+  const active = () => root.dataset.glass === 'on' && root.dataset.style === 'tech' && !quiet.matches;
   const NS = 'http://www.w3.org/2000/svg';
-  const BEZEL = 24;      // px of rim that bends light
-  const STRENGTH = 13;   // px of the strongest displacement
-  const DISPERSION = .1; // red and blue bend slightly differently, like thick glass
-  const MAX_AREA = 520000;
+  const BEZEL = 9;      // Width of the refracting rim in CSS pixels.
+  const STRENGTH = 3;   // Maximum displacement in CSS pixels.
+  const MAX_AREA = 360000;
   let svg = null;
   let serial = 0;
-  const seen = new WeakMap();   // panel -> { id, filter, key }
+  const seen = new Map();   // panel -> { id, filter, key }
 
   function mount() {
     if (svg) return svg;
@@ -60,7 +27,7 @@
     return svg;
   }
 
-  function buildMap(w, h, radius, bezelMax) {
+  function buildMap(w, h, radius) {
     const canvas = document.createElement('canvas');
     canvas.width = w;
     canvas.height = h;
@@ -68,7 +35,7 @@
     const image = ctx.createImageData(w, h);
     const data = image.data;
     const r = Math.max(0, Math.min(radius, w / 2, h / 2));
-    const bezel = Math.min(bezelMax, Math.min(w, h) / 3.2);
+    const bezel = Math.min(BEZEL, Math.min(w, h) / 4);
     const hw = w / 2;
     const hh = h / 2;
     for (let y = 0; y < h; y++) {
@@ -116,13 +83,12 @@
   }
 
   function refresh(panel) {
-    if (!active() || quiet.matches) { clear(panel); return; }
+    if (!active()) { clear(panel); return; }
     const w = Math.round(panel.offsetWidth);
     const h = Math.round(panel.offsetHeight);
     if (w < 40 || h < 40 || w * h > MAX_AREA) { clear(panel); return; }
     const radius = parseFloat(getComputedStyle(panel).borderTopLeftRadius) || 0;
-    const bezelMax = panel.matches('.jy-dock, .filters, .search') ? 16 : BEZEL;
-    const key = w + 'x' + h + 'r' + radius + 'b' + bezelMax;
+    const key = w + 'x' + h + 'r' + radius;
     let state = seen.get(panel);
     if (state && state.key === key) return;
     if (!state) {
@@ -139,33 +105,13 @@
       image.setAttribute('x', '0');
       image.setAttribute('y', '0');
       image.setAttribute('preserveAspectRatio', 'none');
-      const parts = [image];
-      const channels = [['R', 1 + DISPERSION, '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'],
-                        ['G', 1, '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0'],
-                        ['B', 1 - DISPERSION, '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0']];
-      const displaced = [];
-      for (const [name, factor, matrix] of channels) {
-        const displace = document.createElementNS(NS, 'feDisplacementMap');
-        displace.setAttribute('in', 'SourceGraphic');
-        displace.setAttribute('in2', 'map');
-        displace.setAttribute('scale', String(STRENGTH * 2 * factor));
-        displace.setAttribute('xChannelSelector', 'R');
-        displace.setAttribute('yChannelSelector', 'G');
-        displace.setAttribute('result', 'd' + name);
-        const only = document.createElementNS(NS, 'feColorMatrix');
-        only.setAttribute('in', 'd' + name);
-        only.setAttribute('type', 'matrix');
-        only.setAttribute('values', matrix);
-        only.setAttribute('result', 'c' + name);
-        parts.push(displace, only);
-        displaced.push('c' + name);
-      }
-      const rg = document.createElementNS(NS, 'feBlend');
-      rg.setAttribute('in', displaced[0]); rg.setAttribute('in2', displaced[1]); rg.setAttribute('mode', 'screen'); rg.setAttribute('result', 'rg');
-      const rgb = document.createElementNS(NS, 'feBlend');
-      rgb.setAttribute('in', 'rg'); rgb.setAttribute('in2', displaced[2]); rgb.setAttribute('mode', 'screen');
-      parts.push(rg, rgb);
-      filter.append(...parts);
+      const displacement = document.createElementNS(NS, 'feDisplacementMap');
+      displacement.setAttribute('in', 'SourceGraphic');
+      displacement.setAttribute('in2', 'map');
+      displacement.setAttribute('scale', String(STRENGTH * 2));
+      displacement.setAttribute('xChannelSelector', 'R');
+      displacement.setAttribute('yChannelSelector', 'G');
+      filter.append(image, displacement);
       mount().append(filter);
       state = { id, filter, image, key: '' };
       seen.set(panel, state);
@@ -173,7 +119,7 @@
     state.key = key;
     state.image.setAttribute('width', String(w));
     state.image.setAttribute('height', String(h));
-    const url = buildMap(w, h, radius, bezelMax);
+    const url = buildMap(w, h, radius);
     state.image.setAttribute('href', url);
     state.image.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', url);
     panel.style.setProperty('--lg-refract', 'url(#' + state.id + ')');
@@ -182,27 +128,35 @@
   const resizer = new ResizeObserver(entries => {
     for (const entry of entries) refresh(entry.target);
   });
-  const watched = new WeakSet();
+  const watched = new Set();
+
   function scan() {
-    document.querySelectorAll(LENSES).forEach(panel => {
-      if (!watched.has(panel)) { watched.add(panel); resizer.observe(panel); }
+    const panels = active() ? new Set(document.querySelectorAll(selector)) : new Set();
+    for (const panel of watched) {
+      if (panels.has(panel)) continue;
+      resizer.unobserve(panel);
+      clear(panel);
+      watched.delete(panel);
+    }
+    for (const panel of panels) {
+      if (!watched.has(panel)) {
+        watched.add(panel);
+        resizer.observe(panel);
+      }
       refresh(panel);
-    });
+    }
   }
+
   let scanFrame = 0;
   const schedule = () => {
     if (scanFrame) return;
     scanFrame = requestAnimationFrame(() => { scanFrame = 0; scan(); });
   };
 
-  new MutationObserver(schedule).observe(root, { attributes: true, attributeFilter: ['data-glass', 'data-style', 'data-theme'] });
-  quiet.addEventListener?.('change', schedule);
-  // Panels such as the status card are created by other scripts shortly after load.
-  const late = new MutationObserver(schedule);
-  const start = () => {
-    schedule();
-    late.observe(document.body, { childList: true, subtree: true });
-    setTimeout(() => late.disconnect(), 8000);
-  };
-  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start, { once: true });
+  new MutationObserver(schedule).observe(root, { attributes: true, attributeFilter: ['data-glass', 'data-style'] });
+  // The HUD is inserted by theme-effects and replaced when the theme changes.
+  const hero = document.getElementById('hero-top');
+  if (hero) new MutationObserver(schedule).observe(hero, { childList: true });
+  quiet.addEventListener('change', schedule);
+  schedule();
 })();
