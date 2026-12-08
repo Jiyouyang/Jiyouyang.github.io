@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-08-tool-order', date: '2026-12-08', type: 'improved', content: {
+    'zh-CN': ['调整首页工具入口顺序', ['电脑工具和手机工具相邻排列，放在游戏资源下方。']],
+    'zh-TW': ['調整首頁工具入口順序', ['電腦工具和手機工具相鄰排列，放在遊戲資源下方。']],
+    en: ['Reordered the tool hubs', ['PC Tools and Phone Tools now sit together below the game resources.']],
+    ja: ['ホームのツール入口の順序を変更', ['PCツールとスマートフォンツールをゲーム関連リソースの下に並べました。']]
+  } },
   { id: '2026-12-08-tool-categories', date: '2026-12-08', type: 'improved', content: {
     'zh-CN': ['电脑和手机工具新增独立分类页', ['电脑工具可进入 Windows、Mac 和通用工具，手机工具可进入 iOS 和 Android。打开对应分类即可浏览工具。']],
     'zh-TW': ['電腦和手機工具新增獨立分類頁', ['電腦工具可進入 Windows、Mac 和通用工具，手機工具可進入 iOS 和 Android。開啟對應分類即可瀏覽工具。']],
@@ -780,8 +786,17 @@ const announcements = [
   }
 ];
 
-const featuredOrder = { minecraft: 0, genshin: 1, zzz: 2, hsr: 3, endfield: 4, computer: 5 };
-resources.sort((left, right) => (featuredOrder[left.id] ?? 6) - (featuredOrder[right.id] ?? 6));
+const gameOrder = ['minecraft', 'genshin', 'zzz', 'hsr', 'endfield'];
+function homeResourceOrder(resource) {
+  if (resource.category === 'games') {
+    const position = gameOrder.indexOf(resource.id);
+    return position === -1 ? gameOrder.length : position;
+  }
+  if (resource.id === 'computer') return gameOrder.length + 1;
+  if (resource.id === 'phone-tools') return gameOrder.length + 2;
+  return gameOrder.length + 3;
+}
+resources.sort((left, right) => homeResourceOrder(left) - homeResourceOrder(right));
 
 const $ = selector => document.querySelector(selector);
 const settings = $('#settings');
@@ -882,7 +897,9 @@ function renderResources() {
     (matches(resource) || matchingHubs.has(resource.id))
   );
   $('#count').textContent = t('library.count', { n: String(list.length) });
-  $('#resource-grid').innerHTML = list.length ? list.map(resource => {
+  const grid = $('#resource-grid');
+  grid.toggleAttribute('data-all-resources', category === 'all' && !query);
+  grid.innerHTML = list.length ? list.map(resource => {
     const [title, description] = localized(resource);
     const linkAttributes = resource.internal ? '' : ' target="_blank" rel="noopener noreferrer"';
     const arrow = resource.internal ? '→' : '↗';
