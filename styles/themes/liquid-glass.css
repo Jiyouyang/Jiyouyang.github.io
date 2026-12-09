@@ -22,24 +22,27 @@ html[data-style][data-glass="on"] :is(.announcement, .hud, #settings, .jy-screen
 /* Clear glass: neutral tint in the center, directional light at the edge. */
 html[data-style="tech"][data-glass="on"] {
   --lg-neutral: #fcfcfc;
-  --lg-reading: color-mix(in srgb, var(--lg-neutral) 94%, transparent);
+  --lg-reading-strength: 90%;
+  --lg-reading: color-mix(in srgb, var(--lg-neutral) var(--lg-reading-strength), transparent);
+  --lg-heading: color-mix(in srgb, var(--lg-neutral) 68%, transparent);
   --lg-fallback: color-mix(in srgb, var(--lg-neutral) 92%, transparent);
   --lg-hairline: rgb(14 19 24 / .21);
   --lg-edge-light: rgb(255 255 255 / .9);
   --lg-edge-shade: rgb(22 26 31 / .18);
-  --lg-panel-tint: 4%;
-  --lg-nav-tint: 7%;
-  --lg-dock-tint: 5%;
+  --lg-panel-tint: 2%;
+  --lg-nav-tint: 3%;
+  --lg-dock-tint: 2%;
   --lg-spring: linear(0, .26 6%, .62 13%, .9 21%, 1.06 30%, 1.08 36%, 1.03 47%, .99 58%, 1 72%, 1);
 }
 html[data-style="tech"][data-glass="on"][data-theme="dark"] {
   --lg-neutral: #18181a;
+  --lg-reading-strength: 80%;
   --lg-hairline: rgb(246 246 248 / .23);
   --lg-edge-light: rgb(248 248 250 / .45);
   --lg-edge-shade: rgb(0 0 0 / .47);
-  --lg-panel-tint: 8%;
-  --lg-nav-tint: 6%;
-  --lg-dock-tint: 6%;
+  --lg-panel-tint: 4%;
+  --lg-nav-tint: 3%;
+  --lg-dock-tint: 3%;
 }
 
 /* These are surface colors. Text, icons, and existing corner marks stay opaque. */
@@ -56,42 +59,42 @@ html.jy-scrolled[data-style="tech"][data-glass="on"] .nav {
   backdrop-filter: none;
 }
 html[data-style="tech"][data-glass="on"] :is(#settings, #jy-palette)::backdrop {
-  background: color-mix(in srgb, var(--lg-neutral) 4%, transparent);
+  background: color-mix(in srgb, var(--lg-neutral) 1%, transparent);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 html[data-style="tech"][data-glass="on"] #jy-palette::backdrop {
-  background: color-mix(in srgb, var(--lg-neutral) 6%, transparent);
+  background: color-mix(in srgb, var(--lg-neutral) 2%, transparent);
 }
 html[data-style="tech"][data-glass="on"] :is(.announcement, .hud) {
   --lg-tint: var(--lg-panel-tint);
   --lg-blur: 2px;
 }
 html[data-style="tech"][data-glass="on"] :is(.filters, .search) {
-  --lg-tint: 8%;
+  --lg-tint: 4%;
   --lg-blur: 3px;
 }
 html[data-style="tech"][data-glass="on"] .nav {
   --lg-tint: var(--lg-nav-tint);
-  --lg-blur: 5px;
+  --lg-blur: 4px;
 }
 html[data-style="tech"][data-glass="on"] :is(#settings, .jy-screen[data-screen="set"]) {
-  --lg-tint: 9%;
-  --lg-blur: 8px;
+  --lg-tint: 4%;
+  --lg-blur: 7px;
 }
 html[data-style="tech"][data-glass="on"] :is(#jy-palette, .jy-screen[data-screen="search"]) {
-  --lg-tint: 12%;
-  --lg-blur: 9px;
+  --lg-tint: 5%;
+  --lg-blur: 8px;
 }
 html[data-style="tech"][data-glass="on"] .jy-screen[data-screen="fav"] {
-  --lg-tint: 7%;
-  --lg-blur: 6px;
+  --lg-tint: 3%;
+  --lg-blur: 5px;
 }
 
 @media (max-width: 700px) {
   html[data-style="tech"][data-glass="on"] .jy-dock {
     --lg-tint: var(--lg-dock-tint);
-    --lg-blur: 4px;
+    --lg-blur: 3px;
     background: var(--lg-fallback);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -102,13 +105,13 @@ html[data-style="tech"][data-glass="on"] .jy-screen[data-screen="fav"] {
   }
   /* Preserve the sliding selector and its pressed geometry. Only change its finish. */
   html[data-style="tech"][data-glass="on"] .jy-dock::before {
-    background: color-mix(in srgb, var(--lg-neutral) 38%, transparent);
+    background: color-mix(in srgb, var(--lg-neutral) 26%, transparent);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     box-shadow: inset 0 0 0 1px var(--lg-hairline), inset 0 -1px 0 var(--sig);
   }
   html[data-style="tech"][data-glass="on"][data-theme="dark"] .jy-dock::before {
-    background: rgb(250 250 250 / .12);
+    background: rgb(250 250 250 / .08);
   }
   html[data-style="tech"][data-glass="on"] .jy-dock button {
     color: var(--ink);
@@ -172,7 +175,7 @@ html[data-style="tech"][data-glass="on"] :is(.jy-screen, #settings) :is(.js-head
 html[data-style="tech"][data-glass="on"] #jy-palette .jp-group {
   width: fit-content;
   max-width: 100%;
-  background-color: var(--lg-reading);
+  background-color: var(--lg-heading);
   color: var(--ink);
 }
 html[data-style="tech"][data-glass="on"] :is(.jy-screen, #jy-palette) :is(.js-chip, .js-opt, .jp-item):is(
@@ -247,6 +250,7 @@ html[data-style="tech"][data-glass="on"][data-theme="dark"] :is(#jy-toast, #libr
   html.jy-scrolled[data-style="tech"][data-glass="on"] .nav,
   html[data-style="tech"][data-glass="on"] :is(.announcement, .hud)[style*="--lg-refract"] {
     --lg-reading: var(--surface);
+    --lg-heading: var(--surface);
     background-color: var(--material-solid);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -254,6 +258,9 @@ html[data-style="tech"][data-glass="on"][data-theme="dark"] :is(#jy-toast, #libr
   }
   html[data-style="tech"][data-glass="on"] :is(#settings, #jy-palette)::backdrop {
     background: color-mix(in srgb, var(--bg) 70%, #000 30%);
+  }
+  html[data-style="tech"][data-glass="on"][data-theme] .jy-dock::before {
+    background: var(--wash);
   }
   html[data-style="tech"][data-glass="on"] :is(.announcement, .hud, .jy-dock)::after {
     content: none;

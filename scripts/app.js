@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-09-clear-tint', date: '2026-12-09', type: 'improved', glassOnly: true, content: {
+    'zh-CN': ['让 JY//OS 玻璃更清透', ['减淡面板底色与弹窗遮罩，让后面的页面更清楚。搜索结果和设置文字仍有局部衬底。']],
+    'zh-TW': ['讓 JY//OS 玻璃更清透', ['減淡面板底色與彈窗遮罩，讓後方的頁面更清楚。搜尋結果和設定文字仍有局部襯底。']],
+    en: ['Clearer JY//OS glass surfaces', ['Lighter surface tints and dialog backdrops reveal more of the page behind them. Text in search and settings keeps a local backing.']],
+    ja: ['JY//OSのガラスをさらに透明に', ['パネルとダイアログの背景色を薄くし、背後のページを見えやすくしました。検索結果や設定の文字には個別の下地を残しています。']]
+  } },
   { id: '2026-12-08-card-actions', date: '2026-12-08', type: 'fixed', content: {
     'zh-CN': ['修复卡片按钮遮挡简介', ['专区小卡片、首页精选与窄屏紧凑列表为收藏和复制按钮预留独立空间，按钮不会遮住简介。']],
     'zh-TW': ['修正卡片按鈕遮擋簡介', ['專區小卡片、首頁精選與窄螢幕緊湊清單為收藏和複製按鈕預留獨立空間，按鈕不會遮住簡介。']],
