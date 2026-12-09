@@ -68,6 +68,9 @@ const base = process.argv[2] || 'http://127.0.0.1:8767';
         return getComputedStyle(el.querySelector('.jy-sweep')).animationName;
       });
       assert.equal(sweep, 'jy-sweep');
+      const filtered = page.locator('#resource-grid .resource-card').first();
+      await filtered.scrollIntoViewIfNeeded();
+      await page.locator('#resource-grid .resource-card[data-rv].jy-in').first().waitFor();
       await page.keyboard.press('Control+k');
       assert.ok(await page.locator('#jy-palette').isVisible());
       if (style !== 'tech') {
@@ -111,6 +114,13 @@ const base = process.argv[2] || 'http://127.0.0.1:8767';
       await page.goto(base);
       console.log('PASS ' + style + ': homepage, phone navigation, all download pages and platforms');
     }
+    // The ticking clock should update its text without replacing page elements.
+    const clock = page.locator('[data-hud="time"]');
+    const clockText = await clock.evaluateHandle(el => el.firstChild);
+    const initial = await clock.textContent();
+    await page.waitForFunction(value => document.querySelector('[data-hud="time"]').textContent !== value, initial);
+    assert.ok(await clock.evaluate((el, original) => el.firstChild === original, clockText));
+    await clockText.dispose();
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

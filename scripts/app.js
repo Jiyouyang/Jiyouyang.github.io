@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-09-reliability', date: '2026-12-09', type: 'improved', content: {
+    'zh-CN': ['减少卡片重复检查，改善缓存异常时的访问', ['首页时钟更新时省去整页卡片检查。浏览器缓存不可用时，已成功下载的页面和文件仍可使用。']],
+    'zh-TW': ['減少卡片重複檢查，改善快取異常時的存取', ['首頁時鐘更新時省去整頁卡片檢查。瀏覽器快取無法使用時，已成功下載的頁面和檔案仍可使用。']],
+    en: ['Fewer card scans and more reliable loading', ['Clock updates no longer trigger a page-wide card scan. Downloaded pages and files remain usable if browser storage fails.']],
+    ja: ['カードの再確認を減らし、読み込みを改善', ['時計が進むたびに全カードを調べる処理を省きました。キャッシュが使えない場合も、取得できたページやファイルを表示します。']]
+  } },
   { id: '2026-12-09-clear-tint', date: '2026-12-09', type: 'improved', glassOnly: true, content: {
     'zh-CN': ['让 JY//OS 玻璃更清透', ['减淡面板底色与弹窗遮罩，让后面的页面更清楚。搜索结果和设置文字仍有局部衬底。']],
     'zh-TW': ['讓 JY//OS 玻璃更清透', ['減淡面板底色與彈窗遮罩，讓後方的頁面更清楚。搜尋結果和設定文字仍有局部襯底。']],

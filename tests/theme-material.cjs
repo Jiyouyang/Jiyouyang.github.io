@@ -32,7 +32,9 @@ const surface = (page, target) => page.locator(target).first().evaluate(el => {
           const card = await surface(page, '.resource-card');
           await button(page, 'on').click();
           assert.equal(await state(page), 'on');
-          await page.waitForFunction(target => getComputedStyle(document.querySelector(target)).backdropFilter.includes('blur(16px)'), modal);
+          const blur = theme === 'tech' ? 'blur(7px)' : 'blur(16px)';
+          await page.waitForFunction(({ target, blur }) =>
+            getComputedStyle(document.querySelector(target)).backdropFilter.includes(blur), { target: modal, blur });
           const after = await surface(page, modal);
           assert.deepEqual(after.slice(0, 3), before.slice(0, 3), theme + ' ' + mode);
           assert.notEqual(after[5], before[5]);
@@ -61,6 +63,25 @@ const surface = (page, target) => page.locator(target).first().evaluate(el => {
       assert.deepEqual(errors, []);
       await page.close();
     }
+    const restricted = await browser.newPage({ serviceWorkers: 'block' });
+    const errors = [];
+    restricted.on('pageerror', error => errors.push(error.message));
+    await restricted.addInitScript(() => {
+      window.blockedDraws = 0;
+      const getContext = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+        if (type === '2d') { window.blockedDraws++; return null; }
+        return getContext.call(this, type, ...args);
+      };
+    });
+    await restricted.goto(base + '/liquid-glass/');
+    await openSettings(restricted);
+    await button(restricted, 'on').click();
+    await restricted.waitForFunction(() => window.blockedDraws > 0);
+    assert.equal(await restricted.locator('[style*="--lg-refract"]').count(), 0);
+    assert.equal((await surface(restricted, '.hud'))[4], 'blur(2px)');
+    assert.deepEqual(errors, []);
+    await restricted.close();
     console.log('PASS seven themes, light/dark, both viewports, material-only scope, and independent settings');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

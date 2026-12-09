@@ -1157,9 +1157,26 @@
             entry.target.classList.add('jy-in');
           });
       }, { rootMargin: '0px 0px -5% 0px', threshold: [0, 0.06] });
-      const scan = () => $$(selector).forEach(el => { if (!el.dataset.rv) { el.dataset.rv = '1'; io.observe(el); } });
-      scan();
-      observe(MutationObserver, scan).observe(document.body, { childList: true, subtree: true });
+      function watchCard(card) {
+        card.dataset.rv = '1';
+        io.observe(card);
+      }
+      function visitCards(node, visit) {
+        if (node.nodeType !== Node.ELEMENT_NODE) return;
+        if (node.matches(selector)) visit(node);
+        node.querySelectorAll(selector).forEach(visit);
+      }
+      $$(selector).forEach(watchCard);
+      observe(MutationObserver, records => {
+        for (const record of records) {
+          for (const node of record.removedNodes) {
+            if (!node.isConnected) visitCards(node, card => io.unobserve(card));
+          }
+          for (const node of record.addedNodes) {
+            if (node.isConnected) visitCards(node, watchCard);
+          }
+        }
+      }).observe(document.body, { childList: true, subtree: true });
       listen(window, 'beforeprint', () => $$(selector).forEach(el => el.classList.add('jy-in')));
     }
 
@@ -1198,7 +1215,8 @@
           theme.textContent = [t(root.dataset.theme === 'dark' ? 'dark' : 'light'), accent?.textContent.trim()].filter(Boolean).join(' / ');
         }
       };
-      const tick = () => { const d = new Date(); time.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()); };
+      const clockText = time.firstChild;
+      const tick = () => { const d = new Date(); clockText.data = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()); };
       syncModules(); syncTheme(); tick();
       if (total) observe(MutationObserver, syncModules).observe(total, { childList: true, characterData: true, subtree: true });
       observe(MutationObserver, () => { syncTheme(); syncThemeColor(); }).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-accent'] });

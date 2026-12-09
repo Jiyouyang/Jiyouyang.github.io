@@ -32,6 +32,7 @@
     canvas.width = w;
     canvas.height = h;
     const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
     const image = ctx.createImageData(w, h);
     const data = image.data;
     const r = Math.max(0, Math.min(radius, w / 2, h / 2));
@@ -91,6 +92,10 @@
     const key = w + 'x' + h + 'r' + radius;
     let state = seen.get(panel);
     if (state && state.key === key) return;
+    // Some privacy settings allow CSS glass but block canvas readback.
+    let url;
+    try { url = buildMap(w, h, radius); } catch { url = null; }
+    if (!url || url === 'data:,') { clear(panel); return; }
     if (!state) {
       const id = 'jy-lg-refract-' + (++serial);
       const filter = document.createElementNS(NS, 'filter');
@@ -119,7 +124,6 @@
     state.key = key;
     state.image.setAttribute('width', String(w));
     state.image.setAttribute('height', String(h));
-    const url = buildMap(w, h, radius);
     state.image.setAttribute('href', url);
     state.image.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', url);
     panel.style.setProperty('--lg-refract', 'url(#' + state.id + ')');

@@ -1,6 +1,6 @@
 /* Offline support: after the first visit every page, style and script is available without a network.
    HTML is network-first (so updates show up immediately), assets are stale-while-revalidate. */
-const VERSION = 'jyedition-liquid-glass-20261209-clear-tint';
+const VERSION = 'jyedition-liquid-glass-20261209-reliability';
 const PAGES = ['/liquid-glass/', '/liquid-glass/index.html', '/liquid-glass/computer-tools.html', '/liquid-glass/computer-tools-windows.html', '/liquid-glass/computer-tools-mac.html', '/liquid-glass/computer-tools-common.html',
   '/liquid-glass/phone-tools.html', '/liquid-glass/phone-tools-ios.html', '/liquid-glass/phone-tools-android.html', '/liquid-glass/dev-resources.html', '/liquid-glass/endfield-download.html', '/liquid-glass/endfield.html', '/liquid-glass/genshin-download.html', '/liquid-glass/genshin.html', '/liquid-glass/game-resources.html',
   '/liquid-glass/hsr-download.html', '/liquid-glass/hsr.html', '/liquid-glass/japanese.html', '/liquid-glass/jlpt-score.html', '/liquid-glass/japanese-mock-exams.html', '/liquid-glass/minecraft-china.html', '/liquid-glass/minecraft-download.html', '/liquid-glass/minecraft-launchers.html', '/liquid-glass/minecraft-mobile.html',
@@ -36,27 +36,32 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== location.origin || url.pathname === '/liquid-glass/sw.js') return;
-  if (request.mode === 'navigate') {
+  const navigation = request.mode === 'navigate';
+  if (navigation) {
     if (!PAGES.includes(url.pathname)) return;
+  } else if (!/^\/(?:liquid-glass\/)?(?:assets|styles|scripts)\//.test(url.pathname) && url.pathname !== '/liquid-glass/site.webmanifest') return;
+
+  // Storage can be unavailable even while a network response is perfectly usable.
+  const cache = caches.open(VERSION).catch(() => null);
+  const cached = key => cache.then(store => store?.match(key)).catch(() => undefined);
+  const save = (key, copy) => cache.then(store => store?.put(key, copy)).catch(() => {});
+
+  if (navigation) {
     event.respondWith((async () => {
-      const cache = await caches.open(VERSION);
       try {
         const fresh = await fetch(request);
-        if (fresh.status >= 500) return (await cache.match(url.pathname)) || fresh;
-        if (fresh.ok) await cache.put(url.pathname, fresh.clone()).catch(() => {});
+        if (fresh.status >= 500) return (await cached(url.pathname)) || fresh;
+        if (fresh.ok) await save(url.pathname, fresh.clone());
         return fresh;
       } catch {
-        return (await cache.match(url.pathname)) || Response.error();
+        return (await cached(url.pathname)) || Response.error();
       }
     })());
     return;
   }
-  if (!/^\/(?:liquid-glass\/)?(?:assets|styles|scripts)\//.test(url.pathname) && url.pathname !== '/liquid-glass/site.webmanifest') return;
-  const cache = caches.open(VERSION);
-  const refresh = fetch(request).then(async response => {
-    if (response.ok) await (await cache).put(request, response.clone());
-    return response;
-  });
-  event.waitUntil(refresh.then(() => {}, () => {}));
-  event.respondWith(cache.then(async store => (await store.match(request)) || refresh));
+  const fresh = fetch(request);
+  event.waitUntil(fresh.then(response => {
+    if (response.ok) return save(request, response.clone());
+  }).catch(() => {}));
+  event.respondWith(cached(request).then(hit => hit || fresh));
 });
