@@ -58,12 +58,24 @@
   const escape = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
   const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true">' + ({ star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L2 9.6l6.2-.9Z"/>', copy: '<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/>', close: '<path d="m6 6 12 12M18 6 6 18"/>', up: '<path d="m6 14 6-6 6 6"/>', down: '<path d="m6 10 6 6 6-6"/>', search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>' }[name] || '') + '</svg>';
   let storageOK = true;
+  const unsaved = new Map();
   const read = (key, fallback) => {
+    if (unsaved.has(key)) return unsaved.get(key);
     let raw;
     try { raw = localStorage.getItem(key); } catch { storageOK = false; return fallback; }
     try { return raw === null ? fallback : JSON.parse(raw); } catch { return fallback; }
   };
-  const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); storageOK = true; return true; } catch { storageOK = false; return false; } };
+  const write = (key, value) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      unsaved.delete(key);
+      storageOK = true;
+    } catch {
+      unsaved.set(key, value);
+      storageOK = false;
+    }
+  };
+  const favoritesPersisted = () => storageOK && !unsaved.has('jy-favorites');
   const sanitizeFavorites = value => Array.isArray(value) ? [...new Set(value.filter(id => typeof id === 'string' && byId.has(id)))].slice(0, catalog.length) : [];
   const sanitizeHistory = value => Array.isArray(value) ? [...new Set(value.filter(q => typeof q === 'string').map(q => q.trim().slice(0, 120)).filter(Boolean))].slice(0, 6) : [];
   let favorites = sanitizeFavorites(read('jy-favorites', []));
@@ -78,18 +90,39 @@
     }
     return parents;
   }
-  function matches(item, query) {
+  let indexedLocale;
+  let searchIndexByItem = new WeakMap();
+  function searchMatcher(query) {
     const parts = normalize(query).split(' ').filter(Boolean);
-    // Hub names provide context. Only share aliases that identify the parent game.
-    const context = ancestors(item).flatMap(parent => [
-      ...Object.values(parent.content).map(([title]) => title),
-      ...(parent.shareAliasesWithChildren ? parent.aliases : [])
-    ]);
-    const haystack = normalize([
-      ...Object.values(item.content).flat(), item.domain, ...item.aliases, ...context,
-      ...item.platforms.map(text), text(item.category), item.rootAccess ? text('root_' + item.rootAccess) : ''
-    ].join(' '));
-    return parts.every(part => /^[a-z0-9]{1,2}$/.test(part) ? haystack.split(' ').some(word => word.startsWith(part)) : haystack.includes(part));
+    if (!parts.length) return () => true;
+    const locale = lang();
+    if (indexedLocale !== locale) {
+      indexedLocale = locale;
+      searchIndexByItem = new WeakMap();
+    }
+    const index = searchIndexByItem;
+    const tests = parts.map(part => ({
+      part, prefix: /^[a-z0-9]{1,2}$/.test(part)
+    }));
+    return item => {
+      let entry = index.get(item);
+      if (!entry) {
+        // Hub names provide context. Only share aliases that identify the parent game.
+        const context = ancestors(item).flatMap(parent => [
+          ...Object.values(parent.content).map(([title]) => title),
+          ...(parent.shareAliasesWithChildren ? parent.aliases : [])
+        ]);
+        const haystack = normalize([
+          ...Object.values(item.content).flat(), item.domain, ...item.aliases, ...context,
+          ...item.platforms.map(text), text(item.category), item.rootAccess ? text('root_' + item.rootAccess) : ''
+        ].join(' '));
+        entry = { haystack, words: haystack.split(' ') };
+        index.set(item, entry);
+      }
+      return tests.every(({ part, prefix }) => prefix
+        ? entry.words.some(word => word.startsWith(part))
+        : entry.haystack.includes(part));
+    };
   }
   const computerRequirement = { initial: 'firstSetup', altserver: 'macOrWindows', desktopApp: 'macOrWindows', macApp: 'mac' };
 
@@ -189,7 +222,7 @@
     write('jy-favorites', favorites);
     renderFavorites();
     syncActions();
-    notify(text(wasSaved ? 'removed' : 'saved') + (storageOK ? '' : ' · ' + text('temporary')));
+    notify(text(wasSaved ? 'removed' : 'saved') + (favoritesPersisted() ? '' : ' · ' + text('temporary')));
   }
   function renderFavorites() {
     const section = $('#favorites-section');
@@ -197,7 +230,7 @@
     if (favorites.length < 2) organizing = false;
     section.querySelector('h2').textContent = text('favorites');
     section.querySelector('.favorites-intro').textContent = text('favoritesHint');
-    section.querySelector('.favorites-storage').textContent = text(storageOK ? 'local' : 'temporary');
+    section.querySelector('.favorites-storage').textContent = text(favoritesPersisted() ? 'local' : 'temporary');
     const organize = $('#organize-favorites');
     organize.textContent = text(organizing ? 'done' : 'organize');
     organize.setAttribute('aria-pressed', String(organizing));
@@ -244,7 +277,7 @@
   function searchResults(query) {
     const normalized = normalize(query);
     const score = item => normalize(localized(item)[0]) === normalized ? 0 : normalize(localized(item)[0]).startsWith(normalized) ? 1 : item.home ? 2 : 3;
-    return catalog.filter(item => matches(item, query)).sort((a, b) => score(a) - score(b));
+    return catalog.filter(searchMatcher(query)).sort((a, b) => score(a) - score(b));
   }
   function renderSearch() {
     const input = $('#quick-search-input');
@@ -437,6 +470,6 @@
     initialized = true;
     refresh();
   }
-  window.JYLibrary = { text, matches, ancestors, tags, openSearch, rememberSearch, toggleFavorite, favoriteIds: () => favorites.slice(), searchHistory: () => recent.slice(), initHome, refresh };
+  window.JYLibrary = { text, searchMatcher, ancestors, tags, openSearch, rememberSearch, toggleFavorite, favoriteIds: () => favorites.slice(), searchHistory: () => recent.slice(), initHome, refresh };
   if (document.readyState === 'loading' && !document.getElementById('resource-grid')) document.addEventListener('DOMContentLoaded', init, { once: true }); else init();
 })();

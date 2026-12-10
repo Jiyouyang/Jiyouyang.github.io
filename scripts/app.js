@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-10-search-and-favorites', date: '2026-12-10', type: 'improved', content: {
+    'zh-CN': ['减少搜索重复处理，保留临时收藏', ['连续输入时复用已整理的检索文字。浏览器暂时无法保存收藏时，当前页面仍保留连续的收藏和取消操作。']],
+    'zh-TW': ['減少搜尋重複處理，保留暫存收藏', ['連續輸入時重用已整理的搜尋文字。瀏覽器暫時無法儲存收藏時，目前頁面仍保留連續的收藏與取消操作。']],
+    en: ['Less repeated search work and more reliable temporary favorites', ['Search reuses prepared text as you type. If the browser cannot save favorites, additions and removals are still kept on the current page.']],
+    ja: ['検索処理を軽減し、一時的なお気に入りを保持', ['入力中は整形済みの検索データを再利用します。ブラウザが保存できない間も、現在のページではお気に入りの追加と解除が反映されます。']]
+  } },
   { id: '2026-12-09-reliability', date: '2026-12-09', type: 'improved', content: {
     'zh-CN': ['减少卡片重复检查，改善缓存异常时的访问', ['首页时钟更新时省去整页卡片检查。浏览器缓存不可用时，已成功下载的页面和文件仍可使用。']],
     'zh-TW': ['減少卡片重複檢查，改善快取異常時的存取', ['首頁時鐘更新時省去整頁卡片檢查。瀏覽器快取無法使用時，已成功下載的頁面和檔案仍可使用。']],
@@ -915,7 +921,7 @@ function rotateAnnouncementSummary() {
 
 function renderResources() {
   const query = $('#search').value.trim().toLocaleLowerCase();
-  const matches = resource => window.JYLibrary.matches(resource, query);
+  const matches = window.JYLibrary.searchMatcher(query);
   const matchingHubs = new Set(query ? childResources.filter(matches).flatMap(resource =>
     window.JYLibrary.ancestors(resource).map(parent => parent.id)) : []);
   const list = resources.filter(resource =>

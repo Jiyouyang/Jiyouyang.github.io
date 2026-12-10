@@ -196,6 +196,32 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
     assert.equal(await blocked.locator('.favorite-entry').count(), 1);
     assert.match(await blocked.locator('.favorites-storage').textContent(), /未允许保存/);
     await denied.close();
+    const partial = await browser.newContext({ viewport: { width: 1366, height: 850 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
+    try {
+      await partial.addInitScript(() => {
+        localStorage.setItem('jy-favorites', '["mdn"]');
+        const write = Storage.prototype.setItem;
+        Storage.prototype.setItem = function(key, value) {
+          if (key === 'jy-favorites') throw new DOMException('Storage full', 'QuotaExceededError');
+          return write.call(this, key, value);
+        };
+      });
+      const temp = await partial.newPage();
+      temp.on('pageerror', error => errors.push(error.message));
+      await temp.goto(base + '/');
+      for (const id of ['github', 'genshin', 'mdn']) {
+        await temp.locator('#resource-grid [data-entry-id=' + id + '] [data-library-action=favorite]').click();
+      }
+      await temp.locator('[data-library-view=list]').click();
+      assert.deepEqual(await temp.locator('.favorite-entry').evaluateAll(items => items.map(item => item.dataset.favoriteId)), ['github', 'genshin']);
+      assert.match(await temp.locator('.favorites-storage').textContent(), /未允许保存/);
+      await temp.keyboard.press('Control+k');
+      const rows = temp.locator('#jy-palette a.jp-item');
+      assert.deepEqual(await rows.evaluateAll(items => items.map(item => item.getAttribute('href'))), ['https://github.com/', '/genshin.html']);
+      assert.deepEqual(await temp.evaluate(() => JSON.parse(localStorage.getItem('jy-favorites'))), ['mdn']);
+    } finally {
+      await partial.close();
+    }
     assert.deepEqual(errors, []);
     console.log('PASS library: 16 home entries + 200 hub entries,', hubChecks, 'translated hub cards, favorites/reorder/persistence, shortcut/history/return state,', copies, 'live platform copies, manual fallback,', layouts, 'theme/mode/language/layout combinations, storage denied');
   } finally { await browser.close(); }

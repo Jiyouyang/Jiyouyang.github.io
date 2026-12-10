@@ -133,6 +133,7 @@
     /* ------------------------------------------------------------ catalog */
     const catalog = Array.isArray(window.JYCatalog) ? window.JYCatalog : [];
     const byId = new Map(catalog.map(item => [item.id, item]));
+    const favIds = () => window.JYLibrary.favoriteIds().filter(id => byId.has(id));
     const localized = item => item.content?.[lang()] || item.content?.['zh-CN'] || ['', ''];
     const categoryName = item => window.JYLibrary?.text ? window.JYLibrary.text(item.category) : item.category;
 
@@ -147,9 +148,9 @@
     }
     // Approximate hits are a fallback for queries with no direct catalogue matches.
     const fuzzyResourceScore = 5;
-    function resourceScore(item, query, nq) {
+    function resourceScore(item, matches, nq) {
       const [title] = localized(item), nt = norm(title);
-      if (window.JYLibrary?.matches?.(item, query)) {
+      if (matches?.(item)) {
         if (nt === nq) return 0;
         const isNamedAlias = !item.home || !item.internal || item.shareAliasesWithChildren;
         if (isNamedAlias && item.aliases.some(alias => norm(alias) === nq)) return 0.5;
@@ -160,7 +161,8 @@
     }
 
     function searchResources(items, query, nq) {
-      const hits = items.map(item => ({ item, s: resourceScore(item, query, nq) }))
+      const matches = window.JYLibrary?.searchMatcher(query);
+      const hits = items.map(item => ({ item, s: resourceScore(item, matches, nq) }))
         .filter(hit => hit.s >= 0).sort((a, b) => a.s - b.s);
       return hits[0]?.s < fuzzyResourceScore ? hits.filter(hit => hit.s < fuzzyResourceScore) : hits;
     }
@@ -267,7 +269,7 @@
           const recent = storedIds('jy-recent').filter(id => byId.has(id)).slice(0, 4).map(id => byId.get(id));
           if (recent.length) groups.push([t('recent'), recent.map(item => ({ item }))]);
           const seen = new Set(recent.map(item => item.id));
-          const favorites = storedIds('jy-favorites').filter(id => byId.has(id) && !seen.has(id)).slice(0, 6).map(id => byId.get(id));
+          const favorites = favIds().filter(id => !seen.has(id)).slice(0, 6).map(id => byId.get(id));
           const items = favorites.length ? favorites : catalog.filter(item => item.home && !seen.has(item.id)).slice(0, 6);
           if (items.length) groups.push([favorites.length ? t('gFav') : t('gSug'), items.map(item => ({ item }))]);
         }
@@ -764,7 +766,7 @@
       const button = event.target.closest?.('[data-library-action="favorite"]');
       if (!button) return;
       const id = button.dataset.entryId;
-      later(() => toast(t(storedIds('jy-favorites').includes(id) ? 'favOn' : 'favOff')), 60);
+      later(() => toast(t(favIds().includes(id) ? 'favOn' : 'favOff')), 60);
     }, true);
 
     /* ------------------------------------------------------------ chrome */
@@ -773,7 +775,6 @@
     let cur = 0, layer = null, searchQuery = '', searchCat = 'all', syncDock = () => {};
     const phone = () => matchMedia('(max-width: 700px)').matches;
     let inertBackground = [];
-    const favIds = () => window.JYLibrary.favoriteIds().filter(id => byId.has(id));
     function toggleFav(id) {
       window.JYLibrary.toggleFavorite(id);
       return favIds().includes(id);
