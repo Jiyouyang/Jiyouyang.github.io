@@ -9,8 +9,8 @@
   const quiet = matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active), (prefers-reduced-motion: reduce)');
   const active = () => root.dataset.glass === 'on' && root.dataset.style === 'tech' && !quiet.matches;
   const NS = 'http://www.w3.org/2000/svg';
-  const BEZEL = 9;      // Width of the refracting rim in CSS pixels.
-  const STRENGTH = 3;   // Maximum displacement in CSS pixels.
+  const BEZEL = 7;      // Width of the refracting rim in CSS pixels.
+  const STRENGTH = 2;   // Maximum displacement in CSS pixels.
   const MAX_AREA = 360000;
   let svg = null;
   let serial = 0;

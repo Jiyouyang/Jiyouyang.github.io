@@ -27,8 +27,10 @@ html[data-style="tech"][data-glass="on"] {
   --lg-heading: color-mix(in srgb, var(--lg-neutral) 68%, transparent);
   --lg-fallback: color-mix(in srgb, var(--lg-neutral) 92%, transparent);
   --lg-hairline: rgb(14 19 24 / .21);
-  --lg-edge-light: rgb(255 255 255 / .9);
-  --lg-edge-shade: rgb(22 26 31 / .18);
+  --lg-edge-light: rgb(255 255 255 / .69);
+  --lg-lens-top: rgb(255 255 255 / .42);
+  --lg-lens-bottom: rgb(17 20 26 / .19);
+  --lg-edge-shade: rgb(22 26 31 / .24);
   --lg-panel-tint: 2%;
   --lg-nav-tint: 3%;
   --lg-dock-tint: 2%;
@@ -38,7 +40,9 @@ html[data-style="tech"][data-glass="on"][data-theme="dark"] {
   --lg-neutral: #18181a;
   --lg-reading-strength: 80%;
   --lg-hairline: rgb(246 246 248 / .23);
-  --lg-edge-light: rgb(248 248 250 / .45);
+  --lg-edge-light: rgb(248 248 250 / .35);
+  --lg-lens-top: rgb(250 250 252 / .19);
+  --lg-lens-bottom: rgb(0 0 0 / .46);
   --lg-edge-shade: rgb(0 0 0 / .47);
   --lg-panel-tint: 4%;
   --lg-nav-tint: 3%;
@@ -77,10 +81,14 @@ html[data-style="tech"][data-glass="on"] :is(.filters, .search) {
 html[data-style="tech"][data-glass="on"] .nav {
   --lg-tint: var(--lg-nav-tint);
   --lg-blur: 4px;
+  box-shadow: inset 0 -1px 0 var(--lg-hairline), 0 7px 18px -13px rgb(0 0 0 / .24);
+}
+html[data-style="tech"][data-glass="on"] .nav :is(.brand, .settings-trigger, .jy-cmd, .nav-title) {
+  text-shadow: 0 0 2px var(--lg-neutral);
 }
 html[data-style="tech"][data-glass="on"] :is(#settings, .jy-screen[data-screen="set"]) {
   --lg-tint: 4%;
-  --lg-blur: 7px;
+  --lg-blur: 4px;
 }
 html[data-style="tech"][data-glass="on"] :is(#jy-palette, .jy-screen[data-screen="search"]) {
   --lg-tint: 5%;
@@ -105,20 +113,29 @@ html[data-style="tech"][data-glass="on"] .jy-screen[data-screen="fav"] {
   }
   /* Preserve the sliding selector and its pressed geometry. Only change its finish. */
   html[data-style="tech"][data-glass="on"] .jy-dock::before {
-    background: color-mix(in srgb, var(--lg-neutral) 26%, transparent);
+    background:
+      radial-gradient(90% 85% at 18% 0%, var(--lg-lens-top), transparent 70%),
+      radial-gradient(82% 85% at 86% 100%, var(--lg-lens-bottom), transparent 68%),
+      color-mix(in srgb, var(--lg-neutral) 17%, transparent);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    box-shadow: inset 0 0 0 1px var(--lg-hairline), inset 0 -1px 0 var(--sig);
-  }
-  html[data-style="tech"][data-glass="on"][data-theme="dark"] .jy-dock::before {
-    background: rgb(250 250 250 / .08);
+    box-shadow: inset 0 1px 0 var(--lg-lens-top), inset 0 -1px 0 var(--lg-lens-bottom);
   }
   html[data-style="tech"][data-glass="on"] .jy-dock button {
     color: var(--ink);
-    text-shadow: 0 0 2px var(--lg-neutral), 0 0 2px var(--lg-neutral);
+    background-image: radial-gradient(ellipse 32px 29px, var(--lg-reading) 76%, transparent 100%);
+    text-shadow: 0 0 1px var(--lg-neutral);
   }
   html[data-style="tech"][data-glass="on"] .jy-dock button:is(.on, :active) {
     color: var(--sig-ink);
+  }
+  html[data-style="tech"][data-glass="on"] .jy-dock button.on::after {
+    display: block;
+    inset: auto calc(50% - 8px) 2px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--sig-ink);
+    box-shadow: 0 0 0 1px var(--lg-neutral);
   }
   html[data-style="tech"][data-glass="on"] .jy-dock button svg {
     filter: drop-shadow(0 0 1.5px var(--lg-neutral));
@@ -126,6 +143,7 @@ html[data-style="tech"][data-glass="on"] .jy-screen[data-screen="fav"] {
   html[data-style="tech"][data-glass="on"] .jy-dock button:focus-visible {
     outline: 2px solid var(--focus-ink);
     outline-offset: -3px;
+    box-shadow: inset 0 0 0 2px var(--lg-neutral);
   }
 }
 
@@ -156,7 +174,8 @@ html[data-style="tech"][data-glass="on"] .jy-screen[data-screen="fav"] {
     padding: 1px;
     border-radius: inherit;
     pointer-events: none;
-    background: linear-gradient(135deg, var(--lg-edge-light), transparent 42% 60%, var(--lg-edge-shade));
+    background: radial-gradient(85% 145% at 4% 0%, var(--lg-edge-light), transparent 69%),
+      radial-gradient(90% 145% at 96% 100%, var(--lg-edge-shade), transparent 69%);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -191,6 +210,56 @@ html[data-style="tech"][data-glass="on"] :is(.jy-screen, #settings, #jy-palette)
 )::placeholder {
   color: var(--muted);
   opacity: 1;
+}
+
+@media (not (prefers-reduced-transparency: reduce)) and (not (prefers-contrast: more)) and (forced-colors: none) {
+  /* Keep reading plates under the text and controls; let the rest of each row show through. */
+  html[data-style="tech"][data-glass="on"] :is(#settings, .jy-screen[data-screen="set"]) :is(
+    .settings-head, .style-setting, .glass-setting, .setting-block
+  ) {
+    background-color: transparent;
+  }
+  html[data-style="tech"][data-glass="on"] :is(#settings, .jy-screen[data-screen="set"]) :is(
+    .settings-head h2, #close-settings, .style-hint, .glass-description
+  ) {
+    width: fit-content;
+    max-width: 100%;
+    background-color: var(--lg-reading);
+  }
+  html[data-style="tech"][data-glass="on"] :is(#jy-palette, .jy-screen) .jp-item:not([aria-selected="true"]) {
+    background-color: color-mix(in srgb, var(--lg-neutral) 16%, transparent);
+  }
+  html[data-style="tech"][data-glass="on"] :is(#jy-palette, .jy-screen) .jp-item:not([aria-selected="true"]) .jp-text {
+    flex: 0 1 auto;
+    position: relative;
+    isolation: isolate;
+  }
+  html[data-style="tech"][data-glass="on"] :is(#jy-palette, .jy-screen) .jp-item:not([aria-selected="true"]) .jp-text::before {
+    content: "";
+    position: absolute;
+    inset: -5px -6px -5px -51px;
+    z-index: -1;
+    border-radius: 2px;
+    background: var(--lg-reading);
+  }
+  html[data-style="tech"][data-glass="on"] #jy-palette .jp-item:not([aria-selected="true"]) .jp-meta {
+    margin-inline-start: auto;
+  }
+  html[data-style="tech"][data-glass="on"] :is(#jy-palette, .jy-screen) :is(
+    .jp-meta, .jp-empty, .jp-foot
+  ) {
+    background-color: var(--lg-reading);
+  }
+  html[data-style="tech"][data-glass="on"] .jy-screen .jy-star {
+    background: radial-gradient(ellipse 19px 18px, var(--lg-reading) 75%, transparent);
+  }
+
+  html[data-style="tech"][data-glass="on"] :is(#jy-palette, .jy-screen) .jp-item:not([aria-selected="true"]) .jp-ico {
+    position: relative;
+    z-index: 1;
+    background-color: var(--lg-reading);
+  }
+
 }
 
 /* Preserve the existing material press feedback and toast behavior. */
@@ -262,7 +331,18 @@ html[data-style="tech"][data-glass="on"][data-theme="dark"] :is(#jy-toast, #libr
   html[data-style="tech"][data-glass="on"][data-theme] .jy-dock::before {
     background: var(--wash);
   }
+  html[data-style="tech"][data-glass="on"] .jy-dock button {
+    background-image: none;
+    text-shadow: none;
+  }
   html[data-style="tech"][data-glass="on"] :is(.announcement, .hud, .jy-dock)::after {
     content: none;
+  }
+}
+
+@media (forced-colors: active) and (max-width: 700px) {
+  html[data-style="tech"][data-glass="on"] .jy-dock button.on::after {
+    background: Highlight;
+    forced-color-adjust: none;
   }
 }

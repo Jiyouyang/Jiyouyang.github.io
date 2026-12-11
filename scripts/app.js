@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-11-glass-rim', date: '2026-12-11', type: 'improved', glassOnly: true, content: {
+    'zh-CN': ['打磨 JY//OS 玻璃细边与阅读衬底', ['公告、状态面板和手机底栏的细边更柔和。减轻设置面板的模糊，让搜索和常用的条目周围透出更多背景。']],
+    'zh-TW': ['打磨 JY//OS 玻璃細邊與閱讀襯底', ['公告、狀態面板和手機底部導覽的細邊更柔和。減輕設定面板的模糊，讓搜尋和常用項目周圍透出更多背景。']],
+    en: ['Refined JY//OS glass edges and reading surfaces', ['Announcements, the status panel, and the mobile dock have softer edges. Settings blur less, and more of the page shows around Search and Favorites entries.']],
+    ja: ['JY//OSのガラスの縁と文字の下地を調整', ['お知らせ、ステータス、モバイルナビの縁をやわらげました。設定のぼかしを弱め、検索結果やよく使う項目の周囲から背景が見えやすくなりました。']]
+  } },
   { id: '2026-12-10-search-and-favorites', date: '2026-12-10', type: 'improved', content: {
     'zh-CN': ['减少搜索重复处理，保留临时收藏', ['连续输入时复用已整理的检索文字。浏览器暂时无法保存收藏时，当前页面仍保留连续的收藏和取消操作。']],
     'zh-TW': ['減少搜尋重複處理，保留暫存收藏', ['連續輸入時重用已整理的搜尋文字。瀏覽器暫時無法儲存收藏時，目前頁面仍保留連續的收藏與取消操作。']],

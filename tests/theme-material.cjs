@@ -32,7 +32,7 @@ const surface = (page, target) => page.locator(target).first().evaluate(el => {
           const card = await surface(page, '.resource-card');
           await button(page, 'on').click();
           assert.equal(await state(page), 'on');
-          const blur = theme === 'tech' ? 'blur(7px)' : 'blur(16px)';
+          const blur = theme === 'tech' ? 'blur(4px)' : 'blur(16px)';
           await page.waitForFunction(({ target, blur }) =>
             getComputedStyle(document.querySelector(target)).backdropFilter.includes(blur), { target: modal, blur });
           const after = await surface(page, modal);
