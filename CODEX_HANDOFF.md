@@ -1,7 +1,7 @@
 # CODEX 项目交接文档
 
 > 更新：2026-12-12 · 仓库：`Jiyouyang/Jiyouyang.github.io` · 分支：`main`
-> 网站：https://jiyouyang.github.io/ · 最近网站更新：搜索结果标明去向，手机搜索框增加用途示例
+> 网站：https://jiyouyang.github.io/ · 最近网站更新：移除 JY//OS 手机玻璃滑块下缘暗色
 
 本文集中保存现行规则、网站现状和维护入口。2026-11-11 精简前的全文[原样归档](docs/history/CODEX_HANDOFF-2026-11-11-original.md)；[该次整理说明](docs/HANDOFF_SIMPLIFICATION.md)。历史方案若已被后续要求取代，只作追溯，不按旧记录恢复网站。
 
@@ -335,3 +335,6 @@ MTF 专项通过浏览器截图逐行核对手机、桌面和超宽屏的五条�
 - 2026-12-12 搜索结果原先主要显示域名，手机还会隐藏右侧分类。`scripts/library-experience.js` 统一去向和四语言提示，`scripts/resource-catalog.js` 标记两个日语工具和经作者 README 核实的 scrcpy 官方仓库。`scripts/theme-effects.js` 在命令面板和手机搜索域名前显示去向，`scripts/app.js` 接入首页提示并补公告。三版 HTML、离线缓存和构建版本同步。搜索顺序、链接、常用和未筛选卡片保持原样。
 - 完整备份分支 `backup/pre-change-2026-12-12_06-28-23_UTC` 和带注释标签 `backup-2026-12-12_06-28-23_UTC` 已核验指向 `1922158399d60563ebc2953d1833a94466596af3`。
 - 新增 `node tests/search-destinations.cjs <URL>` 核验三版本桌面及 320px 手机搜索标签与地址。另用 Chromium 抽验七主题、四语言、玻璃开关状态与无玻璃入口，核验公告文本、五色三模式切换及 84 页离线访问。未测 iPhone 真机。
+- 2026-12-12 移除 JY//OS 手机玻璃滑块右下角渐变和 1px 底边内阴影。仅改 `styles/themes/liquid-glass.css` 中选中块的材质，保留顶部亮边、短线、按压与滑动。同步四语言玻璃版公告、HTML 引用和主站及玻璃版离线缓存。无玻璃版仅更新首页共享脚本引用。
+- 完整备份分支 `backup/pre-change-2026-12-12_06-34-55_UTC` 与带注释标签 `backup-2026-12-12_06-34-55_UTC` 已核验指向 `9a40bc54bc6ff6c832652f6b05a4e3cd521eb626`。
+- `tests/theme-material.cjs` 增加滑块渐变与阴影检查。Chromium 在主站与玻璃版 390px 深浅色对比，检查键盘焦点、点击切换与选中短线；七主题材质及三个版本 84 页离线访问通过。未测 iPhone 真机。

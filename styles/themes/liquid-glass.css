@@ -29,7 +29,6 @@ html[data-style="tech"][data-glass="on"] {
   --lg-hairline: rgb(14 19 24 / .21);
   --lg-edge-light: rgb(255 255 255 / .69);
   --lg-lens-top: rgb(255 255 255 / .42);
-  --lg-lens-bottom: rgb(17 20 26 / .19);
   --lg-edge-shade: rgb(22 26 31 / .24);
   --lg-panel-tint: 2%;
   --lg-nav-tint: 3%;
@@ -42,7 +41,6 @@ html[data-style="tech"][data-glass="on"][data-theme="dark"] {
   --lg-hairline: rgb(246 246 248 / .23);
   --lg-edge-light: rgb(248 248 250 / .35);
   --lg-lens-top: rgb(250 250 252 / .19);
-  --lg-lens-bottom: rgb(0 0 0 / .46);
   --lg-edge-shade: rgb(0 0 0 / .47);
   --lg-panel-tint: 4%;
   --lg-nav-tint: 3%;
@@ -115,11 +113,10 @@ html[data-style="tech"][data-glass="on"] .jy-screen[data-screen="fav"] {
   html[data-style="tech"][data-glass="on"] .jy-dock::before {
     background:
       radial-gradient(90% 85% at 18% 0%, var(--lg-lens-top), transparent 70%),
-      radial-gradient(82% 85% at 86% 100%, var(--lg-lens-bottom), transparent 68%),
       color-mix(in srgb, var(--lg-neutral) 17%, transparent);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    box-shadow: inset 0 1px 0 var(--lg-lens-top), inset 0 -1px 0 var(--lg-lens-bottom);
+    box-shadow: inset 0 1px 0 var(--lg-lens-top);
   }
   html[data-style="tech"][data-glass="on"] .jy-dock button {
     color: var(--ink);

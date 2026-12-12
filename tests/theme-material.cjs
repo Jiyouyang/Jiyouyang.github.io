@@ -33,6 +33,14 @@ const surface = (page, target) => page.locator(target).first().evaluate(el => {
           await button(page, 'on').click();
           assert.equal(await state(page), 'on');
           if (theme === 'tech' && width <= 700) {
+            const [image, shadow] = await page.locator('.jy-dock').evaluate(dock => {
+              const lens = getComputedStyle(dock, '::before');
+              return [lens.backgroundImage, lens.boxShadow];
+            });
+            // Keep the upper highlight without a second gradient or a lower inset shadow.
+            assert.equal(image.match(/radial-gradient/g)?.length, 1);
+            assert.equal(shadow.match(/inset/g)?.length, 1);
+            assert.doesNotMatch(shadow, /-1px/);
             const buttonBackgrounds = await page.locator('.jy-dock button').evaluateAll(buttons =>
               buttons.map(button => getComputedStyle(button).backgroundImage));
             assert.deepEqual(buttonBackgrounds, ['none', 'none', 'none', 'none']);

@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-12-clear-slider', date: '2026-12-12', type: 'improved', glassOnly: true, content: {
+    'zh-CN': ['底栏玻璃滑块更清透', ['移除 JY//OS 手机底栏选中滑块右下角的暗色渐变和底边阴影。']],
+    'zh-TW': ['底欄玻璃滑塊更清透', ['移除 JY//OS 手機底欄選取滑塊右下角的暗色漸層和底邊陰影。']],
+    en: ['Clearer glass selection in the mobile dock', ['Removed the dark lower-right gradient and bottom shadow from the JY//OS glass slider.']],
+    ja: ['下部バーのガラスがよりクリアに', ['JY//OS のスマホ用下部バーで、選択部分の右下の暗いグラデーションと下端の影を取り除きました。']]
+  } },
   { id: '2026-12-12-search-destinations', date: '2026-12-12', type: 'improved', content: {
     'zh-CN': ['搜索结果标明去向', ['站内工具、资源专区和外部官网分开标注。手机上试试搜「投屏」。']],
     'zh-TW': ['搜尋結果標明去向', ['分別標示站內工具、資源專區和外部官網。手機上試試搜尋「投影」。']],
