@@ -50,6 +50,37 @@ const cases = [
         assert.equal(await row.locator('.jp-sub b').innerText(), label);
         assert.ok(await row.locator('.jp-sub b').evaluate(el => el.offsetWidth <= el.parentElement.clientWidth));
       }
+      // The active mobile panel already owns search. Don't stack the legacy dialog.
+      await mobile.fill('投屏');
+      await page.keyboard.press('Control+k');
+      assert.equal(await page.locator('dialog[open]').count(), 0);
+      await page.keyboard.press('/');
+      assert.equal(await mobile.inputValue(), '投屏/');
+      await mobile.fill('投屏');
+      await page.locator('[data-screen=search] [data-star=scrcpy]').click();
+      const before = page.url();
+      await page.setViewportSize({ width: 701, height: 390 });
+      await page.waitForFunction(() => !history.state?.jyScreen && !document.querySelector('main').inert);
+      assert.equal(page.url(), before);
+      await page.setViewportSize({ width: 700, height: 844 });
+      await page.locator('[data-dock=fav]').click();
+      await page.locator('[data-screen=fav] [data-star=scrcpy][aria-pressed=true]').waitFor();
+      await page.locator('[data-dock=set]').click();
+      for (const key of ['Control+k', 'Meta+k', '/']) {
+        await page.keyboard.press(key);
+        assert.equal(await page.locator('dialog[open]').count(), 0, key);
+      }
+      await page.locator('[data-dock=home]').click();
+      await page.locator('[data-dock=home][aria-current=page]').waitFor();
+      assert.equal(await page.locator('main[inert]').count(), 0);
+      assert.equal(page.url(), before);
+      await page.locator('[data-dock=search]').click();
+      assert.equal(await mobile.inputValue(), '投屏');
+      await page.goBack();
+      await page.locator('[data-dock=home][aria-current=page]').waitFor();
+      await page.keyboard.press('Control+k');
+      await palette.waitFor();
+      await page.keyboard.press('Escape');
       assert.deepEqual(errors, []);
       await page.close();
       console.log('PASS', route, 'desktop and mobile destinations');

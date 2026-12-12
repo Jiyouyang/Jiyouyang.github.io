@@ -416,16 +416,20 @@
     }
     listen(window, 'keydown', event => {
       if (event.isComposing || event.keyCode === 229) return;
+      const mod = event.ctrlKey || event.metaKey;
+      const shortcut = mod && event.key.toLowerCase() === 'k';
+      const slash = event.key === '/' && !mod && !event.altKey && !typingTarget(event.target);
       if (cur > 0) {
+        // Dock screens are not native dialogs. Keep the fallback search handler out.
+        if (shortcut || slash) { event.preventDefault(); event.stopImmediatePropagation(); }
         if (event.key === 'Escape') { event.preventDefault(); request(0); }
         return;
       }
-      const mod = event.ctrlKey || event.metaKey;
-      if (mod && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'k') {
+      if (shortcut && !event.altKey && !event.shiftKey) {
         if (palette?.open || !anyDialogOpen()) { event.preventDefault(); event.stopImmediatePropagation(); togglePalette(); }
         return;
       }
-      if (event.key === '/' && !mod && !event.altKey && !typingTarget(event.target) && !anyDialogOpen()) {
+      if (slash && !anyDialogOpen()) {
         event.preventDefault(); event.stopImmediatePropagation(); openPalette(); return;
       }
       if (typingTarget(event.target) || anyDialogOpen() || mod || event.altKey || event.repeat) return;
@@ -923,7 +927,7 @@
       if (next === 0) { if (!OFFLINE && history.state?.jyScreen) history.back(); else apply(0); return; }
       if (!OFFLINE) {
         const state = { ...(history.state || {}), jyScreen: next };
-        try { if (cur === 0) history.pushState(state, ''); else history.replaceState(state, ''); } catch {}
+        try { if (!history.state?.jyScreen) history.pushState(state, ''); else history.replaceState(state, ''); } catch {}
       }
       apply(next);
     }
@@ -937,7 +941,11 @@
     listen(window, 'resize', () => {
       if (palette?.open) input.placeholder = window.JYLibrary.searchHint(t('placeholder'));
       if (!phone()) {
-        if (cur) apply(0);
+        if (cur) {
+          // Retire the one dock entry too, so Home cannot reopen it after rotation.
+          apply(0);
+          if (!OFFLINE && history.state?.jyScreen) history.back();
+        }
         restoreSettings();
       }
     }, { passive: true });

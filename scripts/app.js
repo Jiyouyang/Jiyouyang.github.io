@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-12-dock-navigation', date: '2026-12-12', type: 'fixed', content: {
+    'zh-CN': ['修复手机底栏返回和搜索重叠', ['横竖屏切换后，点首页不再重新打开之前的面板。使用外接键盘时，搜索快捷键也不会在面板上再打开一个搜索框。']],
+    'zh-TW': ['修正手機底欄返回和搜尋重疊', ['切換橫向與直向後，點首頁不再重新開啟之前的面板。使用外接鍵盤時，搜尋快捷鍵也不會在面板上再開啟一個搜尋框。']],
+    en: ['Fixed mobile navigation and overlapping search', ['Home no longer reopens a previous panel after rotation. Keyboard shortcuts no longer open a second search box over a mobile panel.']],
+    ja: ['スマホの下部ナビと検索の重なりを修正', ['画面を回転した後にホームを押しても、前のパネルが再表示されなくなりました。外付けキーボードの検索ショートカットでパネルに検索欄が重なる問題も修正しました。']]
+  } },
   { id: '2026-12-12-clear-slider', date: '2026-12-12', type: 'improved', glassOnly: true, content: {
     'zh-CN': ['底栏玻璃滑块更清透', ['移除 JY//OS 手机底栏选中滑块右下角的暗色渐变和底边阴影。']],
     'zh-TW': ['底欄玻璃滑塊更清透', ['移除 JY//OS 手機底欄選取滑塊右下角的暗色漸層和底邊陰影。']],
