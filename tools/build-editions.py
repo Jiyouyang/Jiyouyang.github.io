@@ -1,9 +1,12 @@
 """Build the two GitHub Pages subdirectories from the maintained site pages."""
+import argparse
 import json
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+EDITIONS = ('no-glass', 'liquid-glass')
+LOCAL_SCRIPTS = ('theme-effects.js', 'resource-catalog.js')
 PAGES = sorted(path.name for path in ROOT.glob('*.html'))
 SHARED_ASSET_VERSION = '20261205-sharedexperience'
 EDITION_LIST_VERSION = '20261208-card-actions'
@@ -16,14 +19,22 @@ def read(path):
     return (ROOT / path).read_text(encoding='utf-8')
 
 
-def build(edition):
+def build(edition, *, check=False):
+    changed = []
     prefix = f'/{edition}'
     target = ROOT / edition
 
     def write(path, content):
         output = target / path
-        output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(content.rstrip("\n") + "\n", encoding='utf-8')
+        data = (content.rstrip("\n") + "\n").encode('utf-8')
+        if output.is_symlink():
+            raise ValueError(f'Refusing to overwrite symlink: {output}')
+        if output.is_file() and output.read_bytes() == data:
+            return
+        changed.append(output.relative_to(ROOT))
+        if not check:
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_bytes(data)
 
     def localize(text):
         return LOCAL_PAGES.sub(prefix + '/', text)
@@ -31,8 +42,9 @@ def build(edition):
     for name in PAGES:
         page = localize(read(name)).replace('href="/"', f'href="{prefix}/"')
         page = page.replace('<html ', f'<html data-edition="{edition}" ', 1)
-        page = page.replace('/scripts/theme-effects.js?', prefix + '/scripts/theme-effects.js?')
-        page = page.replace('/scripts/resource-catalog.js?', prefix + '/scripts/resource-catalog.js?')
+        for script in LOCAL_SCRIPTS:
+            url = f'/scripts/{script}?'
+            page = page.replace(url, prefix + url)
         page = re.sub(r'(/scripts/site-style\.js\?v=)[\w-]+',
                       rf'\g<1>{SHARED_ASSET_VERSION}', page)
         styles = f'<link rel="stylesheet" href="/styles/themes/jyos/edition-list.css?v={EDITION_LIST_VERSION}">'
@@ -46,7 +58,7 @@ def build(edition):
             page = re.sub(r'^<script [^\n]* data-jy-glass-effects></script>\n', '', page, flags=re.MULTILINE)
         write(name, page)
 
-    for name in ['theme-effects.js', 'resource-catalog.js']:
+    for name in LOCAL_SCRIPTS:
         path = 'scripts/' + name
         write(path, localize(read(path)))
 
@@ -70,15 +82,31 @@ def build(edition):
 
     # Only prune pages previously generated for this edition.
     header = f'<!doctype html>\n<html data-edition="{edition}" '.encode('utf-8')
-    for output in target.glob('*.html'):
+    for output in sorted(target.glob('*.html')):
         if output.name in PAGES or output.is_symlink():
             continue
         with output.open('rb') as source:
             generated = source.read(len(header)) == header
         if generated:
-            output.unlink()
+            changed.append(output.relative_to(ROOT))
+            if not check:
+                output.unlink()
+    return changed
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true',
+                        help='Report missing, outdated or obsolete outputs without writing files.')
+    args = parser.parse_args()
+    changed = []
+    for edition in EDITIONS:
+        changed.extend(build(edition, check=args.check))
+    if args.check and changed:
+        print(*changed, sep='\n')
+        raise SystemExit('Editions out of sync. Run python tools/build-editions.py')
+    print(f'{len(EDITIONS)} editions, {len(PAGES)} pages each. Updated {len(changed)} files.')
 
 
 if __name__ == '__main__':
-    for edition in ('no-glass', 'liquid-glass'):
-        build(edition)
+    main()
