@@ -33,14 +33,18 @@ async function snapshot(page) {
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', headless: true, args: ['--no-sandbox'] });
   try {
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', colorScheme: 'light' });
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', colorScheme: 'light', serviceWorkers: 'block' });
     // Geometry/palette tests use the exact archived CDN files; artwork networking is tested separately.
     await context.route('https://patchwiki.biligame.com/**', route => route.fulfill({ path: 'assets/themes/furina/artwork.png', contentType: 'image/png' }));
     const page = await context.newPage();
     page.on('pageerror', error => problems.push(error.message));
     page.on('response', response => { if (response.status() >= 400) problems.push(response.url() + ': ' + response.status()); });
-    const baseline = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', colorScheme: 'light' });
-    await baseline.route('**/site-style.*', route => route.fulfill({ body: '', contentType: route.request().url().includes('.css') ? 'text/css' : 'text/javascript' }));
+    const baseline = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', colorScheme: 'light', serviceWorkers: 'block' });
+    // Keep shared layout rules (including room for card actions) on the reference page.
+    await baseline.route('**/site-style.js*', route => route.fulfill({
+      contentType: 'text/javascript', body: "document.documentElement.dataset.style = 'classic';"
+    }));
+    await baseline.route('**/site-style.css*', route => route.fulfill({ body: '', contentType: 'text/css' }));
 
     // Classic visual parity, all page families, persistence, tabs and small screens.
     for (const file of pages) {
@@ -53,18 +57,36 @@ async function snapshot(page) {
       await openSettings(page);
       await selectStyle(page, '[data-style-choice=' + testedStyle + ']');
       assert.equal(await page.locator('#settings[open], [data-screen="set"][data-pos="center"]').isVisible(), true, file + ': dialog closed during switch');
-      assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), initial);
+      assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { ...initial, glass: 'off' });
       await closeSettings(page);
       assert.deepEqual(await page.locator('main a').evaluateAll(elements => elements.map(element => element.href)), links, file + ': changed destinations');
-      const url = page.url();
+      const url = new URL(page.url());
       for (const tab of await page.locator('[data-platform]').all()) {
         await tab.click();
-        assert.equal(page.url(), url, file + ': platform navigated');
+        url.hash = await tab.getAttribute('data-platform');
+        assert.equal(page.url(), url.href, file + ': unexpected platform URL');
         assert.equal(await tab.getAttribute('aria-selected'), 'true');
         for (const href of await page.locator('.download-button:visible').evaluateAll(elements => elements.map(element => element.href))) assert.match(href, /^https:\/\//);
-        if (['blackgold', 'columbina', 'furina', 'mtf'].includes(testedStyle) && ['genshin-download.html', 'zzz-download.html', 'hsr-download.html', 'endfield-download.html'].includes(file)) {
-          const buttons = await page.locator('.download-button:visible').evaluateAll(es => es.map(e => ({ background: getComputedStyle(e).backgroundColor, color: getComputedStyle(e).color, height: e.getBoundingClientRect().height, top: e.getBoundingClientRect().top })));
-          if (buttons.length === 2) assert.deepEqual(buttons[0], buttons[1], file + ': equally important downloads changed hierarchy or alignment');
+        if (['genshin-download.html', 'zzz-download.html', 'hsr-download.html', 'endfield-download.html'].includes(file)
+            && url.hash === '#android') {
+          for (const width of [650, 651, 390]) {
+            await page.setViewportSize({ width, height: 844 });
+            const buttons = await page.locator('.download-button:visible').evaluateAll(links => links.map(link => {
+              const { backgroundColor, color } = getComputedStyle(link);
+              const { width, height, left, top, right, bottom } = link.getBoundingClientRect();
+              return { appearance: { backgroundColor, color, width, height }, left, top, right, bottom };
+            }));
+            assert.equal(buttons.length, 2, file + ': expected both Android downloads');
+            const [first, second] = buttons;
+            assert.deepEqual(first.appearance, second.appearance, file + ': unequal download buttons at ' + width);
+            if (width <= 650) {
+              assert.equal(first.left, second.left);
+              assert.ok(first.bottom <= second.top, file + ': stacked buttons overlap');
+            } else {
+              assert.equal(first.top, second.top);
+              assert.ok(first.right <= second.left, file + ': adjacent buttons overlap');
+            }
+          }
         }
       }
       for (const width of [320, 390, 768, 1440]) {
@@ -78,6 +100,17 @@ async function snapshot(page) {
     }
     await baseline.close();
 
+    const savedPreferences = {
+      classic: ['blue', 'light'], tech: ['violet', 'dark'],
+      mecha: ['green', 'light'], blackgold: ['blue', 'dark']
+    };
+    async function verifySavedPreferences() {
+      for (const [style, [accent, theme]] of Object.entries(savedPreferences)) {
+        await selectStyle(page, '[data-style-choice=' + style + ']');
+        assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { glass: 'off', style, accent, theme });
+      }
+    }
+
     // Per-style preference isolation across page navigation, plus global language.
     await page.goto(base + '/index.html');
     await openSettings(page);
@@ -89,68 +122,59 @@ async function snapshot(page) {
     await selectSetting(page, '[data-mode=dark]');
     await selectSetting(page, '[data-language=en]');
     await page.goto(base + '/minecraft-mobile.html');
-    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { theme: 'dark', accent: 'violet', style: 'tech' });
+    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { glass: 'off', theme: 'dark', accent: 'violet', style: 'tech' });
     await openSettings(page);
     assert.equal(await page.locator('#style-label').textContent(), 'Visual style');
     await selectStyle(page, '[data-style-choice=classic]');
-    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { theme: 'light', accent: 'blue', style: 'classic' });
+    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { glass: 'off', theme: 'light', accent: 'blue', style: 'classic' });
     assert.equal(await page.locator('html').getAttribute('lang'), 'en');
     await selectStyle(page, '[data-style-choice=tech]');
     assert.equal(await page.locator('html').getAttribute('data-accent'), 'violet');
     console.log('PASS preference isolation and cross-page language');
 
     await selectStyle(page, '[data-style-choice=mecha]');
-    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { theme: 'light', accent: 'orange', style: 'mecha' });
+    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { glass: 'off', theme: 'light', accent: 'orange', style: 'mecha' });
     await selectSetting(page, '[data-accent-choice=green]');
     await page.goto(base + '/genshin-download.html');
-    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { theme: 'light', accent: 'green', style: 'mecha' });
+    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { glass: 'off', theme: 'light', accent: 'green', style: 'mecha' });
     await openSettings(page);
     await selectStyle(page, '[data-style-choice=tech]');
-    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { theme: 'dark', accent: 'violet', style: 'tech' });
+    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { glass: 'off', theme: 'dark', accent: 'violet', style: 'tech' });
     await selectStyle(page, '[data-style-choice=classic]');
-    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { theme: 'light', accent: 'blue', style: 'classic' });
+    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { glass: 'off', theme: 'light', accent: 'blue', style: 'classic' });
     await selectStyle(page, '[data-style-choice=mecha]');
     assert.equal(await page.locator('html').getAttribute('data-accent'), 'green');
     await selectStyle(page, '[data-style-choice=blackgold]');
-    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { theme: 'dark', accent: 'orange', style: 'blackgold' });
+    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { glass: 'off', theme: 'dark', accent: 'orange', style: 'blackgold' });
     await selectSetting(page, '[data-accent-choice=blue]');
     await page.goto(base + '/minecraft-download.html');
-    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { theme: 'dark', accent: 'blue', style: 'blackgold' });
+    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { glass: 'off', theme: 'dark', accent: 'blue', style: 'blackgold' });
     await openSettings(page);
-    for (const [style, accent, theme] of [['classic', 'blue', 'light'], ['violet', 'dark'], ['mecha', 'green', 'light'], ['blackgold', 'blue', 'dark']]) {
-      await selectStyle(page, '[data-style-choice=' + style + ']');
-      assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { style, accent, theme });
-    }
+    await verifySavedPreferences();
     await selectStyle(page, '[data-style-choice=columbina]');
-    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { theme: 'light', accent: 'blue', style: 'columbina' });
+    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { glass: 'off', theme: 'light', accent: 'blue', style: 'columbina' });
     await selectSetting(page, '[data-accent-choice=violet]');
     await selectSetting(page, '[data-mode=dark]');
     await page.goto(base + '/minecraft-mods.html');
     await openSettings(page);
-    for (const [style, accent, theme] of [['classic', 'blue', 'light'], ['violet', 'dark'], ['mecha', 'green', 'light'], ['blackgold', 'blue', 'dark'], ['columbina', 'violet', 'dark']]) {
-      await selectStyle(page, '[data-style-choice=' + style + ']');
-      assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { style, accent, theme });
-    }
+    savedPreferences.columbina = ['violet', 'dark'];
+    await verifySavedPreferences();
     await selectStyle(page, '[data-style-choice=furina]');
-    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { theme: 'dark', accent: 'blue', style: 'furina' });
+    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { glass: 'off', theme: 'dark', accent: 'blue', style: 'furina' });
     await selectSetting(page, '[data-accent-choice=green]');
     await selectSetting(page, '[data-mode=light]');
     await page.goto(base + '/minecraft-download.html');
     await openSettings(page);
-    for (const [style, accent, theme] of [['classic', 'blue', 'light'], ['violet', 'dark'], ['mecha', 'green', 'light'], ['blackgold', 'blue', 'dark'], ['columbina', 'violet', 'dark'], ['furina', 'green', 'light']]) {
-      await selectStyle(page, '[data-style-choice=' + style + ']');
-      assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { style, accent, theme });
-    }
+    savedPreferences.furina = ['green', 'light'];
+    await verifySavedPreferences();
     await selectStyle(page, '[data-style-choice=mtf]');
-    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { style: 'mtf', theme: 'light', accent: 'blue' });
+    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { glass: 'off', style: 'mtf', theme: 'light', accent: 'blue' });
     await selectSetting(page, '[data-accent-choice=orange]');
     await selectSetting(page, '[data-mode=dark]');
     await page.goto(base + '/minecraft-china.html');
     await openSettings(page);
-    for (const [style, accent, theme] of [['classic', 'blue', 'light'], ['violet', 'dark'], ['mecha', 'green', 'light'], ['blackgold', 'blue', 'dark'], ['columbina', 'violet', 'dark'], ['furina', 'green', 'light'], ['mtf', 'orange', 'dark']]) {
-      await selectStyle(page, '[data-style-choice=' + style + ']');
-      assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { style, accent, theme });
-    }
+    savedPreferences.mtf = ['orange', 'dark'];
+    await verifySavedPreferences();
     console.log('PASS all seven styles keep independent preferences');
 
     await page.evaluate(() => {
@@ -158,10 +182,11 @@ async function snapshot(page) {
       localStorage.setItem('jy-style-classic', JSON.stringify({ accent: 'orange', theme: 'light' }));
       window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
     });
-    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { theme: 'light', accent: 'orange', style: 'classic' });
+    assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { glass: 'off', theme: 'light', accent: 'orange', style: 'classic' });
     await selectStyle(page, '[data-style-choice=tech]');
     console.log('PASS back/forward cache preference restoration');
 
+    let combinations = 0;
     // Palette contrast and translated settings for every accent/language/mode combination.
     for (const file of ['index.html', 'minecraft.html', 'minecraft-launchers.html', 'genshin-download.html', 'minecraft-seed.html']) {
       await page.goto(base + '/' + file);
@@ -214,6 +239,7 @@ async function snapshot(page) {
           assert.equal(result.meta, result.bg);
           assert.equal(result.overflowing, false, file + ': settings overflow');
           assert.equal(result.label, { 'zh-CN': '风格调整', 'zh-TW': '風格調整', en: 'Visual style', ja: 'スタイル' }[language]);
+          combinations++;
         }
       }
       await selectSetting(page, '[data-mode=auto]');
@@ -227,8 +253,9 @@ async function snapshot(page) {
 
     // Existing home search/filter/announcement interaction in the new style.
     await page.goto(base + '/index.html');
-    await page.locator('#search-jump').click();
-    assert.equal(await page.locator('#quick-search-input').evaluate(element => element === document.activeElement), true);
+    await page.locator('[data-dock=search]').click();
+    await page.locator('.js-search input').click();
+    assert.equal(await page.locator('.js-search input').evaluate(element => element === document.activeElement), true);
     await page.keyboard.press('Escape');
     await page.locator('#search').fill('Minecraft');
     assert.equal(await page.locator('.resource-card').count(), 1);
@@ -253,6 +280,6 @@ async function snapshot(page) {
     assert.equal(await deniedPage.locator('html').getAttribute('data-style'), 'classic');
     await denied.close();
     assert.deepEqual(problems, []);
-    console.log('PASS all 17 pages; classic parity; 300 ' + testedStyle + ' palette/language/mode combinations; search, tabs, storage and system theme');
+    console.log('PASS all ' + pages.length + ' pages; classic parity; ' + combinations + ' ' + testedStyle + ' palette/language/mode combinations; search, tabs, storage and system theme');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

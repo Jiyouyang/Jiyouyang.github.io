@@ -46,7 +46,7 @@ for (const file of [...pages, 'scripts/site-style.js', 'styles/site-style.css', 
     let checks = 0;
     for (const file of pages) {
       await page.goto(base + '/' + file);
-      assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { style: 'classic', theme: 'dark', accent: 'blue' }, file + ': lost Classic preference');
+      assert.deepEqual(await page.evaluate(() => ({ ...document.documentElement.dataset })), { glass: 'off', style: 'classic', theme: 'dark', accent: 'blue' }, file + ': lost Classic preference');
       assert.equal(await page.evaluate(() => localStorage.getItem('jy-style')), 'classic');
       assert.equal(await page.evaluate(retired => localStorage.getItem('jy-style-' + retired), retired), null);
       assert.deepEqual(await page.locator('[data-style-choice]').evaluateAll(elements => elements.map(element => element.dataset.styleChoice)), remaining);
@@ -88,7 +88,7 @@ for (const file of [...pages, 'scripts/site-style.js', 'styles/site-style.css', 
     const fallback = await fresh.newPage();
     fallback.on('pageerror', error => errors.push(error.message));
     await fallback.goto(base + '/');
-    assert.deepEqual(await fallback.evaluate(() => ({ ...document.documentElement.dataset })), { style: 'classic', theme: 'dark', accent: 'graphite' });
+    assert.deepEqual(await fallback.evaluate(() => ({ ...document.documentElement.dataset })), { glass: 'off', style: 'classic', theme: 'dark', accent: 'graphite' });
     assert.equal(await fallback.evaluate(() => localStorage.getItem('jy-theme')), 'auto');
     await fresh.close();
 
@@ -103,7 +103,7 @@ for (const file of [...pages, 'scripts/site-style.js', 'styles/site-style.css', 
     const valid = await preserved.newPage();
     valid.on('pageerror', error => errors.push(error.message));
     await valid.goto(base + '/');
-    assert.deepEqual(await valid.evaluate(() => ({ ...document.documentElement.dataset })), { style: 'furina', theme: 'light', accent: 'orange' });
+    assert.deepEqual(await valid.evaluate(() => ({ ...document.documentElement.dataset })), { glass: 'off', style: 'furina', theme: 'light', accent: 'orange' });
     assert.equal(await valid.evaluate(retired => localStorage.getItem('jy-style-' + retired), retired), null);
     await preserved.close();
 
