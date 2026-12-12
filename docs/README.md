@@ -38,7 +38,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 | 验证范围 | 测试文件 |
 | --- | --- |
-| 共享交互与资源 | [跨主题交互](../tests/shared-interactions.cjs) · [资源库](../tests/library-experience.cjs) |
+| 共享交互与资源 | [搜索去向](../tests/search-destinations.cjs) · [跨主题交互](../tests/shared-interactions.cjs) · [资源库](../tests/library-experience.cjs) |
 | 主题与控件 | [材质开关](../tests/theme-material.cjs) · [滑块位置](../tests/slider-geometry.cjs) |
 | 主题素材 | [哥伦比娅](../tests/columbina-art.cjs) · [芙宁娜](../tests/furina-art.cjs) · [MTF](../tests/mtf-theme.cjs) |
 | 缓存异常 | [离线回退](../tests/offline-fallback.cjs) |

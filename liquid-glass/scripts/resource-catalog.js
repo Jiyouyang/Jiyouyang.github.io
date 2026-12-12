@@ -1717,6 +1717,7 @@ window.JYCatalog = [
   },
   {
     "id": "japanese-mock-exams",
+    "searchDestination": "onSiteTool",
     "category": "learning",
     "url": "/liquid-glass/japanese-mock-exams.html",
     "domain": "jiyouyang.github.io",
@@ -1758,6 +1759,7 @@ window.JYCatalog = [
   },
   {
     "id": "jlpt-score",
+    "searchDestination": "onSiteTool",
     "category": "learning",
     "url": "/liquid-glass/jlpt-score.html",
     "domain": "jiyouyang.github.io",
@@ -4054,6 +4056,7 @@ window.JYCatalog = [
   },
   {
     "id": "scrcpy",
+    "searchDestination": "officialSite",
     "category": "tools",
     "url": "https://github.com/Genymobile/scrcpy",
     "domain": "github.com",

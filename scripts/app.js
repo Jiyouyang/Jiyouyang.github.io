@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-12-search-destinations', date: '2026-12-12', type: 'improved', content: {
+    'zh-CN': ['搜索结果标明去向', ['站内工具、资源专区和外部官网分开标注。手机上试试搜「投屏」。']],
+    'zh-TW': ['搜尋結果標明去向', ['分別標示站內工具、資源專區和外部官網。手機上試試搜尋「投影」。']],
+    en: ['See where each search result leads', ['Spot site tools, resource hubs and official sites. Try “mirroring” on mobile.']],
+    ja: ['検索結果にリンク先の種類を表示', ['サイト内ツール、リソース集、外部公式サイトを区別できます。スマホで「投影」を検索してみてください。']]
+  } },
   { id: '2026-12-12-dock-clear', date: '2026-12-12', type: 'improved', glassOnly: true, content: {
     'zh-CN': ['去掉 JY//OS 手机底栏按钮白光', ['四个底栏按钮改用透明底，沿用原有玻璃底栏和选中标记。']],
     'zh-TW': ['移除 JY//OS 手機底部導覽按鈕白光', ['四個底部導覽按鈕改用透明底，沿用原有玻璃底部導覽和選取標記。']],
@@ -1040,6 +1046,7 @@ applyAccent();
 applyTheme();
 applyLanguage();
 window.JYLibrary.initHome({
+  placeholder: () => t('library.search'),
   getState: () => ({ category, query: $('#search').value }),
   restoreState: state => {
     category = ['all', 'development', 'learning', 'tools', 'games'].includes(state.category) ? state.category : 'all';

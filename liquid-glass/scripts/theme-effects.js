@@ -290,6 +290,10 @@
       return at < 0 ? esc(text) : esc(text.slice(0, at)) + '<mark>' + esc(text.slice(at, at + q.length)) + '</mark>' + esc(text.slice(at + q.length));
     };
 
+    function resultSubtitle(item, description) {
+      return '<b>' + esc(window.JYLibrary.destination(item)) + '</b> · ' + esc(item.domain || description || '');
+    }
+
     function render() {
       const { groups, nq } = groupsFor(input.value);
       flat = [];
@@ -302,7 +306,7 @@
             const item = entry.item, [title, desc] = localized(item), external = !item.internal;
             html += '<a class="jp-item" role="option" id="jp-opt-' + idx + '" data-idx="' + idx + '" aria-selected="false" tabindex="-1" href="' + esc(item.url) + '"' + (external ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' +
               '<span class="jp-ico">' + esc(item.glyph || '·') + '</span><span class="jp-text"><span class="jp-title">' + mark(title, nq) + '</span>' +
-              '<span class="jp-sub">' + esc(item.domain || desc || '') + '</span></span>' +
+              '<span class="jp-sub">' + resultSubtitle(item, desc) + '</span></span>' +
               '<span class="jp-meta">' + esc(categoryName(item)) + ' ' + (external ? '↗' : '→') + '</span></a>';
           } else {
             const cmd = entry.cmd;
@@ -347,7 +351,7 @@
       opener = document.activeElement;
       savedOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
-      input.placeholder = t('placeholder');
+      input.placeholder = window.JYLibrary.searchHint(t('placeholder'));
       input.setAttribute('aria-label', t('label'));
       palette.setAttribute('aria-label', t('label'));
       $('[data-jp-close]', palette).setAttribute('aria-label', t('hClose'));
@@ -780,10 +784,10 @@
       return favIds().includes(id);
     }
     const starSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8L12 3.5Z"/></svg>';
-    function rowHtml(item, index) {
+    function rowHtml(item, index, search = false) {
       const [title, desc] = localized(item), external = !item.internal, fav = favIds().includes(item.id);
       return '<div class="jy-row" style="--ri:' + Math.min(index, 12) + '"><a class="jp-item" href="' + esc(item.url) + '"' + (external ? ' target="_blank" rel="noopener noreferrer"' : '') + ' data-id="' + esc(item.id) + '">' +
-        '<span class="jp-ico">' + esc(item.glyph || '·') + '</span><span class="jp-text"><span class="jp-title">' + esc(title) + '</span><span class="jp-sub">' + esc(item.domain || desc || '') + '</span></span>' +
+        '<span class="jp-ico">' + esc(item.glyph || '·') + '</span><span class="jp-text"><span class="jp-title">' + esc(title) + '</span><span class="jp-sub">' + (search ? resultSubtitle(item, desc) : esc(item.domain || desc || '')) + '</span></span>' +
         '<span class="jp-meta">' + esc(categoryName(item)) + ' ' + (external ? '↗' : '→') + '</span></a>' +
         '<button type="button" class="jy-star" data-star="' + esc(item.id) + '" aria-pressed="' + fav + '" aria-label="' + esc(t(fav ? 'sUnstar' : 'sStar') + ' · ' + title) + '">' + starSvg + '</button></div>';
     }
@@ -797,24 +801,24 @@
         input.addEventListener('input', () => { searchQuery = input.value; fill(); });
         chips.addEventListener('click', event => { const b = event.target.closest('[data-cat]'); if (b) { searchCat = b.dataset.cat; fillChips(); fill(); } });
       }
-      input.value = searchQuery; input.placeholder = t('sFind'); input.setAttribute('aria-label', t('sFind'));
+      input.value = searchQuery; input.placeholder = window.JYLibrary.text('mobileSearch'); input.setAttribute('aria-label', t('sFind'));
       function fillChips() { chips.innerHTML = cats.map(c => '<button type="button" class="js-chip" data-cat="' + esc(c) + '" aria-pressed="' + (c === searchCat) + '">' + esc(c === 'all' ? t('sAll') : window.JYLibrary?.text ? window.JYLibrary.text(c) : c) + '</button>').join(''); }
       function fill() {
         const q = searchQuery.trim(), nq = norm(q);
         let items = catalog.filter(item => searchCat === 'all' || item.category === searchCat);
         if (nq) items = searchResources(items, q, nq).map(hit => hit.item);
         else items = [...items].sort((a, b) => (b.home ? 1 : 0) - (a.home ? 1 : 0));
-        list.innerHTML = items.length ? items.slice(0, 60).map(rowHtml).join('') : '<p class="js-empty">' + esc(t('sNoHit')) + '</p>';
+        list.innerHTML = items.length ? items.slice(0, 60).map((item, index) => rowHtml(item, index, true)).join('') : '<p class="js-empty">' + esc(t('sNoHit')) + '</p>';
       }
       fillChips(); fill();
     }
     function renderFav(pane) {
       const body = $('.js-body', pane);
       const items = favIds().map(id => byId.get(id));
-      body.innerHTML = items.length ? '<div class="js-list">' + items.map(rowHtml).join('') + '</div>' :
+      body.innerHTML = items.length ? '<div class="js-list">' + items.map((item, index) => rowHtml(item, index)).join('') + '</div>' :
         '<div class="js-emptybox"><div class="js-bigstar">' + starSvg + '</div><p>' + esc(t('sFavEmpty')) + '</p><button type="button" class="jy-clear" data-goto="search">' + esc(t('sGoSearch')) + '</button></div>';
       const recent = storedIds('jy-recent').filter(id => byId.has(id)).slice(0, 5).map(id => byId.get(id));
-      if (recent.length) body.insertAdjacentHTML('beforeend', '<h2 class="js-label">' + esc(t('recent')) + '</h2><div class="js-list">' + recent.map(rowHtml).join('') + '</div>');
+      if (recent.length) body.insertAdjacentHTML('beforeend', '<h2 class="js-label">' + esc(t('recent')) + '</h2><div class="js-list">' + recent.map((item, index) => rowHtml(item, index)).join('') + '</div>');
     }
     const settingsBody = $('#settings .settings-body');
     const settingsExtras = document.createElement('div');
@@ -931,6 +935,7 @@
     listen(document, 'DOMContentLoaded', () => { if (cur === 3) refreshScreen(); }, { once: true });
     listen(window, 'popstate', restoreScreen);
     listen(window, 'resize', () => {
+      if (palette?.open) input.placeholder = window.JYLibrary.searchHint(t('placeholder'));
       if (!phone()) {
         if (cur) apply(0);
         restoreSettings();

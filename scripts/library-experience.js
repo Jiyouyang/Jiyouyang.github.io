@@ -12,6 +12,7 @@
       favorites: '我的常用', favoritesHint: '收藏常用入口，下次直接找到。', local: '保存在当前浏览器，不跨设备同步。', temporary: '浏览器未允许保存，当前页面仍可使用。',
       empty: '还没有收藏。点击卡片上的星标，把常用入口放到这里。', browse: '去挑选资源', organize: '调整顺序', done: '完成', add: '收藏 {title}', remove: '取消收藏 {title}', saved: '已加入我的常用', removed: '已取消收藏', earlier: '将 {title} 前移', later: '将 {title} 后移', moved: '已调整收藏顺序',
       view: '资源显示方式', cards: '大卡片', list: '紧凑列表', copy: '复制链接', copyFor: '复制 {title} 的链接', copied: '链接已复制', copyManual: '请手动复制链接', copyHint: '自动复制不可用，请长按或选中下方链接复制。', close: '关闭',
+      mobileSearch: '搜名称或用途，例如：投屏', onSiteTool: '站内工具', resourceHub: '资源专区', officialSite: '外部官网', projectSite: '外部项目', thirdPartySite: '第三方网站',
       search: '快捷搜索', placeholder: '搜名称、用途或别名，如 MC、原神', searchHint: '↑ ↓ 选择 · Enter 打开 · Esc 关闭', history: '最近搜索', clear: '清空记录', common: '常用入口', suggested: '推荐入口', noResults: '没有找到匹配的入口，试试其他名称或别名。', results: '{n} 个结果',
       development: '开发', learning: '学习', tools: '工具', games: '游戏', hub: '站内专区', selection: '站内选择', official: '官方入口', thirdparty: '第三方', project: '社区项目',
       web: '网页', desktop: '电脑', windows: 'Windows', macos: 'macOS', linux: 'Linux', android: 'Android', ios: 'iOS', java: 'Java 版',
@@ -23,6 +24,7 @@
       favorites: '我的常用', favoritesHint: '收藏常用入口，下次直接找到。', local: '儲存在目前瀏覽器，不跨裝置同步。', temporary: '瀏覽器未允許儲存，目前頁面仍可使用。',
       empty: '還沒有收藏。點擊卡片上的星號，把常用入口放到這裡。', browse: '去挑選資源', organize: '調整順序', done: '完成', add: '收藏 {title}', remove: '取消收藏 {title}', saved: '已加入我的常用', removed: '已取消收藏', earlier: '將 {title} 前移', later: '將 {title} 後移', moved: '已調整收藏順序',
       view: '資源顯示方式', cards: '大卡片', list: '精簡列表', copy: '複製連結', copyFor: '複製 {title} 的連結', copied: '連結已複製', copyManual: '請手動複製連結', copyHint: '無法自動複製，請長按或選取下方連結複製。', close: '關閉',
+      mobileSearch: '搜名稱或用途，例如：投影', onSiteTool: '站內工具', resourceHub: '資源專區', officialSite: '外部官網', projectSite: '外部專案', thirdPartySite: '第三方網站',
       search: '快捷搜尋', placeholder: '搜尋名稱、用途或別名，如 MC、原神', searchHint: '↑ ↓ 選擇 · Enter 開啟 · Esc 關閉', history: '最近搜尋', clear: '清空紀錄', common: '常用入口', suggested: '推薦入口', noResults: '找不到相符的入口，試試其他名稱或別名。', results: '{n} 個結果',
       development: '開發', learning: '學習', tools: '工具', games: '遊戲', hub: '站內專區', selection: '站內選擇', official: '官方入口', thirdparty: '第三方', project: '社群專案',
       web: '網頁', desktop: '電腦', windows: 'Windows', macos: 'macOS', linux: 'Linux', android: 'Android', ios: 'iOS', java: 'Java 版',
@@ -34,6 +36,7 @@
       favorites: 'Your shortcuts', favoritesHint: 'Keep your everyday resources close.', local: 'Saved in this browser. Not synced across devices.', temporary: 'Storage is unavailable. Changes last for this page only.',
       empty: 'No favorites yet. Star a resource to keep it here.', browse: 'Explore resources', organize: 'Reorder', done: 'Done', add: 'Favorite {title}', remove: 'Unfavorite {title}', saved: 'Added to your shortcuts', removed: 'Removed from favorites', earlier: 'Move {title} earlier', later: 'Move {title} later', moved: 'Favorites reordered',
       view: 'Resource layout', cards: 'Cards', list: 'Compact list', copy: 'Copy link', copyFor: 'Copy link to {title}', copied: 'Link copied', copyManual: 'Copy this link', copyHint: 'Automatic copying is unavailable. Select or hold the link below to copy it.', close: 'Close',
+      mobileSearch: 'Name or use, e.g. mirroring', onSiteTool: 'Site tool', resourceHub: 'Resource hub', officialSite: 'Official site', projectSite: 'Project site', thirdPartySite: 'Third-party site',
       search: 'Quick search', placeholder: 'Search names, uses or aliases, e.g. MC', searchHint: '↑ ↓ Select · Enter Open · Esc Close', history: 'Recent searches', clear: 'Clear history', common: 'Your shortcuts', suggested: 'Suggested', noResults: 'No matching destinations. Try another name or alias.', results: '{n} results',
       development: 'Development', learning: 'Learning', tools: 'Tools', games: 'Games', hub: 'Resource hub', selection: 'Choose options', official: 'Official', thirdparty: 'Third-party', project: 'Community project',
       web: 'Web', desktop: 'Desktop', windows: 'Windows', macos: 'macOS', linux: 'Linux', android: 'Android', ios: 'iOS', java: 'Java edition',
@@ -45,6 +48,7 @@
       favorites: 'よく使うリソース', favoritesHint: 'お気に入りの入口を、すぐ手の届く場所に。', local: 'このブラウザーに保存されます。端末間の同期はありません。', temporary: '保存できないため、このページ内でのみ利用できます。',
       empty: 'まだ登録がありません。カードの星を押すと、ここに追加されます。', browse: 'リソースを探す', organize: '並べ替え', done: '完了', add: '{title} をお気に入りに追加', remove: '{title} をお気に入りから削除', saved: 'お気に入りに追加しました', removed: 'お気に入りから削除しました', earlier: '{title} を前へ移動', later: '{title} を後ろへ移動', moved: '並び順を変更しました',
       view: 'リソースの表示', cards: 'カード', list: '一覧', copy: 'リンクをコピー', copyFor: '{title} のリンクをコピー', copied: 'リンクをコピーしました', copyManual: 'リンクを手動でコピー', copyHint: '自動コピーが使えません。下のリンクを選択するか長押ししてコピーしてください。', close: '閉じる',
+      mobileSearch: '名前や用途で検索（例：投影）', onSiteTool: 'サイト内ツール', resourceHub: 'リソース集', officialSite: '外部公式サイト', projectSite: '外部プロジェクト', thirdPartySite: '外部参考サイト',
       search: 'クイック検索', placeholder: '名前・用途・別名で検索（MC、原神など）', searchHint: '↑ ↓ 選択 · Enter 開く · Esc 閉じる', history: '最近の検索', clear: '履歴を消去', common: 'よく使うリソース', suggested: 'おすすめ', noResults: '見つかりませんでした。別の名前や略称で検索してください。', results: '{n} 件',
       development: '開発', learning: '学習', tools: 'ツール', games: 'ゲーム', hub: '専用ページ', selection: '選択ページ', official: '公式サイト', thirdparty: '非公式サイト', project: 'コミュニティ',
       web: 'Web', desktop: 'PC', windows: 'Windows', macos: 'macOS', linux: 'Linux', android: 'Android', ios: 'iOS', java: 'Java 版',
@@ -137,11 +141,21 @@
       escape(text(label) + text(value)) + '</span>').join('');
   }
 
-  function tags(item) {
+  // A result describes the next page. Keep the original source on unfiltered cards.
+  function destination(item) {
+    if (item.searchDestination) return text(item.searchDestination);
+    if (item.internal) return text('resourceHub');
+    if (item.source === 'official') return text('officialSite');
+    return text(item.source === 'project' ? 'projectSite' : 'thirdPartySite');
+  }
+  const mobileSearch = matchMedia('(max-width: 700px)');
+  const searchHint = desktop => mobileSearch.matches ? text('mobileSearch') : desktop;
+  function tags(item, card) {
+    const filtered = card?.matches('#resource-grid .resource-card') && $('#search').value.trim();
     const rootBadge = item.rootAccess ?
       '<span class="platform-badge" data-root-access="' + escape(item.rootAccess) + '">' +
         escape(text('root_' + item.rootAccess)) + '</span>' : '';
-    return '<div class="resource-metadata"><span class="source-badge" data-source="' + item.source + '">' + escape(text(item.source)) + '</span><span class="platform-badge">' + escape(item.platforms.map(text).join(' · ')) + '</span>' + appTags(item.installMethod) + rootBadge + '</div>';
+    return '<div class="resource-metadata"><span class="source-badge" data-source="' + item.source + '">' + escape(filtered ? destination(item) : text(item.source)) + '</span><span class="platform-badge">' + escape(item.platforms.map(text).join(' · ')) + '</span>' + appTags(item.installMethod) + rootBadge + '</div>';
   }
   function notify(message) {
     const toast = $('#library-toast');
@@ -173,7 +187,7 @@
         entry.append(actions);
       }
       const body = card.querySelector('.resource-body, .hub-body');
-      if (body && !body.querySelector('.resource-metadata')) body.querySelector('p').insertAdjacentHTML('afterend', tags(item));
+      if (body && !body.querySelector('.resource-metadata')) body.querySelector('p').insertAdjacentHTML('afterend', tags(item, card));
     });
     document.querySelectorAll('.download-card').forEach(card => {
       const links = [...card.querySelectorAll('a.download-button')];
@@ -289,7 +303,7 @@
     let resultIndex = 0;
     $('#quick-results').innerHTML = groups.filter(([, entries]) => entries.length).map(([label, entries], groupIndex) => '<div role="group" aria-labelledby="quick-group-' + groupIndex + '"><h3 id="quick-group-' + groupIndex + '" class="quick-group-label">' + escape(label) + '</h3>' + entries.map(item => {
       const [title] = localized(item), index = resultIndex++;
-      return '<a role="option" aria-selected="false" tabindex="-1" id="quick-option-' + index + '" class="quick-result" data-result-id="' + item.id + '" href="' + escape(item.url) + '"' + (item.internal ? '' : ' target="_blank" rel="noopener noreferrer"') + '><span class="shortcut-glyph" aria-hidden="true">' + escape(item.glyph) + '</span><span class="quick-result-copy"><strong>' + escape(title) + '</strong><small>' + escape(text(item.source) + ' · ' + item.platforms.map(text).join(' / ')) + '</small><small class="quick-domain">' + escape(item.domain) + '</small></span><span class="quick-arrow" aria-hidden="true">' + (item.internal ? '→' : '↗') + '</span></a>';
+      return '<a role="option" aria-selected="false" tabindex="-1" id="quick-option-' + index + '" class="quick-result" data-result-id="' + item.id + '" href="' + escape(item.url) + '"' + (item.internal ? '' : ' target="_blank" rel="noopener noreferrer"') + '><span class="shortcut-glyph" aria-hidden="true">' + escape(item.glyph) + '</span><span class="quick-result-copy"><strong>' + escape(title) + '</strong><small>' + escape(destination(item) + ' · ' + item.platforms.map(text).join(' / ')) + '</small><small class="quick-domain">' + escape(item.domain) + '</small></span><span class="quick-arrow" aria-hidden="true">' + (item.internal ? '→' : '↗') + '</span></a>';
     }).join('') + '</div>').join('');
     $('#quick-empty').hidden = items.length > 0;
     $('#quick-empty').textContent = text('noResults');
@@ -324,7 +338,9 @@
   }
   function refreshSearchLabels() {
     $('#quick-search-title').textContent = text('search');
-    $('#quick-search-input').placeholder = text('placeholder');
+    $('#quick-search-input').placeholder = searchHint(text('placeholder'));
+    const filter = $('#search[data-i18n-placeholder]');
+    if (filter && home) filter.placeholder = searchHint(home.placeholder());
     $('#quick-search-input').setAttribute('aria-label', text('search'));
     $('#close-quick-search').setAttribute('aria-label', text('close'));
     $('#quick-search-hint').textContent = text('searchHint');
@@ -337,7 +353,7 @@
     document.querySelectorAll('.resource-metadata').forEach(element => {
       const card = element.closest('a');
       const item = card && byURL.get(card.href);
-      if (item) element.outerHTML = tags(item);
+      if (item) element.outerHTML = tags(item, card);
     });
     document.querySelectorAll('.download-utilities').forEach(element => element.remove());
     decorateCards();
@@ -366,6 +382,7 @@
   }
   function initHome(callbacks) {
     home = callbacks;
+    refreshSearchLabels();
     if (initialized) setTimeout(restoreHomeState, 0);
   }
   function init() {
@@ -467,9 +484,10 @@
         [...record.addedNodes].some(node => node.nodeType === 1 && (node.matches('a.resource-card,a.hub-card,a.featured-card,a.download-button') || node.querySelector('a.resource-card,a.hub-card,a.featured-card,a.download-button'))))) decorateCards();
     }).observe($('main'), { childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'hidden'] });
     document.addEventListener('jy:resources-rendered', decorateCards);
+    mobileSearch.addEventListener('change', refreshSearchLabels);
     initialized = true;
     refresh();
   }
-  window.JYLibrary = { text, searchMatcher, ancestors, tags, openSearch, rememberSearch, toggleFavorite, favoriteIds: () => favorites.slice(), searchHistory: () => recent.slice(), initHome, refresh };
+  window.JYLibrary = { text, destination, searchHint, searchMatcher, ancestors, tags, openSearch, rememberSearch, toggleFavorite, favoriteIds: () => favorites.slice(), searchHistory: () => recent.slice(), initHome, refresh };
   if (document.readyState === 'loading' && !document.getElementById('resource-grid')) document.addEventListener('DOMContentLoaded', init, { once: true }); else init();
 })();
