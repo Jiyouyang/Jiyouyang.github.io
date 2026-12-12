@@ -1,6 +1,6 @@
 /* Offline support: after the first visit every page, style and script is available without a network.
    HTML is network-first (so updates show up immediately), assets are stale-while-revalidate. */
-const VERSION = 'jy-20261211-glass-rim';
+const VERSION = 'jy-20261212-dock-clear';
 const PAGES = ['/', '/index.html', '/computer-tools.html', '/computer-tools-windows.html', '/computer-tools-mac.html', '/computer-tools-common.html',
   '/phone-tools.html', '/phone-tools-ios.html', '/phone-tools-android.html', '/dev-resources.html', '/endfield-download.html', '/endfield.html', '/genshin-download.html', '/genshin.html', '/game-resources.html',
   '/hsr-download.html', '/hsr.html', '/japanese.html', '/jlpt-score.html', '/japanese-mock-exams.html', '/minecraft-china.html', '/minecraft-download.html', '/minecraft-launchers.html', '/minecraft-mobile.html',

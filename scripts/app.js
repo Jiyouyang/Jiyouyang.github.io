@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-12-dock-clear', date: '2026-12-12', type: 'improved', glassOnly: true, content: {
+    'zh-CN': ['去掉 JY//OS 手机底栏按钮白光', ['四个底栏按钮改用透明底，沿用原有玻璃底栏和选中标记。']],
+    'zh-TW': ['移除 JY//OS 手機底部導覽按鈕白光', ['四個底部導覽按鈕改用透明底，沿用原有玻璃底部導覽和選取標記。']],
+    en: ['Removed the glow behind JY//OS mobile dock buttons', ['The four buttons now have clear backgrounds and keep the dock glass and selected marker.']],
+    ja: ['JY//OSのモバイルナビボタンの光を削除', ['4つのボタンの背景を透明にし、ガラスの質感と選択マークを引き継ぎました。']]
+  } },
   { id: '2026-12-11-glass-rim', date: '2026-12-11', type: 'improved', glassOnly: true, content: {
     'zh-CN': ['打磨 JY//OS 玻璃细边与阅读衬底', ['公告、状态面板和手机底栏的细边更柔和。减轻设置面板的模糊，让搜索和常用的条目周围透出更多背景。']],
     'zh-TW': ['打磨 JY//OS 玻璃細邊與閱讀襯底', ['公告、狀態面板和手機底部導覽的細邊更柔和。減輕設定面板的模糊，讓搜尋和常用項目周圍透出更多背景。']],
