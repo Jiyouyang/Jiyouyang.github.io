@@ -20,7 +20,7 @@ html[data-style][data-glass="on"] :is(.announcement, .hud, #settings, .jy-screen
 }
 
 /* Clear glass: neutral tint in the center, directional light at the edge. */
-html[data-style="tech"][data-glass="on"] {
+html[data-style][data-glass="on"] {
   --lg-neutral: #fcfcfc;
   --lg-reading-strength: 90%;
   --lg-reading: color-mix(in srgb, var(--lg-neutral) var(--lg-reading-strength), transparent);
@@ -35,7 +35,7 @@ html[data-style="tech"][data-glass="on"] {
   --lg-dock-tint: 2%;
   --lg-spring: linear(0, .26 6%, .62 13%, .9 21%, 1.06 30%, 1.08 36%, 1.03 47%, .99 58%, 1 72%, 1);
 }
-html[data-style="tech"][data-glass="on"][data-theme="dark"] {
+html[data-style][data-glass="on"][data-theme="dark"] {
   --lg-neutral: #18181a;
   --lg-reading-strength: 80%;
   --lg-hairline: rgb(246 246 248 / .23);
@@ -152,17 +152,30 @@ html[data-style="tech"][data-glass="on"] .jy-screen[data-screen="fav"] {
   html[data-style="tech"][data-glass="on"] :is(.announcement, .hud, #settings, #jy-palette, .jy-screen[data-pos="center"], .nav, .jy-dock, .filters, .search),
   html.jy-scrolled[data-style="tech"][data-glass="on"] .nav {
     -webkit-backdrop-filter: blur(var(--lg-blur));
-    backdrop-filter: blur(var(--lg-blur));
+    backdrop-filter: blur(var(--lg-blur)) var(--lg-refract,);
   }
-  /* Optional edge displacement affects the two small panels. CSS supplies their rims. */
-  html[data-style="tech"][data-glass="on"] :is(.announcement, .hud)[style*="--lg-refract"] {
-    backdrop-filter: var(--lg-refract) blur(var(--lg-blur));
+  /* Keep the other themes' own pigments and silhouettes. Expanded news
+     and reading surfaces retain their stronger backgrounds. */
+  html:not([data-style="tech"])[data-glass="on"] :is(#top.announcement:not([open]), .site-status) {
+    background-color: color-mix(in srgb, var(--material-solid) 56%, transparent);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px) var(--lg-refract,);
+  }
+  html:not([data-style="tech"])[data-glass="on"] .jy-dock[style*="--lg-refract"] {
+    backdrop-filter: blur(1.5px) saturate(170%) var(--lg-refract);
   }
 }
 
-/* Paint only a one-pixel rim. Upper-left light and lower-right shade taper toward the other two corners. */
+/* Two tapered reflections, confined to the edge even without SVG filters. */
 @supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
-  html[data-style="tech"][data-glass="on"] :is(.announcement, .hud, .jy-dock)::after {
+  html[data-style][data-glass="on"] :is(.announcement, .site-status) {
+    position: relative;
+  }
+  html[data-style][data-glass="on"] .announcement:not([open]) > summary {
+    border-radius: inherit;
+  }
+  html[data-style][data-glass="on"] .announcement:not([open]) > summary::before,
+  html[data-style][data-glass="on"] :is(.hud, .site-status, .jy-dock)::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -170,8 +183,10 @@ html[data-style="tech"][data-glass="on"] .jy-screen[data-screen="fav"] {
     padding: 1px;
     border-radius: inherit;
     pointer-events: none;
-    background: radial-gradient(85% 145% at 4% 0%, var(--lg-edge-light), transparent 69%),
-      radial-gradient(90% 145% at 96% 100%, var(--lg-edge-shade), transparent 69%);
+    background:
+      radial-gradient(68% 120% at 6% 0%, var(--lg-edge-light), transparent 72%),
+      radial-gradient(56% 120% at 94% 100%, var(--lg-lens-top), transparent 74%),
+      radial-gradient(52% 100% at 68% 100%, var(--lg-edge-shade), transparent 78%);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -313,7 +328,7 @@ html[data-style="tech"][data-glass="on"][data-theme="dark"] :is(#jy-toast, #libr
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
   html[data-style="tech"][data-glass="on"] :is(.announcement, .hud, #settings, #jy-palette, .jy-screen, .nav, .jy-dock, .filters, .search, #jy-toast, #library-toast),
   html.jy-scrolled[data-style="tech"][data-glass="on"] .nav,
-  html[data-style="tech"][data-glass="on"] :is(.announcement, .hud)[style*="--lg-refract"] {
+  html:not([data-style="tech"])[data-glass="on"] :is(#top.announcement:not([open]), .site-status, .jy-dock) {
     --lg-reading: var(--surface);
     --lg-heading: var(--surface);
     background-color: var(--material-solid);
@@ -330,7 +345,8 @@ html[data-style="tech"][data-glass="on"][data-theme="dark"] :is(#jy-toast, #libr
   html[data-style="tech"][data-glass="on"] .jy-dock button {
     text-shadow: none;
   }
-  html[data-style="tech"][data-glass="on"] :is(.announcement, .hud, .jy-dock)::after {
+  html[data-style][data-glass="on"] .announcement:not([open]) > summary::before,
+  html[data-style][data-glass="on"] :is(.hud, .site-status, .jy-dock)::after {
     content: none;
   }
 }

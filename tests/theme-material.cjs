@@ -12,9 +12,59 @@ const surface = (page, target) => page.locator(target).first().evaluate(el => {
   return [width, height, css.borderRadius, css.backgroundColor, css.backdropFilter, css.boxShadow];
 });
 
+// Exercise the effective filter, not just the inline variable: a more specific
+// theme rule can otherwise mask a perfectly valid displacement map.
+async function checkLens(browser) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+  await page.route(/^https:\/\//, route => route.abort());
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(styles => {
+    for (const style of styles) localStorage.setItem('jy-glass' + (style === 'tech' ? '' : '-' + style), 'on');
+  }, themes);
+  const expectLens = selector => page.waitForFunction(selector => {
+    const el = document.querySelector(selector);
+    return el && getComputedStyle(el).backdropFilter.includes('#jy-lg-refract-');
+  }, selector, { timeout: 5000 });
+  await page.goto(base + '/');
+  for (const theme of themes) {
+    await expectLens('.announcement');
+    await expectLens(theme === 'tech' ? '.hud' : '.site-status');
+    await expectLens('.jy-dock');
+    assert.equal(await page.locator('feDisplacementMap').count(), 3, theme);
+    const next = themes[themes.indexOf(theme) + 1];
+    if (next) {
+      await openSettings(page);
+      await selectStyle(page, '[data-style-choice=' + next + ']');
+      await closeSettings(page);
+    }
+  }
+  await page.locator('.announcement > summary').click();
+  await page.waitForFunction(() => !document.querySelector('.announcement').style.getPropertyValue('--lg-refract'));
+  await page.locator('.announcement > summary').click();
+  await expectLens('.announcement');
+  await page.setViewportSize({ width: 1366, height: 844 });
+  await page.waitForFunction(() => document.querySelectorAll('feDisplacementMap').length === 2);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.waitForFunction(() => !document.querySelector('feDisplacementMap'));
+  await page.emulateMedia({ reducedMotion: 'no-preference', contrast: 'more' });
+  assert.equal((await surface(page, '.site-status'))[4], 'none');
+  await page.emulateMedia({ contrast: 'no-preference' });
+  await expectLens('.site-status');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(base + '/phone-tools.html');
+  await expectLens('.jy-dock');
+  await openSettings(page);
+  await button(page, 'off').click();
+  await page.waitForFunction(() => !document.querySelector('feDisplacementMap'));
+  assert.deepEqual(errors, []);
+  await page.close();
+}
+
 (async () => {
   const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', args: ['--no-sandbox'] });
   try {
+    await checkLens(browser);
     for (const width of [390, 1366]) {
       const page = await browser.newPage({ viewport: { width, height: 844 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
       await page.route(/^https:\/\//, route => route.abort());

@@ -2,15 +2,16 @@
 (() => {
   'use strict';
   const root = document.documentElement;
-  const selector = '.announcement, .hud';
+  const selector = '.announcement:not([open]), .hud, .site-status, .jy-dock';
   const chromium = navigator.userAgentData?.brands?.some(item => item.brand === 'Chromium');
   if (!chromium || !window.ResizeObserver || !CSS.supports('backdrop-filter', 'blur(1px)')) return;
 
   const quiet = matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active), (prefers-reduced-motion: reduce)');
-  const active = () => root.dataset.glass === 'on' && root.dataset.style === 'tech' && !quiet.matches;
+  const active = () => root.dataset.glass === 'on' && !quiet.matches;
   const NS = 'http://www.w3.org/2000/svg';
-  const BEZEL = 7;      // Width of the refracting rim in CSS pixels.
-  const STRENGTH = 2;   // Maximum displacement in CSS pixels.
+  // Optical reference: Amir Mushich, https://amirmushich.com/lab/liquid-glass/
+  // The live backdrop replaces the photo. A static map bends only its outer band.
+  const STRENGTH = 8;
   const MAX_AREA = 360000;
   let svg = null;
   let serial = 0;
@@ -27,7 +28,7 @@
     return svg;
   }
 
-  function buildMap(w, h, radius) {
+  function buildMap(w, h, radii) {
     const canvas = document.createElement('canvas');
     canvas.width = w;
     canvas.height = h;
@@ -35,42 +36,35 @@
     if (!ctx) return null;
     const image = ctx.createImageData(w, h);
     const data = image.data;
-    const r = Math.max(0, Math.min(radius, w / 2, h / 2));
-    const bezel = Math.min(BEZEL, Math.min(w, h) / 4);
-    const hw = w / 2;
-    const hh = h / 2;
+    // Fill the neutral center once, then visit only the rim and curved ends.
+    const pixels = new Uint32Array(data.buffer);
+    data.set([128, 128, 128, 255]);
+    pixels.fill(pixels[0]);
+    const short = Math.min(w, h);
+    const band = Math.min(24, short * .3);
+    const margin = Math.ceil(Math.max(band, ...radii));
     for (let y = 0; y < h; y++) {
+      const top = y < h / 2;
+      const dy = top ? y + .5 : h - y - .5;
       for (let x = 0; x < w; x++) {
-        // signed distance to the rounded-rectangle edge (positive inside) and its inward normal
-        const px = x + .5 - hw;
-        const py = y + .5 - hh;
-        const qx = Math.abs(px) - (hw - r);
-        const qy = Math.abs(py) - (hh - r);
-        let dist;
-        let nx = 0;
-        let ny = 0;
-        if (qx > 0 && qy > 0) {
-          const len = Math.hypot(qx, qy) || 1;
-          dist = r - len;
-          nx = -Math.sign(px) * qx / len;
-          ny = -Math.sign(py) * qy / len;
-        } else if (qx > qy) {
-          dist = hw - Math.abs(px);
-          nx = -Math.sign(px);
-        } else {
-          dist = hh - Math.abs(py);
-          ny = -Math.sign(py);
+        if (dy > margin && x === margin && w > 2 * margin) x = w - margin;
+        const left = x < w / 2;
+        const dx = left ? x + .5 : w - x - .5;
+        const radius = radii[(top ? 0 : 2) + (left ? 0 : 1)];
+        let depth = Math.min(dx, dy);
+        // Blend adjacent faces at sharp corners. For round caps follow the arc
+        // so a grid line behind the dock bends smoothly around either end.
+        if (dx < radius && dy < radius) {
+          depth = radius - Math.hypot(radius - dx, radius - dy);
         }
+        if (depth < 0 || depth >= band) continue;
+        const reach = Math.max(radius, band);
+        const nx = Math.max(0, reach - dx);
+        const ny = Math.max(0, reach - dy);
+        const bend = 127 * (1 - depth / band) ** 4 / Math.hypot(nx, ny);
         const i = (y * w + x) * 4;
-        let mag = 0;
-        if (dist < bezel) {
-          const t = 1 - Math.max(0, dist) / bezel;
-          mag = t * t * (3 - 2 * t);           // eased: strongest at the very edge
-        }
-        data[i] = 128 + Math.round(nx * mag * 127);
-        data[i + 1] = 128 + Math.round(ny * mag * 127);
-        data[i + 2] = 128;
-        data[i + 3] = 255;
+        data[i] += Math.round((left ? nx : -nx) * bend);
+        data[i + 1] += Math.round((top ? ny : -ny) * bend);
       }
     }
     ctx.putImageData(image, 0, 0);
@@ -88,13 +82,16 @@
     const w = Math.round(panel.offsetWidth);
     const h = Math.round(panel.offsetHeight);
     if (w < 40 || h < 40 || w * h > MAX_AREA) { clear(panel); return; }
-    const radius = parseFloat(getComputedStyle(panel).borderTopLeftRadius) || 0;
-    const key = w + 'x' + h + 'r' + radius;
+    const css = getComputedStyle(panel);
+    const radii = [css.borderTopLeftRadius, css.borderTopRightRadius,
+      css.borderBottomLeftRadius, css.borderBottomRightRadius]
+      .map(value => Math.min(parseFloat(value) || 0, w / 2, h / 2));
+    const key = w + 'x' + h + 'r' + radii.join(',');
     let state = seen.get(panel);
     if (state && state.key === key) return;
     // Some privacy settings allow CSS glass but block canvas readback.
     let url;
-    try { url = buildMap(w, h, radius); } catch { url = null; }
+    try { url = buildMap(w, h, radii); } catch { url = null; }
     if (!url || url === 'data:,') { clear(panel); return; }
     if (!state) {
       const id = 'jy-lg-refract-' + (++serial);
@@ -161,6 +158,8 @@
   // The HUD is inserted by theme-effects and replaced when the theme changes.
   const hero = document.getElementById('hero-top');
   if (hero) new MutationObserver(schedule).observe(hero, { childList: true });
+  const news = document.querySelector('.announcement');
+  if (news) news.addEventListener('toggle', schedule);
   quiet.addEventListener('change', schedule);
   schedule();
 })();

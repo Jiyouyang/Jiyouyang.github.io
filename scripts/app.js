@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-13-glass-lens', date: '2026-12-13', type: 'improved', glassOnly: true, content: {
+    'zh-CN': ['玻璃边缘更有层次', ['开启玻璃材质后，公告条、状态面板和手机底栏的对角会微微反光。支持的浏览器还能看到背景沿边缘轻微弯曲。']],
+    'zh-TW': ['玻璃邊緣更有層次', ['開啟玻璃材質後，公告列、狀態面板和手機底欄的對角會微微反光。支援的瀏覽器還能看到背景沿邊緣輕微彎曲。']],
+    en: ['Refined glass edges', ['With glass on, the announcement bar, status panel and mobile dock catch light at opposite corners. In supported browsers the background bends slightly along their edges.']],
+    ja: ['ガラスの縁に奥行きを追加', ['ガラスをオンにすると、お知らせバー、ステータスパネル、スマホの下部バーの対角に光が反射します。対応ブラウザでは縁に沿って背景が少し曲がって見えます。']]
+  } },
   { id: '2026-12-12-dock-navigation', date: '2026-12-12', type: 'fixed', content: {
     'zh-CN': ['修复手机底栏返回和搜索重叠', ['横竖屏切换后，点首页不再重新打开之前的面板。使用外接键盘时，搜索快捷键也不会在面板上再打开一个搜索框。']],
     'zh-TW': ['修正手機底欄返回和搜尋重疊', ['切換橫向與直向後，點首頁不再重新開啟之前的面板。使用外接鍵盤時，搜尋快捷鍵也不會在面板上再開啟一個搜尋框。']],
