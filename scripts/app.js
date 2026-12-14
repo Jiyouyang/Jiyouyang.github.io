@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-14-liquid-travel', date: '2026-12-14', type: 'improved', glassOnly: true, content: {
+    'zh-CN': ['拖动玻璃滑块切换页面', ['开启玻璃材质后，在手机底栏左右拖动，松手就能切换页面。七套主题都保留原来的点按方式。']],
+    'zh-TW': ['拖曳玻璃滑塊切換頁面', ['開啟玻璃材質後，在手機底欄左右拖曳，放開即可切換頁面。七套主題都保留原有的點按方式。']],
+    en: ['Drag the glass selector to switch pages', ['With glass on, slide across the mobile navigation bar and release to switch pages. Taps still work in all seven themes.']],
+    ja: ['ガラスのつまみをドラッグしてページを切り替え', ['ガラスをオンにすると、スマホの下部バーを左右にドラッグして指を離すとページが切り替わります。全7テーマで従来のタップ操作も使えます。']]
+  } },
   { id: '2026-12-13-glass-lens', date: '2026-12-13', type: 'improved', glassOnly: true, content: {
     'zh-CN': ['玻璃边缘更有层次', ['开启玻璃材质后，公告条、状态面板和手机底栏的对角会微微反光。支持的浏览器还能看到背景沿边缘轻微弯曲。']],
     'zh-TW': ['玻璃邊緣更有層次', ['開啟玻璃材質後，公告列、狀態面板和手機底欄的對角會微微反光。支援的瀏覽器還能看到背景沿邊緣輕微彎曲。']],

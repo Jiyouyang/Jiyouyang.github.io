@@ -12,10 +12,43 @@ const surface = (page, target) => page.locator(target).first().evaluate(el => {
   return [width, height, css.borderRadius, css.backgroundColor, css.backdropFilter, css.boxShadow];
 });
 
+// Use real Chromium touch dispatch: moving from an SVG child to its button
+// transfers pointer capture. That transfer must not cancel the slide.
+async function checkDockDrag(page, client) {
+  const dock = page.locator('.jy-dock');
+  const points = await dock.locator('button').evaluateAll(buttons => buttons.map(el => {
+    const { x, y, width, height } = el.querySelector('svg').getBoundingClientRect();
+    return { x: x + width / 2, y: y + height / 2 };
+  }));
+  const touch = (type, point) => client.send('Input.dispatchTouchEvent', {
+    type: 'touch' + type, touchPoints: point ? [point] : []
+  });
+  const current = () => dock.locator('[aria-current=page]').getAttribute('data-dock');
+  await touch('Start', points[0]);
+  await touch('Move', points[1]);
+  await touch('Move', points[2]);
+  await page.waitForFunction(() => parseFloat(document.querySelector('.jy-dock').style.getPropertyValue('--lg-at')) > 1.9);
+  assert.equal(await current(), 'home');
+  assert.match(await dock.evaluate(el => getComputedStyle(el, '::before').backdropFilter), /jy-lg-refract/);
+  await touch('End');
+  await page.locator('[data-dock=fav][aria-current=page]').waitFor();
+  await touch('Start', points[2]);
+  await touch('Move', points[0]);
+  await touch('Cancel');
+  await page.waitForFunction(() => !document.querySelector('.jy-dock[data-lg-drag]'));
+  assert.equal(await current(), 'fav');
+  await touch('Start', points[2]);
+  await touch('Move', { x: 1, y: points[0].y });
+  await touch('End');
+  await page.locator('[data-dock=home][aria-current=page]').waitFor();
+}
+
 // Exercise the effective filter, not just the inline variable: a more specific
 // theme rule can otherwise mask a perfectly valid displacement map.
 async function checkLens(browser) {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, serviceWorkers: 'block' });
+  const client = await page.context().newCDPSession(page);
+  page.setDefaultTimeout(9000);
   await page.route(/^https:\/\//, route => route.abort());
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -30,8 +63,11 @@ async function checkLens(browser) {
   for (const theme of themes) {
     await expectLens('.announcement');
     await expectLens(theme === 'tech' ? '.hud' : '.site-status');
+    await expectLens('.nav');
+    await expectLens('.search');
     await expectLens('.jy-dock');
-    assert.equal(await page.locator('feDisplacementMap').count(), 3, theme);
+    assert.equal(await page.locator('feDisplacementMap').count(), 6, theme);
+    await checkDockDrag(page, client);
     const next = themes[themes.indexOf(theme) + 1];
     if (next) {
       await openSettings(page);
@@ -44,7 +80,7 @@ async function checkLens(browser) {
   await page.locator('.announcement > summary').click();
   await expectLens('.announcement');
   await page.setViewportSize({ width: 1366, height: 844 });
-  await page.waitForFunction(() => document.querySelectorAll('feDisplacementMap').length === 2);
+  await page.waitForFunction(() => document.querySelectorAll('feDisplacementMap').length === 4);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.waitForFunction(() => !document.querySelector('feDisplacementMap'));
   await page.emulateMedia({ reducedMotion: 'no-preference', contrast: 'more' });

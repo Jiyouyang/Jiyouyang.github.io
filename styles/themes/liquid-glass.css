@@ -273,14 +273,137 @@ html[data-style="tech"][data-glass="on"] :is(.jy-screen, #settings, #jy-palette)
 
 }
 
-/* Preserve the existing material press feedback and toast behavior. */
-@media (prefers-reduced-motion: no-preference) {
-  html[data-style="tech"][data-glass="on"] .filters button {
-    transition: color .15s, background .15s, box-shadow .15s, scale .6s var(--lg-spring);
+/* Liquid Glass UI: the tabs travel independently of their text. Use translate
+   for positioning so that swelling never multiplies the distance travelled. */
+@media (prefers-reduced-motion: no-preference) and (not (prefers-reduced-transparency: reduce)) and (not (prefers-contrast: more)) and (forced-colors: none) {
+  html[data-style][data-glass="on"] :is(.jy-dock, .segmented, .platform-tabs) {
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+    --lg-step: 100%;
+    --lg-index: var(--active-index, 0);
   }
-  html[data-style="tech"][data-glass="on"] .filters button:active { scale: .92; }
-  html[data-style="tech"][data-glass="on"] .search { transition: scale .6s var(--lg-spring), border-color .15s, box-shadow .2s; }
-  html[data-style="tech"][data-glass="on"] .search:active { scale: .985; }
+  html[data-style][data-glass="on"] .jy-dock {
+    --lg-index: var(--i, 0);
+  }
+  html:not([data-style="tech"])[data-glass="on"] .jy-dock {
+    --lg-step: calc(100% + 2px);
+  }
+  html[data-style][data-glass="on"] :is(.segmented, .platform-tabs, .jy-dock, .jy-dock.pressing)::before {
+    transform: none;
+    translate: calc(var(--lg-at, var(--lg-index)) * var(--lg-step)) 0;
+    transition: translate .39s cubic-bezier(.23,.84,.2,1), scale .6s var(--lg-release, ease-out),
+      opacity .2s, background-color .22s;
+  }
+  html[data-style][data-glass="on"] :is(.segmented, .platform-tabs, .jy-dock):is([data-lg-travel], [data-lg-drag], .pressing)::before {
+    scale: 1.045 1.12;
+    transition-duration: .39s, .23s, .2s, .22s;
+    -webkit-backdrop-filter: brightness(1.08) saturate(115%);
+    backdrop-filter: brightness(1.08) saturate(115%);
+  }
+  html[data-style][data-glass="on"] :is(.segmented, .platform-tabs, .jy-dock)[data-lg-drag]::before {
+    transition-property: scale, opacity, background-color;
+    transition-timing-function: var(--lg-release, ease-out), ease, ease;
+    transition-duration: .23s, .2s, .22s;
+  }
+  html[data-style][data-glass="on"] .jy-dock button svg {
+    scale: var(--lg-zoom, 1);
+    transition: scale .25s var(--lg-release, ease-out);
+  }
+  html[data-style][data-glass="on"] .jy-dock[data-lg-drag] button[data-lg-over] {
+    color: var(--sig-ink, var(--accent));
+  }
+  html[data-style][data-glass="on"] .jy-dock[data-lg-drag] button svg {
+    transition-duration: .085s;
+  }
+  html[data-style][data-glass="on"] .jy-dock:not([data-lg-drag]) button:active svg {
+    scale: 1.12;
+  }
+  html[data-style][data-glass="on"] :is(.filters button, .library-view-controls button,
+    .js-opt, .js-chip, .style-picker-toggle, .glass-switch button, .settings-trigger, .jy-cmd) {
+    transition: scale .6s var(--lg-release, ease-out), color .15s, background-color .18s, box-shadow .2s;
+  }
+  html[data-style][data-glass="on"] :is(.filters button, .library-view-controls button,
+    .js-opt, .js-chip, .style-picker-toggle, .glass-switch button, .settings-trigger, .jy-cmd):active {
+    scale: 1.035 1.065;
+    transition-duration: .17s;
+  }
+  html[data-style][data-glass="on"] .jy-dock .lg-plate {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -1;
+  }
+  html[data-style][data-glass="on"] .jy-dock[style*="--lg-thumb"]:is(.pressing, [data-lg-drag], [data-lg-travel]) {
+    /* The sibling now owns the full dock filter, including the ID-scoped theme rule. */
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  html[data-style][data-glass="on"] .jy-dock:is(.pressing, [data-lg-drag], [data-lg-travel]) .lg-plate {
+    backdrop-filter: blur(var(--lg-blur, 1.5px)) var(--lg-refract);
+  }
+  html[data-style][data-glass="on"] .jy-dock:is(.pressing, [data-lg-drag], [data-lg-travel])::before {
+    -webkit-backdrop-filter: brightness(1.06) saturate(120%);
+    backdrop-filter: brightness(1.06) saturate(120%) var(--lg-thumb,);
+  }
+  html[data-style][data-glass="on"] :is(#settings, #jy-palette)[open] {
+    animation: lg-rise .55s var(--lg-release, ease-out);
+  }
+}
+@keyframes lg-rise {
+  from { translate: 0 14px; scale: .975 .96; }
+  to { translate: 0 0; scale: 1; }
+}
+
+/* Preserve the theme underneath. No full-page sampling or painted text. */
+@media (not (prefers-reduced-transparency: reduce)) and (not (prefers-contrast: more)) and (forced-colors: none) {
+  html[data-style][data-glass="on"] {
+    --lg-sheen: radial-gradient(ellipse 54% 9px at 17% 0%, var(--lg-lens-top), transparent 80%),
+      radial-gradient(ellipse 46% 6px at 91% 100%, var(--lg-lens-top), transparent 75%);
+  }
+  html[data-style][data-glass="on"] :is(#settings, #jy-palette, .announcement:not([open]), .hud, .site-status,
+      .nav, .search, .js-search, .js-chip, .js-opt, .filters, .glass-switch button, .style-picker-toggle,
+      .library-view-controls > div, .jy-dock) {
+    background-image: var(--lg-sheen);
+  }
+  html[data-style][data-glass="on"] :is(.platform-tabs, .segmented)::before {
+    /* The original selected colour and contrast still come from the theme. */
+    background-image: var(--lg-sheen) !important;
+  }
+  html[data-style][data-glass="on"] .jy-dock:is(.pressing, [data-lg-drag], [data-lg-travel])::before {
+    background-image: radial-gradient(ellipse 90% 54% at 28% 0%, var(--lg-edge-light), transparent 80%),
+      linear-gradient(112deg, var(--lg-lens-top), transparent 26% 74%, var(--lg-lens-top));
+    background-color: color-mix(in srgb, var(--surface) 21%, transparent);
+    box-shadow: inset 0 1px 0 var(--lg-edge-light), inset 1px 0 1px var(--lg-lens-top),
+      inset -1px 0 1px var(--lg-lens-top);
+  }
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    html:not([data-style="tech"])[data-glass="on"] :is(.nav, .search) {
+      background-color: color-mix(in srgb, var(--material-solid) 68%, transparent);
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px) var(--lg-refract,);
+    }
+    html:not([data-style="tech"])[data-glass="on"] :is(#jy-palette, .jy-screen[data-pos="center"]:not([data-screen="set"])) {
+      background-color: color-mix(in srgb, var(--material-solid) 84%, transparent);
+      -webkit-backdrop-filter: blur(9px);
+      backdrop-filter: blur(9px);
+    }
+  }
+}
+
+/* Preferences suppress the optical animation, not the horizontal gesture. */
+@media (prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  html[data-style][data-glass="on"] :is(.jy-dock, .segmented, .platform-tabs) {
+    touch-action: pan-y pinch-zoom;
+  }
+  html[data-style][data-glass="on"] :is(.jy-dock, .segmented, .platform-tabs)[data-lg-drag]::before {
+    transform: translateX(calc(var(--lg-at) * 100%));
+    transition: none;
+  }
+  html:not([data-style="tech"])[data-glass="on"] .jy-dock[data-lg-drag]::before {
+    transform: translateX(calc(var(--lg-at) * (100% + 2px)));
+  }
 }
 
 /* Floating toast: small clear glass, springs in. Text keeps a firmer tint so it stays readable. */

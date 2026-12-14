@@ -1,8 +1,123 @@
+// Adapted from Liquid Glass UI's GlassLens, controls/glass/physics.ts and
+// refractionMap.ts (bilalgursen/liquid-glass@ce60ac1). See MIT notice below.
+// Keep gestures independent of SVG support, including on touch WebKit.
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const tracks = '.jy-dock, .segmented, .platform-tabs';
+  const quiet = matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)');
+  const enabled = () => root.dataset.glass === 'on';
+  let drag = null;
+  let suppressClick = null;
+  const clamp = (n, max) => Math.max(0, Math.min(n, max));
+
+  // A release is a damped spring starting at rest (PRESS, ω=16, ζ=.6).
+  // Sample once for the browser's compositor instead of a permanent frame loop.
+  if (CSS.supports('transition-timing-function', 'linear(0, 1)')) {
+    const spring = Array.from({ length: 31 }, (_, i) => {
+      const t = i / 50;
+      const phase = 12.8 * t;
+      return i === 30 ? 1 : +(1 - Math.exp(-9.6 * t) * (Math.cos(phase) + .75 * Math.sin(phase))).toFixed(4);
+    });
+    root.style.setProperty('--lg-release', 'linear(' + spring.join(',') + ')');
+  }
+
+  function follow(state, clientX) {
+    const { track, buttons, first, step } = state;
+    const index = clamp((clientX - first) / step, buttons.length - 1);
+    track.style.setProperty('--lg-at', index.toFixed(4));
+    // Magnify only the foreground icon under the moving lens.
+    if (state.dock && !quiet.matches) buttons.forEach((button, i) => {
+      button.toggleAttribute('data-lg-over', i === Math.round(index));
+      button.style.setProperty('--lg-zoom', (1 + .13 * Math.max(0, 1 - Math.abs(index - i))).toFixed(3));
+    });
+    return Math.round(index);
+  }
+
+  document.addEventListener('pointerdown', event => {
+    suppressClick = null;
+    if (!enabled() || drag || !event.isPrimary || event.button !== 0) return;
+    const button = event.target.closest('button');
+    const track = button?.closest(tracks);
+    if (!track || button.disabled) return;
+    const buttons = Array.from(track.querySelectorAll('button'));
+    if (buttons.length < 2) return;
+    const a = buttons[0].getBoundingClientRect();
+    const b = buttons[1].getBoundingClientRect();
+    const step = b.left - a.left;
+    if (step <= 0) return;
+    drag = { track, buttons, button, step, first: a.left + a.width / 2, dock: track.matches('.jy-dock'),
+      pointer: event.pointerId, x: event.clientX, y: event.clientY, moving: false };
+  }, { passive: true });
+
+  document.addEventListener('pointermove', event => {
+    if (!drag || event.pointerId !== drag.pointer) return;
+    if (!drag.moving) {
+      const distance = Math.abs(event.clientX - drag.x);
+      if (distance < 6 || distance < Math.abs(event.clientY - drag.y)) return;
+      if (!drag.button.isConnected || !enabled()) { drag = null; return; }
+      drag.button.setPointerCapture(event.pointerId);
+      drag.moving = true;
+      drag.track.setAttribute('data-lg-drag', '');
+    }
+    follow(drag, event.clientX);
+  }, { passive: true });
+
+  function finish(event) {
+    if (event?.type === 'lostpointercapture' && event.target !== drag?.button) return;
+    if (!drag || (event?.pointerId != null && drag.pointer !== event.pointerId)) return;
+    const state = drag;
+    drag = null;
+    if (!state.moving) return;
+    const { track, buttons, dock } = state;
+    const rect = track.getBoundingClientRect();
+    const accept = event?.type === 'pointerup' && enabled() && track.isConnected &&
+      event.clientY >= rect.top - 16 && event.clientY <= rect.bottom + 16;
+    const target = accept ? buttons[follow(state, event.clientX)] : null;
+    // A captured pointer may still generate a native click on the starting
+    // button. Only the destination should invoke the site's existing handler.
+    suppressClick = track;
+    track.removeAttribute('data-lg-drag');
+    track.style.removeProperty('--lg-at');
+    if (dock) {
+      buttons.forEach(button => {
+        button.style.removeProperty('--lg-zoom');
+        button.removeAttribute('data-lg-over');
+      });
+      track.classList.remove('pressing');
+      const selected = buttons.findIndex(button => button.classList.contains('on'));
+      track.classList.toggle('lens-off', selected < 0);
+      track.style.setProperty('--i', Math.max(0, selected));
+    }
+    if (target && !target.disabled && !target.matches('.on, .active')) target.click();
+  }
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    document.addEventListener(type, finish);
+  }
+  window.addEventListener('blur', finish);
+  window.addEventListener('resize', finish);
+  quiet.addEventListener('change', finish);
+  new MutationObserver(() => finish()).observe(root, { attributes: true, attributeFilter: ['data-style', 'data-glass'] });
+  document.addEventListener('click', event => {
+    if (suppressClick?.contains(event.target) && event.detail > 0) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      suppressClick = null;
+    }
+  }, true);
+
+  function travel(event) {
+    if (event.propertyName !== 'translate' || event.pseudoElement !== '::before' || !event.target.matches(tracks)) return;
+    event.target.toggleAttribute('data-lg-travel', enabled() && event.type === 'transitionrun');
+  }
+  for (const type of ['transitionrun', 'transitioncancel', 'transitionend']) document.addEventListener(type, travel);
+})();
+
 /* Optional rim-only refraction for Chromium. Other engines use the CSS glass. */
 (() => {
   'use strict';
   const root = document.documentElement;
-  const selector = '.announcement:not([open]), .hud, .site-status, .jy-dock';
+  const selector = '.announcement:not([open]), .hud, .site-status, .jy-dock, .nav, .search';
   const chromium = navigator.userAgentData?.brands?.some(item => item.brand === 'Chromium');
   if (!chromium || !window.ResizeObserver || !CSS.supports('backdrop-filter', 'blur(1px)')) return;
 
@@ -11,7 +126,7 @@
   const NS = 'http://www.w3.org/2000/svg';
   // Optical reference: Amir Mushich, https://amirmushich.com/lab/liquid-glass/
   // The live backdrop replaces the photo. A static map bends only its outer band.
-  const STRENGTH = 8;
+  const STRENGTH = 12;
   const MAX_AREA = 360000;
   let svg = null;
   let serial = 0;
@@ -41,7 +156,7 @@
     data.set([128, 128, 128, 255]);
     pixels.fill(pixels[0]);
     const short = Math.min(w, h);
-    const band = Math.min(24, short * .3);
+    const band = Math.min(54, short / 2);
     const margin = Math.ceil(Math.max(band, ...radii));
     for (let y = 0; y < h; y++) {
       const top = y < h / 2;
@@ -61,10 +176,18 @@
         const reach = Math.max(radius, band);
         const nx = Math.max(0, reach - dx);
         const ny = Math.max(0, reach - dy);
-        const bend = 127 * (1 - depth / band) ** 4 / Math.hypot(nx, ny);
+        // Glass UI's radial ratio^8 profile. Blend the inward ray with the
+        // local edge direction so long strips don't pull sideways at the ends.
+        const ratio = 1 - depth / band;
+        const fade = Math.min(1, (depth + 1.5) / 2);
+        const pull = 127 * ratio ** 8 * fade * fade * (3 - 2 * fade);
+        const edge = .58 / Math.hypot(nx, ny);
+        const rx = w / 2 - dx;
+        const ry = h / 2 - dy;
+        const radial = .42 / Math.max(.001, Math.hypot(rx, ry));
         const i = (y * w + x) * 4;
-        data[i] += Math.round((left ? nx : -nx) * bend);
-        data[i + 1] += Math.round((top ? ny : -ny) * bend);
+        data[i] += Math.round((left ? 1 : -1) * pull * (nx * edge + rx * radial));
+        data[i + 1] += Math.round((top ? 1 : -1) * pull * (ny * edge + ry * radial));
       }
     }
     ctx.putImageData(image, 0, 0);
@@ -73,16 +196,22 @@
 
   function clear(panel) {
     panel.style.removeProperty('--lg-refract');
+    if (panel.matches('.lg-plate')) panel.parentNode?.style.removeProperty('--lg-thumb');
+    if (panel.matches('.jy-dock')) {
+      const plate = panel.querySelector('.lg-plate');
+      if (plate) { clear(plate); plate.remove(); }
+    }
     const state = seen.get(panel);
     if (state) { state.filter.remove(); seen.delete(panel); }
   }
 
   function refresh(panel) {
     if (!active()) { clear(panel); return; }
-    const w = Math.round(panel.offsetWidth);
-    const h = Math.round(panel.offsetHeight);
-    if (w < 40 || h < 40 || w * h > MAX_AREA) { clear(panel); return; }
-    const css = getComputedStyle(panel);
+    const thumb = panel.matches('.lg-plate');
+    const css = thumb ? getComputedStyle(panel.parentNode, '::before') : getComputedStyle(panel);
+    const w = thumb ? Math.round(parseFloat(css.width)) : panel.offsetWidth;
+    const h = thumb ? Math.round(parseFloat(css.height)) : panel.offsetHeight;
+    if (!(w >= 40 && h >= 40 && w * h <= MAX_AREA)) { clear(panel); return; }
     const radii = [css.borderTopLeftRadius, css.borderTopRightRadius,
       css.borderBottomLeftRadius, css.borderBottomRightRadius]
       .map(value => Math.min(parseFloat(value) || 0, w / 2, h / 2));
@@ -123,7 +252,24 @@
     state.image.setAttribute('height', String(h));
     state.image.setAttribute('href', url);
     state.image.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', url);
-    panel.style.setProperty('--lg-refract', 'url(#' + state.id + ')');
+    const ref = 'url(#' + state.id + ')';
+    if (thumb) {
+      panel.parentNode.style.setProperty('--lg-thumb', ref);
+    } else {
+      panel.style.setProperty('--lg-refract', ref);
+    }
+    // A nested backdrop filter cannot sample through its parent. While the
+    // lens is moving, put the outer glass in a sibling behind the selector.
+    if (panel.matches('.jy-dock')) {
+      let plate = panel.querySelector('.lg-plate');
+      if (!plate) {
+        plate = document.createElement('span');
+        plate.className = 'lg-plate';
+        plate.setAttribute('aria-hidden', 'true');
+        panel.append(plate);
+      }
+      refresh(plate);
+    }
   }
 
   const resizer = new ResizeObserver(entries => {
@@ -163,3 +309,27 @@
   quiet.addEventListener('change', schedule);
   schedule();
 })();
+
+/*
+MIT License
+
+Copyright (c) 2026 Bilal Abdullah Gürşen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
