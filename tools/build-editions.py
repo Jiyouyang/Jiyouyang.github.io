@@ -78,6 +78,8 @@ def build(edition, *, check=False):
     worker = worker.replace("key.startsWith('jy-')", f"key.startsWith('{cache_prefix}')")
     worker = worker.replace(r'\/(?:styles|scripts|assets)\/', rf'\/(?:{edition}\/)?(?:styles|scripts|assets)\/')
     worker = worker.replace(r'\/(assets|styles|scripts)\/', rf'\/(?:{edition}\/)?(?:assets|styles|scripts)\/')
+    if edition == 'no-glass':
+        worker = re.sub(r'^    assets\.add\(.* // glass-only\n', '', worker, flags=re.MULTILINE)
     write('sw.js', worker)
 
     # Only prune pages previously generated for this edition.

@@ -1,7 +1,7 @@
 # CODEX 项目交接文档
 
 > 更新：2026-12-14 · 仓库：`Jiyouyang/Jiyouyang.github.io` · 分支：`main`
-> 网站：https://jiyouyang.github.io/ · 最近网站更新：七套主题适配 Liquid Glass UI，手机底栏支持拖动切换
+> 网站：https://jiyouyang.github.io/ · 最近网站更新：七套主题的滑块接入 Liquid Glass UI 原版绘制引擎
 
 [维护流程](#1-强制维护流程) · [文件入口](#2-项目定位与文件入口) · [内容与链接](#3-页面内容与跳转约定) · [视觉与交互](#4-视觉交互与无障碍红线) · [风格与偏好](#5-七套风格翻译与偏好) · [公告](#6-公告的固定规则) · [验证](#7-验证入口与已知边界) · [维护记录](#8-维护记录)
 
@@ -136,7 +136,8 @@
 | `styles/card-controls.css` | 共用卡片图区、下载平台/渠道滑块及几何修复 |
 | `scripts/site-style.js` / `styles/site-style.css` | 风格选择、手机折叠预览、背景浓度、玻璃开关、失效偏好清理与后退恢复 |
 | `scripts/breadcrumbs.js` | 站内页顶部的层级路径，切换语言时更新上级名称，窄屏优先露出当前页 |
-| `scripts/glass-effects.js` | 可选玻璃的折射和动态效果，配合 `styles/themes/liquid-glass.css` 使用 |
+| `scripts/glass-effects.js` | 可选玻璃的手势、静态折射和按需加载，配合 `styles/themes/liquid-glass.css` 使用 |
+| `scripts/dock-lens.js`、`scripts/vendor/liquid-glass.js` | 滑块接入与上游 WebGL 2 引擎。调本站控件先看前者，升级引擎时核对上游版本和 MIT 声明 |
 | `styles/themes/mecha.css` / `styles/themes/blackgold.css` | 科技 / 黑金典藏独立视觉与设置缩略图 |
 | `styles/themes/columbina.css` / `styles/themes/furina.css` | 两角色独立视觉与设置缩略图 |
 | `styles/themes/mtf.css` | MTF 旗帜背景、响应式、设置缩略图 |
@@ -311,6 +312,7 @@ Minecraft 是持续扩充的内容容器；后续按用户指定类型加卡片�
 - 七套主题开启玻璃时，顶栏、收起的公告条、首页状态面板、资源搜索框和各页手机底栏共用玻璃边缘。支持的 Chromium 用一次生成、随尺寸和圆角更新的背景位移图模拟折射。展开公告、开启减少动态效果或无法读取画布时停用相应折射。保留每个主题的颜色和圆角，不把滤镜加在文字、图标、资源卡或整屏上。
 - 顶栏和底栏保留少量中性底色。手机底栏当前浅色 2%、深色 3%、模糊 3px。选中块保留上缘微光、短线、滑动与按压，不恢复按钮后的白光、滑块下缘暗影或右下黑斑。
 - 玻璃开启时，底栏、下载平台和桌面设置分段控件允许横拖。滑过中间项不跳转，松手只触发目标原有操作一次，取消回到原项。保留点按、键盘、竖向滚动与原有历史返回。支持减少动态效果时保留拖动，省略光学动画。改动时检查从图标起拖、两端限位、快速连点、取消和转屏。不要让图标到按钮的触摸交接误触发取消。
+- 液态滑块以 [Liquid Glass UI 的 Tabs 演示](https://liquidglass.onemorethink.dev/docs/tabs)为准。使用原项目 GlassLens 的透镜、按压和弹簧算法，只在移动、按住和回弹期间局部绘制，允许透镜内的标签随边缘弯曲和短暂投影。静止恢复主题选中态，保留前述底栏限制。WebGL 2 不可用时保留样式回退。新增控件共享引擎，不重复绑定导航。
 - 分开调设置、搜索、常用及其遮罩。减少设置背后的色带，保留搜索输入框、选中项和结果文字下的小块衬底，让常用卡片间隙透出背景。先试单独减模糊、单独缩衬底，再决定浓度。避免整个组件连字一起变淡。保留降低透明度、增强对比度、减少动态效果及不支持模糊时的清晰回退。
 - 要求玻璃预览时先截线上深浅色。固定背景、滚动位置、窗口尺寸，对照「关闭／线上开启／新版开启」，覆盖桌面和手机、明暗及复杂背景。给预览链接、截图、参数差异和实测边界。检查滚动顺畅度、焦点、图标及刷新记忆。在手机宽度下滚至资源区，打开搜索输入「投屏」，缩小可视区域模拟键盘占位，检查 scrcpy 可见可点，关闭后恢复原位置。无明显改善保留原样。
 
@@ -402,7 +404,7 @@ Minecraft 是持续扩充的内容容器；后续按用户指定类型加卡片�
 | --- | --- |
 | `node --check scripts/<文件>.js`、`git diff --check` | 语法/差异；另核对所有站内路径、外部目标与资源版本 |
 | `node tests/shared-interactions.cjs <URL>` | 七套主题的首页、手机导航、下载页与平台切换 |
-| `node tests/theme-material.cjs <URL>` | 玻璃版七主题深浅模式、桌面及手机宽度、开关记忆、底栏和折射回退，另查主站七主题实际折射、触摸拖动与取消、公告展开、内页底栏、偏好隔离和无玻璃版省略开关 |
+| `node tests/theme-material.cjs <URL>` | 玻璃版七主题深浅模式、桌面及手机宽度、开关记忆、底栏和折射回退，另查主站七主题实际折射、WebGL 滑块的有效像素、禁用 WebGL 的备用滑块、触摸拖动与取消、公告展开、内页底栏、偏好隔离和无玻璃版省略开关 |
 | `node tests/search-destinations.cjs <URL>` | 三个版本桌面和 320px 手机搜索去向、提示、收藏、快捷键防叠窗及 700/701px 转屏返回 |
 | `node tests/library-experience.cjs <URL>` | 原资源保留、专区条目四语言镜像、收藏/排序/持久化、别名/历史/返回、动态复制/降级、存储拒绝和七主题布局 |
 | `node tests/site-style.cjs <URL> mtf` | 根目录正式页面、经典对照、五色/三模式/四语言、七主题偏好、搜索/公告/平台与系统主题（可改参数检查其他独立风格） |
@@ -444,6 +446,14 @@ MTF 专项通过浏览器截图逐行核对手机、桌面和超宽屏的五条�
 - Minecraft 后续入口按用户实际需求加；遗留文件仅归档，删除另评估；旧图片源任务不继续，新 MTF 素材按明确新需求维护。
 
 ## 8. 维护记录
+
+### 2026-12-14 · 滑块直接使用上游 GlassLens
+
+- 上次仅复用了部分算法，整枚图标一起缩放，无法表现演示中边缘经过文字时的折射。按用户要求直接使用 [bilalgursen/liquid-glass 的 ce60ac1](https://github.com/bilalgursen/liquid-glass/tree/ce60ac1563d41a28db965233eeb793e6608b7774/src/components/liquid-glass)。保留 MIT 声明。`scripts/vendor/liquid-glass.js` 用 esbuild 0.25.12 将 `engine.ts` 与 `dom-snapshot.ts` 打包为浏览器模块，保留原绘制程序。`scripts/dock-lens.js` 将 `glass-lens.tsx` 的组件挂载改为本站按钮、图标和选中状态，沿用原按住、拖动、折射和回弹参数。
+- `scripts/glass-effects.js` 与 `styles/themes/liquid-glass.css` 负责开关、可见控件加载和兼容处理。手机底栏、下载平台、桌面设置分段选择共用引擎，动作仍由现有导航执行。顶栏、公告和 HUD 保留原效果。默认关闭、按主题分版记忆和辅助显示偏好不变。
+- `scripts/app.js` 增加四语公告。更新根页面版本，`sw.js` 预存两个模块，`tools/build-editions.py` 在无玻璃版剔除这两项。生成两套独立版，无玻璃版仅首页共享公告脚本版本变化。同步 README 与维护导航。
+- `tests/theme-material.cjs` 检查画布实际输出、七主题滑动和禁用 WebGL 回退。Chromium 软件绘图下通过桌面及手机视口、深浅色、取消和快速点击、平台和设置切换、拖动时丢失图形上下文、减少动态效果、模拟键盘占位搜索「投屏」与恢复滚动、四语公告和三版 84 页离线访问。对照原站 Tabs 与本站同宽截图，保留本站图标、文字、尺寸和配色。未测实体设备帧率和 Safari。
+- 备份时间 2026-12-14 10:43:57 UTC，已核对分支 `backup/pre-change-2026-12-14_10-43-57_UTC` 和带注释标签 `backup-2026-12-14_10-43-57_UTC` 均指向 `a1f04b6cf2dfcf0650f8a98941aed5d725414469`。
 
 ### 2026-12-14 · Liquid Glass UI 与手机滑块
 

@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-14-native-lens', date: '2026-12-14', type: 'improved', glassOnly: true, content: {
+    'zh-CN': ['滑块下的图标会随玻璃弯曲', ['开启玻璃材质，按住手机底栏左右拖动。支持 WebGL 2 的浏览器会显示透镜划过图标和文字的效果，其他浏览器仍可拖动切换。']],
+    'zh-TW': ['滑塊下的圖示會隨玻璃彎曲', ['開啟玻璃材質，按住手機底欄左右拖曳。支援 WebGL 2 的瀏覽器會顯示透鏡劃過圖示和文字的效果，其他瀏覽器仍可拖曳切換。']],
+    en: ['Icons bend under the glass slider', ['With glass on, press and drag across the mobile bar. Browsers with WebGL 2 show the lens bending icons and labels. Dragging also works without WebGL 2.']],
+    ja: ['ガラス越しのアイコンが動きに合わせて屈折', ['ガラスをオンにしてスマホの下部バーを左右にドラッグすると、WebGL 2 対応環境ではレンズの下の文字やアイコンが曲がって見えます。非対応でもドラッグで切り替えられます。']]
+  } },
   { id: '2026-12-14-liquid-travel', date: '2026-12-14', type: 'improved', glassOnly: true, content: {
     'zh-CN': ['拖动玻璃滑块切换页面', ['开启玻璃材质后，在手机底栏左右拖动，松手就能切换页面。七套主题都保留原来的点按方式。']],
     'zh-TW': ['拖曳玻璃滑塊切換頁面', ['開啟玻璃材質後，在手機底欄左右拖曳，放開即可切換頁面。七套主題都保留原有的點按方式。']],

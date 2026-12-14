@@ -14,7 +14,7 @@ const surface = (page, target) => page.locator(target).first().evaluate(el => {
 
 // Use real Chromium touch dispatch: moving from an SVG child to its button
 // transfers pointer capture. That transfer must not cancel the slide.
-async function checkDockDrag(page, client) {
+async function checkDockDrag(page, client, webgl = true) {
   const dock = page.locator('.jy-dock');
   const points = await dock.locator('button').evaluateAll(buttons => buttons.map(el => {
     const { x, y, width, height } = el.querySelector('svg').getBoundingClientRect();
@@ -29,7 +29,17 @@ async function checkDockDrag(page, client) {
   await touch('Move', points[2]);
   await page.waitForFunction(() => parseFloat(document.querySelector('.jy-dock').style.getPropertyValue('--lg-at')) > 1.9);
   assert.equal(await current(), 'home');
-  assert.match(await dock.evaluate(el => getComputedStyle(el, '::before').backdropFilter), /jy-lg-refract/);
+  if (webgl) {
+    // A loaded module alone doesn't prove that the shader drew any pixels.
+    await page.waitForFunction(() => {
+      const canvas = document.querySelector('.jy-dock[data-glass-moving] .jy-lens-canvas');
+      if (!canvas?.width) return false;
+      return canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data.some(v => v > 0);
+    });
+    assert.equal(await dock.locator('.lg-plate').count(), 0);
+  } else {
+    assert.match(await dock.evaluate(el => getComputedStyle(el, '::before').backdropFilter), /jy-lg-refract/);
+  }
   await touch('End');
   await page.locator('[data-dock=fav][aria-current=page]').waitFor();
   await touch('Start', points[2]);
@@ -66,7 +76,9 @@ async function checkLens(browser) {
     await expectLens('.nav');
     await expectLens('.search');
     await expectLens('.jy-dock');
-    assert.equal(await page.locator('feDisplacementMap').count(), 6, theme);
+    await page.locator('.jy-dock[data-lens-ready]').waitFor();
+    await page.waitForFunction(() => document.querySelectorAll('feDisplacementMap').length === 5);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), theme);
     await checkDockDrag(page, client);
     const next = themes[themes.indexOf(theme) + 1];
     if (next) {
@@ -88,6 +100,15 @@ async function checkLens(browser) {
   await page.emulateMedia({ contrast: 'no-preference' });
   await expectLens('.site-status');
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      return type === 'webgl2' ? null : get.call(this, type, ...args);
+    };
+  });
+  await page.goto(base + '/');
+  await page.waitForFunction(() => document.querySelectorAll('feDisplacementMap').length === 6);
+  await checkDockDrag(page, client, false);
   await page.goto(base + '/phone-tools.html');
   await expectLens('.jy-dock');
   await openSettings(page);
@@ -98,7 +119,7 @@ async function checkLens(browser) {
 }
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', args: ['--no-sandbox'] });
+  const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', args: ['--no-sandbox','--enable-unsafe-swiftshader'] });
   try {
     await checkLens(browser);
     for (const width of [390, 1366]) {

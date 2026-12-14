@@ -27,7 +27,7 @@
     const index = clamp((clientX - first) / step, buttons.length - 1);
     track.style.setProperty('--lg-at', index.toFixed(4));
     // Magnify only the foreground icon under the moving lens.
-    if (state.dock && !quiet.matches) buttons.forEach((button, i) => {
+    if (state.dock && !quiet.matches && !track.hasAttribute('data-lens-ready')) buttons.forEach((button, i) => {
       button.toggleAttribute('data-lg-over', i === Math.round(index));
       button.style.setProperty('--lg-zoom', (1 + .13 * Math.max(0, 1 - Math.abs(index - i))).toFixed(3));
     });
@@ -111,6 +111,57 @@
     event.target.toggleAttribute('data-lg-travel', enabled() && event.type === 'transitionrun');
   }
   for (const type of ['transitionrun', 'transitioncancel', 'transitionend']) document.addEventListener(type, travel);
+})();
+
+// One upstream WebGL engine for all visible sliding controls. Keep routing
+// independent of drawing so a blocked module or lost context can't trap a tap.
+(() => {
+  const root = document.documentElement;
+  const quiet = matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)');
+  const tracked = new Map();
+  let module, frame;
+  function release(el) {
+    el.removeEventListener('jy-lens-lost', lost);
+    tracked.get(el)?.();
+    tracked.set(el, null);
+  }
+  function lost(event) { release(event.target); }
+  const visible = new IntersectionObserver(entries => {
+    for (const { target: el, isIntersecting } of entries) {
+      if (!tracked.has(el) || !isIntersecting || tracked.get(el)) continue;
+      module ??= import('./dock-lens.js?v=20261214-native-lens');
+      module.then(({ mountLens }) => {
+        if (!el.isConnected || tracked.get(el) !== null || !el.offsetWidth) return;
+        const unmount = mountLens(el);
+        if (unmount) {
+          tracked.set(el, unmount);
+          el.addEventListener('jy-lens-lost', lost);
+        }
+      }).catch(() => { module = null; });
+    }
+  });
+  function sync() {
+    frame = 0;
+    const next = new Set(root.dataset.glass === 'on' && !quiet.matches
+      ? document.querySelectorAll('.jy-dock, .segmented, .platform-tabs') : []);
+    for (const el of tracked.keys()) {
+      if (next.has(el)) continue;
+      visible.unobserve(el);
+      release(el);
+      tracked.delete(el);
+    }
+    for (const el of next) {
+      if (tracked.has(el)) continue;
+      tracked.set(el, null);
+      visible.observe(el);
+    }
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(sync);
+  }
+  new MutationObserver(schedule).observe(root, { attributes: true, attributeFilter: ['data-style','data-glass'] });
+  quiet.addEventListener('change', schedule);
+  schedule();
 })();
 
 /* Optional rim-only refraction for Chromium. Other engines use the CSS glass. */
@@ -215,7 +266,8 @@
     const radii = [css.borderTopLeftRadius, css.borderTopRightRadius,
       css.borderBottomLeftRadius, css.borderBottomRightRadius]
       .map(value => Math.min(parseFloat(value) || 0, w / 2, h / 2));
-    const key = w + 'x' + h + 'r' + radii.join(',');
+    const nativeLens = panel.hasAttribute('data-lens-ready');
+    const key = w + 'x' + h + 'r' + radii.join(',') + nativeLens;
     let state = seen.get(panel);
     if (state && state.key === key) return;
     // Some privacy settings allow CSS glass but block canvas readback.
@@ -262,6 +314,10 @@
     // lens is moving, put the outer glass in a sibling behind the selector.
     if (panel.matches('.jy-dock')) {
       let plate = panel.querySelector('.lg-plate');
+      if (nativeLens) {
+        if (plate) { clear(plate); plate.remove(); }
+        return;
+      }
       if (!plate) {
         plate = document.createElement('span');
         plate.className = 'lg-plate';
@@ -301,6 +357,7 @@
   };
 
   new MutationObserver(schedule).observe(root, { attributes: true, attributeFilter: ['data-glass', 'data-style'] });
+  new MutationObserver(schedule).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['data-lens-ready'] });
   // The HUD is inserted by theme-effects and replaced when the theme changes.
   const hero = document.getElementById('hero-top');
   if (hero) new MutationObserver(schedule).observe(hero, { childList: true });

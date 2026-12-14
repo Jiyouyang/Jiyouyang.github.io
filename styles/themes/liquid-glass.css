@@ -335,12 +335,12 @@ html[data-style="tech"][data-glass="on"] :is(.jy-screen, #settings, #jy-palette)
     pointer-events: none;
     z-index: -1;
   }
-  html[data-style][data-glass="on"] .jy-dock[style*="--lg-thumb"]:is(.pressing, [data-lg-drag], [data-lg-travel]) {
+  html[data-style][data-glass="on"] .jy-dock:not([data-lens-ready])[style*="--lg-thumb"]:is(.pressing, [data-lg-drag], [data-lg-travel]) {
     /* The sibling now owns the full dock filter, including the ID-scoped theme rule. */
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
-  html[data-style][data-glass="on"] .jy-dock:is(.pressing, [data-lg-drag], [data-lg-travel]) .lg-plate {
+  html[data-style][data-glass="on"] .jy-dock:not([data-lens-ready]):is(.pressing, [data-lg-drag], [data-lg-travel]) .lg-plate {
     backdrop-filter: blur(var(--lg-blur, 1.5px)) var(--lg-refract);
   }
   html[data-style][data-glass="on"] .jy-dock:is(.pressing, [data-lg-drag], [data-lg-travel])::before {
@@ -479,4 +479,65 @@ html[data-style="tech"][data-glass="on"][data-theme="dark"] :is(#jy-toast, #libr
     background: Highlight;
     forced-color-adjust: none;
   }
+}
+
+/* GlassLens needs room above and below the bar for the 35% vertical swell.
+   The canvas never intercepts a tap. Keep real controls available to assistive tech. */
+@media (max-width: 700px) {
+  html[data-style][data-glass="on"] .jy-dock[data-lens-ready] {
+    overflow: visible;
+    clip-path: none;
+  }
+  html[data-style][data-glass="on"] .jy-dock[data-lens-ready]::before {
+    display: none;
+  }
+  html[data-style][data-glass="on"] .jy-dock[data-lens-ready] button {
+    isolation: isolate;
+  }
+  .jy-dock [data-glass-highlight] {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 999px;
+    pointer-events: none;
+    background-color: color-mix(in srgb, var(--surface) 36%, transparent);
+    box-shadow: inset 0 1px 0 var(--lg-lens-top);
+  }
+  html[data-style][data-glass="on"] .jy-dock[data-lens-ready] button svg {
+    scale: 1;
+    transition: none;
+  }
+  .jy-dock:is(.lens-off, [data-glass-moving]) [data-glass-highlight],
+  .jy-dock[data-glass-moving] button.on::after {
+    opacity: 0;
+  }
+  html[data-style][data-glass="on"] .jy-dock[data-glass-traveling] button {
+    transition: none;
+    color: var(--ink);
+  }
+}
+
+[data-lens-ready] > .jy-lens-canvas {
+  position: absolute;
+  z-index: 30;
+  pointer-events: none;
+  max-width: none;
+  width: 0;
+  height: 0;
+}
+/* Keep each theme's original tab shape and resting selection. */
+:is(.segmented, .platform-tabs)[data-lens-ready] [data-glass-highlight] {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+html[data-style][data-glass="on"] :is(.segmented, .platform-tabs)[data-lens-ready] {
+  overflow: visible;
+}
+html[data-style][data-glass="on"] :is(.segmented, .platform-tabs)[data-glass-moving]::before {
+  visibility: hidden;
+}
+html[data-style][data-glass="on"] :is(.segmented, .platform-tabs)[data-glass-traveling] button.active {
+  color: var(--ink);
 }
