@@ -24,12 +24,13 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
-import { drawAround, SPRINGS, clamp, getGlassEngine, lerp, stepSpring, surfaceColorOf } from "./vendor/liquid-glass.js?v=ce60ac1";
+import { drawAround, SPRINGS, clamp, getGlassEngine, lerp, stepSpring, surfaceColorOf } from "./vendor/liquid-glass.js?v=20261214-clear-dock";
 const OPTION_UNITS = 80;
 const OPTICS = OPTION_UNITS * 1.35 / 120;
 const TRAVEL_W = 0.12;
 const TRAVEL_H = 0.35;
 const HOLD = 100;
+const DOCK_DRAG = { omega: 64, zeta: 0.999 };
 const GRACE = 80;
 function cornerOf(el, w, h) {
   const v = getComputedStyle(el).borderTopLeftRadius;
@@ -37,6 +38,21 @@ function cornerOf(el, w, h) {
 }
 const svgCache = /* @__PURE__ */ new WeakMap();
 function drawSvg(ctx, el, color, x, y, w, h, redraw) {
+  // Draw the four local outline paths synchronously. No first-frame gap
+  // while a serialized SVG loads, and no extra image decoding on a drag.
+  if (el.closest(".jy-dock") && el.childElementCount === 1 && el.firstElementChild.matches("path")) {
+    const style = getComputedStyle(el);
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(w / 24, h / 24);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = parseFloat(style.strokeWidth);
+    ctx.lineCap = style.strokeLinecap;
+    ctx.lineJoin = style.strokeLinejoin;
+    ctx.stroke(new Path2D(el.firstElementChild.getAttribute("d")));
+    ctx.restore();
+    return;
+  }
   let byColor = svgCache.get(el);
   if (!byColor) svgCache.set(el, byColor = /* @__PURE__ */ new Map());
   let img = byColor.get(color);
@@ -79,7 +95,7 @@ function paintOptions(back, front, root, selectedColor, through, redraw) {
       drawSvg(front, el, selectedColor, x, y, r.width, r.height, redraw);
       return;
     }
-    if (st.display !== "contents" && r.width > 1 && r.height > 1) {
+    if ((el !== root || !root.matches(".jy-dock")) && st.display !== "contents" && r.width > 1 && r.height > 1) {
       const radius = Math.min(parseFloat(st.borderTopLeftRadius) || 0, r.width / 2, r.height / 2);
       if (visible(st.backgroundColor)) {
         back.beginPath();
@@ -123,6 +139,7 @@ function paintOptions(back, front, root, selectedColor, through, redraw) {
   walk(root);
 }
 function mountLens(root) {
+  const dock = root.matches(".jy-dock");
   const orientation = "horizontal";
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
@@ -181,11 +198,18 @@ function mountLens(root) {
     mr.x = b.r ?? Math.min(b.w, b.h) / 2;
     mx.v = my.v = mw.v = mh.v = mr.v = 0;
   };
-  const options = () => [...root.querySelectorAll("button")].map((el) => {
+  // Button positions are fixed for a dock drag. Avoid layout reads every frame.
+  let dockOptions;
+  const options = () => {
+    if (dock && dockOptions) return dockOptions;
     const a = root.getBoundingClientRect();
-    const b = el.getBoundingClientRect();
-    return { el, x: b.left - a.left + b.width / 2, y: b.top - a.top + b.height / 2, w: b.width, h: b.height };
-  });
+    const list = [...root.querySelectorAll("button")].map(el => {
+      const b = el.getBoundingClientRect();
+      return { el, x: b.left - a.left + b.width / 2, y: b.top - a.top + b.height / 2, w: b.width, h: b.height };
+    });
+    if (dock) dockOptions = list;
+    return list;
+  };
   const isColumn = (list) => list.length >= 2 && Math.min(...list.map((o) => o.x + o.w / 2)) > Math.max(...list.map((o) => o.x - o.w / 2)) && Math.max(...list.map((o) => o.y)) - Math.min(...list.map((o) => o.y)) > 0.5;
   const syncOrientation = () => {
     if (orientation === "vertical" || orientation === "horizontal") vertical = orientation === "vertical";
@@ -237,6 +261,7 @@ function mountLens(root) {
   const start = () => {
     if (active || !target) return;
     place(target);
+    if (dock) view.dirty = true;
     active = true;
   };
   const view = {
@@ -259,7 +284,7 @@ function mountLens(root) {
         const near = nearest(px, py, all);
         if (near && all.length) goal = clampGoal(px, py, all, near, target.r);
       } else if (apart) goal = { x: mx.x, y: my.x, w: mw.x, h: mh.x, r: target.r };
-      const spring = dragging ? SPRINGS.drag : SPRINGS.slide;
+      const spring = dragging ? (dock ? DOCK_DRAG : SPRINGS.drag) : SPRINGS.slide;
       const a = stepSpring(mx, goal.x, spring, dt);
       const b = stepSpring(my, goal.y, spring, dt);
       const c = stepSpring(mw, goal.w, spring, dt);
@@ -291,7 +316,7 @@ function mountLens(root) {
       const padX = 16;
       const tall = Math.max(target.h, mh.x);
       const padTop = Math.round(tall * 0.3 + 6);
-      const padBottom = Math.round(tall * 1.1 + 8);
+      const padBottom = Math.round(tall * (dock ? 0.75 : 1.1) + 8);
       const box = root.getBoundingClientRect();
       const unit = mh.x / OPTION_UNITS * s;
       const swell = 1 + TRAVEL_H * p;
@@ -324,10 +349,18 @@ function mountLens(root) {
         surface,
         edgeClear: 0,
         refraction: {
+          clearDock: dock,
           paint: (back, front) => {
             back.translate(padX, padTop);
             front.translate(padX, padTop);
-            paintOptions(back, front, root, selectedColor, through, () => {
+            if (dock) {
+              const neutral = getComputedStyle(root).getPropertyValue("--lg-neutral");
+              for (const layer of [back, front]) {
+                layer.shadowColor = neutral;
+                layer.shadowBlur = 1.5 * layer.getTransform().a;
+              }
+            }
+            paintOptions(back, front, root, selectedColor, dock ? color => color : through, () => {
               view.dirty = true;
               engine.wake();
             });
@@ -420,6 +453,7 @@ function mountLens(root) {
   };
   const selection = new MutationObserver((records) => {
     if (records.every(record => record.target === root || record.addedNodes[0] === hl)) return;
+    if (dock && active) view.dirty = true;
     const current = root.querySelector("button.on, button.active");
     if (current && hl.parentElement !== current) current.append(hl);
     if (!current) hl.remove();
@@ -445,6 +479,7 @@ function mountLens(root) {
     bud.x = bud.v = 0;
     press.x = 1;
     press.v = 0;
+    if (dock) view.dirty = true;
     apart = active = true;
     dragX = x;
     dragY = y;
@@ -509,13 +544,14 @@ function mountLens(root) {
     clearTimeout(graceTimer);
     if (leaving) stop();
     syncOrientation();
+    dockOptions = null;
     pressed = true;
     finger = e.pointerId;
     moved = false;
     downX = localX(e);
     downY = localY(e);
     const other = !active && !option.querySelector("[data-glass-highlight]") && !option.matches(':disabled, [aria-disabled="true"], [data-disabled]');
-    if (other) holdTimer = window.setTimeout(appear, HOLD);
+    if (other) holdTimer = window.setTimeout(appear, dock ? 55 : HOLD);
     else start();
     addEventListener("pointermove", onMove);
     addEventListener("pointerup", onUp);
@@ -536,11 +572,20 @@ function mountLens(root) {
   syncOrientation();
   const mo = new MutationObserver(() => syncOrientation());
   mo.observe(root, { attributes: true, attributeFilter: ["aria-orientation", "data-orientation"] });
+  const colors = new MutationObserver(() => {
+    if (active && dock) {
+      measure();
+      view.dirty = true;
+      engine.wake();
+    }
+  });
+  if (dock) colors.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-accent", "lang"] });
   const io = new IntersectionObserver(([entry]) => {
     view.visible = entry.isIntersecting;
   });
   io.observe(root);
   const ro = new ResizeObserver(() => {
+    dockOptions = null;
     syncOrientation();
     if (!active) sync(false);
   });
@@ -549,6 +594,7 @@ function mountLens(root) {
   return () => {
     engine.remove(view);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    colors.disconnect();
     io.disconnect();
     ro.disconnect();
     mo.disconnect();

@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-14-clear-dock', date: '2026-12-14', type: 'improved', glassOnly: true, content: {
+    'zh-CN': ['手机底栏更通透，拖动更跟手', ['开启玻璃材质后，卡片的颜色和文字可以透过底栏与滑块。按住其他选项时，滑块也会更快跟随手指。']],
+    'zh-TW': ['手機底欄更通透，拖曳更跟手', ['開啟玻璃材質後，卡片的顏色和文字可以透過底欄與滑塊。按住其他選項時，滑塊也會更快跟隨手指。']],
+    en: ['Clearer glass and quicker mobile navigation', ['With glass on, card colors and text show through the bar and slider. The lens responds sooner when you hold another tab and follows your drag more closely.']],
+    ja: ['スマホの下部バーをより透明に', ['ガラスをオンにすると、バーとつまみの下にあるカードの色や文字が透けて見えます。ほかの項目を長押ししたときの反応も早くなり、指の動きに追従しやすくなりました。']]
+  } },
   { id: '2026-12-14-native-lens', date: '2026-12-14', type: 'improved', glassOnly: true, content: {
     'zh-CN': ['滑块下的图标会随玻璃弯曲', ['开启玻璃材质，按住手机底栏左右拖动。支持 WebGL 2 的浏览器会显示透镜划过图标和文字的效果，其他浏览器仍可拖动切换。']],
     'zh-TW': ['滑塊下的圖示會隨玻璃彎曲', ['開啟玻璃材質，按住手機底欄左右拖曳。支援 WebGL 2 的瀏覽器會顯示透鏡劃過圖示和文字的效果，其他瀏覽器仍可拖曳切換。']],

@@ -1,4 +1,5 @@
 /* Liquid Glass UI · original engine.ts and dom-snapshot.ts bundled with esbuild 0.25.12.
+ * JY dock extension: preserve live backdrop alpha and reuse label textures during drag.
  * https://github.com/bilalgursen/liquid-glass/tree/ce60ac1563d41a28db965233eeb793e6608b7774
  *
 MIT License
@@ -257,6 +258,7 @@ uniform float uBorderWidth, uBorderAlpha;
 uniform vec4 uOutline;
 uniform float uOutlineWidth;
 uniform sampler2D uBack, uFront;
+uniform float uClearDock;
 uniform float uTextured, uRefract, uMag, uDisp, uBlurCenter, uBlurEdge, uBlurShift, uFrost, uFrostBlur, uFrostMix;
 uniform float uFrostEdge, uSaturation, uBendCurve, uEdgeBand;
 uniform vec2 uRadial;
@@ -478,6 +480,11 @@ void main() {
   float frostReach = pre ? 1.0 + 2.0 * uFrostPass.y * uDevicePx : 1.0;
   vec2 px = vec2(fc.x, uSize.y - fc.y);
   vec2 local = px / uUnit - uCenter;
+  // Outside the dock lens and its shadow, just copy the cached artwork.
+  if (uClearDock > 0.5 && abs(local.x) > uHalf.x + 1.5 * uShadowSoft + 2.0 * uDevicePx) {
+    outColor = textureLod(uBack, gl_FragCoord.xy / uSize, 0.0);
+    return;
+  }
   float dist = shape(local);
 
   // Melted into other glass (COHESION), both canvases draw one body: each its own side of the line
@@ -641,6 +648,13 @@ void main() {
     }
   }
 
+  // The dock draws one copy of its labels. Keep them straight outside the
+  // lens and bend them inside, without painting over the live page below.
+  if (uClearDock > 0.5) {
+    vec4 label = textureLod(uBack, gl_FragCoord.xy / uSize, 0.0);
+    outsideCol = label + outsideCol * (1.0 - label.a);
+  }
+
   // Outside the glass the shadow (and the halo) is the whole pixel: about half of every canvas
   // stops here, before the bevel, the bend and the light are worked out.
   float aa = max(fwidth(dist), 1e-4);
@@ -692,6 +706,7 @@ void main() {
   vec2 dir = normalize(vec2(shape(local + vec2(e, 0.0)) - dist, shape(local + vec2(0.0, e)) - dist) + 1e-6);
 
   vec3 glass;
+  float ink = 0.0;
   if (uTextured > 0.5 && uBezel.x > 0.0) {
     // Bezel bend (Glisse's optics, MIT). uBezel: the bevel's width, the pull at the very edge
     // (design units), the zoom, and how far apart the colours are read along the pull.
@@ -788,6 +803,7 @@ void main() {
       glass = uFrostMix < 1.0 ? mix(bent(at, bend, split, lod), frost, uFrostMix) : frost;
     } else {
       glass = bent(at, bend, split, lod);
+      if (uClearDock > 0.5) ink = textureLod(uBack, toUv(at + bend), lod).a;
     }
     // Vibrancy: what shows through, more (or less) saturated; a blob's own glass has its own.
     float vivid = mix(uSaturation, uBlobLook.w, own);
@@ -803,6 +819,7 @@ void main() {
     return;
   }
 
+  vec3 unlit = glass;
   // Top reflection.
   float top = ((1.0 - smoothstep(-0.05, 0.75, ny)) * (1.0 - nx * 0.12) * uTopRefl * 0.6 + uTopBase) * lit;
   vec3 topDim = dim(1.0 - vec3(1.0, 1.0, 0.72) * top);
@@ -957,7 +974,20 @@ void main() {
   }
   // ...and the line of a blob with its own glass, in its own shade.
   glass = mix(glass, vec3(uBlobLine.w), smoothstep(-uBlobLine.x - aa, -uBlobLine.x + aa, dist) * uBlobLine.y * own);
-  vec4 col = mix(outsideCol, vec4(clamp(glass, 0.0, 1.0), 1.0), mask * cover);
+  vec4 face = vec4(clamp(glass, 0.0, 1.0), 1.0);
+  if (uClearDock > 0.5) {
+    // Remove the opaque surface that backdrop() used for its lighting math.
+    // The browser fills the remaining space with the actual scrolling page.
+    // A fine side reflection keeps the moving edge visible over white cards.
+    glass -= vec3(0.11 * rimLine * (1.0 - rimDir) * abs(dir.x) * uRim);
+    vec3 delta = glass - mix(unlit, uColor, uFrost);
+    float light = max(max(abs(delta.r), abs(delta.g)), abs(delta.b));
+    float tint = clamp(0.045 + 0.08 * uFrost + 0.14 * edge + light, 0.0, 1.0);
+    float alpha = mix(tint, 1.0, ink * (1.0 - uFrost));
+    vec3 base = mix(uSurface, uColor, uFrost);
+    face = vec4(clamp(glass - base * (1.0 - alpha), 0.0, alpha), alpha);
+  }
+  vec4 col = mix(outsideCol, face, mask * cover);
   // Front layer (selected labels) sits on the frosted pill and fades as the lens clears.
   vec4 fg = texture(uFront, gl_FragCoord.xy / uSize) * mask * cover * uFrost * step(0.5, uTextured);
   outColor = fg + col * (1.0 - fg.a);
@@ -1276,7 +1306,10 @@ function createEngine() {
       let now = performance.now(), sized2 = p.w === devW && p.h === devH && p.skip === skip, held2 = holds(p.held, part);
       pointer.active && Math.abs(pointer.x - m.screenX) <= m.width / 2 + POINTER_NEAR.reach && Math.abs(pointer.y - m.screenY) <= m.height / 2 + POINTER_NEAR.reach && (p.near = now);
       let away = lightOnly && now - p.near > POINTER_NEAR.after;
-      if (fresh = !repaint && sized2 && held2 && (kept || away || now - p.at < REPAINT_EVERY), !fresh) {
+      // A dock gesture moves the optics, not the artwork. Re-upload on
+      // invalidation (new gesture, color, label, size), not on every frame.
+      fresh = sized2 && held2 && (r.clearDock ? !refresh : !repaint && (kept || away || now - p.at < REPAINT_EVERY));
+      if (!fresh) {
         let bw = skip ? Math.max(2, Math.ceil(devW / 2 ** skip)) : devW, bh = skip ? Math.max(2, Math.ceil(devH / 2 ** skip)) : devH, l = layersFor(bw, bh, fronted ? devW : 0, fronted ? devH : 0);
         l.back.ctx.setTransform(1, 0, 0, 1, 0, 0), l.back.ctx.clearRect(0, 0, bw, bh), skip ? l.back.ctx.setTransform(bw / m.width, 0, 0, bh / m.height, 0, 0) : l.back.ctx.setTransform(dpr, 0, 0, dpr, 0, 0), fronted && l.front && (l.front.ctx.setTransform(1, 0, 0, 1, 0, 0), l.front.ctx.clearRect(0, 0, devW, devH), l.front.ctx.setTransform(dpr, 0, 0, dpr, 0, 0)), fresh = r.paint(l.back.ctx, (l.front ?? front).ctx) === !1 && sized2 && held2, fresh || (layers = l, p.w = devW, p.h = devH, p.skip = skip, p.at = now);
       }
@@ -1340,6 +1373,7 @@ function createEngine() {
       set("uAroundBox", (a.left - m.left - a.reach) / unit, (a.top - m.top - a.reach) / unit, a.w / AROUND_SCALE / unit, a.h / AROUND_SCALE / unit), set("uAroundScale", AROUND_SCALE * unit), set("uReach", reach / unit);
     } else
       set("uAroundBox", 0, 0, 1, 1), set("uAroundScale", 1), set("uReach", 0);
+    set("uClearDock", r?.clearDock ? 1 : 0);
     set("uTextured", r ? 1 : 0), set("uRefract", r?.refract ?? 0), set("uMag", r?.magnify ?? 0), set("uDisp", r?.dispersion ?? 0), set("uBlurCenter", r?.blurCenter ?? 0), set("uBlurEdge", r?.blurEdge ?? 0), set("uBlurShift", Math.log2(Math.max(unit * dpr / 2.27, 1e-3))), set("uFrost", r?.frost ?? 0), set("uBackSkip", skip), set("uFrostBlur", Math.max(0, r?.blur ?? 0) / unit), set("uFrostMix", clamp(r?.blurMix ?? 1));
     let radial = Math.max(0, r?.radial ?? 0);
     set("uRadial", radial * window.innerWidth / unit, radial * window.innerHeight / unit);
@@ -1405,7 +1439,7 @@ function createEngine() {
       let sx = 1 / (texel * frostPic.w), sy = 1 / (texel * frostPic.h);
       gl.activeTexture(gl.TEXTURE3), gl.bindTexture(gl.TEXTURE_2D, blank.front), gl.bindFramebuffer(gl.FRAMEBUFFER, frostPic.fbo), gl.invalidateFramebuffer(gl.FRAMEBUFFER, [gl.COLOR_ATTACHMENT0]), gl.viewport(0, 0, fw, fh), gl.uniform4f(frostPassAt, 1, texel, sx, sy), gl.drawArrays(gl.TRIANGLES, 0, 3), gl.bindFramebuffer(gl.FRAMEBUFFER, null), gl.viewport(0, 0, devW, devH), gl.bindTexture(gl.TEXTURE_2D, frostPic.tex), gl.uniform4f(frostPassAt, 2, texel, sx, sy), frostPassHeld = 2;
     } else frostPassHeld && (gl.uniform4f(frostPassAt, 0, 1, 0, 0), frostPassHeld = 0);
-    let only = shownOf(m, dpr, devW, devH, count, !!glow?.halo);
+    let only = !r?.clearDock && shownOf(m, dpr, devW, devH, count, !!glow?.halo);
     only && (gl.enable(gl.SCISSOR_TEST), gl.scissor(only.x, devH - only.y - only.h, only.w, only.h)), gl.drawArrays(gl.TRIANGLES, 0, 3), v.ctx.clearRect(0, 0, devW, devH), only ? (gl.disable(gl.SCISSOR_TEST), v.ctx.drawImage(glCanvas, only.x, glCanvas.height - devH + only.y, only.w, only.h, only.x, only.y, only.w, only.h)) : v.ctx.drawImage(glCanvas, 0, glCanvas.height - devH, devW, devH, 0, 0, devW, devH), v.drawn?.();
   }, drivers = /* @__PURE__ */ new Set(), stepDrivers = (dt) => {
     let moving = !1;

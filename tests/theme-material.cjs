@@ -36,6 +36,18 @@ async function checkDockDrag(page, client, webgl = true) {
       if (!canvas?.width) return false;
       return canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data.some(v => v > 0);
     });
+    // Sample the moving selector just beside the icon. Previously it was
+    // alpha 255 even over a transparent bar, hiding cards behind the lens.
+    await page.waitForFunction(() => {
+      const dock = document.querySelector('.jy-dock');
+      const canvas = dock.querySelector('canvas');
+      const box = canvas.getBoundingClientRect();
+      const button = dock.querySelector('[data-dock=fav]').getBoundingClientRect();
+      const x = (button.x + button.width * .75 - box.x) * canvas.width / box.width;
+      const y = (button.y + button.height * .5 - box.y) * canvas.height / box.height;
+      const alpha = canvas.getContext('2d').getImageData(x, y, 1, 1).data[3];
+      return alpha > 0 && alpha < 128;
+    });
     assert.equal(await dock.locator('.lg-plate').count(), 0);
   } else {
     assert.match(await dock.evaluate(el => getComputedStyle(el, '::before').backdropFilter), /jy-lg-refract/);
@@ -79,6 +91,7 @@ async function checkLens(browser) {
     await page.locator('.jy-dock[data-lens-ready]').waitFor();
     await page.waitForFunction(() => document.querySelectorAll('feDisplacementMap').length === 5);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), theme);
+    assert.match((await surface(page, '.jy-dock'))[4], /blur\(1\.6px\)/);
     await checkDockDrag(page, client);
     const next = themes[themes.indexOf(theme) + 1];
     if (next) {

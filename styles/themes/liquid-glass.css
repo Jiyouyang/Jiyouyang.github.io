@@ -32,7 +32,7 @@ html[data-style][data-glass="on"] {
   --lg-edge-shade: rgb(22 26 31 / .24);
   --lg-panel-tint: 2%;
   --lg-nav-tint: 3%;
-  --lg-dock-tint: 2%;
+  --lg-dock-tint: 1.5%;
   --lg-spring: linear(0, .26 6%, .62 13%, .9 21%, 1.06 30%, 1.08 36%, 1.03 47%, .99 58%, 1 72%, 1);
 }
 html[data-style][data-glass="on"][data-theme="dark"] {
@@ -44,7 +44,7 @@ html[data-style][data-glass="on"][data-theme="dark"] {
   --lg-edge-shade: rgb(0 0 0 / .47);
   --lg-panel-tint: 4%;
   --lg-nav-tint: 3%;
-  --lg-dock-tint: 3%;
+  --lg-dock-tint: 2%;
 }
 
 /* These are surface colors. Text, icons, and existing corner marks stay opaque. */
@@ -100,7 +100,7 @@ html[data-style="tech"][data-glass="on"] .jy-screen[data-screen="fav"] {
 @media (max-width: 700px) {
   html[data-style="tech"][data-glass="on"] .jy-dock {
     --lg-tint: var(--lg-dock-tint);
-    --lg-blur: 3px;
+    --lg-blur: 1.6px;
     background: var(--lg-fallback);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -113,7 +113,7 @@ html[data-style="tech"][data-glass="on"] .jy-screen[data-screen="fav"] {
   html[data-style="tech"][data-glass="on"] .jy-dock::before {
     background:
       radial-gradient(90% 85% at 18% 0%, var(--lg-lens-top), transparent 70%),
-      color-mix(in srgb, var(--lg-neutral) 17%, transparent);
+      color-mix(in srgb, var(--lg-neutral) 10%, transparent);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     box-shadow: inset 0 1px 0 var(--lg-lens-top);
@@ -161,8 +161,12 @@ html[data-style="tech"][data-glass="on"] .jy-screen[data-screen="fav"] {
     -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px) var(--lg-refract,);
   }
-  html:not([data-style="tech"])[data-glass="on"] .jy-dock[style*="--lg-refract"] {
-    backdrop-filter: blur(1.5px) saturate(170%) var(--lg-refract);
+  html:not([data-style="tech"])[data-glass="on"] .jy-dock {
+    --lg-blur: 1.6px;
+    background: color-mix(in srgb, var(--surface) var(--lg-dock-tint), transparent);
+    -webkit-backdrop-filter: blur(var(--lg-blur));
+    backdrop-filter: blur(var(--lg-blur)) var(--lg-refract,);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline), 0 7px 18px -13px rgb(0 0 0 / .32);
   }
 }
 
@@ -374,7 +378,7 @@ html[data-style="tech"][data-glass="on"] :is(.jy-screen, #settings, #jy-palette)
   html[data-style][data-glass="on"] .jy-dock:is(.pressing, [data-lg-drag], [data-lg-travel])::before {
     background-image: radial-gradient(ellipse 90% 54% at 28% 0%, var(--lg-edge-light), transparent 80%),
       linear-gradient(112deg, var(--lg-lens-top), transparent 26% 74%, var(--lg-lens-top));
-    background-color: color-mix(in srgb, var(--surface) 21%, transparent);
+    background-color: color-mix(in srgb, var(--surface) 8%, transparent);
     box-shadow: inset 0 1px 0 var(--lg-edge-light), inset 1px 0 1px var(--lg-lens-top),
       inset -1px 0 1px var(--lg-lens-top);
   }
@@ -500,12 +504,20 @@ html[data-style="tech"][data-glass="on"][data-theme="dark"] :is(#jy-toast, #libr
     z-index: -1;
     border-radius: 999px;
     pointer-events: none;
-    background-color: color-mix(in srgb, var(--surface) 36%, transparent);
+    background-color: color-mix(in srgb, var(--surface) 10%, transparent);
     box-shadow: inset 0 1px 0 var(--lg-lens-top);
   }
   html[data-style][data-glass="on"] .jy-dock[data-lens-ready] button svg {
     scale: 1;
     transition: none;
+  }
+  /* The transparent canvas carries both straight and refracted glyphs.
+     Clip only their DOM copies after the first frame; keep live buttons. */
+  .jy-dock[data-glass-moving] button > :is(svg, [data-dword]) {
+    clip-path: inset(100%);
+  }
+  .jy-dock:not([data-glass-moving]) .jy-lens-canvas {
+    visibility: hidden;
   }
   .jy-dock:is(.lens-off, [data-glass-moving]) [data-glass-highlight],
   .jy-dock[data-glass-moving] button.on::after {

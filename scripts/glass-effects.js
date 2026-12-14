@@ -129,7 +129,7 @@
   const visible = new IntersectionObserver(entries => {
     for (const { target: el, isIntersecting } of entries) {
       if (!tracked.has(el) || !isIntersecting || tracked.get(el)) continue;
-      module ??= import('./dock-lens.js?v=20261214-native-lens');
+      module ??= import('./dock-lens.js?v=20261214-clear-dock');
       module.then(({ mountLens }) => {
         if (!el.isConnected || tracked.get(el) !== null || !el.offsetWidth) return;
         const unmount = mountLens(el);
