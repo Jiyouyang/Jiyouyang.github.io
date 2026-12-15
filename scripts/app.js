@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-15-lens-options', date: '2026-12-15', type: 'improved', glassOnly: true, content: {
+    'zh-CN': ['更多选项支持液态玻璃', ['开启玻璃材质后，首页分类、资源布局、搜索分类和设置选项都有玻璃反馈。按住分类左右拖动，松手切换。']],
+    'zh-TW': ['更多選項支援液態玻璃', ['開啟玻璃材質後，首頁分類、資源版面、搜尋分類和設定選項都有玻璃回饋。按住分類左右拖曳，放開即可切換。']],
+    en: ['Glass on more controls', ['With glass enabled, categories, layouts, search filters and settings respond with a glass lens. Drag across homepage categories and release to select.']],
+    ja: ['ガラス効果の対象を追加', ['ガラスをオンにすると、ホームの分類、表示形式、検索フィルター、設定項目にガラス効果が付きます。ホームの分類は左右にドラッグして指を離すと切り替わります。']]
+  } },
   { id: '2026-12-15-slider', date: '2026-12-15', type: 'improved', content: {
     'zh-CN': ['去掉滑块点击时的扫光', ['保留原有的滑动、回弹和玻璃反光。']],
     'zh-TW': ['移除點擊滑塊時的掃光', ['保留原有的滑動、回彈和玻璃反光。']],

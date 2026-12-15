@@ -553,3 +553,59 @@ html[data-style][data-glass="on"] :is(.segmented, .platform-tabs)[data-glass-mov
 html[data-style][data-glass="on"] :is(.segmented, .platform-tabs)[data-glass-traveling] button.active {
   color: var(--ink);
 }
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  @media (not (prefers-reduced-transparency: reduce)) and (not (prefers-contrast: more)) and (forced-colors: none) {
+    html[data-style][data-glass="on"] :is(#jy-screens, #settings) :is(.js-opt, .js-chip, .swatch, .style-choice, .glass-switch button) {
+      background-color: color-mix(in srgb, var(--surface) 32%, transparent);
+      -webkit-backdrop-filter: blur(1.6px);
+      backdrop-filter: blur(1.6px);
+      text-shadow: 0 0 2px var(--surface);
+    }
+    html[data-style][data-glass="on"] :is(#jy-screens, #settings) :is(.js-opt, .js-chip, .swatch, .style-choice, .glass-switch button):is(.active,[aria-pressed=true]) {
+      background-color: color-mix(in srgb, var(--accent) 13%, color-mix(in srgb, var(--surface) 38%, transparent));
+      box-shadow: inset 0 1px var(--lg-edge-light), inset 0 0 0 1px color-mix(in srgb, var(--accent) 24%, transparent);
+    }
+    html[data-style="tech"][data-glass="on"] .jy-ink {
+      background-color: color-mix(in srgb, var(--sig) 14%, transparent);
+    }
+  }
+}
+
+/* Irregular groups keep their own colors and hit targets. The live lens is
+   a temporary overlay; no snapshots, no duplicate labels or click sweep. */
+@media (not (prefers-reduced-transparency: reduce)) and (not (prefers-contrast: more)) and (forced-colors: none) {
+  html[data-style][data-glass="on"] :is(.js-body, .strength-options, .style-choices, .glass-switch, .swatches) {
+    position: relative;
+  }
+  html[data-style][data-glass="on"] :is(.jy-inked, .js-opts, .strength-options, .style-choices, .glass-switch, .swatches) {
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  html[data-style][data-glass="on"] .jy-inked:has(.jy-choice-lens)[data-lg-drag] .jy-ink {
+    visibility: hidden;
+  }
+  html[data-style][data-glass="on"] .jy-choice-lens {
+    position: absolute;
+    inset: 0 auto auto 0;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(145deg, var(--lg-lens-top), transparent 17% 86%, var(--lg-lens-top)),
+      color-mix(in srgb, var(--lg-neutral) 5%, transparent);
+    box-shadow: inset 0 1px 0 var(--lg-edge-light), inset 1px 0 1px var(--lg-lens-top),
+      inset -1px 0 1px var(--lg-edge-shade), inset 0 0 0 1px var(--lg-hairline), 0 5px 12px -4px rgb(0 0 0 / .22);
+    -webkit-backdrop-filter: brightness(1.03);
+    backdrop-filter: brightness(1.03) var(--lg-refract,);
+  }
+  html[data-style][data-glass="on"] :is(.jy-ink, .js-opt[aria-pressed=true], .js-chip[aria-pressed=true],
+    .swatch.active, .strength-options [aria-pressed=true], .style-choice[aria-pressed=true],
+    .glass-switch [aria-pressed=true], #score-level) {
+    background-image: var(--lg-sheen);
+    -webkit-backdrop-filter: blur(1.6px);
+    backdrop-filter: blur(1.6px);
+  }
+  html[data-style][data-glass="on"] :is(.js-opt, .js-chip, .strength-options button, .swatch, .style-choice, .glass-switch button):active {
+    box-shadow: inset 0 1px var(--lg-edge-light), inset -1px 0 var(--lg-hairline);
+  }
+}

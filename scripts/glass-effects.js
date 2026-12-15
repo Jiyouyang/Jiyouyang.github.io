@@ -4,7 +4,8 @@
 (() => {
   'use strict';
   const root = document.documentElement;
-  const tracks = '.jy-dock, .segmented, .platform-tabs';
+  const choices = '.jy-inked, .js-chips, .js-opts, .swatches, .strength-options, .style-choices, .glass-switch';
+  const tracks = '.jy-dock, .segmented, .platform-tabs, ' + choices;
   const quiet = matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)');
   const enabled = () => root.dataset.glass === 'on';
   let drag = null;
@@ -20,6 +21,71 @@
       return i === 30 ? 1 : +(1 - Math.exp(-9.6 * t) * (Math.cos(phase) + .75 * Math.sin(phase))).toFixed(4);
     });
     root.style.setProperty('--lg-release', 'linear(' + spring.join(',') + ')');
+  }
+
+  // Variable-width and wrapping controls use a live backdrop lens. Keep the
+  // overlay outside mobile groups which are rebuilt when their value changes.
+  let lens, release, hold;
+  function removeLens() {
+    clearTimeout(hold);
+    clearTimeout(release);
+    if (!lens) return;
+    lens.dispatchEvent(new Event('jy-lens-remove'));
+    lens.remove();
+    lens = null;
+  }
+  function showLens(track, from, to, held = false) {
+    if (quiet.matches || !enabled() || !to.width) return;
+    const host = track.closest('.js-body') || track;
+    const box = host.getBoundingClientRect();
+    const pose = rect => {
+      const x = rect.left + rect.width / 2 - box.left + host.scrollLeft - host.clientLeft;
+      const y = rect.top + rect.height / 2 - box.top + host.scrollTop - host.clientTop;
+      return 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%)';
+    };
+    if (!lens || lens.parentNode !== host) {
+      removeLens();
+      lens = document.createElement('i');
+      lens.className = 'jy-choice-lens';
+      lens.setAttribute('aria-hidden', 'true');
+      lens.style.width = to.width + 'px';
+      lens.style.height = to.height + 'px';
+      lens.style.borderRadius = getComputedStyle(track.querySelector('button')).borderRadius;
+      host.append(lens);
+      lens.dispatchEvent(new Event('jy-lens-add', { bubbles: true }));
+    }
+    clearTimeout(release);
+    const scale = rect => ' scale(' + rect.width / lens.offsetWidth + ',' + rect.height / lens.offsetHeight + ')';
+    const end = pose(to) + scale(to);
+    lens.style.transform = end;
+    if (held) {
+      lens.style.transform = end + ' scale(1.035,1.10)';
+      return;
+    }
+    const start = from?.width ? from : to;
+    const node = lens;
+    node.animate([
+      { transform: pose(start) + scale(start) },
+      { transform: end + ' scale(1.035,1.12)', offset: .68 },
+      { transform: end }
+    ], { duration: 360, easing: 'cubic-bezier(.22,.74,.24,1)' });
+    node.animate([{opacity: 1}, {opacity: 0}], {delay: 280, duration: 100, fill: 'forwards'});
+    release = setTimeout(removeLens, 390);
+  }
+  function followChoice(state, x, y) {
+    const { rects, track } = state;
+    let best = 0, distance = Infinity;
+    for (const [i, rect] of rects.entries()) {
+      const d = Math.hypot(x - rect.left - rect.width / 2, 2 * (y - rect.top - rect.height / 2));
+      if (d < distance) { best = i; distance = d; }
+    }
+    const rect = rects[best];
+    const bounds = track.getBoundingClientRect();
+    const left = Math.max(bounds.left, Math.min(bounds.right - rect.width, x - rect.width / 2));
+    const top = Math.max(bounds.top, Math.min(bounds.bottom - rect.height, y - rect.height / 2));
+    state.pose = {left, top, width: rect.width, height: rect.height};
+    showLens(track, null, state.pose, true);
+    return best;
   }
 
   function follow(state, clientX) {
@@ -42,6 +108,17 @@
     if (!track || button.disabled) return;
     const buttons = Array.from(track.querySelectorAll('button'));
     if (buttons.length < 2) return;
+    if (track.matches(choices)) {
+      // Leave horizontal scrolling to the browser for overflowing search chips.
+      if (track.matches('.js-chips') && track.scrollWidth > track.clientWidth) return;
+      removeLens();
+      hold = setTimeout(() => {
+        if (drag && !drag.moving && button.isConnected) showLens(track, null, button.getBoundingClientRect(), true);
+      }, 55);
+      drag = { track, buttons, button, rects: buttons.map(el => el.getBoundingClientRect()),
+        pointer: event.pointerId, x: event.clientX, y: event.clientY, moving: false };
+      return;
+    }
     const a = buttons[0].getBoundingClientRect();
     const b = buttons[1].getBoundingClientRect();
     const step = b.left - a.left;
@@ -60,7 +137,8 @@
       drag.moving = true;
       drag.track.setAttribute('data-lg-drag', '');
     }
-    follow(drag, event.clientX);
+    if (drag.rects) followChoice(drag, event.clientX, event.clientY);
+    else follow(drag, event.clientX);
   }, { passive: true });
 
   function finish(event) {
@@ -68,12 +146,20 @@
     if (!drag || (event?.pointerId != null && drag.pointer !== event.pointerId)) return;
     const state = drag;
     drag = null;
-    if (!state.moving) return;
+    if (state.rects) clearTimeout(hold);
+    if (!state.moving) {
+      if (state.rects) removeLens();
+      return;
+    }
     const { track, buttons, dock } = state;
     const rect = track.getBoundingClientRect();
     const accept = event?.type === 'pointerup' && enabled() && track.isConnected &&
       event.clientY >= rect.top - 16 && event.clientY <= rect.bottom + 16;
-    const target = accept ? buttons[follow(state, event.clientX)] : null;
+    const target = accept ? buttons[state.rects ? followChoice(state, event.clientX, event.clientY) : follow(state, event.clientX)] : null;
+    if (state.rects) {
+      if (target) showLens(track, state.pose, state.rects[buttons.indexOf(target)]);
+      else removeLens();
+    }
     // A captured pointer may still generate a native click on the starting
     // button. Only the destination should invoke the site's existing handler.
     suppressClick = track;
@@ -89,7 +175,7 @@
       track.classList.toggle('lens-off', selected < 0);
       track.style.setProperty('--i', Math.max(0, selected));
     }
-    if (target && !target.disabled && !target.matches('.on, .active')) target.click();
+    if (target && !target.disabled && !target.matches('.on, .active, [aria-pressed=true]')) target.click();
   }
   for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
     document.addEventListener(type, finish);
@@ -103,8 +189,22 @@
       event.preventDefault();
       event.stopImmediatePropagation();
       suppressClick = null;
+      return;
     }
+    if (!enabled() || quiet.matches) return;
+    const button = event.target.closest('button');
+    const track = button?.closest(choices);
+    if (!track || button.disabled || !button.offsetWidth || track.closest('[inert]')) return;
+    // Mobile settings forward clicks to the underlying desktop controls.
+    if (!event.isTrusted && lens?.closest('.js-body') && !track.closest('.js-body')) return;
+    if (track === suppressClick && !event.detail && !event.isTrusted) return;
+    const selected = track.querySelector('button.active,button[aria-pressed=true]');
+    removeLens();
+    showLens(track, selected?.getBoundingClientRect(), button.getBoundingClientRect());
   }, true);
+  quiet.addEventListener('change', removeLens);
+  window.addEventListener('resize', removeLens);
+  new MutationObserver(removeLens).observe(root, { attributes: true, attributeFilter: ['data-glass', 'data-style'] });
 
   function travel(event) {
     if (event.propertyName !== 'translate' || event.pseudoElement !== '::before' || !event.target.matches(tracks)) return;
@@ -262,7 +362,7 @@
     const css = thumb ? getComputedStyle(panel.parentNode, '::before') : getComputedStyle(panel);
     const w = thumb ? Math.round(parseFloat(css.width)) : panel.offsetWidth;
     const h = thumb ? Math.round(parseFloat(css.height)) : panel.offsetHeight;
-    if (!(w >= 40 && h >= 40 && w * h <= MAX_AREA)) { clear(panel); return; }
+    if (!(w >= 40 && h >= (panel.matches('.jy-choice-lens') ? 28 : 40) && w * h <= MAX_AREA)) { clear(panel); return; }
     const radii = [css.borderTopLeftRadius, css.borderTopRightRadius,
       css.borderBottomLeftRadius, css.borderBottomRightRadius]
       .map(value => Math.min(parseFloat(value) || 0, w / 2, h / 2));
@@ -327,6 +427,13 @@
       refresh(plate);
     }
   }
+
+  document.addEventListener('jy-lens-add', event => {
+    const panel = event.target;
+    if (!panel.matches('.jy-choice-lens')) return;
+    refresh(panel);
+    panel.addEventListener('jy-lens-remove', () => clear(panel), { once: true });
+  });
 
   const resizer = new ResizeObserver(entries => {
     for (const entry of entries) refresh(entry.target);

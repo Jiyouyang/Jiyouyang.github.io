@@ -578,6 +578,7 @@
         if (!host || host.disabled || reducedMotion.matches) return;
         if (event.isTrusted && matchMedia('(pointer: coarse)').matches) { try { navigator.vibrate?.(6); } catch {} }
         // Sliders keep their own selection animation and haptic tick.
+        if (root.dataset.glass === 'on' && host.closest('.js-chips, .js-opts, .strength-options, .style-choices')) return;
         if (host.closest('.jy-dock, .platform-tabs, .segmented, .jy-inked')) return;
         $$(':scope > .jy-sweep', host).forEach(node => node.remove());
         const needsPosition = getComputedStyle(host).position === 'static';
