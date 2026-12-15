@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-15-slider', date: '2026-12-15', type: 'improved', content: {
+    'zh-CN': ['去掉滑块点击时的扫光', ['保留原有的滑动、回弹和玻璃反光。']],
+    'zh-TW': ['移除點擊滑塊時的掃光', ['保留原有的滑動、回彈和玻璃反光。']],
+    en: ['Removed the flash on slider taps', ['Sliding, spring motion and glass reflections stay the same.']],
+    ja: ['スライダーを押したときの光の帯を削除', ['スライドや跳ね返り、ガラスの反射はそのままです。']]
+  } },
   { id: '2026-12-14-clear-dock', date: '2026-12-14', type: 'improved', glassOnly: true, content: {
     'zh-CN': ['手机底栏更通透，拖动更跟手', ['开启玻璃材质后，卡片的颜色和文字可以透过底栏与滑块。按住其他选项时，滑块也会更快跟随手指。']],
     'zh-TW': ['手機底欄更通透，拖曳更跟手', ['開啟玻璃材質後，卡片的顏色和文字可以透過底欄與滑塊。按住其他選項時，滑塊也會更快跟隨手指。']],

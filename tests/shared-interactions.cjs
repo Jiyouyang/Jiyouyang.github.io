@@ -65,9 +65,9 @@ const base = process.argv[2] || 'http://127.0.0.1:8767';
       }
       const sweep = await page.locator('.filters [data-category="learning"]').evaluate(el => {
         el.click();
-        return getComputedStyle(el.querySelector('.jy-sweep')).animationName;
+        return el.querySelector('.jy-sweep') !== null;
       });
-      assert.equal(sweep, 'jy-sweep');
+      assert.equal(sweep, false, 'Keep the sliding selection without the click sweep');
       const filtered = page.locator('#resource-grid .resource-card').first();
       await filtered.scrollIntoViewIfNeeded();
       await page.locator('#resource-grid .resource-card[data-rv].jy-in').first().waitFor();

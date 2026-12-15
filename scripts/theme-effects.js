@@ -576,6 +576,9 @@
       listen(document, 'click', event => {
         const host = event.target.closest?.(targets);
         if (!host || host.disabled || reducedMotion.matches) return;
+        if (event.isTrusted && matchMedia('(pointer: coarse)').matches) { try { navigator.vibrate?.(6); } catch {} }
+        // Sliders keep their own selection animation and haptic tick.
+        if (host.closest('.jy-dock, .platform-tabs, .segmented, .jy-inked')) return;
         $$(':scope > .jy-sweep', host).forEach(node => node.remove());
         const needsPosition = getComputedStyle(host).position === 'static';
         if (needsPosition) host.classList.add('jy-sweep-host');
@@ -586,7 +589,6 @@
         const done = () => { sweep.remove(); if (needsPosition) host.classList.remove('jy-sweep-host'); };
         sweep.addEventListener('animationend', done, { once: true });
         later(done, 1000);
-        if (event.isTrusted && matchMedia('(pointer: coarse)').matches) { try { navigator.vibrate?.(6); } catch {} }
       }, true);
       onExit(() => { $$('.jy-sweep').forEach(node => node.remove()); $$('.jy-sweep-host').forEach(node => node.classList.remove('jy-sweep-host')); });
     }
