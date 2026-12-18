@@ -20,6 +20,7 @@
 
 - [哥伦比娅](../assets/themes/columbina/README.md)使用本地图片。[芙宁娜](../assets/themes/furina/README.md)优先加载远端图，并保留本地备用图。两者都在选中后加载。
 - [MTF 跨性别](../assets/themes/mtf/README.md)使用本地旗帜素材，加载失败时以样式绘制横纹。这三套主题均支持分档调整背景浓度。
+- 纸间 Folio 的[排版](../styles/themes/folio.css)、[原创矢量版画与章节切换](../scripts/folio.js)单独维护。项目内置 [Emil Kowalski 的设计工程技能](../.agents/skills/emil-design-eng/SKILL.md)，来自 [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/emil-design-eng)，保留 [MIT 许可](../.agents/skills/emil-design-eng/LICENSE)。它只供开发时使用，网站运行无需访问该仓库。
 - [网站图标](../assets/site-cover.jpg)用于浏览器和主屏幕。[后备字体与许可](../assets/fonts/)用于缺少 Apple 字符的设备。
 
 ## 生成与验证
@@ -40,6 +41,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | --- | --- |
 | 共享交互与资源 | [搜索去向](../tests/search-destinations.cjs) · [跨主题交互](../tests/shared-interactions.cjs) · [资源库](../tests/library-experience.cjs) |
 | 主题与控件 | [材质开关](../tests/theme-material.cjs) · [滑块位置](../tests/slider-geometry.cjs) |
+| 独立界面 | [纸间的翻页、触滑、历史、搜索、偏好与退出清理](../tests/folio.cjs) |
 | 主题素材 | [哥伦比娅](../tests/columbina-art.cjs) · [芙宁娜](../tests/furina-art.cjs) · [MTF](../tests/mtf-theme.cjs) |
 | 缓存异常 | [离线回退](../tests/offline-fallback.cjs) |
 

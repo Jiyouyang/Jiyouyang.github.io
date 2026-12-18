@@ -8,9 +8,9 @@ ROOT = Path(__file__).resolve().parent.parent
 EDITIONS = ('no-glass', 'liquid-glass')
 LOCAL_SCRIPTS = ('theme-effects.js', 'resource-catalog.js')
 PAGES = sorted(path.name for path in ROOT.glob('*.html'))
-SHARED_ASSET_VERSION = '20261205-sharedexperience'
+SHARED_ASSET_VERSION = '20261218-folio'
 EDITION_LIST_VERSION = '20261208-card-actions'
-NO_GLASS_CACHE_VERSION = '20261215-lens-options'
+NO_GLASS_CACHE_VERSION = '20261218-folio'
 LOCAL_PAGES = re.compile(r"""(?<=['"])/(?=(?:%s)(?:[?#'"]))""" %
                          '|'.join(map(re.escape, PAGES + ['sw.js', 'site.webmanifest'])))
 

@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-18-folio', date: '2026-12-18', type: 'improved', content: {
+    'zh-CN': ['新主题「纸间 Folio」', ['在设置的风格列表中选择「纸间 Folio」，可以左右滑动首页版画，或通过目录跳到想看的章节。']],
+    'zh-TW': ['新風格「紙間 Folio」', ['在設定的風格清單中選擇「紙間 Folio」，可以左右滑動首頁版畫，或透過目錄跳到想看的章節。']],
+    en: ['Introducing Folio', ['Choose Folio in Settings. Swipe through the cover prints or jump to a section from the index.']],
+    ja: ['新しいスタイル「紙間 Folio」', ['設定のスタイル一覧で「紙間 Folio」を選択し、表紙の版画を左右にスワイプしたり、目次から各章に移動したりできます。']]
+  } },
   { id: '2026-12-15-lens-options', date: '2026-12-15', type: 'improved', glassOnly: true, content: {
     'zh-CN': ['更多选项支持液态玻璃', ['开启玻璃材质后，首页分类、资源布局、搜索分类和设置选项都有玻璃反馈。按住分类左右拖动，松手切换。']],
     'zh-TW': ['更多選項支援液態玻璃', ['開啟玻璃材質後，首頁分類、資源版面、搜尋分類和設定選項都有玻璃回饋。按住分類左右拖曳，放開即可切換。']],

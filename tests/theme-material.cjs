@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 const { openSettings, closeSettings, selectSetting, selectStyle } = require('./select-style.cjs');
 
 const base = process.argv[2] || 'http://127.0.0.1:3000';
-const themes = ['tech', 'classic', 'mecha', 'blackgold', 'columbina', 'furina', 'mtf'];
+const themes = ['tech', 'classic', 'mecha', 'blackgold', 'columbina', 'furina', 'folio', 'mtf'];
 const button = (page, value) => page.locator('.glass-switch [data-glass="' + value + '"]');
 const state = page => page.locator('html').getAttribute('data-glass');
 const surface = (page, target) => page.locator(target).first().evaluate(el => {
@@ -86,10 +86,18 @@ async function checkLens(browser) {
     await expectLens('.announcement');
     await expectLens(theme === 'tech' ? '.hud' : '.site-status');
     await expectLens('.nav');
-    await expectLens('.search');
+    if (theme === 'folio') {
+      // The search field is in a separate chapter from the cover.
+      await page.locator('.folio-index a[href="#resources"]').click();
+      await expectLens('.search');
+      await page.locator('.folio-index a[href="#top"]').click();
+      await expectLens('.site-status');
+    } else {
+      await expectLens('.search');
+    }
     await expectLens('.jy-dock');
     await page.locator('.jy-dock[data-lens-ready]').waitFor();
-    await page.waitForFunction(() => document.querySelectorAll('feDisplacementMap').length === 5);
+    await page.waitForFunction(n => document.querySelectorAll('feDisplacementMap').length === n, theme === 'folio' ? 4 : 5);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), theme);
     assert.match((await surface(page, '.jy-dock'))[4], /blur\(1\.6px\)/);
     await checkDockDrag(page, client);
@@ -215,6 +223,6 @@ async function checkLens(browser) {
     assert.equal((await surface(restricted, '.hud'))[4], 'blur(2px)');
     assert.deepEqual(errors, []);
     await restricted.close();
-    console.log('PASS seven themes, light/dark, both viewports, material-only scope, and independent settings');
+    console.log('PASS eight themes, light/dark, both viewports, material-only scope, and independent settings');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

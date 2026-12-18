@@ -2,7 +2,7 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const base = process.argv[2] || 'http://127.0.0.1:3000';
-const styles = ['tech', 'classic', 'mecha', 'blackgold', 'columbina', 'furina', 'mtf'];
+const styles = ['tech', 'classic', 'mecha', 'blackgold', 'columbina', 'furina', 'mtf', 'folio'];
 (async () => {
   const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', args: ['--no-sandbox'] });
   try {
@@ -17,7 +17,7 @@ const styles = ['tech', 'classic', 'mecha', 'blackgold', 'columbina', 'furina', 
       }
     }, styles);
     for (const route of ['/', '/liquid-glass/', '/no-glass/']) {
-      await page.goto(base + route);
+      await page.goto(base + route + '#resources');
       for (const style of styles) {
         await page.evaluate(value => localStorage.setItem('jy-style', value), style);
         await page.reload();
@@ -35,9 +35,9 @@ const styles = ['tech', 'classic', 'mecha', 'blackgold', 'columbina', 'furina', 
         for (const item of result) assert.deepEqual(item, [enabled, false, 'true'], route + style);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       }
-      console.log('PASS seven styles', route);
+      console.log('PASS eight styles', route);
     }
-    await page.goto(base + '/');
+    await page.goto(base + '/#resources');
     await page.locator('.filters.jy-inked').waitFor();
     const filters = page.locator('.filters button');
     await filters.first().evaluate(el => el.scrollIntoView({block: 'center', behavior: 'instant'}));
