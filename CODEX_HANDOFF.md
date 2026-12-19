@@ -121,7 +121,7 @@
 
 按任务查找源码、素材来源与测试见[仓库维护导航](docs/README.md)。工具入口的顺序和分层见[新增资源归类](#新增资源归类)。
 
-**开发技能**　项目保留 [emil-design-eng](.agents/skills/emil-design-eng/SKILL.md) 和 [MIT 许可](.agents/skills/emil-design-eng/LICENSE)，来源为 [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/emil-design-eng)。纸间设计只使用了这一项技能。技能供开发时参考，网页不加载。询问技能清单或用法时区分仓库提供、项目已安装和本次实际使用，不能将推荐清单视为安装或改站任务。
+**开发技能**　[项目技能目录](.agents/skills/) 已安装 [emilkowalski/skills 的 23 个技能](https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills)，保留 [MIT 许可](.agents/skills/LICENSE)。在项目内用 `$技能名` 调用，例如 `$emil-design-eng`。纸间设计当时只用了这一项。技能供开发时参考，网页不加载。区分已安装和本次实际使用的技能，不将推荐清单视为安装或改站任务。
 
 ### 28 个正式页面
 
@@ -475,6 +475,12 @@ MTF 专项通过浏览器截图逐行核对手机、桌面和超宽屏的五条�
 - Minecraft 后续入口按用户实际需求加；遗留文件仅归档，删除另评估；旧图片源任务不继续，新 MTF 素材按明确新需求维护。
 
 ## 8. 维护记录
+
+### 2026-12-19 · 补齐项目级 Codex 技能
+
+- 保留 emil-design-eng，补齐其余 22 项及配套资料和总许可。上游 skills 内 33 个 Markdown 文件逐字节一致。无安装脚本和必装运行依赖，实际使用时按任务核对浏览器、Expo 等环境。网站、公告和缓存不变。
+- 已检查 23 份技能元数据。Codex CLI 的 skills/list 识别并启用全部 23 项，本机逐项检查按名称调用时完整正文已载入。CLI 登录凭据刷新失败，未验证在线模型回答。保留上游 write-swift/SKILL.md 文件末尾空行。
+- 2026-12-19 05:25:24 UTC 已核验分支 `backup/pre-change-2026-12-19_05-25-24_UTC` 和带注释标签 `backup-2026-12-19_05-25-24_UTC` 均指向 `778472c8d425511543206d7504a46e3d568ef2c9`。
 
 ### 2026-12-19 · 汇总对话并精简交接
 
