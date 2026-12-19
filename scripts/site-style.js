@@ -6,7 +6,7 @@
   const write = (key, value) => {
     try { localStorage.setItem(key, value); return true; } catch { return false; }
   };
-  const styles = ['tech', 'classic', 'mecha', 'blackgold', 'columbina', 'furina', 'mtf', 'folio'];
+  const styles = ['tech', 'classic', 'mecha', 'blackgold', 'columbina', 'furina', 'mtf'];
   const storedStyle = read('jy-style');
   let style = storedStyle === null ? 'tech' : styles.includes(storedStyle) ? storedStyle : 'classic';
   const phone = matchMedia('(max-width: 700px)').matches ||
@@ -66,7 +66,6 @@
       furinaCredit: '角色美术 © miHoYo · 国内图片源：B站 BWIKI · 非官方主题',
       mtf: 'MTF 跨性别', mtfDescription: '蓝粉白 · 自在流光',
       tech: 'JY//OS', techDescription: 'HUD · 霓虹网格',
-      folio: '纸间 Folio', folioDescription: '纸本排版 · 可翻阅的版画',
       mtfCredit: '配色参考跨性别骄傲旗 · 公有领域图形 · 来源：Wikimedia Commons',
       artCredit: '角色美术 © miHoYo · 来源：米游社 · 非官方网站',
       classicDescription: '柔和留白 · 简洁圆角',
@@ -81,7 +80,6 @@
       furinaCredit: '角色美術 © miHoYo · 中國大陸圖片來源：B站 BWIKI · 非官方主題',
       mtf: 'MTF 跨性別', mtfDescription: '藍粉白 · 自在流光',
       tech: 'JY//OS', techDescription: 'HUD · 霓虹網格',
-      folio: '紙間 Folio', folioDescription: '紙本排版 · 可翻閱的版畫',
       mtfCredit: '配色參考跨性別驕傲旗 · 公有領域圖形 · 來源：Wikimedia Commons',
       artCredit: '角色美術 © miHoYo · 來源：米遊社 · 非官方網站',
       classicDescription: '柔和留白 · 簡潔圓角',
@@ -96,7 +94,6 @@
       furinaCredit: 'Character art © miHoYo · China image CDN: Bilibili BWIKI · Unofficial fan theme',
       mtf: 'MTF Trans Pride', mtfDescription: 'Blue, pink & white · Soft light',
       tech: 'JY//OS', techDescription: 'HUD · Neon grid',
-      folio: 'Folio', folioDescription: 'Paper & ink · Interactive prints',
       mtfCredit: 'Trans Pride flag colors · Public-domain flag artwork · Source: Wikimedia Commons',
       artCredit: 'Character art © miHoYo · Source: Miyoushe · Unofficial fan theme',
       classicDescription: 'Soft spacing · Rounded corners',
@@ -111,7 +108,6 @@
       furinaCredit: 'キャラクターアート © miHoYo · 中国向け画像CDN：bilibili BWIKI · 非公式テーマ',
       mtf: 'MTF トランス', mtfDescription: '青・ピンク・白・やわらかな光',
       tech: 'JY//OS', techDescription: 'HUD · ネオングリッド',
-      folio: '紙間 Folio', folioDescription: '紙と墨・めくれる版画',
       mtfCredit: 'トランスジェンダー・プライドの配色 · 旗の図はパブリックドメイン · 出典：Wikimedia Commons',
       artCredit: 'キャラクターアート © miHoYo · 出典：米遊社 · 非公式ファンテーマ',
       classicDescription: 'ゆとりの余白・丸みのある形',
@@ -140,7 +136,6 @@
       columbina: { accent: 'blue', theme: 'light' },
       furina: { accent: 'blue', theme: 'dark' },
       mtf: { accent: 'blue', theme: 'light' },
-      folio: { accent: 'orange', theme: 'light' },
       tech: { accent: 'graphite', theme: defaultTechMode }
     }[name];
     return {

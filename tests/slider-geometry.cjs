@@ -19,8 +19,8 @@ assert.ok(selectedPages.length && selectedPages.every(file => pages.includes(fil
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     for (const file of selectedPages) {
-      await page.goto(base + '/' + file + (file === 'index.html' ? '#resources' : ''));
-      for (const style of ['classic', 'mecha', 'blackgold', 'columbina', 'furina', 'mtf', 'folio', 'tech']) {
+      await page.goto(base + '/' + file);
+      for (const style of ['classic', 'mecha', 'blackgold', 'columbina', 'furina', 'mtf', 'tech']) {
         await openSettings(page);
         await selectStyle(page, '[data-style-choice=' + style + ']');
         for (const width of [320, 390, 768, 1440]) {
@@ -80,6 +80,6 @@ assert.ok(selectedPages.length && selectedPages.every(file => pages.includes(fil
     });
     assert.ok(animation.leftError < .12 && animation.rightError < .12, JSON.stringify(animation));
     assert.deepEqual(errors, []);
-    console.log('PASS', measured, 'indicator/category positions across', selectedPages.length, 'pages, 8 styles, 4 widths and 4 languages; animation endpoints and reduced motion');
+    console.log('PASS', measured, 'indicator/category positions across', selectedPages.length, 'pages, 7 styles, 4 widths and 4 languages; animation endpoints and reduced motion');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
