@@ -219,7 +219,16 @@ html:not([data-style="tech"]) .filters button[data-n]::after {
   transition: none !important;
 }
 .jy-dock[data-instant] button:active svg { scale: 1 !important; }
+/* Search rebuilds on each keystroke. A transparent row is still a live link. */
+#jy-screens .jy-screen[data-screen="search"] .jy-row,
 #jy-screens .jy-screen[data-instant] .jy-row { animation: none; }
+html[data-style] #jy-palette[data-instant][open],
+html[data-style] #jy-palette[data-instant][open]::backdrop { animation: none !important; }
+.platform-tabs[data-instant]::before, .platform-tabs[data-instant] button,
+.platform-tabs[data-instant] .jy-ink { transition: none !important; }
+@media (max-width: 700px) {
+  html[data-style] .search input#search { font-size: 16px; }
+}
 
 /* Use each theme's native surfaces and controls for the shared phone dock. */
 html:not([data-style="tech"]) .jy-dock { display: none; }
@@ -355,7 +364,7 @@ html:not([data-style="tech"]) #jy-screens { display: none; }
   html:not([data-style="tech"]) .js-chips { display: flex; gap: 8px; margin: 14px -18px 6px; padding: 2px 18px; overflow-x: auto; scrollbar-width: none; }
   html:not([data-style="tech"]) .js-chips::-webkit-scrollbar { display: none; }
   html:not([data-style="tech"]) .js-chip, html:not([data-style="tech"]) .js-opt {
-    flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; cursor: pointer; font: 600 13px var(--mono); color: var(--muted);
+    flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; cursor: pointer; font: 600 13px var(--mono); color: var(--muted);
     background: color-mix(in srgb, var(--surface) 80%, transparent); border: 1px solid var(--line-strong); border-radius: 999px; transition: color .2s, background .2s, border-color .2s, transform .12s;
   }
   html:not([data-style="tech"]) .js-chip:active, html:not([data-style="tech"]) .js-opt:active { transform: scale(.95); }

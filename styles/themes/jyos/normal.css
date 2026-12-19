@@ -790,7 +790,7 @@ html[data-style="tech"] #jy-screens { display: none; }
   html[data-style="tech"] .js-chips { display: flex; gap: 8px; margin: 14px -18px 6px; padding: 2px 18px; overflow-x: auto; scrollbar-width: none; }
   html[data-style="tech"] .js-chips::-webkit-scrollbar { display: none; }
   html[data-style="tech"] .js-chip, html[data-style="tech"] .js-opt {
-    flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; cursor: pointer; font: 600 13px var(--mono); color: var(--muted);
+    flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; cursor: pointer; font: 600 13px var(--mono); color: var(--muted);
     background: color-mix(in srgb, var(--surface) 80%, transparent); border: 1px solid var(--line-strong); border-radius: 999px; transition: color .2s, background .2s, border-color .2s, transform .12s;
   }
   html[data-style="tech"] .js-chip:active, html[data-style="tech"] .js-opt:active { transform: scale(.95); }

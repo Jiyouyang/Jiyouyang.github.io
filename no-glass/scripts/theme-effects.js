@@ -344,7 +344,7 @@
         else { $('#jp-opt-' + sel, listEl).click(); }
       } else if (key === 'Backspace' && !input.value) { /* nothing to clear */ }
     }
-    function openPalette(prefill = '') {
+    function openPalette(prefill = '', instant = false) {
       if (!palette) buildPalette();
       if (palette.open) return;
       if (anyDialogOpen()) return;
@@ -358,12 +358,13 @@
       hintEl.innerHTML = '<span><kbd>↑</kbd><kbd>↓</kbd> ' + esc(t('hSel')) + '</span><span><kbd>↵</kbd> ' + esc(t('hOpen')) + '</span><span><kbd>esc</kbd> ' + esc(t('hClose')) + '</span><span class="jp-opt"><kbd>&gt;</kbd> ' + esc(t('hCmd')) + '</span>';
       input.value = prefill;
       render();
+      palette.toggleAttribute('data-instant', instant);
       palette.showModal();
       input.focus({ preventScroll: true });
     }
-    function togglePalette() { palette?.open ? palette.close() : openPalette(); }
+    function togglePalette() { palette?.open ? palette.close() : openPalette('', true); }
     // The old quick-search entry points now open the palette.
-    if (window.JYLibrary) window.JYLibrary.openSearch = () => openPalette();
+    if (window.JYLibrary) window.JYLibrary.openSearch = event => openPalette('', event?.detail === 0);
 
     /* ------------------------------------------------------------ help */
     function openHelp() {
@@ -434,7 +435,7 @@
         return;
       }
       if (slash && !anyDialogOpen()) {
-        event.preventDefault(); event.stopImmediatePropagation(); openPalette(); return;
+        event.preventDefault(); event.stopImmediatePropagation(); openPalette('', true); return;
       }
       if (typingTarget(event.target) || anyDialogOpen() || mod || event.altKey || event.repeat) return;
       const key = event.key;
@@ -448,7 +449,7 @@
         setTheme(next); toast(t('themeNow', { m: t(next) }));
       } else if (key === 'g') { goPending = Date.now(); }
       else if (key === 'h' && Date.now() - goPending < 900) { goPending = 0; visit('/no-glass/index.html', false); }
-      else if (/^[1-9]$/.test(key)) { const tab = platformTabs()[Number(key) - 1]; if (tab) { event.preventDefault(); tab.click(); tab.focus({ preventScroll: true }); } }
+      else if (/^[1-9]$/.test(key)) { const tab = platformTabs()[Number(key) - 1]; if (tab) { event.preventDefault(); selectByKey(tab); } }
     }, true);
 
     /* Home filter box: Esc clears, Enter opens the first visible result. */
@@ -534,21 +535,6 @@
       if (!originalStyle) observe(MutationObserver, sync).observe(root, { attributes: true, attributeFilter: ['lang'] });
       const tabs = $('.platform-tabs');
       if (tabs) observe(MutationObserver, sync).observe(tabs, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
-      const order = () => $$('.platform-tabs [data-platform]');
-      let lastIndex = order().findIndex(tab => tab.getAttribute('aria-selected') === 'true');
-      listen($('.platform-tabs'), 'click', event => {
-        const tab = event.target.closest('[data-platform]');
-        if (!tab || reducedMotion.matches) return;
-        const index = order().indexOf(tab);
-        if (index === lastIndex) return;
-        root.style.setProperty('--tab-dir', index > lastIndex ? '1' : '-1');
-        lastIndex = index;
-        later(() => {
-          const parts = $$('.platform-art, .download-content > :not(.download-actions)', card);
-          parts.forEach((part, i) => { part.style.setProperty('--swap-i', String(i)); part.classList.remove('jy-swap'); void part.offsetWidth; part.classList.add('jy-swap'); });
-          later(() => parts.forEach(part => { part.classList.remove('jy-swap'); part.style.removeProperty('--swap-i'); }), 900);
-        }, 0);
-      });
       listen(card, 'click', event => {
         const a = event.target.closest('.download-button');
         if (!a) return;
@@ -620,6 +606,11 @@
     }
 
     /* Arrow-key navigation inside platform tab lists. */
+    function selectByKey(tab) {
+      tab.closest('.platform-tabs').setAttribute('data-instant', '');
+      tab.focus({ preventScroll: true });
+      tab.click();
+    }
     function wireTabKeys() {
       $$('.platform-tabs[role="tablist"]').forEach(group => {
         const tabs = $$('button[role="tab"]:not(:disabled)', group);
@@ -640,7 +631,7 @@
           else if (event.key === 'End') next = tabs.length - 1;
           else return;
           event.preventDefault();
-          tabs[next].focus(); tabs[next].click(); syncStops();
+          selectByKey(tabs[next]); syncStops();
         });
         observe(MutationObserver, syncStops).observe(group, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
         syncStops();
@@ -706,20 +697,36 @@
       const tabs = platformTabs();
       if (!group || tabs.length < 2) return;
       tabs.forEach((tab, i) => { tab.dataset.key = String(i + 1); });
-      const swapTargets = ['#platform-art', '#platform-title', '#platform-description', '#platform-details', '#download-link', '#download-link-secondary', '#platform-label', '#platform-name']
-        .map(sel => $(sel)).filter(Boolean);
+      // Only the current run can clean up the content transition.
+      const parts = $$('.platform-art, .download-content > :not(.download-actions), #download-link, #download-link-secondary, #platform-label, #platform-name, #platform-title, #platform-description, #platform-details, #platform-art');
       let from = tabs.findIndex(tab => tab.classList.contains('active'));
+      let cleanup;
+      function resetSwap() {
+        clearTimeout(cleanup);
+        for (const el of parts) {
+          el.classList.remove('jy-swap');
+          el.style.removeProperty('--swap-i');
+        }
+      }
+      onExit(() => { resetSwap(); group.removeAttribute('data-instant'); });
+      listen(document, 'pointerdown', () => group.removeAttribute('data-instant'), true);
       listen(group, 'click', event => {
         const tab = event.target.closest('[data-platform]');
         if (!tab) return;
+        // A glass drag also calls click() with detail zero. Keep its feedback.
+        if (event.isTrusted && event.detail === 0) group.setAttribute('data-instant', '');
         const to = tabs.indexOf(tab);
         if (to === from) return;
+        resetSwap();
         root.style.setProperty('--tab-dir', to > from ? '1' : '-1');
         from = to;
-        if (reducedMotion.matches) return;
-        swapTargets.forEach(el => { el.classList.remove('jy-swap'); });
+        if (reducedMotion.matches || group.hasAttribute('data-instant')) return;
         void group.offsetWidth;
-        swapTargets.forEach((el, i) => { el.style.setProperty('--swap-i', String(i)); el.classList.add('jy-swap'); });
+        parts.forEach((el, i) => {
+          el.style.setProperty('--swap-i', String(i));
+          el.classList.add('jy-swap');
+        });
+        cleanup = later(resetSwap, 900);
       }, true);
       const area = $('#platform-title')?.closest('section, main') || document.body;
       let x0 = 0, y0 = 0, t0 = 0;
@@ -1106,7 +1113,7 @@
       const label = () => { chip.setAttribute('aria-label', t('label')); chip.title = t('label') + ' (' + MOD + ' K)'; };
       label();
       observe(MutationObserver, label).observe(root, { attributes: true, attributeFilter: ['lang'] });
-      listen(chip, 'click', () => openPalette());
+      listen(chip, 'click', event => openPalette('', event.detail === 0));
       if (trigger.parentElement.classList.contains('controls')) trigger.before(chip);
       else { // pages whose nav has no controls group: keep chip + settings together on the right
         const wrap = document.createElement('div');

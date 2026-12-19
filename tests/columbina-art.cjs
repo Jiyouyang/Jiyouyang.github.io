@@ -19,7 +19,8 @@ const base = process.argv[2] || 'http://127.0.0.1:8765';
     await closeSettings(page);
     await page.locator('.columbina-scene img').evaluate(image => image.decode());
     assert.ok(artRequests.length > 0);
-    for (const file of fs.readdirSync('.').filter(file => file.endsWith('.html'))) {
+    const pages = fs.readdirSync('.').filter(file => file.endsWith('.html'));
+    for (const file of pages) {
       await page.goto(base + '/' + file);
       assert.equal(await page.locator('.columbina-scene').count(), 1);
       await page.locator('.columbina-scene img').evaluate(image => image.decode());
@@ -48,14 +49,16 @@ const base = process.argv[2] || 'http://127.0.0.1:8765';
       await selectStyle(page, '[data-style-choice=columbina]');
     }
     // Failed artwork leaves a decorative crescent; content and settings still work.
-    const fallback = await browser.newPage({ viewport: { width: 390, height: 844 } });
-    await fallback.route('**/assets/themes/columbina/character.png', route => route.abort());
+    let blocked = false;
+    const fallback = await browser.newPage({ serviceWorkers: 'block', viewport: { width: 390, height: 844 } });
+    await fallback.route('**/assets/themes/columbina/character.png', route => { blocked = true; return route.abort(); });
     await fallback.goto(base + '/');
     await openSettings(fallback);
     await selectStyle(fallback, '[data-style-choice=columbina]');
     await fallback.locator('.columbina-scene.is-unavailable').waitFor({ state: 'attached' });
+    assert.ok(blocked, 'The artwork request must reach the failure handler');
     await selectStyle(fallback, '[data-style-choice=classic]');
     assert.equal(await fallback.locator('html').getAttribute('data-style'), 'classic');
-    console.log('PASS: 17 pages, 4 widths, artwork framing/credits, no art requests in other styles, switching and failed-image fallback');
+    console.log('PASS: ' + pages.length + ' pages, 4 widths, artwork framing/credits, no art requests in other styles, switching and failed-image fallback');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

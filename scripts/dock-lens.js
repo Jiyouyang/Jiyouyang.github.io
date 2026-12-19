@@ -441,7 +441,7 @@ function mountLens(root) {
       fade?.cancel();
       fade = null;
     }
-    if (!slide || byKey || (dock && root.hasAttribute("data-instant")) || !next || !old || !view.visible || reduced.matches) {
+    if (!slide || byKey || root.hasAttribute("data-instant") || !next || !old || !view.visible || reduced.matches) {
       target = next;
       if (active && !pressed) stop();
       return;

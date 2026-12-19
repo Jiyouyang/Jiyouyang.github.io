@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-19-search-tabs', date: '2026-12-19', type: 'improved', content: {
+    'zh-CN': ['搜索与下载切换优化', ['手机搜索结果立即显示，首页搜索字号和部分按钮触控区增大。键盘搜索和切换平台无需等待动画，连续切换更顺畅。']],
+    'zh-TW': ['搜尋與下載切換改善', ['手機搜尋結果立即顯示，首頁搜尋字級和部分按鈕的觸控範圍加大。鍵盤搜尋與切換平台不必等待動畫，連續切換更流暢。']],
+    en: ['Faster search and platform switching', ['Mobile results appear immediately, with larger home search text and touch targets. Keyboard search and platform changes skip animations. Rapid platform switches finish smoothly.']],
+    ja: ['検索とダウンロード先の切り替えを改善', ['モバイルの検索結果をすぐに表示し、ホームの検索文字と一部のタップ領域を大きくしました。キーボードでの検索と機種切り替えではアニメーションを省き、連続操作も滑らかになりました。']]
+  } },
   { id: '2026-12-19-dock-motion', date: '2026-12-19', type: 'improved', content: {
     'zh-CN': ['手机底栏切换更快', ['普通模式下，选中块滑动更快，图标轻按时缩小得更少。用键盘切换底栏时，面板立即显示。']],
     'zh-TW': ['手機底欄切換更快', ['一般模式下，選取標記滑動更快，輕按圖示時縮小的幅度更小。用鍵盤切換底欄時，面板立即顯示。']],
@@ -1076,7 +1082,7 @@ document.querySelectorAll('[data-category]').forEach(button => {
 });
 
 $('#search').oninput = renderResources;
-$('#search-jump').onclick = () => window.JYLibrary.openSearch();
+$('#search-jump').onclick = event => window.JYLibrary.openSearch(event);
 
 $('#settings-trigger').onclick = () => {
   settings.showModal();
