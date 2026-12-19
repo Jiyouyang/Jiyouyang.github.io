@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-19-dock-motion', date: '2026-12-19', type: 'improved', content: {
+    'zh-CN': ['手机底栏切换更快', ['普通模式下，选中块滑动更快，图标轻按时缩小得更少。用键盘切换底栏时，面板立即显示。']],
+    'zh-TW': ['手機底欄切換更快', ['一般模式下，選取標記滑動更快，輕按圖示時縮小的幅度更小。用鍵盤切換底欄時，面板立即顯示。']],
+    en: ['Faster mobile navigation', ['With glass off, the selection moves faster and icons shrink less when pressed. Keyboard navigation opens panels instantly.']],
+    ja: ['スマホの下部ナビを高速化', ['ガラスをオフにすると、選択マークが素早く移動し、タップ時のアイコンの縮小幅が小さくなります。キーボードで切り替えると、パネルがすぐに表示されます。']]
+  } },
   { id: '2026-12-19-styles', date: '2026-12-19', type: 'improved', content: {
     'zh-CN': ['风格列表调整', ['现有七套风格。已下架风格的用户将自动切换到经典，收藏和学习记录保留。']],
     'zh-TW': ['風格清單調整', ['現有七套風格。已下架風格的使用者將自動切換至經典，收藏與學習記錄保留。']],

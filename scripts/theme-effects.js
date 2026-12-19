@@ -422,7 +422,11 @@
       if (cur > 0) {
         // Dock screens are not native dialogs. Keep the fallback search handler out.
         if (shortcut || slash) { event.preventDefault(); event.stopImmediatePropagation(); }
-        if (event.key === 'Escape') { event.preventDefault(); request(0); }
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          $('.jy-dock')?.setAttribute('data-instant', '');
+          request(0);
+        }
         return;
       }
       if (shortcut && !event.altKey && !event.shiftKey) {
@@ -875,7 +879,11 @@
         const star = event.target.closest('[data-star]');
         if (star) { const on = toggleFav(star.dataset.star); if (cur === 2) refreshScreen(); else { star.setAttribute('aria-pressed', String(on)); star.setAttribute('aria-label', t(on ? 'sUnstar' : 'sStar') + ' · ' + localized(byId.get(star.dataset.star))[0]); } return; }
         const go = event.target.closest('[data-goto]');
-        if (go) { request(SCREEN_KEYS.indexOf(go.dataset.goto)); return; }
+        if (go) {
+          $('.jy-dock')?.toggleAttribute('data-instant', event.detail === 0);
+          request(SCREEN_KEYS.indexOf(go.dataset.goto));
+          return;
+        }
         const opt = event.target.closest('[data-proxy]');
         if (opt) { const [kind, i] = opt.dataset.proxy.split(':'); $('.js-body', opt.closest('.jy-screen'))._proxy[kind][Number(i)]?.click(); later(refreshScreen, 80); return; }
         const row = event.target.closest('a.jp-item[data-id]');
@@ -894,6 +902,9 @@
     function apply(next) {
       if (next === cur) return;
       buildLayer();
+      // Read at apply time so keyboard Home also covers asynchronous history.back().
+      const instant = $('.jy-dock').hasAttribute('data-instant');
+      layer.toggleAttribute('data-instant', instant);
       const previous = cur;
       cur = next;
       if (!previous && cur) {
@@ -909,6 +920,8 @@
         const index = i + 1;
         pane.dataset.pos = index < cur ? 'left' : index > cur ? 'right' : 'center';
         const active = index === cur;
+        // Keep inactive rows quiet until their next render, even after a pointer tap.
+        if (active) pane.toggleAttribute('data-instant', instant);
         pane.toggleAttribute('inert', !active); pane.setAttribute('aria-hidden', String(!active));
       });
       layer.classList.toggle('open', cur > 0);
@@ -991,31 +1004,44 @@
         dock.classList.toggle('lens-off', at < 0);
         if (at >= 0) lens(at);
       };
+      listen(dock, 'keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') dock.setAttribute('data-instant', '');
+      });
+      listen(document, 'pointerdown', () => dock.removeAttribute('data-instant'), true);
       listen(dock, 'pointerdown', event => {
+        if (!event.isPrimary || event.button !== 0) return;
         const at = buttons.indexOf(event.target.closest('button'));
         if (at < 0) return;
         clearTimeout(settleTimer);
         dock.classList.remove('lens-off');
         dock.classList.add('pressing');
+        // Touch browsers may delay :active until after pointerup.
+        buttons[at].setAttribute('data-pressed', '');
         lens(at);
       });
-      const release = () => {
+      const release = event => {
+        if (event.isPrimary === false) return;
+        for (const button of buttons) button.removeAttribute('data-pressed');
         if (!dock.classList.contains('pressing')) return;
         dock.classList.remove('pressing');
         settleTimer = later(sync, 260);
       };
+      listen(window, 'blur', release);
       syncDock = sync;
       for (const event of ['pointerup', 'pointercancel', 'pointerleave']) listen(dock, event, release);
       listen(dock, 'click', event => {
         const button = event.target.closest('[data-dock]');
         if (!button) return;
+        // A glass drag ends with a synthetic click (also detail 0). Keep its spring.
+        if (event.isTrusted && event.detail === 0) dock.setAttribute('data-instant', '');
+        const behavior = reducedMotion.matches || dock.hasAttribute('data-instant') ? 'instant' : 'smooth';
         const key = button.dataset.dock, index = SCREEN_KEYS.indexOf(key);
         if (key === 'home') {
           if (cur > 0) request(0);
-          else if (onHome()) scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+          else if (onHome()) scrollTo({ top: 0, behavior });
           else visit('/index.html', false);
         } else if (index === cur) {
-          const pane = $('[data-screen="' + key + '"]', layer); pane?.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+          const pane = $('[data-screen="' + key + '"]', layer); pane?.scrollTo({ top: 0, behavior });
         } else request(index);
       });
       // slide away while reading downward, return on scroll up or when idle at the end

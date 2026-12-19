@@ -201,6 +201,26 @@ html:not([data-style="tech"]) .filters button[data-n]::after {
   color: inherit; border-color: currentColor; font-family: inherit;
 }
 
+/* Share timing across all seven themes. The glass lens handles its own drag. */
+.jy-dock { --dock-slide: transform .2s cubic-bezier(.23, 1, .32, 1), opacity .2s; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-glass="on"]) .jy-dock button svg {
+    transition: scale .1s cubic-bezier(.23, 1, .32, 1);
+  }
+  html:not([data-glass="on"]) .jy-dock.pressing button[data-pressed] svg {
+    scale: .97;
+    transition-duration: .16s;
+  }
+}
+/* Also suppress the CSS fallback when the WebGL lens is unavailable. */
+.jy-dock[data-instant], .jy-dock[data-instant]::before,
+.jy-dock[data-instant] button, .jy-dock[data-instant] button svg,
+#jy-screens[data-instant], #jy-screens[data-instant] .jy-screen {
+  transition: none !important;
+}
+.jy-dock[data-instant] button:active svg { scale: 1 !important; }
+#jy-screens .jy-screen[data-instant] .jy-row { animation: none; }
+
 /* Use each theme's native surfaces and controls for the shared phone dock. */
 html:not([data-style="tech"]) .jy-dock { display: none; }
 @media (max-width: 700px) {
@@ -234,7 +254,7 @@ html:not([data-style="tech"]) .jy-dock { display: none; }
     width: calc((100% - 16px) / 4); border-radius: var(--library-control-radius);
     background: var(--soft); pointer-events: none;
     transform: translateX(calc(var(--i, 0) * (100% + 2px)));
-    transition: transform .5s cubic-bezier(.34,1.5,.5,1), opacity .25s;
+    transition: var(--dock-slide);
   }
   html:not([data-style="tech"]) .jy-dock.lens-off::before { opacity: 0; }
   html:not([data-style="tech"]) .jy-dock button { position: relative; }
@@ -455,7 +475,6 @@ html[data-style]:not([data-style="tech"]) {
     & :is(.hero-action,.library-copy-download,.library-text-button,.platform-tabs button,.filters button,
           .library-icon,.jy-cmd,.jp-item,.style-choice,.style-picker-toggle,.strength-options button,
           .settings-panel .segmented button):active { scale: .96; }
-    & .jy-dock button:active svg { scale: .84; }
     & .download-button:active { scale: .992; }
     & :is(.jy-led,.status-dot) { animation: jy-led 2.6s ease-in-out infinite; }
     & .nav { view-transition-name: jy-nav; }
