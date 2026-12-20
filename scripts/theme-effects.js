@@ -795,7 +795,7 @@
     /* ------------------------------------------------------------ dock screens (App Store-style tabs) */
     const SCREEN_KEYS = ['home', 'search', 'fav', 'set'];
     let cur = 0, layer = null, searchQuery = '', searchCat = 'all', syncDock = () => {};
-    const phone = () => matchMedia('(max-width: 700px)').matches;
+    const phone = () => window.JYLibrary.mobileSearch.matches;
     let inertBackground = [];
     function toggleFav(id) {
       window.JYLibrary.toggleFavorite(id);

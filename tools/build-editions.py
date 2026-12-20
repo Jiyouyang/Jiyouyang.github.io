@@ -10,7 +10,7 @@ LOCAL_SCRIPTS = ('theme-effects.js', 'resource-catalog.js')
 PAGES = sorted(path.name for path in ROOT.glob('*.html'))
 SHARED_ASSET_VERSION = '20261219-seven'
 EDITION_LIST_VERSION = '20261208-card-actions'
-NO_GLASS_CACHE_VERSION = '20261220-access'
+NO_GLASS_CACHE_VERSION = '20261220-duo'
 LOCAL_PAGES = re.compile(r"""(?<=['"])/(?=(?:%s)(?:[?#'"]))""" %
                          '|'.join(map(re.escape, PAGES + ['sw.js', 'site.webmanifest'])))
 

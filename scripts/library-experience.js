@@ -148,7 +148,8 @@
     if (item.source === 'official') return text('officialSite');
     return text(item.source === 'project' ? 'projectSite' : 'thirdPartySite');
   }
-  const mobileSearch = matchMedia('(max-width: 700px)');
+  // Match the dock media queries, including compact unfolded touch landscapes.
+  const mobileSearch = matchMedia('(max-width: 700px), (pointer: coarse) and (max-width: 960px) and (max-height: 700px)');
   const searchHint = desktop => mobileSearch.matches ? text('mobileSearch') : desktop;
   function tags(item, card) {
     const filtered = card?.matches('#resource-grid .resource-card') && $('#search').value.trim();
@@ -488,6 +489,6 @@
     initialized = true;
     refresh();
   }
-  window.JYLibrary = { text, destination, searchHint, searchMatcher, ancestors, tags, openSearch, rememberSearch, toggleFavorite, favoriteIds: () => favorites.slice(), searchHistory: () => recent.slice(), initHome, refresh };
+  window.JYLibrary = { mobileSearch, text, destination, searchHint, searchMatcher, ancestors, tags, openSearch, rememberSearch, toggleFavorite, favoriteIds: () => favorites.slice(), searchHistory: () => recent.slice(), initHome, refresh };
   if (document.readyState === 'loading' && !document.getElementById('resource-grid')) document.addEventListener('DOMContentLoaded', init, { once: true }); else init();
 })();

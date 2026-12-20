@@ -226,13 +226,13 @@ html[data-style] #jy-palette[data-instant][open],
 html[data-style] #jy-palette[data-instant][open]::backdrop { animation: none !important; }
 .platform-tabs[data-instant]::before, .platform-tabs[data-instant] button,
 .platform-tabs[data-instant] .jy-ink { transition: none !important; }
-@media (max-width: 700px) {
+@media (max-width: 700px), (pointer: coarse) and (max-width: 960px) and (max-height: 700px) {
   html[data-style] .search input#search { font-size: 16px; }
 }
 
 /* Use each theme's native surfaces and controls for the shared phone dock. */
 html:not([data-style="tech"]) .jy-dock { display: none; }
-@media (max-width: 700px) {
+@media (max-width: 700px), (pointer: coarse) and (max-width: 960px) and (max-height: 700px) {
   html:not([data-style="tech"]) body:has(.jy-dock) { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   html:not([data-style="tech"]) .jy-dock {
     position: fixed; z-index: 90; left: 12px; right: 12px; bottom: max(10px, env(safe-area-inset-bottom));
@@ -253,11 +253,11 @@ html:not([data-style="tech"]) .jy-dock { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { html:not([data-style="tech"]) .jy-dock { transition: none; }
 }
-@media (max-width: 700px) {
+@media (max-width: 700px), (pointer: coarse) and (max-width: 960px) and (max-height: 700px) {
   html.jy-screen-open { overflow: hidden; }
 }
 @keyframes jy-row-in { from { visibility: hidden; opacity: 0; transform: translateY(12px); } }
-@media (max-width: 700px) {
+@media (max-width: 700px), (pointer: coarse) and (max-width: 960px) and (max-height: 700px) {
   html:not([data-style="tech"]) .jy-dock::before {
     content: ""; position: absolute; left: 5px; top: 5px; bottom: 5px;
     width: calc((100% - 16px) / 4); border-radius: var(--library-control-radius);
@@ -269,7 +269,7 @@ html:not([data-style="tech"]) .jy-dock { display: none; }
   html:not([data-style="tech"]) .jy-dock button { position: relative; }
   html:not([data-style="tech"]) .jy-dock button:is(:active,.on) { background: transparent; }
 }
-@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference), (pointer: coarse) and (max-width: 960px) and (max-height: 700px) and (prefers-reduced-motion: no-preference) {
   html:not([data-style="tech"]) .jy-dock.pressing::before {
     transform: translateX(calc(var(--i, 0) * (100% + 2px))) scale(1.1, 1.08);
   }
@@ -279,14 +279,14 @@ html:not([data-style="tech"]) .jy-dock { display: none; }
 }
 
 /* Glass surfaces for the other themes' mobile dock. */
-@media (max-width: 700px) {
+@media (max-width: 700px), (pointer: coarse) and (max-width: 960px) and (max-height: 700px) {
   html:not([data-style="tech"]) .jy-dock button {
     color: var(--ink);
     border-radius: 999px;
   }
   html:not([data-style="tech"]) .jy-dock::before { border-radius: 999px; }
 }
-@media (max-width: 700px) {
+@media (max-width: 700px), (pointer: coarse) and (max-width: 960px) and (max-height: 700px) {
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     html:not([data-style="tech"]) .jy-dock {
       background: linear-gradient(180deg, #ffffff1a, transparent 50%, #ffffff09),
@@ -321,7 +321,7 @@ html:not([data-style="tech"]) .jy-dock { display: none; }
 }
 }
 
-@media (max-width: 700px) and (prefers-reduced-transparency: reduce) {
+@media (max-width: 700px) and (prefers-reduced-transparency: reduce), (pointer: coarse) and (max-width: 960px) and (max-height: 700px) and (prefers-reduced-transparency: reduce) {
   html:not([data-style="tech"]) .jy-dock,
   html[data-theme="dark"]:not([data-style="tech"]) .jy-dock { background: var(--surface); }
   html:not([data-style="tech"]) .jy-dock::before { background: var(--soft); }
@@ -335,7 +335,7 @@ html:not([data-style="tech"]) .jy-dock { display: none; }
 
 /* Shared screen interactions use each theme’s existing surfaces and controls. */
 html:not([data-style="tech"]) #jy-screens { display: none; }
-@media (max-width: 700px) {
+@media (max-width: 700px), (pointer: coarse) and (max-width: 960px) and (max-height: 700px) {
   html:not([data-style="tech"]) .jy-dock { z-index: 100; }
   html:not([data-style="tech"]) #jy-screens { display: block; position: fixed; inset: 0; z-index: 91; pointer-events: none; visibility: hidden; transition: visibility 0s .5s; }
   html:not([data-style="tech"]) #jy-screens.open { pointer-events: auto; visibility: visible; transition-delay: 0s; }
@@ -393,13 +393,13 @@ html:not([data-style="tech"]) #jy-screens { display: none; }
 @media (prefers-reduced-motion: reduce) { html:not([data-style="tech"]) .jy-screen { transition: opacity .2s; } html:not([data-style="tech"]) .jy-row { animation: none; }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (pointer: coarse) and (max-width: 960px) and (max-height: 700px) {
   html:not([data-style="tech"]) .jy-screen { font-family: inherit; background-color: var(--bg); }
   html:not([data-style="tech"]) :is(.js-head h1,.js-label,.js-search input,.js-chip,.js-opt,.js-empty) { font-family: inherit; }
   html:not([data-style="tech"]) :is(.js-search,.js-chip,.js-opt,.jy-row .jp-item,.jy-star) { border-radius: var(--library-control-radius); }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (pointer: coarse) and (max-width: 960px) and (max-height: 700px) {
   body:has(.jy-dock) #settings-trigger { display: none; }
 }
 @keyframes jy-drift1 { to { transform: translate(18vmax, 12vmax) scale(1.15); } }
@@ -711,4 +711,41 @@ html[data-style="classic"][data-theme="dark"]:not([data-accent="graphite"])
       .brand, .crumbs a, footer a, .exam-link, .catalog-nav a, .platform-tabs button) { min-height: 44px; min-width: 44px; }
   html[data-style] :is(.brand, footer a, .exam-link) { display: inline-flex; align-items: center; }
   html[data-style] :is(.crumbs a, .catalog-nav a) { justify-content: center; }
+}
+
+/* Foldable touch screens keep their dock when the short edge becomes the height.
+   Keep these media conditions aligned with JYLibrary.mobileSearch. */
+@media (max-width: 700px), (pointer: coarse) and (max-width: 960px) and (max-height: 700px) {
+  html[data-style] {
+    --safe-side: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    --safe-top: env(safe-area-inset-top, 0px);
+    scroll-padding-top: calc(100px + var(--safe-top));
+    scroll-padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+  }
+  html[data-style] body { padding-top: var(--safe-top); }
+  html[data-style] body .nav {
+    margin-top: var(--safe-top);
+    padding-left: max(18px, calc(var(--safe-side) + 8px));
+    padding-right: max(18px, calc(var(--safe-side) + 8px));
+  }
+  html[data-style] :is(.wrap, .announcement, .hero) {
+    max-width: calc(100% - 2 * var(--safe-side));
+    margin-inline: auto;
+  }
+  html[data-style] body .jy-dock {
+    max-width: min(540px, calc(100% - 2 * var(--safe-side) - 24px));
+    margin-inline: auto;
+  }
+  html[data-style] #jy-screens .jy-screen {
+    padding-inline: calc(18px + var(--safe-side));
+    scroll-padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+  #jy-screens :is(.js-list, .jy-row, .js-body) { min-width: 0; }
+  #jy-screens .js-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 282px), 1fr)); }
+  #jy-screens :is(.js-empty, .js-emptybox) { grid-column: 1 / -1; }
+}
+@media (pointer: coarse) and (max-width: 960px) and (max-height: 700px) and (orientation: landscape) {
+  html[data-style] #jy-screens .jy-screen { padding-top: calc(var(--safe-top) + 12px); }
+  html[data-style] #jy-screens .js-head h1 { font-size: 26px; margin-bottom: 10px; }
+  html[data-style] #jy-screens .js-chips { margin-block: 8px 4px; }
 }

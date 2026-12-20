@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-20-duo', date: '2026-12-20', type: 'improved', content: {
+    'zh-CN': ['适配 iPhone Duo', ['折叠、展开或旋转时保留手机底栏和当前面板。宽屏并排显示搜索结果和常用资源，横屏为屏幕边缘留出空间。']],
+    'zh-TW': ['支援 iPhone Duo', ['摺疊、展開或旋轉時保留手機底欄和目前的面板。寬螢幕並排顯示搜尋結果和常用資源，橫向時在螢幕邊緣保留空間。']],
+    en: ['iPhone Duo layouts', ['Keep the bottom bar and current panel when folding, unfolding or rotating. Wider screens show search results and shortcuts in two columns, with room for landscape safe areas.']],
+    ja: ['iPhone Duo に対応', ['開閉や回転時も下部のナビゲーションと現在のパネルを維持します。広い画面では検索結果とお気に入りをそれぞれ2列で表示し、横向きでは画面の端に余白を確保します。']]
+  } },
   { id: '2026-12-20-accessibility', date: '2026-12-20', type: 'improved', content: {
     'zh-CN': ['手机操作与阅读体验改善', ['取消收藏时其他条目保持可见。搜索支持结果数播报，键盘焦点更稳定。扩大部分按钮的点击范围，改善窄屏网址换行和绿色按钮的文字对比度。']],
     'zh-TW': ['改善手機操作與閱讀體驗', ['取消收藏時其他項目保持可見。搜尋支援結果數量播報，鍵盤焦點更穩定。加大部分按鈕的點選範圍，改善窄螢幕網址換行和綠色按鈕的文字對比度。']],
