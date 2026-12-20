@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-20-accessibility', date: '2026-12-20', type: 'improved', content: {
+    'zh-CN': ['手机操作与阅读体验改善', ['取消收藏时其他条目保持可见。搜索支持结果数播报，键盘焦点更稳定。扩大部分按钮的点击范围，改善窄屏网址换行和绿色按钮的文字对比度。']],
+    'zh-TW': ['改善手機操作與閱讀體驗', ['取消收藏時其他項目保持可見。搜尋支援結果數量播報，鍵盤焦點更穩定。加大部分按鈕的點選範圍，改善窄螢幕網址換行和綠色按鈕的文字對比度。']],
+    en: ['Mobile navigation and readability', ['Removing a shortcut keeps other items visible. Search announces result counts and keyboard focus stays in place. Some controls are easier to tap, long addresses wrap on narrow screens and green buttons have clearer text.']],
+    ja: ['スマートフォンの操作性と読みやすさを改善', ['お気に入りを解除しても他の項目は表示されたままです。検索件数の読み上げに対応し、キーボードのフォーカスを維持します。一部のボタンのタップ範囲を広げ、狭い画面での URL の折り返しと緑色のボタンの文字のコントラストを改善しました。']]
+  } },
   { id: '2026-12-19-search-tabs', date: '2026-12-19', type: 'improved', content: {
     'zh-CN': ['搜索与下载切换优化', ['手机搜索结果立即显示，首页搜索字号和部分按钮触控区增大。键盘搜索和切换平台无需等待动画，连续切换更顺畅。']],
     'zh-TW': ['搜尋與下載切換改善', ['手機搜尋結果立即顯示，首頁搜尋字級和部分按鈕的觸控範圍加大。鍵盤搜尋與切換平台不必等待動畫，連續切換更流暢。']],

@@ -256,7 +256,7 @@ html:not([data-style="tech"]) .jy-dock { display: none; }
 @media (max-width: 700px) {
   html.jy-screen-open { overflow: hidden; }
 }
-@keyframes jy-row-in { from { opacity: 0; transform: translateY(12px); } }
+@keyframes jy-row-in { from { visibility: hidden; opacity: 0; transform: translateY(12px); } }
 @media (max-width: 700px) {
   html:not([data-style="tech"]) .jy-dock::before {
     content: ""; position: absolute; left: 5px; top: 5px; bottom: 5px;
@@ -686,4 +686,29 @@ html[data-style]:not([data-style="tech"]) {
     }
     & :is(.resource-card, .hub-card):is(:hover, :focus-visible) :is(.resource-domain, .hub-domain)::after { transform: scaleX(1); }
   }
+}
+
+/* Only the initial opening of Favorites gets the staggered entrance. */
+#jy-screens .js-saved[data-updated] .jy-row { animation: none; }
+.js-result-count {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+html[data-style] .hub-domain { min-width: 0; overflow-wrap: anywhere; }
+html:is([data-style="tech"],[data-style="classic"])[data-accent="green"] .hero-action {
+  background-color: #24843d; color: #fff; filter: none;
+}
+html[data-style="classic"][data-accent="green"] {
+  --accent: #24843d;
+}
+/* Keep the saturated button fill, but lighten small accent text on dark surfaces. */
+html[data-style="classic"][data-theme="dark"]:not([data-accent="graphite"])
+  :is(.resource-tag, .featured-tag, .hub-tag, .platform-label, .section-kicker, .announcement-label) {
+  color: color-mix(in srgb, var(--accent) 60%, white);
+}
+@media (max-width: 700px), (pointer: coarse) {
+  html[data-style] :is(.filters button, .library-view-controls button, .jt-item,
+      .brand, .crumbs a, footer a, .exam-link, .catalog-nav a, .platform-tabs button) { min-height: 44px; min-width: 44px; }
+  html[data-style] :is(.brand, footer a, .exam-link) { display: inline-flex; align-items: center; }
+  html[data-style] :is(.crumbs a, .catalog-nav a) { justify-content: center; }
 }

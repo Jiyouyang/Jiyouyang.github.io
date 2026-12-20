@@ -89,10 +89,10 @@
     Object.assign(WORDS['zh-TW'], { dHome: '首頁', dSearch: '搜尋', dFav: '常用', dSet: '設定', dNav: '快速導覽' });
     Object.assign(WORDS.en, { dHome: 'Home', dSearch: 'Search', dFav: 'Saved', dSet: 'Settings', dNav: 'Quick navigation' });
     Object.assign(WORDS.ja, { dHome: 'ホーム', dSearch: '検索', dFav: 'よく使う', dSet: '設定', dNav: 'クイックナビ' });
-    Object.assign(WORDS['zh-CN'], { sSearch: '搜索', sFind: '搜索资源名称或用途', sAll: '全部', sFavTitle: '我的常用', sFavEmpty: '还没有常用资源。在“搜索”里点星标，就会出现在这里。', sGoSearch: '去搜索', sSetTitle: '设置', sAppear: '外观', sAccent: '主题色', sLang: '语言', sLayout: '资源布局', sNoHit: '没有找到相关资源', sStar: '收藏', sUnstar: '取消收藏' });
-    Object.assign(WORDS['zh-TW'], { sSearch: '搜尋', sFind: '搜尋資源名稱或用途', sAll: '全部', sFavTitle: '我的常用', sFavEmpty: '還沒有常用資源。在「搜尋」裡點星號，就會出現在這裡。', sGoSearch: '去搜尋', sSetTitle: '設定', sAppear: '外觀', sAccent: '主題色', sLang: '語言', sLayout: '資源版面', sNoHit: '沒有找到相關資源', sStar: '收藏', sUnstar: '取消收藏' });
-    Object.assign(WORDS.en, { sSearch: 'Search', sFind: 'Search resources', sAll: 'All', sFavTitle: 'Your shortcuts', sFavEmpty: 'Nothing saved yet. Star a resource in Search and it shows up here.', sGoSearch: 'Go to Search', sSetTitle: 'Settings', sAppear: 'Appearance', sAccent: 'Accent', sLang: 'Language', sLayout: 'Layout', sNoHit: 'No matching resources', sStar: 'Save', sUnstar: 'Remove' });
-    Object.assign(WORDS.ja, { sSearch: '検索', sFind: 'リソースを検索', sAll: 'すべて', sFavTitle: 'よく使う', sFavEmpty: 'まだありません。検索で星を付けるとここに表示されます。', sGoSearch: '検索へ', sSetTitle: '設定', sAppear: '外観', sAccent: 'テーマカラー', sLang: '言語', sLayout: '表示形式', sNoHit: '一致するリソースがありません', sStar: '保存', sUnstar: '解除' });
+    Object.assign(WORDS['zh-CN'], { sSearch: '搜索', sLimited: '共 {n} 项，显示前 60 项', sFind: '搜索资源名称或用途', sAll: '全部', sFavTitle: '我的常用', sFavEmpty: '还没有常用资源。在“搜索”里点星标，就会出现在这里。', sGoSearch: '去搜索', sSetTitle: '设置', sAppear: '外观', sAccent: '主题色', sLang: '语言', sLayout: '资源布局', sNoHit: '没有找到相关资源', sStar: '收藏', sUnstar: '取消收藏' });
+    Object.assign(WORDS['zh-TW'], { sSearch: '搜尋', sLimited: '共 {n} 項，顯示前 60 項', sFind: '搜尋資源名稱或用途', sAll: '全部', sFavTitle: '我的常用', sFavEmpty: '還沒有常用資源。在「搜尋」裡點星號，就會出現在這裡。', sGoSearch: '去搜尋', sSetTitle: '設定', sAppear: '外觀', sAccent: '主題色', sLang: '語言', sLayout: '資源版面', sNoHit: '沒有找到相關資源', sStar: '收藏', sUnstar: '取消收藏' });
+    Object.assign(WORDS.en, { sSearch: 'Search', sLimited: '{n} results, showing the first 60', sFind: 'Search resources', sAll: 'All', sFavTitle: 'Your shortcuts', sFavEmpty: 'Nothing saved yet. Star a resource in Search and it shows up here.', sGoSearch: 'Go to Search', sSetTitle: 'Settings', sAppear: 'Appearance', sAccent: 'Accent', sLang: 'Language', sLayout: 'Layout', sNoHit: 'No matching resources', sStar: 'Save', sUnstar: 'Remove' });
+    Object.assign(WORDS.ja, { sSearch: '検索', sLimited: '全 {n} 件のうち最初の 60 件を表示', sFind: 'リソースを検索', sAll: 'すべて', sFavTitle: 'よく使う', sFavEmpty: 'まだありません。検索で星を付けるとここに表示されます。', sGoSearch: '検索へ', sSetTitle: '設定', sAppear: '外観', sAccent: 'テーマカラー', sLang: '言語', sLayout: '表示形式', sNoHit: '一致するリソースがありません', sStar: '保存', sUnstar: '解除' });
     Object.assign(WORDS['zh-CN'], { tickerResources: '资源快捷入口', ready: '就绪', linkCount: '{n} 个链接' });
     Object.assign(WORDS['zh-TW'], { tickerResources: '資源快捷入口', ready: '就緒', linkCount: '{n} 個連結' });
     Object.assign(WORDS.en, { tickerResources: 'Resources', ready: 'Ready', linkCount: '{n} links' });
@@ -814,10 +814,16 @@
       const cats = ['all', ...new Set(catalog.map(item => item.category))];
       let chips = $('.js-chips', body), input = $('input', body), list = $('.js-list', body);
       if (!input) {
-        body.innerHTML = '<label class="js-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"></label><div class="js-chips" role="group"></div><div class="js-list"></div>';
+        body.innerHTML = '<label class="js-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"></label><div class="js-chips" role="group"></div><span class="js-result-count" role="status" aria-live="polite" aria-atomic="true"></span><div class="js-list"></div>';
         input = $('input', body); chips = $('.js-chips', body); list = $('.js-list', body);
         input.addEventListener('input', () => { searchQuery = input.value; fill(); });
-        chips.addEventListener('click', event => { const b = event.target.closest('[data-cat]'); if (b) { searchCat = b.dataset.cat; fillChips(); fill(); } });
+        chips.addEventListener('click', event => {
+          const b = event.target.closest('[data-cat]');
+          if (!b) return;
+          searchCat = b.dataset.cat;
+          for (const chip of chips.children) chip.setAttribute('aria-pressed', String(chip === b));
+          fill();
+        });
       }
       input.value = searchQuery; input.placeholder = window.JYLibrary.text('mobileSearch'); input.setAttribute('aria-label', t('sFind'));
       function fillChips() { chips.innerHTML = cats.map(c => '<button type="button" class="js-chip" data-cat="' + esc(c) + '" aria-pressed="' + (c === searchCat) + '">' + esc(c === 'all' ? t('sAll') : window.JYLibrary?.text ? window.JYLibrary.text(c) : c) + '</button>').join(''); }
@@ -826,15 +832,44 @@
         let items = catalog.filter(item => searchCat === 'all' || item.category === searchCat);
         if (nq) items = searchResources(items, q, nq).map(hit => hit.item);
         else items = [...items].sort((a, b) => (b.home ? 1 : 0) - (a.home ? 1 : 0));
+        $('.js-result-count', body).textContent = items.length
+          ? t(items.length > 60 ? 'sLimited' : 'count', { n: items.length }) : t('sNoHit');
         list.innerHTML = items.length ? items.slice(0, 60).map((item, index) => rowHtml(item, index, true)).join('') : '<p class="js-empty">' + esc(t('sNoHit')) + '</p>';
       }
       fillChips(); fill();
     }
+    function savedList() {
+      const items = favIds().map(id => byId.get(id));
+      return items.length ? items.map((item, index) => rowHtml(item, index)).join('') :
+        '<div class="js-emptybox"><div class="js-bigstar">' + starSvg + '</div><p>' + esc(t('sFavEmpty')) + '</p><button type="button" class="jy-clear" data-goto="search">' + esc(t('sGoSearch')) + '</button></div>';
+    }
+    function updateStar(star) {
+      const id = star.dataset.star, on = toggleFav(id);
+      const pane = star.closest('.jy-screen');
+      // Recent visits can contain a second copy of the same resource.
+      for (const button of $$('[data-star]', pane)) {
+        if (button.dataset.star !== id) continue;
+        button.setAttribute('aria-pressed', String(on));
+        button.setAttribute('aria-label', t(on ? 'sUnstar' : 'sStar') + ' · ' + localized(byId.get(id))[0]);
+      }
+      const saved = $('.js-saved', pane);
+      if (!saved) return;
+      saved.setAttribute('data-updated', '');
+      const buttons = $$('[data-star]', saved);
+      const index = buttons.findIndex(button => button.dataset.star === id);
+      if (on) {
+        if (!buttons.length) saved.replaceChildren();
+        if (index < 0) saved.insertAdjacentHTML('beforeend', rowHtml(byId.get(id), buttons.length));
+      } else if (index >= 0) {
+        const restore = document.activeElement === buttons[index];
+        buttons[index].closest('.jy-row').remove();
+        if (buttons.length === 1) saved.innerHTML = savedList();
+        if (restore) (buttons[index + 1] || buttons[index - 1] || $('.jy-clear', saved)).focus();
+      }
+    }
     function renderFav(pane) {
       const body = $('.js-body', pane);
-      const items = favIds().map(id => byId.get(id));
-      body.innerHTML = items.length ? '<div class="js-list">' + items.map((item, index) => rowHtml(item, index)).join('') + '</div>' :
-        '<div class="js-emptybox"><div class="js-bigstar">' + starSvg + '</div><p>' + esc(t('sFavEmpty')) + '</p><button type="button" class="jy-clear" data-goto="search">' + esc(t('sGoSearch')) + '</button></div>';
+      body.innerHTML = '<div class="js-list js-saved">' + savedList() + '</div>';
       const recent = storedIds('jy-recent').filter(id => byId.has(id)).slice(0, 5).map(id => byId.get(id));
       if (recent.length) body.insertAdjacentHTML('beforeend', '<h2 class="js-label">' + esc(t('recent')) + '</h2><div class="js-list">' + recent.map((item, index) => rowHtml(item, index)).join('') + '</div>');
     }
@@ -861,11 +896,13 @@
         groups.className = 'js-settings-groups';
         body.append(groups);
       }
+      const focusedProxy = groups.contains(document.activeElement) && document.activeElement.dataset.proxy;
       groups.innerHTML =
         group(t('sAppear'), modes, 'mode', b => b.classList.contains('active') || b.getAttribute('aria-pressed') === 'true' || b.getAttribute('aria-selected') === 'true') +
         group(t('sAccent'), accents, 'accent', b => b.classList.contains('active') || b.getAttribute('aria-pressed') === 'true') +
         group(t('sLang'), langs, 'lang', b => b.dataset.language === root.lang) +
         group(t('sLayout'), views, 'view', b => b.getAttribute('aria-pressed') === 'true');
+      if (focusedProxy) $('[data-proxy="' + focusedProxy + '"]', groups)?.focus({ preventScroll: true });
       body._proxy = { mode: modes, accent: accents, lang: langs, view: views };
     }
     const RENDER = { 1: renderSearch, 2: renderFav, 3: renderSet };
@@ -884,7 +921,7 @@
       });
       layer.addEventListener('click', event => {
         const star = event.target.closest('[data-star]');
-        if (star) { const on = toggleFav(star.dataset.star); if (cur === 2) refreshScreen(); else { star.setAttribute('aria-pressed', String(on)); star.setAttribute('aria-label', t(on ? 'sUnstar' : 'sStar') + ' · ' + localized(byId.get(star.dataset.star))[0]); } return; }
+        if (star) { updateStar(star); return; }
         const go = event.target.closest('[data-goto]');
         if (go) {
           $('.jy-dock')?.toggleAttribute('data-instant', event.detail === 0);
