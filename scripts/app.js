@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-20-ipad', date: '2026-12-20', type: 'improved', content: {
+    'zh-CN': ['适配 iPad Pro', ['优化 11 英寸和 13 英寸的首页、资源卡片与设置面板，扩大搜索和设置按钮的触控范围，支持横竖屏和分屏浏览。']],
+    'zh-TW': ['支援 iPad Pro', ['改善 11 吋和 13 吋的首頁、資源卡片與設定面板，加大搜尋和設定按鈕的觸控範圍，支援直向、橫向和分割畫面瀏覽。']],
+    en: ['iPad Pro layouts', ['Updated the home page, resource cards and settings for 11-inch and 13-inch screens. Search and settings are easier to tap in portrait, landscape and split views.']],
+    ja: ['iPad Pro に対応', ['11インチと13インチのホーム、リソースカード、設定を調整しました。縦向き、横向き、分割表示で検索や設定のボタンをタップしやすくしました。']]
+  } },
   { id: '2026-12-20-duo', date: '2026-12-20', type: 'improved', content: {
     'zh-CN': ['适配 iPhone Duo', ['折叠、展开或旋转时保留手机底栏和当前面板。宽屏并排显示搜索结果和常用资源，横屏为屏幕边缘留出空间。']],
     'zh-TW': ['支援 iPhone Duo', ['摺疊、展開或旋轉時保留手機底欄和目前的面板。寬螢幕並排顯示搜尋結果和常用資源，橫向時在螢幕邊緣保留空間。']],

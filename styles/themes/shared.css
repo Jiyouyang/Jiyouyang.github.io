@@ -708,7 +708,7 @@ html[data-style="classic"][data-theme="dark"]:not([data-accent="graphite"])
 }
 @media (max-width: 700px), (pointer: coarse) {
   html[data-style] :is(.filters button, .library-view-controls button, .jt-item,
-      .brand, .crumbs a, footer a, .exam-link, .catalog-nav a, .platform-tabs button) { min-height: 44px; min-width: 44px; }
+      .brand, .crumbs a, footer a, .exam-link, .catalog-nav a, .platform-tabs button), html[data-style] #search-jump { min-height: 44px; min-width: 44px; }
   html[data-style] :is(.brand, footer a, .exam-link) { display: inline-flex; align-items: center; }
   html[data-style] :is(.crumbs a, .catalog-nav a) { justify-content: center; }
 }
@@ -748,4 +748,56 @@ html[data-style="classic"][data-theme="dark"]:not([data-accent="graphite"])
   html[data-style] #jy-screens .jy-screen { padding-top: calc(var(--safe-top) + 12px); }
   html[data-style] #jy-screens .js-head h1 { font-size: 26px; margin-bottom: 10px; }
   html[data-style] #jy-screens .js-chips { margin-block: 8px 4px; }
+}
+
+/* Tablet windows. any-pointer keeps touch targets usable with a trackpad attached. */
+@media (any-pointer: coarse) and (min-width: 701px) and (max-width: 1400px) {
+  html[data-style] .nav .controls { gap: 10px; }
+  html[data-style] .nav :is(.jy-cmd, #search-jump, .settings-trigger, .back),
+  html[data-style] #settings :is(.icon, .segmented button),
+  html[data-style] #jy-palette .jp-esc {
+    min-width: 44px; min-height: 44px; justify-content: center;
+  }
+  html[data-style] .nav .jy-ctl { gap: 10px; justify-self: end; }
+  html[data-style] .nav.path-bar:has(.jy-ctl) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 12px;
+  }
+  html[data-style] .nav.path-bar .crumbs { justify-self: center; }
+  html[data-style] .search input#search,
+  html[data-style] #jy-palette-input,
+  html[data-style] :is(main, dialog) :is(input[type="text"], input[type="number"], input[type="search"], textarea, select) {
+    font-size: max(16px, 1rem);
+  }
+  html[data-style] #settings {
+    width: min(640px, calc(100% - 48px));
+    max-height: min(880px, calc(100dvh - 48px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+  }
+  html[data-style] #settings .settings-shell { max-height: inherit; }
+  html[data-style] #settings .settings-body { min-height: 0; scroll-padding-block: 16px; }
+  html[data-style] .toolbar .search { min-height: 48px; }
+}
+@media (any-pointer: coarse) and (min-width: 701px) and (max-width: 999px) and (min-height: 701px) {
+  html[data-style] #resource-grid:not([data-view="list"]), html[data-style] .favorites-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html[data-style] .toolbar .search { flex: 1 1 260px; min-width: 0; }
+  html[data-style] .toolbar .search input { flex: 1; min-width: 0; }
+  html[data-style] .toolbar .filters { max-width: 100%; }
+  html[data-style] .hub-card { grid-template-columns: 88px minmax(0, 1fr); }
+  html[data-style] .hub-card .hub-mark { width: 56px; height: 56px; font-size: 18px; }
+}
+@media (any-pointer: coarse) and (min-width: 701px) and (max-width: 1400px) and (min-height: 701px),
+       (any-pointer: coarse) and (min-width: 961px) and (max-width: 1400px) and (max-height: 700px) {
+  html[data-style] {
+    --tablet-edge: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    scroll-padding-top: calc(100px + env(safe-area-inset-top));
+    scroll-padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+  html[data-style] body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+  html[data-style] body .nav { margin-top: env(safe-area-inset-top); }
+  html[data-style] :is(.wrap, .announcement, .hero),
+  html[data-style]:not([data-style="tech"]) .nav {
+    max-width: calc(100% - 2 * var(--tablet-edge));
+  }
 }

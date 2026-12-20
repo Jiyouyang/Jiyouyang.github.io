@@ -1077,3 +1077,27 @@ html[data-style="tech"] .library-entry > .hub-card :is(.hub-body h3, .hub-tag) {
   html[data-style="tech"] #hero-top .eyebrow { margin-bottom: 6px; }
   html[data-style="tech"] #hero-top .intro { margin: 6px 0 10px; line-height: 1.4; }
 }
+
+/* Tablet portrait keeps the readout beside the title; give the grid the extra
+   space on large landscape displays without stretching individual text lines. */
+@media (any-pointer: coarse) and (min-width: 800px) and (max-width: 1400px) and (min-height: 701px) {
+  html[data-style="tech"] #hero-top {
+    grid-template-columns: minmax(0, 1fr) clamp(282px, 34vw, 370px);
+    column-gap: clamp(24px, 4vw, 56px);
+    padding-block: clamp(44px, 6vh, 76px);
+  }
+  html[data-style="tech"] #hero-top > .hud,
+  html[data-style="tech"] #hero-top:not(:has(.hud))::after {
+    grid-column: 2; grid-row: 1 / span 6; margin-top: 0;
+  }
+  html[data-style="tech"] #hero-top h1 { font-size: clamp(46px, 6.5vw, 86px); overflow-wrap: anywhere; }
+  html[data-style="tech"] body .nav { padding-inline: max(22px, var(--tablet-edge), (100% - 1080px) / 2); }
+  html[data-style="tech"] .nav .settings-trigger { font-size: 13px; padding-inline: 12px; }
+}
+@media (any-pointer: coarse) and (min-width: 1200px) and (max-width: 1400px) {
+  html[data-style="tech"] { --tablet-content: min(1184px, calc(100% - 112px)); }
+  html[data-style="tech"] :is(.wrap, .hero, .announcement), html[data-style="tech"] footer .wrap {
+    width: var(--tablet-content);
+  }
+  html[data-style="tech"] body .nav { padding-inline: max(var(--tablet-edge), (100% - var(--tablet-content)) / 2); }
+}
