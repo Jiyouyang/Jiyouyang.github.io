@@ -14,7 +14,7 @@ const surface = (page, target) => page.locator(target).first().evaluate(el => {
 
 // Use real Chromium touch dispatch: moving from an SVG child to its button
 // transfers pointer capture. That transfer must not cancel the slide.
-async function checkDockDrag(page, client, webgl = true) {
+async function checkDockDrag(page, client) {
   const dock = page.locator('.jy-dock');
   const points = await dock.locator('button').evaluateAll(buttons => buttons.map(el => {
     const { x, y, width, height } = el.querySelector('svg').getBoundingClientRect();
@@ -29,29 +29,19 @@ async function checkDockDrag(page, client, webgl = true) {
   await touch('Move', points[2]);
   await page.waitForFunction(() => parseFloat(document.querySelector('.jy-dock').style.getPropertyValue('--lg-at')) > 1.9);
   assert.equal(await current(), 'home');
-  if (webgl) {
-    // A loaded module alone doesn't prove that the shader drew any pixels.
-    await page.waitForFunction(() => {
-      const canvas = document.querySelector('.jy-dock[data-glass-moving] .jy-lens-canvas');
-      if (!canvas?.width) return false;
-      return canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data.some(v => v > 0);
-    });
-    // Sample the moving selector just beside the icon. Previously it was
-    // alpha 255 even over a transparent bar, hiding cards behind the lens.
-    await page.waitForFunction(() => {
-      const dock = document.querySelector('.jy-dock');
-      const canvas = dock.querySelector('canvas');
-      const box = canvas.getBoundingClientRect();
-      const button = dock.querySelector('[data-dock=fav]').getBoundingClientRect();
-      const x = (button.x + button.width * .75 - box.x) * canvas.width / box.width;
-      const y = (button.y + button.height * .5 - box.y) * canvas.height / box.height;
-      const alpha = canvas.getContext('2d').getImageData(x, y, 1, 1).data[3];
-      return alpha > 0 && alpha < 128;
-    });
-    assert.equal(await dock.locator('.lg-plate').count(), 0);
-  } else {
-    assert.match(await dock.evaluate(el => getComputedStyle(el, '::before').backdropFilter), /jy-lg-refract/);
-  }
+  await page.waitForFunction(() => {
+    const lens = document.querySelector('.jy-dock[data-glass-moving] .jy-choice-lens');
+    if (!lens) return false;
+    const css = getComputedStyle(lens);
+    const ctx = document.createElement('canvas').getContext('2d');
+    ctx.fillStyle = css.backgroundColor;
+    ctx.fillRect(0, 0, 1, 1);
+    const alpha = ctx.getImageData(0, 0, 1, 1).data[3];
+    const box = lens.getBoundingClientRect();
+    const target = document.querySelector('[data-dock=fav]').getBoundingClientRect();
+    return css.pointerEvents === 'none' && alpha > 0 && alpha < 128 &&
+      Math.abs(box.left + box.width / 2 - target.left - target.width / 2) < 4;
+  });
   await touch('End');
   await page.locator('[data-dock=fav][aria-current=page]').waitFor();
   await touch('Start', points[2]);
@@ -88,7 +78,7 @@ async function checkLens(browser) {
     await expectLens('.nav');
     await expectLens('.search');
     await expectLens('.jy-dock');
-    await page.locator('.jy-dock[data-lens-ready]').waitFor();
+    await page.waitForFunction(() => document.documentElement.style.getPropertyValue('--uiui-slide'));
     await page.waitForFunction(() => document.querySelectorAll('feDisplacementMap').length === 5);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), theme);
     assert.match((await surface(page, '.jy-dock'))[4], /blur\(1\.6px\)/);
@@ -120,8 +110,8 @@ async function checkLens(browser) {
     };
   });
   await page.goto(base + '/');
-  await page.waitForFunction(() => document.querySelectorAll('feDisplacementMap').length === 6);
-  await checkDockDrag(page, client, false);
+  await page.waitForFunction(() => document.querySelectorAll('feDisplacementMap').length === 5);
+  await checkDockDrag(page, client);
   await page.goto(base + '/phone-tools.html');
   await expectLens('.jy-dock');
   await openSettings(page);
@@ -171,7 +161,9 @@ async function checkLens(browser) {
           const after = await surface(page, modal);
           assert.deepEqual(after.slice(0, 3), before.slice(0, 3), theme + ' ' + mode);
           assert.notEqual(after[5], before[5]);
-          assert.deepEqual(await surface(page, '.resource-card'), card, theme + ' ' + mode);
+          const glassCard = await surface(page, '.resource-card');
+          assert.deepEqual(glassCard.slice(0, 3), card.slice(0, 3), theme + ' ' + mode);
+          assert.match(glassCard[4], /blur\(8px\)/);
           const samples = page.locator('.material-sample');
           const colors = await samples.evaluateAll(items => items.map(el => getComputedStyle(el, '::after').backgroundColor));
           assert.notEqual(colors[0], colors[1]);

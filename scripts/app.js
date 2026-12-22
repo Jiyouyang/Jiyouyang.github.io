@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-22-uiui', date: '2026-12-22', type: 'improved', content: {
+    'zh-CN': ['液态玻璃更新', ['玻璃模式采用 UiUi 的透镜与弹簧设计，扩展至资源卡片、下载和学习页面。仍可在设置中按主题开启。']],
+    'zh-TW': ['液態玻璃更新', ['玻璃模式採用 UiUi 的透鏡與彈簧設計，延伸至資源卡片、下載和學習頁面。仍可在設定中依主題開啟。']],
+    en: ['Updated glass effects', ['Glass mode brings UiUi lens and spring behavior to the site, with glass surfaces on resource cards, downloads and study pages. Enable it per theme in Settings.']],
+    ja: ['ガラス効果を更新', ['UiUi のレンズとばねの動きを取り入れ、リソースカード、ダウンロード、学習ページにもガラス効果を追加しました。設定でテーマごとに有効にできます。']]
+  } },
   { id: '2026-12-20-ipad', date: '2026-12-20', type: 'improved', content: {
     'zh-CN': ['适配 iPad Pro', ['优化 11 英寸和 13 英寸的首页、资源卡片与设置面板，扩大搜索和设置按钮的触控范围，支持横竖屏和分屏浏览。']],
     'zh-TW': ['支援 iPad Pro', ['改善 11 吋和 13 吋的首頁、資源卡片與設定面板，加大搜尋和設定按鈕的觸控範圍，支援直向、橫向和分割畫面瀏覽。']],

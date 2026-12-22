@@ -34,7 +34,7 @@ class EditionTest(unittest.TestCase):
             run()
             plain = site / 'no-glass/index.html'
             glass = site / 'liquid-glass/index.html'
-            for asset in ('liquid-glass.css', 'glass-effects.js'):
+            for asset in ('liquid-glass.css', 'uiui-glass.js'):
                 self.assertNotIn(asset, plain.read_text(encoding='utf-8'))
                 self.assertIn(asset, glass.read_text(encoding='utf-8'))
 

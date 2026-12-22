@@ -18,7 +18,7 @@ async function check(browser, edition, theme, glass, reduce) {
   const tab = key => dock.locator('[data-dock="' + key + '"]');
   await dock.waitFor();
   assert.equal(await page.locator('html').getAttribute('data-style'), theme);
-  if (glass) await page.waitForSelector('.jy-dock[data-lens-ready]');
+  if (glass && !reduce) await page.waitForFunction(() => document.documentElement.style.getPropertyValue('--uiui-slide'));
   await page.evaluate(() => {
     window.motion = [];
     for (const name of ['transitionrun', 'animationstart']) document.addEventListener(name, e => {

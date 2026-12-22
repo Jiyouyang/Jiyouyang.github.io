@@ -11,7 +11,7 @@
 | 搜索、收藏、复制、返回位置 | [资源交互](../scripts/library-experience.js) · [卡片样式](../styles/library-experience.css) | 搜索别名、排序、禁用存储、窄屏长标题与操作按钮 |
 | 手机、折叠屏与平板 | [窗口与输入方式](../CODEX_HANDOFF.md#窗口与输入方式) · [共享样式](../styles/themes/shared.css) · [面板交互](../scripts/theme-effects.js) | 检查底栏、触控范围、转屏返回与分屏布局。 |
 | 平台切换与导航 | [卡片控件](../styles/card-controls.css) · [层级导航](../scripts/breadcrumbs.js) | 触屏、键盘、复制目标和版本内跳转 |
-| 外观与设置 | [主题偏好](../scripts/site-style.js) · [设置样式](../styles/site-style.css) · [主题目录](../styles/themes/) | [JY//OS 普通样式](../styles/themes/jyos/normal.css)、[玻璃材质](../styles/themes/liquid-glass.css)、[玻璃效果](../scripts/glass-effects.js)、[滑块适配](../scripts/dock-lens.js)、[上游引擎](../scripts/vendor/liquid-glass.js)和[共享交互](../scripts/theme-effects.js)分开维护 |
+| 外观与设置 | [主题偏好](../scripts/site-style.js) · [设置样式](../styles/site-style.css) · [主题目录](../styles/themes/) | [JY//OS 普通样式](../styles/themes/jyos/normal.css)、[玻璃材质](../styles/themes/liquid-glass.css)、[UiUi 网页移植](../scripts/uiui-glass.js)和[共享交互](../scripts/theme-effects.js)分开维护 |
 | 日语工具 | [成绩与错题](../scripts/japanese-exams.js) · [估分](../scripts/jlpt-score.js) | 实际分、估算分、缺失值和本地导入导出 |
 | 离线与安装 | [离线缓存](../sw.js) · [应用清单](../site.webmanifest) | 新增或移除页面时同步离线清单。三个版本各有独立缓存范围 |
 

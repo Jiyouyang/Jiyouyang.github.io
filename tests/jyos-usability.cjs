@@ -97,7 +97,7 @@ async function layout(page) {
             continue;
           }
           assert.equal(await page.locator('#glass-label').textContent(), '玻璃材质（Beta）');
-          assert.equal(await page.locator('#glass-description').textContent(), '只改变部分面板的材质，不改变主题布局');
+          assert.equal(await page.locator('#glass-description').textContent(), '为面板、卡片和控件添加玻璃效果，保留主题布局');
           assert.equal(await page.locator('.material-sample').count(), 2);
           const modal = width <= 700 ? mobileSettings : '#settings';
           const offMaterial = await Promise.all(['.announcement', '.hud', modal].map(selector => material(page, selector)));
