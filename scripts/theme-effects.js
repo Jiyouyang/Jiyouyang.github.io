@@ -730,7 +730,7 @@
       }, true);
       const area = $('#platform-title')?.closest('section, main') || document.body;
       let x0 = 0, y0 = 0, t0 = 0;
-      listen(area, 'touchstart', e => { if (e.touches.length !== 1 || e.target.closest('input,textarea,.platform-tabs')) { t0 = 0; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); }, { passive: true });
+      listen(area, 'touchstart', e => { if (e.touches.length !== 1 || e.target.closest('input,textarea,.platform-tabs,.jy-dock')) { t0 = 0; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); }, { passive: true });
       listen(area, 'touchend', e => {
         if (!t0 || Date.now() - t0 > 600) return;
         const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
@@ -1052,27 +1052,76 @@
         if (event.key === 'Enter' || event.key === ' ') dock.setAttribute('data-instant', '');
       });
       listen(document, 'pointerdown', () => dock.removeAttribute('data-instant'), true);
+      // Navigation owns the gesture even when the optional material is absent.
+      let swipe, suppressClick = false;
+      const paint = (phase, box, from) => dock.dispatchEvent(new CustomEvent('jy-dock-lens',
+        {bubbles:true, detail:{phase, box, from}}));
+      const offset = x => Math.max(0, Math.min(buttons.length - 1, (x - swipe.center) / swipe.step));
       listen(dock, 'pointerdown', event => {
-        if (!event.isPrimary || event.button !== 0) return;
-        const at = buttons.indexOf(event.target.closest('button'));
-        if (at < 0) return;
+        if (!event.isPrimary || event.button !== 0 || swipe) return;
+        suppressClick = false;
+        const boxes = buttons.map(button => button.getBoundingClientRect());
+        const center = boxes[0].left + boxes[0].width / 2;
+        const step = boxes[1].left - boxes[0].left;
+        if (step <= 0) return;
+        swipe = {id:event.pointerId, x:event.clientX, y:event.clientY, boxes, center, step};
+        const at = Math.round(offset(event.clientX));
+        swipe.at = at;
         clearTimeout(settleTimer);
         dock.classList.remove('lens-off');
         dock.classList.add('pressing');
-        // Touch browsers may delay :active until after pointerup.
         buttons[at].setAttribute('data-pressed', '');
         lens(at);
+        paint('start', boxes[at], boxes[buttons.findIndex(b => b.classList.contains('on'))] || boxes[at]);
       });
+      listen(document, 'pointermove', event => {
+        if (!swipe || event.pointerId !== swipe.id) return;
+        if (!swipe.dragging) {
+          if (Math.abs(event.clientX - swipe.x) < Math.max(6, Math.abs(event.clientY - swipe.y))) return;
+          swipe.dragging = true;
+          dock.setAttribute('data-lg-drag', '');
+          // Document listeners still work if the browser rejects capture.
+          try { dock.setPointerCapture(swipe.id); } catch {}
+        }
+        const at = offset(event.clientX);
+        lens(at);
+        dock.style.setProperty('--lg-at', at);
+        const box = swipe.boxes[Math.round(at)];
+        paint('move', {left:swipe.center + at * swipe.step - box.width / 2, top:box.top});
+      }, {passive:true, capture:true});
       const release = event => {
-        if (event.isPrimary === false) return;
+        if (!swipe || (event.pointerId != null && event.pointerId !== swipe.id)) return;
+        const {boxes, dragging} = swipe;
+        const bounds = dock.getBoundingClientRect();
+        const commit = event.type === 'pointerup' && event.clientY >= bounds.top - 24 && event.clientY <= bounds.bottom + 24;
+        const at = commit && dragging ? Math.round(offset(event.clientX)) : swipe.at;
+        swipe = null;
         for (const button of buttons) button.removeAttribute('data-pressed');
-        if (!dock.classList.contains('pressing')) return;
         dock.classList.remove('pressing');
-        settleTimer = later(sync, 260);
+        dock.removeAttribute('data-lg-drag');
+        dock.style.removeProperty('--lg-at');
+        paint(commit ? 'end' : 'cancel', boxes[at]);
+        if (dragging) {
+          suppressClick = true;
+          if (commit && !buttons[at].classList.contains('on')) buttons[at].click();
+        }
+        if (dragging || !commit) sync();
+        else settleTimer = later(sync, 260);
       };
       listen(window, 'blur', release);
+      listen(window, 'orientationchange', release);
       syncDock = sync;
-      for (const event of ['pointerup', 'pointercancel', 'pointerleave']) listen(dock, event, release);
+      for (const event of ['pointerup','pointercancel']) listen(document, event, release, true);
+      listen(dock, 'lostpointercapture', event => {
+        if (event.target === dock && !dock.hasPointerCapture(event.pointerId)) release(event);
+      });
+      listen(dock, 'click', event => {
+        if (suppressClick && event.isTrusted && event.detail) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          suppressClick = false;
+        }
+      }, true);
       listen(dock, 'click', event => {
         const button = event.target.closest('[data-dock]');
         if (!button) return;

@@ -1,0 +1,60 @@
+const {chromium} = require('playwright');
+const assert = require('node:assert/strict');
+const base = process.argv[2] || 'http://127.0.0.1:8224';
+(async () => {
+  const browser = await chromium.launch({executablePath:'/usr/bin/chromium', args:['--no-sandbox']});
+  try {
+    for (const [path, glass, style, reduce] of [
+      ['/',false,'tech',false], ['/',true,'tech',false],
+      ['/liquid-glass/',true,'classic',true], ['/no-glass/',false,'classic',false]
+    ]) {
+      const page = await browser.newPage({viewport:{width:390,height:844}, hasTouch:true,
+        isMobile:true, serviceWorkers:'block', reducedMotion:reduce?'reduce':'no-preference'});
+      await page.route(/^https:/, r => r.abort());
+      await page.addInitScript(({style,glass,path}) => {
+        localStorage.setItem('jy-style',style);
+        if (glass) localStorage.setItem('jy-glass'+(path==='/'?'':'-edition')+(style==='tech'?'':'-'+style),'on');
+      },{style,glass,path});
+      await page.goto(base+path);
+      const dock = page.locator('.jy-dock');
+      await dock.waitFor();
+      assert.equal(await page.locator('html').getAttribute('data-glass')==='on',glass);
+      const client = await page.context().newCDPSession(page);
+      const touch = (type,point) => client.send('Input.dispatchTouchEvent',{type:'touch'+type,touchPoints:point?[point]:[]});
+      const points = await dock.evaluate(el => {
+        window.hits = [];
+        el.addEventListener('click', e => hits.push(e.target.closest('button')?.dataset.dock));
+        return [...el.querySelectorAll('button')].map((b,i) => {
+          const r=b.querySelector(i===2?'span':'svg').getBoundingClientRect();
+          return {x:r.x+r.width/2,y:r.y+r.height/2};
+        });
+      });
+      const current = () => dock.locator('[aria-current]').getAttribute('data-dock');
+      for (const [start,end,cancel] of [[points[0],2,false],[points[2],3,true],
+        [{x:points[2].x,y:(await dock.boundingBox()).y+2},0,false]]) {
+        await touch('Start',start);
+        await touch('Move',{x:(start.x+points[end].x)/2,y:start.y});
+        await touch('Move',points[end]);
+        await page.waitForFunction(i => Math.abs(parseFloat(document.querySelector(".jy-dock").style.getPropertyValue("--lg-at")) - i) < .05, end, {timeout:3000});
+        assert.equal(await dock.getAttribute('data-lg-drag'),'',path+' drag');
+        const marker = await dock.evaluate(el => {
+          const lens = el.querySelector('.jy-choice-lens');
+          if (lens) return lens.getBoundingClientRect().left;
+          const css = getComputedStyle(el,'::before');
+          return el.getBoundingClientRect().left + parseFloat(css.left) + new DOMMatrix(css.transform).m41;
+        });
+        const target = await dock.locator('button').nth(end).boundingBox();
+        assert.ok(Math.abs(marker-target.x) < 6, path+' visible marker at '+marker+' expected '+target.x);
+        assert.equal(await current(),start===points[0]?'home':'fav');
+        await touch(cancel?'Cancel':'End');
+        await page.waitForTimeout(400);
+        assert.equal(await current(),end===0?'home':'fav');
+      }
+      assert.deepEqual(await page.evaluate(()=>hits),['fav','home']);
+      await dock.locator('[data-dock=set]').tap();
+      await dock.locator('[data-dock=set][aria-current=page]').waitFor();
+      console.log('PASS',path,glass,style,reduce);
+      await page.close();
+    }
+  } finally { await browser.close(); }
+})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-23-swipe', date: '2026-12-23', type: 'fixed', content: {
+    'zh-CN': ['修复手机底栏滑动', ['现在可以在底栏左右拖动，松手切换页面。关闭玻璃效果也能滑动。']],
+    'zh-TW': ['修復手機底欄滑動', ['現在可以在底欄左右拖曳，放開切換頁面。關閉玻璃效果也能滑動。']],
+    en: ['Mobile navigation fixed', ['Drag across the bottom bar and release to switch pages, even with glass turned off.']],
+    ja: ['下部ナビゲーションの修正', ['ガラス効果がオフでも下部バーを左右にドラッグし、指を離すとページを切り替えられます。']]
+  } },
   { id: '2026-12-22-uiui', date: '2026-12-22', type: 'improved', content: {
     'zh-CN': ['液态玻璃更新', ['玻璃模式采用 UiUi 的透镜与弹簧设计，扩展至资源卡片、下载和学习页面。仍可在设置中按主题开启。']],
     'zh-TW': ['液態玻璃更新', ['玻璃模式採用 UiUi 的透鏡與彈簧設計，延伸至資源卡片、下載和學習頁面。仍可在設定中依主題開啟。']],

@@ -30,7 +30,7 @@ SOFTWARE.
   const enabled = () => root.dataset.glass === 'on';
   const animated = () => enabled() && !reduce.matches;
   const rails = '.jy-dock,.platform-tabs,.segmented';
-  const groups = rails + ',.jy-inked,.js-chips,.js-opts,.style-choices,.swatches,.strength-options,.glass-switch';
+  const groups = '.platform-tabs,.segmented,.jy-inked,.js-chips,.js-opts,.style-choices,.swatches,.strength-options,.glass-switch';
   const active = '.on,.active,[aria-pressed=true],[aria-selected=true],[aria-current=page]';
 
   // UiUi ScalarSpring.retarget, solved for a unit step. Sample once for WAAPI.
@@ -92,6 +92,18 @@ SOFTWARE.
       animation.onfinish = () => { if (overlay === node) clearLens(); };
     }
   }
+
+  // The shared dock handles pointer capture, cancellation and navigation.
+  document.addEventListener('jy-dock-lens', ({target, detail:{phase, box, from}}) => {
+    if (!animated()) return;
+    if (phase === 'start') return present(target, from, box, true);
+    if (overlay?.parentElement !== target) return;
+    if (phase === 'cancel') return clearLens();
+    if (phase === 'end') return present(target, box, box, false);
+    overlay.getAnimations().forEach(animation => animation.cancel());
+    overlay.style.transform = 'scale(1.04,1.10)';
+    overlay.style.left = box.left - target.getBoundingClientRect().left - target.clientLeft + 'px';
+  });
 
   // Commit only once, through the existing button click handler.
   function locate(e) {
@@ -162,11 +174,6 @@ SOFTWARE.
     group.removeAttribute('data-lg-drag');
     group.style.removeProperty('--lg-at');
     if (dragging) blocked = group;
-    if (group.matches('.jy-dock')) {
-      const selected = items.findIndex(b => b.matches(active));
-      group.style.setProperty('--i', Math.max(0,selected));
-      group.classList.toggle('lens-off', selected < 0);
-    }
     if (i < 0 || !items[i].isConnected) return clearLens();
     present(group,boxes[i],boxes[i],false);
     if (dragging && !items[i].matches(active)) items[i].click();
