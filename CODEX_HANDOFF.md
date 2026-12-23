@@ -473,6 +473,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | `node tests/ipad-layout.cjs <URL>` | 11 和 13 英寸 iPad Pro 横竖屏、分屏、触控、导航、设置与键盘搜索 |
 | `node tests/foldable-layout.cjs <URL>` | 七主题与两个独立版的内外屏、横竖屏模拟，底栏居中、面板状态、搜索列数及返回 |
 | `node tests/mobile-accessibility.cjs <URL>` | 七主题手机搜索、设置和收藏焦点、结果数与空状态、最近访问星标同步、窄屏网址、触控尺寸及经典和 JY//OS 对比度 |
+| `node tests/dock-tap.cjs <URL> webkit` 和 `node tests/dock-tap.cjs <URL> chromium` | 在两种引擎检查点击过程的实际栏高、透镜命中和页面切换。需安装相应浏览器，WebKit 可用 WEBKIT_PATH 指定路径。 |
 | `node tests/dock-swipe.cjs <URL>` | 三版手机底栏从图标、文字和留白起拖，检查位置、取消、单次导航及后续点按 |
 | `node tests/dock-motion.cjs <URL>` | 七主题普通底栏时长、曲线、触摸缩放、键盘切换与返回。另测 JY//OS 和经典的无玻璃版减少动态效果及液态玻璃版键盘转触控。 |
 | `node tests/shared-interactions.cjs <URL>` | 七套主题的首页、手机导航、下载页与平台切换 |
@@ -542,6 +543,13 @@ MTF 专项通过浏览器截图逐行核对手机、桌面和超宽屏的五条�
 - Minecraft 后续入口按用户实际需求加；遗留文件仅归档，删除另评估；旧图片源任务不继续，新 MTF 素材按明确新需求维护。
 
 ## 8. 维护记录
+
+### 2026-12-23 · WebKit 底栏点按
+
+- 在 430 × 932 的 WebKit 触屏模拟中复现。未识别的减少透明度媒体特性即使取反也不匹配，透镜按普通网格项排版，栏高从 64px 增至 117px，点击未命中按钮。此前仅 Chromium 回归未发现此问题。
+- `scripts/uiui-glass.js` 在插入透镜前设置绝对定位和点击穿透。用正向偏好判断控制 `data-uiui-material`，`styles/themes/liquid-glass.css` 据此应用增强样式。不能让定位与命中依赖可选材质、媒体查询或样式加载时机。更新四语言公告和三版缓存。
+- 新增 `tests/dock-tap.cjs`，检查点按各页与样式缺失场景。验证覆盖 WebKit、Chromium、生成一致性和离线回退。WebKit 模拟不能替代 iPhone 真机。
+- 完整备份时间 2026-12-23 10:21:16 UTC。已核验远端分支 `backup/pre-change-2026-12-23_10-21-16_UTC` 和带注释标签 `backup-2026-12-23_10-21-16_UTC` 均指向 `455b5b7e21935fc3bc65c1165638e63aaf111668`。
 
 ### 2026-12-23 · KitGallery 对照
 

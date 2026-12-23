@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-23-tap', date: '2026-12-23', type: 'fixed', content: {
+    'zh-CN': ['修复手机底栏点按', ['修复部分浏览器开启玻璃后，点按底栏出现空白行、页面无法切换的问题。']],
+    'zh-TW': ['修復手機底欄點按', ['修復部分瀏覽器開啟玻璃後，點按底欄出現空白列、無法切換頁面的問題。']],
+    en: ['Mobile navigation fixed', ['Fixed an extra row that could block taps on the bottom bar with glass enabled.']],
+    ja: ['下部バーのタップを修正', ['ガラス効果がオンのときに下部バーに空白行が生じ、タップできなくなる問題を修正しました。']]
+  } },
   { id: '2026-12-23-gallery', date: '2026-12-23', type: 'improved', content: {
     'zh-CN': ['玻璃控件更新', ['参照 UiUi 示例调整了底栏跟手位置、分段选择、按钮按压反馈和深浅色玻璃。']],
     'zh-TW': ['玻璃控制項更新', ['參照 UiUi 範例調整底欄拖曳位置、分段選擇、按鈕按壓回饋與深淺色玻璃。']],

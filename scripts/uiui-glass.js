@@ -28,6 +28,12 @@ SOFTWARE.
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)');
   const enabled = () => root.dataset.glass === 'on';
+  // Older WebKit treats even a negated unknown media feature as non-matching.
+  // Test the positive preference only, and keep it independent of reduced motion.
+  const transparency = matchMedia('(prefers-reduced-transparency: reduce)');
+  const syncMaterial = () => root.toggleAttribute('data-uiui-material', enabled() && !transparency.matches);
+  syncMaterial();
+  transparency.addEventListener('change', syncMaterial);
   const animated = () => enabled() && !reduce.matches;
   const rails = '.jy-dock,.platform-tabs,.segmented';
   const groups = '.platform-tabs,.segmented,.jy-inked,.js-chips,.js-opts,.style-choices,.swatches,.strength-options,.glass-switch';
@@ -90,7 +96,9 @@ SOFTWARE.
     const x = end.left - frame.left - host.clientLeft + host.scrollLeft;
     const y = end.top - frame.top - host.clientTop + host.scrollTop;
     const radius = Math.min(end.width, end.height) / 2;
-    Object.assign(node.style, {left:x+'px', top:y+'px', width:end.width+'px', height:end.height+'px',
+    // A decorative lens must never become a grid cell or a hit target,
+    // even while the optional stylesheet is loading or unavailable.
+    Object.assign(node.style, {position:'absolute', pointerEvents:'none', left:x+'px', top:y+'px', width:end.width+'px', height:end.height+'px',
       borderRadius: group.matches(rails + ',' + segments) ? radius+'px' : getComputedStyle(group.querySelector('button')).borderRadius});
     host.append(node);
     overlay = node;
@@ -303,6 +311,7 @@ SOFTWARE.
   }
   let pending;
   function schedule() {
+    syncMaterial();
     cancelAnimationFrame(pending);
     pending = requestAnimationFrame(refresh);
   }
