@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-23-gallery', date: '2026-12-23', type: 'improved', content: {
+    'zh-CN': ['玻璃控件更新', ['参照 UiUi 示例调整了底栏跟手位置、分段选择、按钮按压反馈和深浅色玻璃。']],
+    'zh-TW': ['玻璃控制項更新', ['參照 UiUi 範例調整底欄拖曳位置、分段選擇、按鈕按壓回饋與深淺色玻璃。']],
+    en: ['Glass controls updated', ['Refined tab dragging, segmented controls, button feedback and glass in light and dark mode using the UiUi examples.']],
+    ja: ['ガラス操作の更新', ['UiUi のサンプルを参考に、下部バーのドラッグ、選択ボタン、押したときの反応、明暗のガラス表現を調整しました。']]
+  } },
   { id: '2026-12-23-swipe', date: '2026-12-23', type: 'fixed', content: {
     'zh-CN': ['修复手机底栏滑动', ['现在可以在底栏左右拖动，松手切换页面。关闭玻璃效果也能滑动。']],
     'zh-TW': ['修復手機底欄滑動', ['現在可以在底欄左右拖曳，放開切換頁面。關閉玻璃效果也能滑動。']],

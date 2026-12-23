@@ -568,7 +568,7 @@
         if (!host || host.disabled || reducedMotion.matches) return;
         if (event.isTrusted && matchMedia('(pointer: coarse)').matches) { try { navigator.vibrate?.(6); } catch {} }
         // Sliders keep their own selection animation and haptic tick.
-        if (root.dataset.glass === 'on' && host.closest('.js-chips, .js-opts, .strength-options, .style-choices')) return;
+        if (root.dataset.glass === 'on') return; // KitGallery buttons use highlight feedback.
         if (host.closest('.jy-dock, .platform-tabs, .segmented, .jy-inked')) return;
         $$(':scope > .jy-sweep', host).forEach(node => node.remove());
         const needsPosition = getComputedStyle(host).position === 'static';
@@ -1067,6 +1067,7 @@
         swipe = {id:event.pointerId, x:event.clientX, y:event.clientY, boxes, center, step};
         const at = Math.round(offset(event.clientX));
         swipe.at = at;
+        swipe.anchor = root.dataset.glass === 'on' ? event.clientX - (center + at * step) : 0;
         clearTimeout(settleTimer);
         dock.classList.remove('lens-off');
         dock.classList.add('pressing');
@@ -1077,13 +1078,13 @@
       listen(document, 'pointermove', event => {
         if (!swipe || event.pointerId !== swipe.id) return;
         if (!swipe.dragging) {
-          if (Math.abs(event.clientX - swipe.x) < Math.max(6, Math.abs(event.clientY - swipe.y))) return;
+          if (Math.abs(event.clientX - swipe.x) < Math.max(root.dataset.glass === 'on' ? 4 : 6, Math.abs(event.clientY - swipe.y))) return;
           swipe.dragging = true;
           dock.setAttribute('data-lg-drag', '');
           // Document listeners still work if the browser rejects capture.
           try { dock.setPointerCapture(swipe.id); } catch {}
         }
-        const at = offset(event.clientX);
+        const at = offset(event.clientX - swipe.anchor);
         lens(at);
         dock.style.setProperty('--lg-at', at);
         const box = swipe.boxes[Math.round(at)];

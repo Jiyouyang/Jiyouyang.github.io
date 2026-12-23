@@ -39,7 +39,8 @@ async function checkDockDrag(page, client) {
     const alpha = ctx.getImageData(0, 0, 1, 1).data[3];
     const box = lens.getBoundingClientRect();
     const target = document.querySelector('[data-dock=fav]').getBoundingClientRect();
-    return css.pointerEvents === 'none' && alpha > 0 && alpha < 128 &&
+    return css.backdropFilter.includes('#jy-lg-refract-') &&
+      Math.abs(box.width - target.width - 16) < 2 && css.pointerEvents === 'none' && alpha > 0 && alpha < 128 &&
       Math.abs(box.left + box.width / 2 - target.left - target.width / 2) < 4;
   });
   await touch('End');
@@ -81,7 +82,7 @@ async function checkLens(browser) {
     await page.waitForFunction(() => document.documentElement.style.getPropertyValue('--uiui-slide'));
     await page.waitForFunction(() => document.querySelectorAll('feDisplacementMap').length === 5);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), theme);
-    assert.match((await surface(page, '.jy-dock'))[4], /blur\(1\.6px\)/);
+    assert.match((await surface(page, '.jy-dock'))[4], /blur\(5px\)/);
     await checkDockDrag(page, client);
     const next = themes[themes.indexOf(theme) + 1];
     if (next) {

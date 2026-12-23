@@ -32,7 +32,8 @@ html[data-style][data-glass="on"] {
   --lg-edge-shade: rgb(22 26 31 / .24);
   --lg-panel-tint: 2%;
   --lg-nav-tint: 3%;
-  --lg-dock-tint: 1.5%;
+  --lg-dock-tint: 20%;
+  --uiui-saturation: 1.2;
   --lg-spring: linear(0, .26 6%, .62 13%, .9 21%, 1.06 30%, 1.08 36%, 1.03 47%, .99 58%, 1 72%, 1);
 }
 html[data-style][data-glass="on"][data-theme="dark"] {
@@ -44,7 +45,8 @@ html[data-style][data-glass="on"][data-theme="dark"] {
   --lg-edge-shade: rgb(0 0 0 / .47);
   --lg-panel-tint: 4%;
   --lg-nav-tint: 3%;
-  --lg-dock-tint: 2%;
+  --lg-dock-tint: 0%;
+  --uiui-saturation: 1.3;
 }
 
 /* These are surface colors. Text, icons, and existing corner marks stay opaque. */
@@ -100,7 +102,7 @@ html[data-style="tech"][data-glass="on"] .jy-screen[data-screen="fav"] {
 @media (max-width: 700px), (pointer: coarse) and (max-width: 960px) and (max-height: 700px) {
   html[data-style="tech"][data-glass="on"] .jy-dock {
     --lg-tint: var(--lg-dock-tint);
-    --lg-blur: 1.6px;
+    --lg-blur: 5px;
     background: var(--lg-fallback);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -162,7 +164,7 @@ html[data-style="tech"][data-glass="on"] .jy-screen[data-screen="fav"] {
     backdrop-filter: blur(4px) var(--lg-refract,);
   }
   html:not([data-style="tech"])[data-glass="on"] .jy-dock {
-    --lg-blur: 1.6px;
+    --lg-blur: 5px;
     background: color-mix(in srgb, var(--surface) var(--lg-dock-tint), transparent);
     -webkit-backdrop-filter: blur(var(--lg-blur));
     backdrop-filter: blur(var(--lg-blur)) var(--lg-refract,);
@@ -522,11 +524,100 @@ html[data-style="tech"][data-glass="on"][data-theme="dark"] :is(#jy-toast, #libr
     }
     html[data-style][data-glass="on"] .jy-choice-lens {
       background-color: color-mix(in srgb, var(--surface) 10%, transparent);
-      -webkit-backdrop-filter: blur(1px) saturate(130%) brightness(1.06);
-      backdrop-filter: blur(1px) saturate(130%) brightness(1.06);
+      -webkit-backdrop-filter: saturate(106%) brightness(1.06);
+      backdrop-filter: saturate(106%) brightness(1.06) var(--lg-refract,);
     }
     html[data-style][data-glass="on"] .jy-dock .jy-choice-lens {
       box-shadow: inset 0 1px var(--lg-lens-top), inset 0 0 0 1px var(--lg-hairline);
     }
+  }
+}
+
+/* KitGallery TabBar, SegmentedControl and Button. Keep the native hit boxes
+   and focus rings. Only the projected lens extends past the control. */
+@media (not (prefers-reduced-transparency: reduce)) and (not (prefers-contrast: more)) and (forced-colors: none) {
+  html[data-style][data-glass="on"] {
+    --uiui-control: white;
+    --uiui-track: rgb(118 118 128 / .12);
+    --uiui-press: .2;
+  }
+  html[data-style][data-glass="on"][data-theme="dark"] {
+    --uiui-control: rgb(235 235 245 / .3);
+    --uiui-track: rgb(118 118 128 / .24);
+    --uiui-press: .4;
+  }
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    html[data-style][data-glass="on"] .jy-dock {
+      background-color: color-mix(in srgb, white var(--lg-dock-tint), transparent);
+      -webkit-backdrop-filter: blur(5px) saturate(var(--uiui-saturation));
+      backdrop-filter: blur(5px) saturate(var(--uiui-saturation)) var(--lg-refract,);
+    }
+  }
+  html[data-style][data-glass="on"] .jy-ink::after { border-radius: inherit; }
+  html[data-style][data-glass="on"] .jy-dock [data-dword] {
+    font: 500 10px/12px system-ui, sans-serif;
+  }
+  html[data-style][data-glass="on"] .jy-dock .on [data-dword] { font-weight: 600; }
+  html[data-style][data-glass="on"] .jy-dock {
+    border-radius: 999px;
+    padding-block: 4px;
+    height: 62px;
+    overflow: visible;
+  }
+  html[data-style][data-glass="on"] .jy-dock::before {
+    top: 4px;
+    bottom: 4px;
+    border-radius: 999px;
+  }
+  html[data-style][data-glass="on"] :is(.segmented,.platform-tabs,.strength-options) {
+    background: var(--uiui-track);
+    border-radius: 999px;
+    overflow: visible;
+  }
+  html[data-style][data-glass="on"] :is(.segmented,.platform-tabs)::before,
+  html[data-style][data-glass="on"] :is(.strength-options button[aria-pressed=true],.jy-ink) {
+    border-radius: 999px;
+    background-color: var(--uiui-control);
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgb(0 0 0 / .12), 0 1px 8px rgb(0 0 0 / .04);
+  }
+  html[data-style][data-glass="on"] :is(.segmented,.platform-tabs,.strength-options,.jy-inked) button {
+    border-radius: 999px;
+  }
+  html[data-style][data-glass="on"] :is(.segmented,.platform-tabs,.jy-inked)
+    button:is(.active,[aria-pressed=true],[aria-selected=true]) {
+    color: var(--ink);
+  }
+  html[data-style][data-glass="on"] :is(.search,.js-search,.jp-bar,.style-picker-toggle,.js-opt,.js-chip,
+      .settings-trigger,.library-text-button,.study-button,.hero-action,.download-button,.library-copy-download) {
+    border-radius: 999px;
+  }
+  html[data-style][data-glass="on"] :is(button,a[href],summary):not(:disabled):active {
+    opacity: .75;
+  }
+  html[data-style][data-glass="on"] :is(.back,.library-icon,.icon-button,.jy-cmd):active {
+    opacity: var(--uiui-press);
+  }
+  html[data-style][data-glass="on"] :is(.jy-dock,.segmented,.platform-tabs,.jy-inked,.glass-switch,.strength-options) button:active {
+    opacity: 1;
+    scale: 1;
+  }
+  html[data-style][data-glass="on"] :is(button:disabled,[aria-disabled=true]) {
+    opacity: .3;
+  }
+  html[data-style][data-glass="on"] :is(.js-search,.search,.jp-bar):focus-within {
+    box-shadow: var(--uiui-edge), 0 0 0 2px var(--accent);
+  }
+  html[data-style][data-glass="on"] :is(.jy-screen,.library-dialog,#settings,#jy-palette,dialog)::backdrop {
+    background-color: rgb(0 0 0 / .3);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (not (prefers-contrast: more)) {
+  /* Button::advanceAnimations and feedbackProgress use the CSS ease curve. */
+  html[data-style][data-glass="on"] :is(.back,.library-icon,.icon-button,.jy-cmd) {
+    transition: opacity .47s ease, color .2s, background-color .2s;
+  }
+  html[data-style][data-glass="on"] :is(.back,.library-icon,.icon-button,.jy-cmd):active {
+    transition-duration: 0s;
   }
 }

@@ -54,12 +54,26 @@ SOFTWARE.
   const lower = curve(.5, .7, .016, .46);
   const fade = curve(.4, 1, 0, .46);
   const slide = curve(.25, 1, 0, .28);
+  const tabTravel = curve(.2, .85, 0, .28);
+  const tabReturn = curve(.4, .85, 0, .46);
+
+  // KitGallery TabBar::updateMaterial and SegmentedControl::updateSelectionIndicator.
+  const segments = '.platform-tabs,.segmented,.strength-options,.glass-switch,.jy-inked';
+  function expansion(group, box) {
+    const tab = group.matches('.jy-dock');
+    if (!tab && !group.matches(segments)) return 'scale(1.04,1.10)';
+    const width = box.width + (tab ? 16 : 20);
+    const height = tab ? group.clientHeight + 8 : box.height + 12;
+    return 'scale(' + width / box.width + ',' + height / box.height + ')';
+  }
 
   // One finite lens per active gesture. Keep the original control in the DOM.
   let gesture, overlay, blocked;
   function clearLens() {
     if (!overlay) return;
     overlay.parentElement?.removeAttribute('data-glass-moving');
+    resize.unobserve(overlay);
+    detach(overlay);
     overlay.remove();
     overlay = null;
   }
@@ -77,16 +91,20 @@ SOFTWARE.
     const y = end.top - frame.top - host.clientTop + host.scrollTop;
     const radius = Math.min(end.width, end.height) / 2;
     Object.assign(node.style, {left:x+'px', top:y+'px', width:end.width+'px', height:end.height+'px',
-      borderRadius: group.matches(rails) ? radius+'px' : getComputedStyle(group.querySelector('button')).borderRadius});
+      borderRadius: group.matches(rails + ',' + segments) ? radius+'px' : getComputedStyle(group.querySelector('button')).borderRadius});
     host.append(node);
     overlay = node;
+    if (svg.isConnected) resize.observe(node);
     host.setAttribute('data-glass-moving', '');
     const dx = start.left - end.left + (start.width - end.width) / 2;
     const dy = start.top - end.top + (start.height - end.height) / 2;
     const initial = 'translate('+dx+'px,'+dy+'px) scale('+start.width/end.width+','+start.height/end.height+')';
-    const expanded = 'scale(1.04,1.10)';
+    const expanded = expansion(group, end);
+    const tab = group.matches('.jy-dock');
+    const large = tab || group.matches(segments);
+    const easing = tab ? (held ? tabTravel : tabReturn) : large ? slide : held ? lift : lower;
     const animation = node.animate([{transform:initial},{transform:held ? expanded : 'none'}],
-      {duration:held ? 320 : 460, easing:held ? lift : lower, fill:'forwards'});
+      {duration:held ? (large ? 280 : 320) : 460, easing, fill:'forwards'});
     if (!held) {
       node.animate([{opacity:1},{opacity:0}], {duration:460, easing:fade, fill:'forwards'});
       animation.onfinish = () => { if (overlay === node) clearLens(); };
@@ -101,7 +119,7 @@ SOFTWARE.
     if (phase === 'cancel') return clearLens();
     if (phase === 'end') return present(target, box, box, false);
     overlay.getAnimations().forEach(animation => animation.cancel());
-    overlay.style.transform = 'scale(1.04,1.10)';
+    overlay.style.transform = expansion(target, {width:overlay.offsetWidth, height:overlay.offsetHeight});
     overlay.style.left = box.left - target.getBoundingClientRect().left - target.clientLeft + 'px';
   });
 
@@ -145,11 +163,10 @@ SOFTWARE.
     if (!g.dragging) {
       if (Math.abs(e.clientX-g.x) < Math.max(6, Math.abs(e.clientY-g.y))) return;
       if (!g.button.isConnected) return cancel();
-      g.button.setPointerCapture(g.id);
+      try { g.button.setPointerCapture(g.id); } catch { /* Track via document. */ }
       g.dragging = true;
       if (overlay) {
         overlay.getAnimations().forEach(animation => animation.cancel());
-        overlay.style.transform = 'scale(1.04,1.10)';
       }
       g.group.setAttribute('data-lg-drag','');
     }
@@ -160,7 +177,7 @@ SOFTWARE.
     const bounds = host.getBoundingClientRect();
     const bar = g.group.matches(rails);
     const left = bar ? Math.max(g.boxes[0].left, Math.min(g.boxes.at(-1).left,e.clientX-box.width/2)) : box.left;
-    Object.assign(overlay.style,{left:left-bounds.left-host.clientLeft+host.scrollLeft+'px',
+    Object.assign(overlay.style,{transform:expansion(g.group,box),left:left-bounds.left-host.clientLeft+host.scrollLeft+'px',
       top:box.top-bounds.top-host.clientTop+host.scrollTop+'px',width:box.width+'px',height:box.height+'px'});
   }, {passive:true});
   function finish(e) {
@@ -189,7 +206,7 @@ SOFTWARE.
       e.preventDefault(); e.stopImmediatePropagation(); blocked = null;
     } else if (!e.detail && !gesture && !e.target.closest('.jy-dock')) {
       const g = locate(e);
-      if (g) {
+      if (g && !g.group.contains(overlay)) {
         const end = g.boxes[g.items.indexOf(g.button)];
         present(g.group,g.boxes[g.items.findIndex(b => b.matches(active))] || end,end,false);
       }
@@ -200,7 +217,7 @@ SOFTWARE.
 
   // Rounded-rectangle signed distance field. Encode the inward edge normal
   // as an SVG displacement texture; the interior has no displacement.
-  function field(width,height,radius) {
+  function field(width,height,radius,control) {
     const bitmap = document.createElement('canvas');
     const ratio = Math.min(1, 512 / Math.max(width,height));
     const w = bitmap.width = Math.max(1,Math.round(width*ratio));
@@ -209,7 +226,8 @@ SOFTWARE.
     if (!ctx) return;
     const pixels = ctx.createImageData(w,h);
     const r = Math.min(radius,width/2,height/2);
-    const bevel = Math.min(10,height/4,width/4);
+    // GlassMaterialProvider::resolveRegular / resolveLens (CSS px per point).
+    const bevel = Math.min(20, Math.min(width,height) * (control ? .1 : .25));
     for (let j=0; j<h; j++) {
       const y = (j+.5)*height/h-height/2;
       const b = Math.abs(y)-height/2+r;
@@ -245,13 +263,14 @@ SOFTWARE.
   }
   function render(panel) {
     const w = panel.offsetWidth, h = panel.offsetHeight;
-    if (!animated() || !w || !h || !panel.matches(panels)) return detach(panel);
+    const control = panel === overlay;
+    if (!animated() || !w || !h || !(control || panel.matches(panels))) return detach(panel);
     const radius = parseFloat(getComputedStyle(panel).borderTopLeftRadius) || 0;
     const key = [w,h,radius].join('/');
     if (maps.get(panel)?.key === key) return;
     detach(panel);
     let url;
-    try { url = field(w,h,radius); } catch { return; }
+    try { url = field(w,h,radius,control); } catch { return; }
     if (!url || url === 'data:,') return;
     const filter = document.createElementNS(svgNS,'filter');
     filter.id = 'jy-lg-refract-' + ++serial;
@@ -262,7 +281,7 @@ SOFTWARE.
       filter.append(el);
     };
     add('feImage',{href:url,x:0,y:0,width:w,height:h,preserveAspectRatio:'none',result:'sdf'});
-    add('feDisplacementMap',{in:'SourceGraphic',in2:'sdf',xChannelSelector:'R',yChannelSelector:'G',scale:12});
+    add('feDisplacementMap',{in:'SourceGraphic',in2:'sdf',xChannelSelector:'R',yChannelSelector:'G',scale:control ? Math.min(60, .15 * Math.min(w,h)) * 2 : 12});
     svg.append(filter);
     maps.set(panel,{filter,key});
     panel.style.setProperty('--lg-refract','url(#'+filter.id+')');

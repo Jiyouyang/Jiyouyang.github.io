@@ -39,16 +39,30 @@ const base = process.argv[2] || 'http://127.0.0.1:8224';
         assert.equal(await dock.getAttribute('data-lg-drag'),'',path+' drag');
         const marker = await dock.evaluate(el => {
           const lens = el.querySelector('.jy-choice-lens');
-          if (lens) return lens.getBoundingClientRect().left;
+          if (lens) {
+            const r = lens.getBoundingClientRect();
+            return r.left + r.width / 2;
+          }
           const css = getComputedStyle(el,'::before');
-          return el.getBoundingClientRect().left + parseFloat(css.left) + new DOMMatrix(css.transform).m41;
+          return el.getBoundingClientRect().left + parseFloat(css.left) + parseFloat(css.width)/2 + new DOMMatrix(css.transform).m41;
         });
         const target = await dock.locator('button').nth(end).boundingBox();
-        assert.ok(Math.abs(marker-target.x) < 6, path+' visible marker at '+marker+' expected '+target.x);
+        assert.ok(Math.abs(marker-target.x-target.width/2) < 6, path+' visible marker at '+marker+' expected '+target.x);
         assert.equal(await current(),start===points[0]?'home':'fav');
         await touch(cancel?'Cancel':'End');
         await page.waitForTimeout(400);
         assert.equal(await current(),end===0?'home':'fav');
+      }
+      if (glass) {
+        const start = {x:points[0].x + 22, y:points[0].y};
+        const target = {x:points[1].x + 22, y:points[1].y};
+        await touch('Start', start);
+        await touch('Move', target);
+        await page.waitForFunction(() =>
+          Math.abs(parseFloat(document.querySelector('.jy-dock').style.getPropertyValue('--lg-at')) - 1) < .03,
+          null, {timeout:3000});
+        await touch('Cancel');
+        assert.equal(await current(), 'home');
       }
       assert.deepEqual(await page.evaluate(()=>hits),['fav','home']);
       await dock.locator('[data-dock=set]').tap();
