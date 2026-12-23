@@ -8,9 +8,9 @@ ROOT = Path(__file__).resolve().parent.parent
 EDITIONS = ('no-glass', 'liquid-glass')
 LOCAL_SCRIPTS = ('theme-effects.js', 'resource-catalog.js')
 PAGES = sorted(path.name for path in ROOT.glob('*.html'))
-SHARED_ASSET_VERSION = '20261222-uiui'
+SHARED_ASSET_VERSION = '20261219-seven'
 EDITION_LIST_VERSION = '20261208-card-actions'
-NO_GLASS_CACHE_VERSION = '20261223-tap'
+NO_GLASS_CACHE_VERSION = '20261223-restore'
 LOCAL_PAGES = re.compile(r"""(?<=['"])/(?=(?:%s)(?:[?#'"]))""" %
                          '|'.join(map(re.escape, PAGES + ['sw.js', 'site.webmanifest'])))
 
@@ -78,6 +78,8 @@ def build(edition, *, check=False):
     worker = worker.replace("key.startsWith('jy-')", f"key.startsWith('{cache_prefix}')")
     worker = worker.replace(r'\/(?:styles|scripts|assets)\/', rf'\/(?:{edition}\/)?(?:styles|scripts|assets)\/')
     worker = worker.replace(r'\/(assets|styles|scripts)\/', rf'\/(?:{edition}\/)?(?:assets|styles|scripts)\/')
+    if edition == 'no-glass':
+        worker = ''.join(line for line in worker.splitlines(True) if not line.rstrip().endswith('// glass-only'))
     write('sw.js', worker)
 
     # Only prune pages previously generated for this edition.

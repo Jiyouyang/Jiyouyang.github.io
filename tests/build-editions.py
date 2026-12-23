@@ -34,10 +34,11 @@ class EditionTest(unittest.TestCase):
             run()
             plain = site / 'no-glass/index.html'
             glass = site / 'liquid-glass/index.html'
-            for asset in ('liquid-glass.css', 'uiui-glass.js'):
+            for asset in ('liquid-glass.css', 'data-jy-glass-effects', 'glass-effects.js'):
                 self.assertNotIn(asset, plain.read_text(encoding='utf-8'))
                 self.assertIn(asset, glass.read_text(encoding='utf-8'))
 
+            self.assertNotIn('// glass-only', plain.with_name('sw.js').read_text())
             manual = plain.with_name('manual.html')
             manual.write_bytes(b'keep')
             clean = snapshot()

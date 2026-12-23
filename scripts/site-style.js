@@ -173,10 +173,10 @@
       '<button type="button" data-glass="on"><span class="material-sample" aria-hidden="true"></span><span></span></button></div>';
     strengthBlock.after(glassBlock);
     const glassCopy = {
-      'zh-CN': ['玻璃材质（Beta）', '为面板、卡片和控件添加玻璃效果，保留主题布局', '关闭', '开启'],
-      'zh-TW': ['玻璃材質（Beta）', '為面板、卡片和控制項加入玻璃效果，保留主題版面配置', '關閉', '開啟'],
-      en: ['Glass material (Beta)', 'Adds glass effects to panels, cards and controls. The theme layout stays the same.', 'Off', 'On'],
-      ja: ['ガラス素材（ベータ版）', 'パネル、カード、操作ボタンにガラス効果を加えます。テーマのレイアウトはそのままです。', 'オフ', 'オン']
+      'zh-CN': ['玻璃材质（Beta）', '只改变部分面板的材质，不改变主题布局', '关闭', '开启'],
+      'zh-TW': ['玻璃材質（Beta）', '只改變部分面板的材質，不改變主題版面配置', '關閉', '開啟'],
+      en: ['Glass material (Beta)', 'Changes the finish of selected panels only. The theme layout stays the same.', 'Off', 'On'],
+      ja: ['ガラス素材（ベータ版）', '一部のパネルの質感だけを変更します。テーマのレイアウトはそのままです。', 'オフ', 'オン']
     };
     const [offButton, onButton] = glassBlock.querySelectorAll('[data-glass]');
     function syncGlass() {
