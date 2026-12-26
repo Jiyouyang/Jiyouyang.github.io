@@ -67,6 +67,28 @@ const base = process.argv[2] || 'http://127.0.0.1:8224';
       assert.deepEqual(await page.evaluate(()=>hits),['fav','home']);
       await dock.locator('[data-dock=set]').tap();
       await dock.locator('[data-dock=set][aria-current=page]').waitFor();
+      if (glass) {
+        // Delay history traversal. Home and a subsequent tap must both take
+        // effect immediately, even if popstate has not been delivered yet.
+        const sequence = await page.evaluate(() => {
+          const current = () => document.querySelector('.jy-dock [aria-current]').dataset.dock;
+          const back = history.back.bind(history);
+          let calls = 0;
+          history.back = () => { calls++; };
+          document.querySelector('[data-dock=home]').click();
+          const home = current();
+          document.querySelector('[data-dock=search]').click();
+          const search = current();
+          delete history.back;
+          back();
+          return [calls,home,search];
+        });
+        assert.deepEqual(sequence,[1,'home','search']);
+        await page.waitForFunction(() => history.state?.jyScreen === 1);
+        assert.equal(await current(),'search');
+        await page.evaluate(() => history.back());
+        await dock.locator('[data-dock=home][aria-current=page]').waitFor();
+      }
       console.log('PASS',path,glass,style,reduce);
       await page.close();
     }

@@ -11,7 +11,7 @@
 | 搜索、收藏、复制、返回位置 | [资源交互](../scripts/library-experience.js) · [卡片样式](../styles/library-experience.css) | 搜索别名、排序、禁用存储、窄屏长标题与操作按钮 |
 | 手机、折叠屏与平板 | [窗口与输入方式](../CODEX_HANDOFF.md#窗口与输入方式) · [共享样式](../styles/themes/shared.css) · [面板交互](../scripts/theme-effects.js) | 检查底栏、触控范围、转屏返回与分屏布局。 |
 | 平台切换与导航 | [卡片控件](../styles/card-controls.css) · [层级导航](../scripts/breadcrumbs.js) | 触屏、键盘、复制目标和版本内跳转 |
-| 外观与设置 | [主题偏好](../scripts/site-style.js) · [设置样式](../styles/site-style.css) · [主题目录](../styles/themes/) | [JY//OS 普通样式](../styles/themes/jyos/normal.css)、[玻璃材质](../styles/themes/liquid-glass.css)、[玻璃手势](../scripts/glass-effects.js)、[底栏透镜](../scripts/dock-lens.js)和[共享交互](../scripts/theme-effects.js)分开维护 |
+| 外观与设置 | [主题偏好](../scripts/site-style.js) · [设置样式](../styles/site-style.css) · [主题目录](../styles/themes/) | [JY//OS 普通样式](../styles/themes/jyos/normal.css)、[玻璃材质](../styles/themes/liquid-glass.css)、[玻璃手势](../scripts/uiui-glass.js)、[IPR 绘制](../scripts/ipr-webgl.js)、[引擎构建](../tools/uiui/README.md)和[共享交互](../scripts/theme-effects.js)分开维护 |
 | 日语工具 | [成绩与错题](../scripts/japanese-exams.js) · [估分](../scripts/jlpt-score.js) | 实际分、估算分、缺失值和本地导入导出 |
 | 离线与安装 | [离线缓存](../sw.js) · [应用清单](../site.webmanifest) | 新增或移除页面时同步离线清单。三个版本各有独立缓存范围 |
 
@@ -41,7 +41,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | --- | --- |
 | 触控与窗口 | [iPad Pro](../tests/ipad-layout.cjs) · [折叠屏](../tests/foldable-layout.cjs) · [手机无障碍](../tests/mobile-accessibility.cjs) |
 | 共享交互与资源 | [搜索和平台动效](../tests/search-platform-motion.cjs) · [搜索去向](../tests/search-destinations.cjs) · [跨主题交互](../tests/shared-interactions.cjs) · [资源库](../tests/library-experience.cjs) |
-| 主题与控件 | [手机底栏动效](../tests/dock-motion.cjs) · [材质开关](../tests/theme-material.cjs) · [滑块位置](../tests/slider-geometry.cjs) |
+| 主题与控件 | [手机底栏动效](../tests/dock-motion.cjs) · [材质开关](../tests/theme-material.cjs) · [引擎渲染与回退](../tests/ipr-render.cjs) · [滑块位置](../tests/slider-geometry.cjs) |
 | 主题素材 | [哥伦比娅](../tests/columbina-art.cjs) · [芙宁娜](../tests/furina-art.cjs) · [MTF](../tests/mtf-theme.cjs) |
 | 缓存异常 | [离线回退](../tests/offline-fallback.cjs) |
 

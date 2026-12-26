@@ -1,0 +1,354 @@
+/* DOM port of ktiays/UiUi cc7b613f82dde62bb85c1a22a30fcf6f7c1825db
+ * Source/Animation/Spring.cpp and Source/Views/LiquidLens/{LiquidLensView.cpp,
+ * Internal/MaterialUtilities.cpp}. IPR host in ipr-webgl.js, DOM fallback below.
+MIT License
+
+Copyright (c) 2026 ktiays
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)');
+  const enabled = () => root.dataset.glass === 'on';
+  // Older WebKit treats even a negated unknown media feature as non-matching.
+  // Test the positive preference only, and keep it independent of reduced motion.
+  const transparency = matchMedia('(prefers-reduced-transparency: reduce)');
+  const syncMaterial = () => root.toggleAttribute('data-uiui-material', enabled() && !transparency.matches);
+  syncMaterial();
+  transparency.addEventListener('change', syncMaterial);
+  const animated = () => enabled() && !reduce.matches;
+  const rails = '.jy-dock,.platform-tabs,.segmented';
+  const groups = '.platform-tabs,.segmented,.jy-inked,.js-chips,.js-opts,.style-choices,.swatches,.strength-options,.glass-switch';
+  const active = '.on,.active,[aria-pressed=true],[aria-selected=true],[aria-current=page]';
+
+  // Native code is loaded once on the first opt-in. Gestures stay synchronous.
+  let engine, loading;
+  function prepare() {
+    if (loading || !animated()) return;
+    loading = import('./ipr-webgl.js?v=20261226-ipr').then(m=>m.createEngine()).then(value=>{
+      engine = value;
+      configureCurves();
+      root.dataset.uiuiEngine = engine.start ? 'ipr-webgl2' : 'wasm';
+      if (animated() && !overlay && !gesture) schedule();
+    }).catch(()=>{ root.dataset.uiuiEngine = 'css'; });
+  }
+
+  // UiUi ScalarSpring.retarget, solved for a unit step. Sample once for WAAPI.
+  function response(period, damping, impulse, seconds) {
+    const w = 2 * Math.PI / period;
+    if (engine) return engine.step(0,w*w*impulse,1,period,damping,seconds)[0];
+    const decay = w * damping;
+    const frequency = w * Math.sqrt(1 - damping * damping);
+    const velocity = w * w * impulse;
+    const wave = frequency ? Math.sin(frequency * seconds) / frequency : seconds;
+    return 1 + Math.exp(-decay * seconds) *
+      ((velocity - decay) * wave - Math.cos(frequency * seconds));
+  }
+  function curve(period, damping, impulse, duration) {
+    const samples = Array.from({length: 41}, (_, i) =>
+      i === 40 ? 1 : +response(period, damping, impulse, i * duration / 40).toFixed(5));
+    return CSS.supports('transition-timing-function', 'linear(0,1)')
+      ? 'linear(' + samples.join(',') + ')' : 'cubic-bezier(.2,.8,.2,1)';
+  }
+  // LiquidLensStyle::Small uses separate geometry and material springs on release.
+  let lift, lower, fade, slide, tabTravel, tabReturn;
+  function configureCurves() {
+    lift = curve(.27,.625,.032,.32);
+    lower = curve(.5,.7,.016,.46);
+    fade = curve(.4,1,0,.46);
+    slide = curve(.25,1,0,.28);
+    tabTravel = curve(.2,.85,0,.28);
+    tabReturn = curve(.4,.85,0,.46);
+  }
+  configureCurves();
+
+  // KitGallery TabBar::updateMaterial and SegmentedControl::updateSelectionIndicator.
+  const segments = '.platform-tabs,.segmented,.strength-options,.glass-switch,.jy-inked';
+  function expansion(group, box) {
+    const tab = group.matches('.jy-dock');
+    if (!tab && !group.matches(segments)) return 'scale(1.04,1.10)';
+    const width = box.width + (tab ? 16 : 20);
+    const height = tab ? group.clientHeight + 8 : box.height + 12;
+    return 'scale(' + width / box.width + ',' + height / box.height + ')';
+  }
+
+  // One finite lens per active gesture. Keep the original control in the DOM.
+  let gesture, overlay, blocked;
+  function clearLens() {
+    if (!overlay) return;
+    overlay.parentElement?.removeAttribute('data-glass-moving');
+    engine?.stop?.();
+    resize.unobserve(overlay);
+    detach(overlay);
+    overlay.remove();
+    overlay = null;
+  }
+  function present(group, start, end, held) {
+    if (!animated() || !group.isConnected) return;
+    const host = group.closest('.js-body') || group;
+    const frame = host.getBoundingClientRect();
+    if (!frame.width || !end.width) return;
+    if (overlay?.parentElement === host) start = overlay.getBoundingClientRect();
+    clearLens();
+    const node = document.createElement('i');
+    node.className = 'jy-choice-lens';
+    node.setAttribute('aria-hidden', 'true');
+    const x = end.left - frame.left - host.clientLeft + host.scrollLeft;
+    const y = end.top - frame.top - host.clientTop + host.scrollTop;
+    const radius = Math.min(end.width, end.height) / 2;
+    // A decorative lens must never become a grid cell or a hit target,
+    // even while the optional stylesheet is loading or unavailable.
+    Object.assign(node.style, {position:'absolute', pointerEvents:'none', left:x+'px', top:y+'px', width:end.width+'px', height:end.height+'px',
+      borderRadius: group.matches(rails + ',' + segments) ? radius+'px' : getComputedStyle(group.querySelector('button')).borderRadius});
+    host.append(node);
+    overlay = node;
+    if (svg.isConnected) resize.observe(node);
+    host.setAttribute('data-glass-moving', '');
+    const dx = start.left - end.left + (start.width - end.width) / 2;
+    const dy = start.top - end.top + (start.height - end.height) / 2;
+    const initial = 'translate('+dx+'px,'+dy+'px) scale('+start.width/end.width+','+start.height/end.height+')';
+    const expanded = expansion(group, end);
+    const tab = group.matches('.jy-dock');
+    const large = tab || group.matches(segments);
+    const easing = tab ? (held ? tabTravel : tabReturn) : large ? slide : held ? lift : lower;
+    const animation = node.animate([{transform:initial},{transform:held ? expanded : 'none'}],
+      {duration:held ? (large ? 280 : 320) : 460, easing, fill:'forwards'});
+    try { engine?.start?.(node,group,held); } catch { engine?.stop?.(); }
+    if (!held) {
+      node.animate([{opacity:1},{opacity:0}], {duration:460, easing:fade, fill:'forwards'});
+      animation.onfinish = () => { if (overlay === node) clearLens(); };
+    }
+  }
+
+  // The shared dock handles pointer capture, cancellation and navigation.
+  document.addEventListener('jy-dock-lens', ({target, detail:{phase, box, from}}) => {
+    if (!animated()) return;
+    if (phase === 'start') return present(target, from, box, true);
+    if (overlay?.parentElement !== target) return;
+    if (phase === 'cancel') return clearLens();
+    if (phase === 'end') return present(target, box, box, false);
+    overlay.getAnimations().forEach(animation => animation.cancel());
+    overlay.style.transform = expansion(target, {width:overlay.offsetWidth, height:overlay.offsetHeight});
+    overlay.style.left = box.left - target.getBoundingClientRect().left - target.clientLeft + 'px';
+    engine?.move?.();
+  });
+
+  // Commit only once, through the existing button click handler.
+  function locate(e) {
+    const button = e.target.closest('button');
+    const group = button?.closest(groups);
+    if (!enabled() || !group || button.disabled) return;
+    const items = [...group.querySelectorAll('button')].filter(b => !b.disabled && b.offsetWidth);
+    if (items.length < 2 || !items.includes(button)) return;
+    return {group, button, items, boxes:items.map(b => b.getBoundingClientRect())};
+  }
+  function position(g, e) {
+    const {boxes,group} = g;
+    const x = e.clientX, y = e.clientY;
+    let index = 0, distance = Infinity;
+    boxes.forEach((r,i) => {
+      const d = Math.hypot(Math.max(r.left-x, x-r.right, 0), Math.max(r.top-y, y-r.bottom, 0));
+      if (d < distance) { distance = d; index = i; }
+    });
+    if (group.matches(rails)) {
+      const step = boxes[1].left - boxes[0].left;
+      const at = Math.min(boxes.length-1, Math.max(0,(x-boxes[0].left-boxes[0].width/2)/step));
+      if (Number.isFinite(at)) group.style.setProperty('--lg-at', at);
+    }
+    return index;
+  }
+  document.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button || gesture) return;
+    blocked = null;
+    const g = locate(e);
+    if (!g) return;
+    gesture = Object.assign(g,{id:e.pointerId,x:e.clientX,y:e.clientY});
+    const dest = g.boxes[g.items.indexOf(g.button)];
+    const from = g.boxes[g.items.findIndex(b => b.matches(active))] || dest;
+    present(g.group, from, dest, true);
+  }, true);
+  document.addEventListener('pointermove', e => {
+    const g = gesture;
+    if (!g || e.pointerId !== g.id) return;
+    if (!g.dragging) {
+      if (Math.abs(e.clientX-g.x) < Math.max(6, Math.abs(e.clientY-g.y))) return;
+      if (!g.button.isConnected) return cancel();
+      try { g.button.setPointerCapture(g.id); } catch { /* Track via document. */ }
+      g.dragging = true;
+      if (overlay) {
+        overlay.getAnimations().forEach(animation => animation.cancel());
+      }
+      g.group.setAttribute('data-lg-drag','');
+    }
+    const index = position(g,e);
+    if (!overlay) return;
+    const box = g.boxes[index];
+    const host = overlay.parentElement;
+    const bounds = host.getBoundingClientRect();
+    const bar = g.group.matches(rails);
+    const left = bar ? Math.max(g.boxes[0].left, Math.min(g.boxes.at(-1).left,e.clientX-box.width/2)) : box.left;
+    Object.assign(overlay.style,{transform:expansion(g.group,box),left:left-bounds.left-host.clientLeft+host.scrollLeft+'px',
+      top:box.top-bounds.top-host.clientTop+host.scrollTop+'px',width:box.width+'px',height:box.height+'px'});
+  }, {passive:true});
+  function finish(e) {
+    const g = gesture;
+    if (!g || (e && e.pointerId !== g.id)) return;
+    gesture = null;
+    const {group,button,boxes,items,dragging} = g;
+    const bounds = group.getBoundingClientRect();
+    const accepted = e?.type === 'pointerup' && e.clientY >= bounds.top-16 && e.clientY <= bounds.bottom+16;
+    const i = accepted ? (dragging ? position(g,e) : items.indexOf(button)) : -1;
+    group.removeAttribute('data-lg-drag');
+    group.style.removeProperty('--lg-at');
+    if (dragging) blocked = group;
+    if (i < 0 || !items[i].isConnected) return clearLens();
+    present(group,boxes[i],boxes[i],false);
+    if (dragging && !items[i].matches(active)) items[i].click();
+  }
+  function cancel() { finish(); clearLens(); }
+  document.addEventListener('pointerup',finish);
+  document.addEventListener('pointercancel',finish);
+  document.addEventListener('lostpointercapture',e => {
+    if (gesture?.dragging && e.target === gesture.button) finish(e);
+  });
+  document.addEventListener('click',e => {
+    if (e.detail && blocked?.contains(e.target)) {
+      e.preventDefault(); e.stopImmediatePropagation(); blocked = null;
+    } else if (!e.detail && !gesture && !e.target.closest('.jy-dock')) {
+      const g = locate(e);
+      if (g && !g.group.contains(overlay)) {
+        const end = g.boxes[g.items.indexOf(g.button)];
+        present(g.group,g.boxes[g.items.findIndex(b => b.matches(active))] || end,end,false);
+      }
+    }
+  },true);
+  window.addEventListener('blur',cancel);
+  window.addEventListener('resize',cancel);
+
+  // Rounded-rectangle signed distance field. Encode the inward edge normal
+  // as an SVG displacement texture; the interior has no displacement.
+  function field(width,height,radius,control) {
+    const bitmap = document.createElement('canvas');
+    const ratio = Math.min(1, 512 / Math.max(width,height));
+    const w = bitmap.width = Math.max(1,Math.round(width*ratio));
+    const h = bitmap.height = Math.max(1,Math.round(height*ratio));
+    const r = Math.min(radius,width/2,height/2);
+    // GlassMaterialProvider::resolveRegular / resolveLens (CSS px per point).
+    const recipe = engine?.material(control ? 2 : 0,width,height,w,h,ratio);
+    if (!control && engine?.map) {
+      try {
+        const url = engine.map(width,height,w,h,r,recipe);
+        if (url && url !== 'data:,') return url;
+      } catch { /* Use the CPU path if canvas export is blocked. */ }
+    }
+    const ctx = bitmap.getContext('2d');
+    if (!ctx) return;
+    const pixels = ctx.createImageData(w,h);
+    const bevel = recipe?.[5] ?? Math.min(20, Math.min(width,height) * (control ? .1 : .25));
+    for (let j=0; j<h; j++) {
+      const y = (j+.5)*height/h-height/2;
+      const b = Math.abs(y)-height/2+r;
+      for (let i=0; i<w; i++) {
+        const x = (i+.5)*width/w-width/2;
+        const a = Math.abs(x)-width/2+r;
+        const length = Math.hypot(Math.max(0,a),Math.max(0,b));
+        const depth = r-length-Math.min(Math.max(a,b),0);
+        const t = Math.max(0,Math.min(1,1-depth/bevel));
+        // IPR Glass.glsl bevelDisplacement, encoded as a browser displacement map.
+        const bend = 127*(1-Math.sqrt(Math.max(0,1-t*t)));
+        const nx = length ? Math.max(0,a)/length : Number(a>b);
+        const ny = length ? Math.max(0,b)/length : Number(a<=b);
+        const k = (j*w+i)*4;
+        pixels.data[k] = 128-Math.sign(x)*nx*bend;
+        pixels.data[k+1] = 128-Math.sign(y)*ny*bend;
+        pixels.data[k+3] = 255;
+      }
+    }
+    ctx.putImageData(pixels,0,0);
+    return bitmap.toDataURL();
+  }
+  const panels = '.nav,.jy-dock,.announcement:not([open]),.hud,.site-status,.search';
+  const maps = new Map();
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNS,'svg');
+  svg.setAttribute('aria-hidden','true');
+  svg.style.cssText = 'position:absolute;width:0;height:0;pointer-events:none';
+  let serial = 0;
+  function detach(panel) {
+    maps.get(panel)?.filter.remove();
+    maps.delete(panel);
+    panel.style.removeProperty('--lg-refract');
+  }
+  function render(panel) {
+    const w = panel.offsetWidth, h = panel.offsetHeight;
+    const control = panel === overlay;
+    if (!animated() || !w || !h || !(control || panel.matches(panels))) return detach(panel);
+    const radius = parseFloat(getComputedStyle(panel).borderTopLeftRadius) || 0;
+    const key = [w,h,radius].join('/');
+    if (maps.get(panel)?.key === key) return;
+    detach(panel);
+    let url;
+    try { url = field(w,h,radius,control); } catch { return; }
+    if (!url || url === 'data:,') return;
+    const filter = document.createElementNS(svgNS,'filter');
+    filter.id = 'jy-lg-refract-' + ++serial;
+    filter.setAttribute('color-interpolation-filters','sRGB');
+    const add = (tag, attrs) => {
+      const el = document.createElementNS(svgNS,tag);
+      for (const [name,value] of Object.entries(attrs)) el.setAttribute(name,value);
+      filter.append(el);
+    };
+    add('feImage',{href:url,x:0,y:0,width:w,height:h,preserveAspectRatio:'none',result:'sdf'});
+    add('feDisplacementMap',{in:'SourceGraphic',in2:'sdf',xChannelSelector:'R',yChannelSelector:'G',scale:control ? Math.min(60, .15 * Math.min(w,h)) * 2 : Math.min(32,Math.min(w,h))});
+    svg.append(filter);
+    maps.set(panel,{filter,key});
+    panel.style.setProperty('--lg-refract','url(#'+filter.id+')');
+  }
+  const resize = new ResizeObserver(entries => entries.forEach(entry => render(entry.target)));
+  function refresh() {
+    cancel();
+    resize.disconnect();
+    for (const panel of maps.keys()) detach(panel);
+    svg.remove();
+    for (const prop of ['--uiui-slide','--lg-release']) root.style.removeProperty(prop);
+    if (!animated()) return;
+    prepare();
+    root.style.setProperty('--uiui-slide',slide);
+    root.style.setProperty('--lg-release',lower);
+    // WebKit uses the native blur and specular gradients without SVG backdrops.
+    if (!window.chrome || !CSS.supports('backdrop-filter','blur(1px)')) return;
+    document.body.append(svg);
+    for (const panel of document.querySelectorAll(panels)) resize.observe(panel);
+  }
+  let pending;
+  function schedule() {
+    syncMaterial();
+    cancelAnimationFrame(pending);
+    pending = requestAnimationFrame(refresh);
+  }
+  new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-style','data-glass']});
+  new MutationObserver(records => {
+    if (records.some(record => [...record.addedNodes,...record.removedNodes].some(node => node.matches?.(panels)))) schedule();
+  }).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('toggle',e => { if (e.target.matches('.announcement')) schedule(); },true);
+  reduce.addEventListener('change',schedule);
+  schedule();
+})();

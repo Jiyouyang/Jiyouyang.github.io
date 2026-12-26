@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-26-ipr', date: '2026-12-26', type: 'improved', content: {
+    'zh-CN': ['液态玻璃交互更新', ['开启玻璃材质后，按住手机底栏左右滑动，透镜会跟随手指移动。松手即可切换页面。支持的浏览器还会显示图标和文字的折射效果。']],
+    'zh-TW': ['液態玻璃互動更新', ['開啟玻璃材質後，按住手機底欄左右滑動，透鏡會跟著手指移動。放開即可切換頁面。支援的瀏覽器還會顯示圖示和文字的折射效果。']],
+    en: ['Liquid glass controls', ['With glass on, press and slide across the mobile tab bar. The lens follows your finger. Release to switch tabs. Supported browsers also show refraction on icons and labels.']],
+    ja: ['ガラスの操作感を更新', ['ガラス効果をオンにして下部バーを押したまま左右に動かすと、レンズが指に追従します。指を離すとタブが切り替わります。対応ブラウザではアイコンや文字も屈折して見えます。']]
+  } },
   { id: '2026-12-23-restore', date: '2026-12-23', type: 'improved', content: {
     'zh-CN': ['恢复原版玻璃效果', ['已恢复此前的玻璃材质和手机底栏交互。开启玻璃后可左右拖动底栏切换页面。']],
     'zh-TW': ['恢復原版玻璃效果', ['已恢復先前的玻璃材質和手機底欄操作。開啟玻璃後可左右拖曳底欄切換頁面。']],
