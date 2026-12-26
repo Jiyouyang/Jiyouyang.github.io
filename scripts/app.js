@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-26-tabbar', date: '2026-12-26', type: 'improved', content: {
+    'zh-CN': ['手机底栏改用 UiUi 原生组件', ['开启玻璃材质后，按住底栏滑动，观察透镜边缘的图标放大、折射和分色。组件加载期间仍可正常切换页面。']],
+    'zh-TW': ['手機底欄改用 UiUi 原生元件', ['開啟玻璃材質後，按住底欄滑動，可看到透鏡邊緣的圖示放大、折射和分色。元件載入時仍可正常切換頁面。']],
+    en: ['UiUi mobile tab bar', ['With glass on, press and slide to see icons magnify and colors separate at the lens edge. Navigation stays available while the component loads.']],
+    ja: ['下部バーに UiUi を採用', ['ガラス効果をオンにして下部バーを押したまま動かすと、レンズの縁でアイコンが拡大し、色が分かれて見えます。読み込み中もタブを切り替えられます。']]
+  } },
   { id: '2026-12-26-ipr', date: '2026-12-26', type: 'improved', content: {
     'zh-CN': ['液态玻璃交互更新', ['开启玻璃材质后，按住手机底栏左右滑动，透镜会跟随手指移动。松手即可切换页面。支持的浏览器还会显示图标和文字的折射效果。']],
     'zh-TW': ['液態玻璃互動更新', ['開啟玻璃材質後，按住手機底欄左右滑動，透鏡會跟著手指移動。放開即可切換頁面。支援的瀏覽器還會顯示圖示和文字的折射效果。']],

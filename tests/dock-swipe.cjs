@@ -2,7 +2,7 @@ const {chromium} = require('playwright');
 const assert = require('node:assert/strict');
 const base = process.argv[2] || 'http://127.0.0.1:8224';
 (async () => {
-  const browser = await chromium.launch({executablePath:'/usr/bin/chromium', args:['--no-sandbox']});
+  const browser = await chromium.launch({executablePath:'/usr/bin/chromium', args:['--no-sandbox','--enable-unsafe-swiftshader']});
   try {
     for (const [path, glass, style, reduce] of [
       ['/',false,'tech',false], ['/',true,'tech',false],
@@ -19,6 +19,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8224';
       const dock = page.locator('.jy-dock');
       await dock.waitFor();
       assert.equal(await page.locator('html').getAttribute('data-glass')==='on',glass);
+      if (glass && !reduce) await page.locator('.jy-dock[data-uiui-bar]').waitFor({timeout:90000});
       const client = await page.context().newCDPSession(page);
       const touch = (type,point) => client.send('Input.dispatchTouchEvent',{type:'touch'+type,touchPoints:point?[point]:[]});
       const points = await dock.evaluate(el => {
@@ -37,17 +38,21 @@ const base = process.argv[2] || 'http://127.0.0.1:8224';
         await touch('Move',points[end]);
         await page.waitForFunction(i => Math.abs(parseFloat(document.querySelector(".jy-dock").style.getPropertyValue("--lg-at")) - i) < .05, end, {timeout:3000});
         assert.equal(await dock.getAttribute('data-lg-drag'),'',path+' drag');
-        const marker = await dock.evaluate(el => {
-          const lens = el.querySelector('.jy-choice-lens');
-          if (lens) {
-            const r = lens.getBoundingClientRect();
-            return r.left + r.width / 2;
-          }
-          const css = getComputedStyle(el,'::before');
-          return el.getBoundingClientRect().left + parseFloat(css.left) + parseFloat(css.width)/2 + new DOMMatrix(css.transform).m41;
-        });
-        const target = await dock.locator('button').nth(end).boundingBox();
-        assert.ok(Math.abs(marker-target.x-target.width/2) < 6, path+' visible marker at '+marker+' expected '+target.x);
+        if (glass && !reduce) {
+          await page.waitForFunction(require('./native-dock.cjs'), end);
+        } else {
+          const marker = await dock.evaluate(el => {
+            const lens = el.querySelector('.jy-choice-lens');
+            if (lens) {
+              const r = lens.getBoundingClientRect();
+              return r.left + r.width / 2;
+            }
+            const css = getComputedStyle(el,'::before');
+            return el.getBoundingClientRect().left + parseFloat(css.left) + parseFloat(css.width)/2 + new DOMMatrix(css.transform).m41;
+          });
+          const target = await dock.locator('button').nth(end).boundingBox();
+          assert.ok(Math.abs(marker-target.x-target.width/2) < 6, path+' visible marker at '+marker+' expected '+target.x);
+        }
         assert.equal(await current(),start===points[0]?'home':'fav');
         await touch(cancel?'Cancel':'End');
         await page.waitForTimeout(400);

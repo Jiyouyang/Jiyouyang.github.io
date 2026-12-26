@@ -1,24 +1,34 @@
 # UiUi 与 IPR 网页适配
 
-对照 [UIKit Gallery](https://uikit.even.how/) 的 Tab Bar、Segmented Control 和 Liquid Lens。网页仍使用自己的链接、布局、字体、主题色及无障碍按钮，未打包示例站、壁纸或整套应用运行时。
+对照 [UIKit Gallery](https://uikit.even.how/) 的 Tab Bar、Segmented Control 和 Liquid Lens。网页仍使用自己的链接、布局、字体、主题色及无障碍按钮，手机底栏直接编译上游控件及其 WebGL 2 运行时。未打包示例站页面或壁纸。
 
 ## 从源码重建
 
-使用包含 wasm32-wasi 目标、libc++、wasi-libc、compiler-rt 和 wasm-ld 的 Clang 19 工具链。在项目根目录执行下列命令。两个上游目录请使用干净的检出。
+手机底栏需要 Python 3、CMake、Ninja 和 IPR 指定的 Emscripten SDK。其他控件另用包含 wasm32-wasi 目标、libc++、wasi-libc、compiler-rt 和 wasm-ld 的 Clang 19 工具链。在项目根目录执行下列命令。两个上游目录请使用干净的检出。
 
 ```sh
 git clone https://github.com/ktiays/UiUi.git ../UiUi
 git -C ../UiUi checkout --detach cc7b613f82dde62bb85c1a22a30fcf6f7c1825db
 git clone https://github.com/ktiays/IPR.git ../IPR
 git -C ../IPR checkout --detach 76ece46c9291313af4d88670a339e20ab226c6bd
+python3 ../IPR/Scripts/fetch-emsdk.py
+tools/uiui/build-tabbar.sh ../UiUi ../IPR
+# 仅在需要重建其他控件时执行下一行
 CXX=clang++-19 SYSROOT=/usr tools/uiui/build.sh ../UiUi ../IPR
 ```
 
 脚本核对版本，把结果写至 [scripts/vendor/uiui](../../scripts/vendor/uiui/)。更新上游时一并核对 UiUi 引用的 IPR 版本、MIT 许可（含 Respring）、着色器顺序、GlassVariant 枚举和 std140 字段偏移。在本机静态服务器上运行 `node tests/ipr-render.cjs http://127.0.0.1:8235`。变更资源时同步更新动态导入、资源请求和 sw.js 的版本，再生成独立版。
 
-## 执行范围
+## 手机底栏
+
+- [build-tabbar.sh](build-tabbar.sh) 和 [CMakeLists.txt](CMakeLists.txt) 使用 UiUi 自己的构建目标 `UiUi::Web` 和 KitGallery 的 `GalleryCanvas.cpp`。第三个参数可指定构建缓存目录，`JOBS` 设置并行数。安装 `tabbar.js`、`tabbar.wasm` 和 `WEB-NOTICES.txt`，保留同目录的 MIT 许可。更新版本需同步核查第三方许可。生成文件不手改。
+- [tabbar.cpp](tabbar.cpp) 创建上游 `uiui::TabBar` 并接到 `CanvasHost`。源代码可追溯到 [TabBar](https://github.com/ktiays/UiUi/blob/cc7b613f82dde62bb85c1a22a30fcf6f7c1825db/Source/Views/TabBar/TabBar.cpp) 和 [TabBarDemo](https://github.com/ktiays/UiUi/blob/cc7b613f82dde62bb85c1a22a30fcf6f7c1825db/KitGallery/Darwin/KitGallery/Components/TabBar/TabBarDemo.cpp)。保留上游材质、透镜、选中图层、手势动画和 IPR 合成流程。站点提供四个模板、主题色和背景。
+- [uiui-tabbar.js](../../scripts/uiui-tabbar.js) 用同源 iframe 隔离 CanvasHost 的整页事件监听。它转发手势，按上游返回的底板与透镜范围裁切画布，成功显示时标记 `.jy-dock[data-uiui-bar]`。真实按钮始终控制点击、键盘和页面切换。宿主必须绝对定位、不能拦截指针或进入键盘焦点。WebKit 可能把触摸交给嵌入的画布，按钮必须位于画布上层，同时禁用帧内指针命中。按真实按钮与上游四个 itemViews 的中心映射位置，不要把底栏总宽简单等分。禁止仅凭根节点的引擎标记隐藏网页按钮内容。
+- 浏览器不能把任意网页直接作为 GPU 纹理。按底栏覆盖区域重绘可见底色、边框、文字和同源图片，跳过输入框、跨域图片、视频和其他画布。渐变、伪元素及多行文字不会逐像素还原。滚动期间使用网页背景，停下后刷新纹理。示例站的海浪壁纸与本站的资源列表透光颜色不同。
+
+## 其他控件和回退
 
 - [bridge.cpp](bridge.cpp) 输出 spring、material、content。使用 UiUi 的 Spring、GlassMaterialProvider 和 GlassLayers 的滤镜配置函数，调用 IPR 构造背景和前景参数块。返回值指向可复用的静态缓冲区，下一次调用前读取或上传。构建脚本仅在临时目录裁掉无场景树时用不到的 RTTI 查询，并将弹簧入参别名异常改为陷阱。调用端传入独立变量，无文件系统访问。
-- [ipr-webgl.js](../../scripts/ipr-webgl.js) 使用一个 WebGL 2 上下文。IPR 的 SDF（有符号距离场）给出圆角边缘的距离和朝向，背景通道负责边缘光影，前景通道折射底栏图标与文字。底栏按钮一直留在页面，画布无点击区域。仅在绘制成功后隐藏原字形，松手、取消和丢失上下文时恢复。
-- 普通网页无法把任意实时 DOM 背景直接当作着色器纹理。浏览器负责背后页面的合成与模糊，着色器背景通道扣除中性底色。Chromium 还在尺寸变化时用 IPR 生成静态面板的 SVG 位移图，交互期间使用等价的 CPU 位移公式，避免读回移动画布。WebKit 使用系统背景模糊。两者与示例站的全画布渲染存在差异。
-- [uiui-glass.js](../../scripts/uiui-glass.js) 在开启材质且允许动效时初始化引擎。根元素 data-uiui-engine 显示初始化结果。ipr-webgl2 表示 WebGL 就绪，wasm 表示仍在用原生弹簧和材质参数，css 表示使用网页回退。没有初始化时该属性可缺省。无玻璃版不加载这组脚本和离线资源。
+- [ipr-webgl.js](../../scripts/ipr-webgl.js) 负责面板位移图与小控件边缘。Chromium 可使用 SVG 背景位移，WebKit 的网页回退使用系统模糊。底栏原版组件与这条轻量路径分开维护。
+- [uiui-glass.js](../../scripts/uiui-glass.js) 在开启材质且允许动效时初始化引擎。`data-uiui-engine` 的 `ipr-webgl2`、`wasm`、`css` 分别表示轻量 WebGL、仅弹簧和材质、网页回退。底栏运行时加载失败仍可导航。主站及玻璃版的离线清单包含两套资源，无玻璃版不加载这些资源。
+- 用 `tests/ipr-render.cjs` 检查真实像素、拖动和回退，传第二个参数 `webkit` 复查 WebKit。在新浏览器上还应运行 `dock-swipe.cjs` 和 `dock-tap.cjs`，覆盖手势取消、连续点按及样式缺失。

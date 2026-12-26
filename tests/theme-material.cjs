@@ -29,20 +29,24 @@ async function checkDockDrag(page, client) {
   await touch('Move', points[2]);
   await page.waitForFunction(() => parseFloat(document.querySelector('.jy-dock').style.getPropertyValue('--lg-at')) > 1.9);
   assert.equal(await current(), 'home');
-  await page.waitForFunction(() => {
-    const lens = document.querySelector('.jy-dock[data-glass-moving] .jy-choice-lens');
-    if (!lens) return false;
-    const css = getComputedStyle(lens);
-    const ctx = document.createElement('canvas').getContext('2d');
-    ctx.fillStyle = css.backgroundColor;
-    ctx.fillRect(0, 0, 1, 1);
-    const alpha = ctx.getImageData(0, 0, 1, 1).data[3];
-    const box = lens.getBoundingClientRect();
-    const target = document.querySelector('[data-dock=fav]').getBoundingClientRect();
-    return css.backdropFilter.includes('#jy-lg-refract-') &&
-      Math.abs(box.width - target.width - 16) < 2 && css.pointerEvents === 'none' && alpha > 0 && alpha < 128 &&
-      Math.abs(box.left + box.width / 2 - target.left - target.width / 2) < 4;
-  });
+  if (await dock.getAttribute('data-uiui-bar') !== null) {
+    await page.waitForFunction(require('./native-dock.cjs'), 2);
+  } else {
+    await page.waitForFunction(() => {
+      const lens = document.querySelector('.jy-dock[data-glass-moving] .jy-choice-lens');
+      if (!lens) return false;
+      const css = getComputedStyle(lens);
+      const ctx = document.createElement('canvas').getContext('2d');
+      ctx.fillStyle = css.backgroundColor;
+      ctx.fillRect(0, 0, 1, 1);
+      const alpha = ctx.getImageData(0, 0, 1, 1).data[3];
+      const box = lens.getBoundingClientRect();
+      const target = document.querySelector('[data-dock=fav]').getBoundingClientRect();
+      return css.backdropFilter.includes('#jy-lg-refract-') &&
+        Math.abs(box.width - target.width - 16) < 2 && css.pointerEvents === 'none' && alpha > 0 && alpha < 128 &&
+        Math.abs(box.left + box.width / 2 - target.left - target.width / 2) < 4;
+    });
+  }
   await touch('End');
   await page.locator('[data-dock=fav][aria-current=page]').waitFor();
   await touch('Start', points[2]);

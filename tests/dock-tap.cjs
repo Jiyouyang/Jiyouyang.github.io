@@ -23,7 +23,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8225';
         window.taps = [];
         el.addEventListener('click', e=>taps.push(e.target.closest('button')?.dataset.dock));
         const sample = () => {
-          const lens = el.querySelector('.jy-choice-lens');
+          const lens = el.querySelector('.jy-choice-lens, .jy-uiui-bar');
           samples.push([el.offsetHeight, lens ? getComputedStyle(lens).position : null,
             lens ? getComputedStyle(lens).pointerEvents : null]);
         };

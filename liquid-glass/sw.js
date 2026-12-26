@@ -1,6 +1,6 @@
 /* Offline support: after the first visit every page, style and script is available without a network.
    HTML is network-first (so updates show up immediately), assets are stale-while-revalidate. */
-const VERSION = 'jyedition-liquid-glass-20261226-ipr';
+const VERSION = 'jyedition-liquid-glass-20261226-tabbar';
 const PAGES = ['/liquid-glass/', '/liquid-glass/index.html', '/liquid-glass/computer-tools.html', '/liquid-glass/computer-tools-windows.html', '/liquid-glass/computer-tools-mac.html', '/liquid-glass/computer-tools-common.html',
   '/liquid-glass/phone-tools.html', '/liquid-glass/phone-tools-ios.html', '/liquid-glass/phone-tools-android.html', '/liquid-glass/dev-resources.html', '/liquid-glass/endfield-download.html', '/liquid-glass/endfield.html', '/liquid-glass/genshin-download.html', '/liquid-glass/genshin.html', '/liquid-glass/game-resources.html',
   '/liquid-glass/hsr-download.html', '/liquid-glass/hsr.html', '/liquid-glass/japanese.html', '/liquid-glass/jlpt-score.html', '/liquid-glass/japanese-mock-exams.html', '/liquid-glass/minecraft-china.html', '/liquid-glass/minecraft-download.html', '/liquid-glass/minecraft-launchers.html', '/liquid-glass/minecraft-mobile.html',
@@ -11,7 +11,10 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(VERSION);
     const assets = new Set(['/liquid-glass/site.webmanifest?v=20261128-dock1', '/assets/fonts/jy-apple-fallback.woff2']);
-    assets.add('/scripts/ipr-webgl.js?v=20261226-ipr'); // glass-only
+    assets.add('/scripts/ipr-webgl.js?v=20261226-tabbar'); // glass-only
+    assets.add('/scripts/uiui-tabbar.js?v=20261226-tabbar'); // glass-only
+    assets.add('/scripts/vendor/uiui/tabbar.js?v=20261226-tabbar'); // glass-only
+    assets.add('/scripts/vendor/uiui/tabbar.wasm?v=20261226-tabbar'); // glass-only
     assets.add('/scripts/vendor/uiui/glass.wasm?v=20261226-ipr'); // glass-only
     assets.add('/scripts/vendor/uiui/glass.glsl?v=20261226-ipr'); // glass-only
     await Promise.all(PAGES.map(async page => {

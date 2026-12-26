@@ -162,7 +162,7 @@
 | `styles/card-controls.css` | 共用卡片图区、下载平台/渠道滑块及几何修复 |
 | `scripts/site-style.js` / `styles/site-style.css` | 风格选择、手机折叠预览、背景浓度、玻璃开关、失效偏好清理与后退恢复 |
 | `scripts/breadcrumbs.js` / `styles/breadcrumbs.css` | 站内页顶部的层级路径，切换语言时更新上级名称，窄屏优先露出当前页 |
-| `scripts/uiui-glass.js`、`scripts/ipr-webgl.js`、`scripts/vendor/uiui/` | 透镜手势、WebGL 合成、原生材质与弹簧，配合 `styles/themes/liquid-glass.css` 使用。[构建说明](tools/uiui/README.md) |
+| `scripts/uiui-glass.js`、`scripts/uiui-tabbar.js`、`scripts/ipr-webgl.js`、`scripts/vendor/uiui/` | 透镜手势、WebGL 合成、原生材质与弹簧，配合 `styles/themes/liquid-glass.css` 使用。[构建说明](tools/uiui/README.md) |
 | `styles/themes/mecha.css` / `styles/themes/blackgold.css` | 科技 / 黑金典藏独立视觉与设置缩略图 |
 | `styles/themes/columbina.css` / `styles/themes/furina.css` | 两角色独立视觉与设置缩略图 |
 | `styles/themes/mtf.css` | MTF 旗帜背景、响应式、设置缩略图 |
@@ -338,12 +338,12 @@ Minecraft 是持续扩充的内容容器；后续按用户指定类型加卡片�
 
 **先区分造型和材质。** 第 4 节的下载专用滑块规则限定控件形状与布局。后来扩展到分类、布局和设置等选项的是开启玻璃后的局部透镜与手势。保留原控件的尺寸、换行和操作。只要求去掉某层光时先确认触发时机和位置，避免误删其他反馈。
 
-**当前实现。** 按最新要求重新接入 [UiUi](https://github.com/ktiays/UiUi) 和其渲染引擎 [IPR](https://github.com/ktiays/IPR)，对照 [KitGallery](https://uikit.even.how/)。使用源码编译的弹簧、材质、滤镜参数和 WebGL 着色器，保留原生网页按钮和链接。不要重新接入早期液态玻璃库。
+**当前实现。** 按最新要求重新接入 [UiUi](https://github.com/ktiays/UiUi) 和其渲染引擎 [IPR](https://github.com/ktiays/IPR)，对照 [KitGallery](https://uikit.even.how/)。手机底栏直接编译上游 TabBar 和 UiUiWeb，小控件使用源码编译的弹簧、材质、滤镜参数和 WebGL 着色器，保留原生网页按钮和链接。不要重新接入早期液态玻璃库。
 
 - 开关保留「玻璃材质（Beta）」「为面板、卡片和控件添加玻璃效果，保留主题布局」及开关前后小样。经典主题副标题描述自身外观。单独打磨 JY//OS 玻璃时仅影响该主题开启状态，保留其他主题既有玻璃、关闭状态、无玻璃版和各自偏好。
 - 参考 Apple Clear Liquid Glass 的清透感，保留切角主按钮、网格、标题、状态面板和资源卡布局。公告与 SYS//STATUS 中心清透，受光侧稍亮、转角渐隐、背光侧细暗。避免整圈白边、强霓虹、彩虹色散或全站磨砂。仅在稳定支持时加轻微边缘折射，不加全屏实时滤镜。
 - 七套主题开启玻璃时，顶栏、收起的公告条、首页状态面板、资源搜索框和各页手机底栏共用玻璃边缘。支持的 Chromium 用一次生成、随尺寸和圆角更新的背景位移图模拟折射。展开公告、开启减少动态效果或无法读取画布时停用相应折射。保留每个主题的颜色和圆角，资源卡仅作局部模糊，不对整屏应用滤镜。
-- 玻璃底栏按示例站采用 62px 高度、5px 背景模糊和 4px 上下内边距。拖动时用 IPR 绘制图标与文字的折射。浏览器负责真实页面的背景合成，WebKit 缺少 Chromium 的 SVG 背景折射。缺少 WebGL 2 时继续使用 WebAssembly 材质和弹簧，缺少 WebAssembly 时用 CSS 与 JS 反馈。禁止因绘制延迟阻塞导航。
+- 手机底栏高 62px。完整 UiUi 组件启用时由上游绘制底板、图标、文字与透镜，通过网页适配层提供底栏背后局部背景，无法逐像素还原任意网页。检查 `.jy-dock[data-uiui-bar]` 以及实际画面。组件不可用时恢复网页底栏和局部透镜，缺少 WebGL 2 时保留 WebAssembly 弹簧和材质，缺少 WebAssembly 时用 CSS 与 JS 反馈。禁止因绘制延迟阻塞导航。
 - 三版底栏均支持点按与横拖，导航由 theme-effects.js 统一处理。开启玻璃时，下载平台和桌面设置分段控件也支持横拖。松手只提交一次，取消回到原项。保留键盘、竖向滚动和返回。减少动态效果时保留拖动，省略光学动画。透镜与画布必须内联绝对定位且不接收点击，样式丢失时也不能占用网格。
 - 手机底栏、平台切换、设置分段和首页滑动分类不叠加点击扫光（`jy-sweep`）。保留滑动选中块、主题色、玻璃反光、回弹、震动和其他按钮及卡片的原有效果。
 - 新增选择控件复用 uiui-glass.js 手势和原生按钮。透镜只在按压、移动和回弹时出现，静止恢复主题选中态。用卡片文字和彩色条纹同时检查底栏和滑块，不能只看纯色背景。
@@ -435,7 +435,7 @@ Minecraft 是持续扩充的内容容器；后续按用户指定类型加卡片�
 
 **长期验证规则**　无需在实体设备的 Safari 浏览器上验证。保留 Safari 兼容性要求，按改动使用可用的浏览器和模拟视口检查。如实注明实际环境，不能把 Chromium 手机视口或 WebKit 自动化测试称为 Safari 真机实测。无需把缺少 Safari 真机列为待办、发布阻碍或每次交付的固定提醒。
 
-**引擎验收**　检查正常渲染、关闭 WebGL 2、拦截 WebAssembly、玻璃样式加载失败和减少动态效果。验证实际输出像素和操作，不能只看根元素的引擎标记。
+**引擎验收**　检查正常渲染、关闭 WebGL 2、拦截 WebAssembly、玻璃样式加载失败和减少动态效果。验证实际输出像素和操作，不能只看根元素的引擎标记。另行拦截 tabbar.js 检查网页底栏回退。
 
 ### 按现象排查
 
@@ -496,7 +496,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | `node tests/site-style.cjs <URL> mtf` | 根目录正式页面、经典对照、五色/三模式/四语言、七主题偏好、搜索/公告/平台与系统主题（可改参数检查其他独立风格） |
 | `node tests/theme-picker.cjs <URL>` | 手机风格折叠、键盘、桌面列表、四语言与三套背景浓度跨页记忆 |
 | `node tests/glass-choices.cjs <URL>` | 三版七主题的分类与布局透镜、跨行拖动、动画清理及减少动态效果 |
-| `node tests/ipr-render.cjs <URL>` | 位移图、背景与前景像素、长按后拖动、清理、WebGL 和 WASM 回退 |
+| `node tests/ipr-render.cjs <URL> [webkit]` | UiUi 组件、背景与前景像素、长按后拖动、清理、WebGL 和 WASM 回退 |
 | `node tests/uiui-controls.cjs <URL>` | 下载平台键盘操作、学习面板、桌面开关反馈和关闭清理 |
 | `node tests/theme-material.cjs <URL>` | 玻璃版七主题深浅模式、桌面及手机宽度、开关记忆、底栏和折射回退，另查主站七主题实际折射、UiUi 滑块的居中与透光、底栏模糊、禁用 WebGL 后的操作、触摸拖动与取消、公告展开、内页底栏、偏好隔离和无玻璃版省略开关 |
 | `node tests/slider-geometry.cjs <URL> [逗号分隔页面]` | 七风格各指示块边界/两端留白、320/390/768/1440、四语言、动画终点/减少动态效果 |
@@ -546,6 +546,14 @@ MTF 专项通过浏览器截图逐行核对手机、桌面和超宽屏的五条�
 - Minecraft 后续入口按用户实际需求加；遗留文件仅归档，删除另评估；旧图片源任务不继续，新 MTF 素材按明确新需求维护。
 
 ## 8. 维护记录
+
+### 2026-12-26 · 手机玻璃底栏直接使用 UiUi TabBar
+
+- 基线 `65c30b52a5d298bda77d9cab498d7ce4209188cd`。改动前核验了远端分支 `backup/pre-change-2026-12-26_00-47-57_UTC` 和带注释标签 `backup-2026-12-26_00-47-57_UTC` 的目标提交。
+- 上一版只取用部分材质并由网页再给图标着色，缺少完整选中图层合成。改用 [UiUi 构建入口](tools/uiui/README.md) 直接链接 UiUiWeb、TabBar、GalleryCanvas 和 IPR WebGL 2。删除 ipr-webgl.js 的旧底栏前景绘制。非底栏控件继续用轻量路径。
+- uiui-tabbar.js 提供站点图标、语言、手势和局部背景，uiui-glass.js 管理加载与回退，liquid-glass.css 在绘制成功后隐藏重复图文。保留原按钮和 theme-effects.js 导航。页面背景局部重绘有精度限制，示例壁纸未引入。更新四语言公告、三版生成和离线缓存。
+- 复查发现网页等宽按钮与 UiUi 重叠标签的中心不同。改用上游 itemViews 投影位置映射，先传背景再绘首帧，跟随 UiUi 绘制时机裁切。WebKit 曾将轻点交给帧内画布，造成透镜与实际页面不一致。真实按钮置于帧上方，禁用帧内命中，测试须检查松手后点首页的页面状态。
+- 验证采用 Chromium 和 WebKit 手机模拟，检查持按、拖动、彩色背景透光、选中图文像素、松手切换及轻点返回。WebKit 在完全透明帧内冷启动时曾短暂出现黑色底栏。让承载画布的帧先以极低透明度合成背景，再交给 UiUi 显示。分别检查首次触摸前的内容和拖动后的像素。Chromium 三版触摸横滑、取消及历史返回通过，禁用 WebGL 2、拦截底栏脚本及 WebAssembly 时可导航。另查了玻璃样式缺失、四语言五配色三模式、独立版生成和离线回退。未测真机帧率。
 
 ### 2026-12-26 · 用 UiUi 源码和 IPR 重新适配液态玻璃
 

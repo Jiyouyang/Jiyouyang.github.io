@@ -40,13 +40,33 @@ SOFTWARE.
   const active = '.on,.active,[aria-pressed=true],[aria-selected=true],[aria-current=page]';
 
   // Native code is loaded once on the first opt-in. Gestures stay synchronous.
-  let engine, loading;
+  let engine, loading, nativeBar, barModule;
+  function syncBar() {
+    const dock=document.querySelector('.jy-dock');
+    // Mount the full native component only on a visible, styled phone dock.
+    // The DOM buttons work while the module loads and if the GPU is unavailable.
+    const use=animated() && engine?.start && dock?.offsetHeight===62 &&
+      CSS.supports('clip-path','path("M0 0H1V1Z")') && typeof OffscreenCanvas!=='undefined';
+    if (nativeBar && (!use || nativeBar.dock!==dock)) {
+      nativeBar.destroy();
+      nativeBar=null;
+    }
+    if (!use || nativeBar) return;
+    barModule ??= import('./uiui-tabbar.js?v=20261226-tabbar');
+    barModule.then(({mount})=>{
+      if (!nativeBar && animated() && dock.isConnected && dock.offsetHeight===62)
+        nativeBar=mount(dock);
+    }).catch(error=>console.warn('TabBar fallback',error));
+  }
+  window.addEventListener('resize',syncBar);
+  document.querySelector('[data-jy-glass]')?.addEventListener('load',syncBar);
   function prepare() {
     if (loading || !animated()) return;
-    loading = import('./ipr-webgl.js?v=20261226-ipr').then(m=>m.createEngine()).then(value=>{
+    loading = import('./ipr-webgl.js?v=20261226-tabbar').then(m=>m.createEngine()).then(value=>{
       engine = value;
       configureCurves();
       root.dataset.uiuiEngine = engine.start ? 'ipr-webgl2' : 'wasm';
+      syncBar();
       if (animated() && !overlay && !gesture) schedule();
     }).catch(()=>{ root.dataset.uiuiEngine = 'css'; });
   }
@@ -141,6 +161,7 @@ SOFTWARE.
   // The shared dock handles pointer capture, cancellation and navigation.
   document.addEventListener('jy-dock-lens', ({target, detail:{phase, box, from}}) => {
     if (!animated()) return;
+    if (nativeBar?.dock===target && nativeBar.pointer(phase,box)) return;
     if (phase === 'start') return present(target, from, box, true);
     if (overlay?.parentElement !== target) return;
     if (phase === 'cancel') return clearLens();
@@ -148,7 +169,6 @@ SOFTWARE.
     overlay.getAnimations().forEach(animation => animation.cancel());
     overlay.style.transform = expansion(target, {width:overlay.offsetWidth, height:overlay.offsetHeight});
     overlay.style.left = box.left - target.getBoundingClientRect().left - target.clientLeft + 'px';
-    engine?.move?.();
   });
 
   // Commit only once, through the existing button click handler.
@@ -324,6 +344,7 @@ SOFTWARE.
   }
   const resize = new ResizeObserver(entries => entries.forEach(entry => render(entry.target)));
   function refresh() {
+    syncBar();
     cancel();
     resize.disconnect();
     for (const panel of maps.keys()) detach(panel);

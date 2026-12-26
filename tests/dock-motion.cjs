@@ -6,7 +6,7 @@ const themes = ['tech', 'classic', 'mecha', 'blackgold', 'columbina', 'furina', 
 async function check(browser, edition, theme, glass, reduce) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true,
     isMobile: true, serviceWorkers: 'block', reducedMotion: reduce ? 'reduce' : 'no-preference' });
-  page.setDefaultTimeout(8000);
+  page.setDefaultTimeout(45000);
   await page.route(/^https:\/\//, route => route.abort());
   await page.addInitScript(({ edition, theme, glass }) => {
     localStorage.setItem('jy-style', theme);
@@ -18,7 +18,7 @@ async function check(browser, edition, theme, glass, reduce) {
   const tab = key => dock.locator('[data-dock="' + key + '"]');
   await dock.waitFor();
   assert.equal(await page.locator('html').getAttribute('data-style'), theme);
-  if (glass && !reduce) await page.waitForFunction(() => document.documentElement.style.getPropertyValue('--uiui-slide'));
+  if (glass && !reduce) await page.locator('.jy-dock[data-uiui-bar]').waitFor({ timeout: 90000 });
   await page.evaluate(() => {
     window.motion = [];
     for (const name of ['transitionrun', 'animationstart']) document.addEventListener(name, e => {

@@ -41,7 +41,7 @@ class EditionTest(unittest.TestCase):
             plain_worker = plain.with_name('sw.js').read_text()
             glass_worker = glass.with_name('sw.js').read_text()
             self.assertNotIn('// glass-only', plain_worker)
-            for asset in ('ipr-webgl.js', 'glass.wasm', 'glass.glsl'):
+            for asset in ('ipr-webgl.js', 'glass.wasm', 'glass.glsl', 'uiui-tabbar.js', 'tabbar.js', 'tabbar.wasm'):
                 self.assertNotIn(asset, plain_worker)
                 self.assertIn(asset, glass_worker)
             manual = plain.with_name('manual.html')

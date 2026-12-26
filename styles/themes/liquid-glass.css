@@ -618,16 +618,31 @@ html[data-style="tech"][data-glass="on"][data-theme="dark"] :is(#jy-toast, #libr
     transition-duration: 0s;
   }
 }
-/* Refracted glyphs are painted by IPR during contact only. The buttons keep
-   their layout, native click targets, focus and accessible names. */
-html[data-uiui-material] .jy-dock[data-ipr-ink] button > :is(svg,[data-dword]) {
+/* The upstream canvas draws the complete bar, including both glyph rows.
+   Leave the real controls in place for assistive technology and navigation. */
+html[data-style][data-uiui-material] .jy-dock[data-uiui-bar]::before,
+html[data-style][data-uiui-material] .jy-dock[data-uiui-bar] button.on::after,
+html[data-style][data-uiui-material] .jy-dock[data-uiui-bar] button > :is(svg,[data-dword]) {
   opacity: 0;
 }
-html[data-style][data-uiui-material] .jy-dock[data-ipr-ink] .jy-choice-lens {
-  background: rgb(255 255 255 / .035);
+html[data-style][data-uiui-material] .jy-dock[data-uiui-bar] {
+  box-shadow: 0 6px 15px -10px rgb(0 0 0 / .28);
+  border-color: transparent;
+}
+/* Keep controls above the frame even while the WebGL host is loading.
+   WebKit touch targeting can otherwise pick the child canvas. */
+html[data-style][data-uiui-material] .jy-dock button {
+  position: relative;
+  z-index: 8;
+}
+html[data-style][data-uiui-material] .jy-dock[data-uiui-bar] button {
+  background: transparent;
   box-shadow: none;
 }
-
+html[data-style][data-uiui-material] .jy-dock[data-uiui-bar] button:focus-visible {
+  outline: 2px solid var(--focus-ink, var(--accent));
+  outline-offset: -3px;
+}
 html[data-style][data-uiui-material] .jy-dock[data-glass-moving] button.on::after {
   opacity: 0;
 }

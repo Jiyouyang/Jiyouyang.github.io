@@ -1,5 +1,5 @@
 // UiUi + IPR browser host. See tools/uiui/build.sh for pinned sources.
-// The two std140 blocks and the GLSL stages use IPR's WebGL ABI directly.
+// Lightweight path for static panels and smaller controls only. TabBar runs in UiUiWeb.
 const prefix = new URL('./vendor/uiui/', import.meta.url);
 async function load(file) {
   const response = await fetch(new URL(file+'?v=20261226-ipr', prefix));
@@ -27,7 +27,7 @@ export async function createEngine() {
   const gl = canvas.getContext('webgl2',{alpha:true,antialias:false,depth:false,stencil:false});
   if (!gl) return {step,material};
   try {
-    return {step,material,...renderer(gl,await (await load('glass.glsl')).text(),api,material)};
+    return {step,material,...renderer(gl,await (await load('glass.glsl')).text(),material)};
   } catch (error) {
     console.warn('IPR WebGL unavailable',error);
     return {step,material};
@@ -36,10 +36,9 @@ export async function createEngine() {
 
 // The browser owns the live DOM backdrop and its blur. IPR normally emits an
 // opaque face. Remove a neutral matte so its rim and shadows composite over
-// the real page. Foreground pixels come from the actual tab icons and labels.
+// the real page.
 const composite = `
 uniform float visibility;
-uniform vec3 selectedInk;
 #if IPR_GLASS_KIND == 1
 uniform bool displacement;
 #endif
@@ -70,17 +69,10 @@ void main() {
   HighlightLightSpec fill = HighlightLightSpec(1.0,spread,0.0,vec2(-1,0),true);
   float light = 0.5*visibility*(evaluateHighlightLobe(n,key,0.0)+evaluateHighlightLobe(n,fill,0.0));
   fragColor = mix(fragColor,vec4(1.0),light);
-#else
-  vec4 original = sampleForegroundSource(glassSourcePoint(p));
-  vec4 fade = fgParams.edgeFade;
-  float edge = 1.0-mix(fade.z,fade.w,saturate((field.x-fade.x)/max(fade.y-fade.x,kEps)));
-  float coverage = smoothstep(0.0,1.0,-field.x);
-  fragColor = mix(original,fragColor,visibility*coverage) + original*visibility*coverage*(1.0-edge);
-  fragColor.rgb = mix(fragColor.rgb,selectedInk*fragColor.a,coverage);
 #endif
 }`;
 
-function renderer(gl,source,api,material) {
+function renderer(gl,source,material) {
   const canvas = gl.canvas;
   canvas.setAttribute('aria-hidden','true');
   canvas.className = 'jy-ipr';
@@ -104,7 +96,7 @@ function renderer(gl,source,api,material) {
     gl.uniformBlockBinding(p,gl.getUniformBlockIndex(p,kind===1?'GlassBackgroundParams':'GlassForegroundParams'),1);
     return p;
   }
-  const background = program(1), foreground = program(3);
+  const background = program(1);
   const buffers = [gl.createBuffer(),gl.createBuffer()];
   function upload(index,data) {
     gl.bindBuffer(gl.UNIFORM_BUFFER,buffers[index]);
@@ -121,7 +113,6 @@ function renderer(gl,source,api,material) {
   }
   const matte = texture();
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([128,128,128,255]));
-  const ink = texture();
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
@@ -137,18 +128,12 @@ function renderer(gl,source,api,material) {
     upload(0,draw);
   }
   const pad = 10;
-  let frame, current, host, redraw;
-  function stop() {
-    cancelAnimationFrame(frame);
-    host?.removeAttribute('data-ipr-ink');
-    canvas.remove();
-    current = host = redraw = null;
-  }
+  function stop() { canvas.remove(); }
   canvas.addEventListener('webglcontextlost',stop);
   // Reuse the same context for static surfaces, only at layout changes.
   // Never resize or read back the interactive lens while it is moving.
   function map(w,h,width,height,radius,recipe) {
-    if (current || gl.isContextLost()) return;
+    if (canvas.isConnected || gl.isContextLost()) return;
     canvas.width=width;
     canvas.height=height;
     gl.viewport(0,0,width,height);
@@ -161,106 +146,25 @@ function renderer(gl,source,api,material) {
     gl.uniform1i(mapMode,0);
     if (gl.getError() === gl.NO_ERROR) return canvas.toDataURL();
   }
-  function start(node,group,held) {
+  function start(node,group) {
     stop();
-    if (gl.isContextLost() || !node.isConnected || getComputedStyle(node).zIndex === 'auto') return;
-    const dock = group.matches('.jy-dock');
-    host = dock ? group : node;
-    current = node;
+    if (group.matches('.jy-dock') || gl.isContextLost() || !node.isConnected ||
+        getComputedStyle(node).zIndex === 'auto') return;
     const dpr = Math.min(2.5,devicePixelRatio);
-    const w = host.offsetWidth+pad*2, h = host.offsetHeight+pad*2;
-    const width = Math.round(w*dpr), height = Math.round(h*dpr);
-    if (canvas.width !== width) canvas.width = width;
-    if (canvas.height !== height) canvas.height = height;
+    const a = node.offsetWidth, b = node.offsetHeight;
+    const w = a+pad*2, h = b+pad*2;
+    const width = canvas.width = Math.round(w*dpr);
+    const height = canvas.height = Math.round(h*dpr);
     Object.assign(canvas.style,{left:-pad+'px',top:-pad+'px',width:w+'px',height:h+'px'});
     gl.viewport(0,0,width,height);
-    const amount = gl.getUniformLocation(background,'visibility');
-    const distortion = gl.getUniformLocation(foreground,'visibility');
-    const labels = dock && paintLabels(group,width,height,dpr,pad);
-    if (labels) {
-      gl.useProgram(foreground);
-      gl.uniform3fv(gl.getUniformLocation(foreground,'selectedInk'),labels.tint);
-      gl.bindTexture(gl.TEXTURE_2D,ink);
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,labels.bitmap);
-    }
-    host.append(canvas);
-    const started = performance.now();
-    function render(now) {
-      if (current !== node) return;
-      if (!node.isConnected || gl.isContextLost()) return stop();
-      const rect = node.getBoundingClientRect();
-      const base = host.getBoundingClientRect();
-      const x = dock ? rect.left+rect.width/2-base.left+pad : w/2;
-      const y = dock ? rect.top+rect.height/2-base.top+pad : h/2;
-      const a = dock ? rect.width : w-2*pad, b = dock ? rect.height : h-2*pad;
-      const radius = dock ? b/2 : Math.min(a/2,b/2,parseFloat(getComputedStyle(node).borderRadius)||b/2);
-      geometry(w,h,width,height,x,y,a,b,radius);
-      const bg = material(2,a,b,width,height,dpr);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      const progress = held ? 1 : Number(getComputedStyle(node).opacity);
-      gl.useProgram(background);
-      gl.uniform1f(amount,progress);
-      upload(1,bg);
-      gl.bindTexture(gl.TEXTURE_2D,matte);
-      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-      if (labels) {
-        gl.useProgram(foreground);
-        gl.uniform1f(distortion,progress);
-        upload(1,new Float32Array(api.memory.buffer,api.content(),20));
-        gl.bindTexture(gl.TEXTURE_2D,ink);
-        gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-      }
-      if (now === started && gl.getError() !== gl.NO_ERROR) return stop();
-      if (labels) host.setAttribute('data-ipr-ink','');
-
-      if (dock && now-started < (held?300:480)) frame=requestAnimationFrame(render);
-    }
-    // A drag may begin long after the initial spring settles.
-    redraw = () => {
-      cancelAnimationFrame(frame);
-      frame=requestAnimationFrame(render);
-    };
-    render(started);
+    const radius = Math.min(a/2,b/2,parseFloat(getComputedStyle(node).borderRadius)||b/2);
+    geometry(w,h,width,height,w/2,h/2,a,b,radius);
+    gl.useProgram(background);
+    gl.uniform1f(gl.getUniformLocation(background,'visibility'),1);
+    upload(1,material(2,a,b,width,height,dpr));
+    gl.bindTexture(gl.TEXTURE_2D,matte);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    if (gl.getError() === gl.NO_ERROR) node.append(canvas);
   }
-  return {start,stop,map,move:()=>redraw?.()};
-}
-
-function paintLabels(group,width,height,scale,pad) {
-  const bitmap = document.createElement('canvas');
-  bitmap.width=width;
-  bitmap.height=height;
-  const c=bitmap.getContext('2d',{willReadFrequently:true});
-  if (!c) return null;
-  // Resolve the theme's selected color in sRGB on the temporary 2D canvas.
-  const selected = group.querySelector('button.on') || group.querySelector('button');
-  c.fillStyle=getComputedStyle(selected).color;
-  c.fillRect(0,0,1,1);
-  const tint=Array.from(c.getImageData(0,0,1,1).data.slice(0,3),x=>x/255);
-  c.clearRect(0,0,1,1);
-  const neutral = getComputedStyle(group.querySelector('button:not(.on):not(:active)')).color;
-  c.scale(scale,scale);
-  const origin=group.getBoundingClientRect();
-  c.translate(pad-origin.left,pad-origin.top);
-  for (const button of group.querySelectorAll('button')) {
-    const icon=button.querySelector('svg'), label=button.querySelector('[data-dword]');
-    const path=icon?.querySelector('path');
-    if (!path || !label) return null;
-    const r=icon.getBoundingClientRect(), s=getComputedStyle(icon);
-    c.save();
-    c.translate(r.x,r.y);
-    c.scale(r.width/24,r.height/24);
-    c.strokeStyle=neutral;
-    c.lineWidth=parseFloat(s.strokeWidth);
-    c.lineCap=s.strokeLinecap;
-    c.lineJoin=s.strokeLinejoin;
-    c.stroke(new Path2D(path.getAttribute('d')));
-    c.restore();
-    const t=label.getBoundingClientRect(), style=getComputedStyle(label);
-    c.fillStyle=neutral;
-    c.font=style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
-    c.textAlign='center';
-    c.textBaseline='middle';
-    c.fillText(label.textContent,t.x+t.width/2,t.y+t.height/2);
-  }
-  return {bitmap,tint};
+  return {start,stop,map};
 }
