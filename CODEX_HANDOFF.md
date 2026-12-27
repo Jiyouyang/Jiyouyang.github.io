@@ -1,6 +1,6 @@
 # CODEX 项目交接文档
 
-**文档更新** 2026-12-26 · [GitHub main](https://github.com/Jiyouyang/Jiyouyang.github.io/tree/main) · [UiUi 引擎构建](tools/uiui/README.md)
+**文档更新** 2026-12-27 · [GitHub main](https://github.com/Jiyouyang/Jiyouyang.github.io/tree/main) · [UiUi 引擎构建](tools/uiui/README.md)
 
 [主站](https://jiyouyang.github.io/) · [液态玻璃版](https://jiyouyang.github.io/liquid-glass/) · [无玻璃版](https://jiyouyang.github.io/no-glass/) · [按任务找文件](docs/README.md) · [最近记录](#8-维护记录)
 
@@ -476,6 +476,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | `node tests/foldable-layout.cjs <URL>` | 七主题与两个独立版的内外屏、横竖屏模拟，底栏居中、面板状态、搜索列数及返回 |
 | `node tests/mobile-accessibility.cjs <URL>` | 七主题手机搜索、设置和收藏焦点、结果数与空状态、最近访问星标同步、窄屏网址、触控尺寸及经典和 JY//OS 对比度 |
 | `node tests/dock-tap.cjs <URL> webkit` 和 `node tests/dock-tap.cjs <URL> chromium` | 在两种引擎检查点击过程的实际栏高、透镜命中和页面切换。需安装相应浏览器，WebKit 可用 WEBKIT_PATH 指定路径。 |
+| `node tests/dock-startup.cjs <URL>` | 玻璃底栏慢加载、无触摸打开与刷新、滚动及页面恢复、加载期点按。末尾加 `webkit` 可复测 WebKit。 |
 | `node tests/dock-swipe.cjs <URL>` | 三版手机底栏从图标、文字和留白起拖，检查位置、取消、单次导航及后续点按 |
 | `node tests/dock-motion.cjs <URL>` | 七主题普通底栏时长、曲线、触摸缩放、键盘切换与返回。另测 JY//OS 和经典的无玻璃版减少动态效果及液态玻璃版键盘转触控。 |
 | `node tests/shared-interactions.cjs <URL>` | 七套主题的首页、手机导航、下载页与平台切换 |
@@ -546,6 +547,14 @@ MTF 专项通过浏览器截图逐行核对手机、桌面和超宽屏的五条�
 - Minecraft 后续入口按用户实际需求加；遗留文件仅归档，删除另评估；旧图片源任务不继续，新 MTF 素材按明确新需求维护。
 
 ## 8. 维护记录
+
+### 2026-12-27 · 手机玻璃底栏启动和恢复
+
+- 基线 `ac5f0781bf9e9d508b79f415cb6e5cf1733ffe51`。已核对远端备份分支 `backup/pre-change-2026-12-26_11-14-05_UTC` 和带注释标签 `backup-2026-12-26_11-14-05_UTC` 的目标。
+- 录屏显示刷新时短暂出现旧下划线，滚动后也会切换外观。旧的背景更新逻辑会先隐藏整条 UiUi 底栏，空闲时恢复显示依赖下一次绘制。WebKit 上复现了连续滚动、页面恢复和列表更新时丢失原生画面的现象。
+- `scripts/uiui-glass.js` 监测底栏实际尺寸并提前加载适配脚本。`scripts/uiui-tabbar.js` 等待引擎和首帧就绪，由页面主动交接显示，返回前台时重新同步。滚动只延后更新背景，保留上次画面，原有下滑收起、上滑返回行为不变。`styles/themes/liquid-glass.css` 在引擎加载期间对齐选中胶囊、颜色和图文。未修改上游组件或导航逻辑，子页面无当前标签时仍不高亮首页。更新四语言公告、页面引用及三版离线缓存。
+- 复查时发现调整网格内边距会移动最右标签的触摸中心，现仅调整加载期图文位置。Chromium 三版横滑、取消和历史返回通过。WebKit 与 Chromium 手机模拟检查首次打开、刷新、滚动、页面恢复事件、加载中点按和渲染像素。另测引擎与样式加载失败、四语言五配色三模式共 60 组、两版生成和三版离线回退。未测真机帧率。
+- 复测方法见 [UiUi 说明](tools/uiui/README.md)。首次触摸前先检查 `tests/dock-startup.cjs` 和 `tests/ipr-render.cjs`，避免用点击意外唤醒绘制。完整折射仍需引擎就绪，滚动中背景纹理可能暂时滞后。
 
 ### 2026-12-26 · 手机玻璃底栏直接使用 UiUi TabBar
 

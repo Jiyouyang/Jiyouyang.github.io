@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-27-dock-start', date: '2026-12-27', type: 'fixed', content: {
+    'zh-CN': ['修复手机玻璃底栏回退问题', ['刷新或重新打开页面后，玻璃底栏会自动就绪，无需点一下。滚动时也会保留当前选中样式。']],
+    'zh-TW': ['修正手機玻璃底欄顯示問題', ['重新整理或再次開啟頁面後，玻璃底欄會自動就緒，不必先點一下。捲動時也會保留目前的選取樣式。']],
+    en: ['Fixed the mobile glass tab bar', ['The glass tab bar now starts automatically when you reload or reopen a page. Scrolling keeps the selected tab highlighted.']],
+    ja: ['スマホのガラスバーの表示を修正', ['再読み込みやページを開き直した後も、下部バーをタップせずにガラス効果が有効になります。スクロール中も選択中のタブの表示が保たれます。']]
+  } },
   { id: '2026-12-26-tabbar', date: '2026-12-26', type: 'improved', content: {
     'zh-CN': ['手机底栏改用 UiUi 原生组件', ['开启玻璃材质后，按住底栏滑动，观察透镜边缘的图标放大、折射和分色。组件加载期间仍可正常切换页面。']],
     'zh-TW': ['手機底欄改用 UiUi 原生元件', ['開啟玻璃材質後，按住底欄滑動，可看到透鏡邊緣的圖示放大、折射和分色。元件載入時仍可正常切換頁面。']],

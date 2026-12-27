@@ -24,11 +24,12 @@ CXX=clang++-19 SYSROOT=/usr tools/uiui/build.sh ../UiUi ../IPR
 - [build-tabbar.sh](build-tabbar.sh) 和 [CMakeLists.txt](CMakeLists.txt) 使用 UiUi 自己的构建目标 `UiUi::Web` 和 KitGallery 的 `GalleryCanvas.cpp`。第三个参数可指定构建缓存目录，`JOBS` 设置并行数。安装 `tabbar.js`、`tabbar.wasm` 和 `WEB-NOTICES.txt`，保留同目录的 MIT 许可。更新版本需同步核查第三方许可。生成文件不手改。
 - [tabbar.cpp](tabbar.cpp) 创建上游 `uiui::TabBar` 并接到 `CanvasHost`。源代码可追溯到 [TabBar](https://github.com/ktiays/UiUi/blob/cc7b613f82dde62bb85c1a22a30fcf6f7c1825db/Source/Views/TabBar/TabBar.cpp) 和 [TabBarDemo](https://github.com/ktiays/UiUi/blob/cc7b613f82dde62bb85c1a22a30fcf6f7c1825db/KitGallery/Darwin/KitGallery/Components/TabBar/TabBarDemo.cpp)。保留上游材质、透镜、选中图层、手势动画和 IPR 合成流程。站点提供四个模板、主题色和背景。
 - [uiui-tabbar.js](../../scripts/uiui-tabbar.js) 用同源 iframe 隔离 CanvasHost 的整页事件监听。它转发手势，按上游返回的底板与透镜范围裁切画布，成功显示时标记 `.jy-dock[data-uiui-bar]`。真实按钮始终控制点击、键盘和页面切换。宿主必须绝对定位、不能拦截指针或进入键盘焦点。WebKit 可能把触摸交给嵌入的画布，按钮必须位于画布上层，同时禁用帧内指针命中。按真实按钮与上游四个 itemViews 的中心映射位置，不要把底栏总宽简单等分。禁止仅凭根节点的引擎标记隐藏网页按钮内容。
-- 浏览器不能把任意网页直接作为 GPU 纹理。按底栏覆盖区域重绘可见底色、边框、文字和同源图片，跳过输入框、跨域图片、视频和其他画布。渐变、伪元素及多行文字不会逐像素还原。滚动期间使用网页背景，停下后刷新纹理。示例站的海浪壁纸与本站的资源列表透光颜色不同。
+- 浏览器不能把任意网页直接作为 GPU 纹理。按底栏覆盖区域重绘可见底色、边框、文字和同源图片，跳过输入框、跨域图片、视频和其他画布。渐变、伪元素及多行文字不会逐像素还原。滚动期间保留最近的原生画面，停下 150 毫秒后更新局部纹理。页面恢复和底栏重新出现时主动同步选中项、背景和裁切范围。不要在等背景时移除 `data-uiui-bar`，空闲的画布可能直到下次点按才绘制。示例站的海浪壁纸与本站的资源列表透光颜色不同。
 
 ## 其他控件和回退
 
 - [bridge.cpp](bridge.cpp) 输出 spring、material、content。使用 UiUi 的 Spring、GlassMaterialProvider 和 GlassLayers 的滤镜配置函数，调用 IPR 构造背景和前景参数块。返回值指向可复用的静态缓冲区，下一次调用前读取或上传。构建脚本仅在临时目录裁掉无场景树时用不到的 RTTI 查询，并将弹簧入参别名异常改为陷阱。调用端传入独立变量，无文件系统访问。
 - [ipr-webgl.js](../../scripts/ipr-webgl.js) 负责面板位移图与小控件边缘。Chromium 可使用 SVG 背景位移，WebKit 的网页回退使用系统模糊。底栏原版组件与这条轻量路径分开维护。
 - [uiui-glass.js](../../scripts/uiui-glass.js) 在开启材质且允许动效时初始化引擎。`data-uiui-engine` 的 `ipr-webgl2`、`wasm`、`css` 分别表示轻量 WebGL、仅弹簧和材质、网页回退。底栏运行时加载失败仍可导航。主站及玻璃版的离线清单包含两套资源，无玻璃版不加载这些资源。
+- 用 `node tests/dock-startup.cjs http://127.0.0.1:8235` 检查慢加载、无触摸启动、刷新、滚动、页面恢复和加载期切换。末尾加 `webkit` 可复测 WebKit。
 - 用 `tests/ipr-render.cjs` 检查真实像素、拖动和回退，传第二个参数 `webkit` 复查 WebKit。在新浏览器上还应运行 `dock-swipe.cjs` 和 `dock-tap.cjs`，覆盖手势取消、连续点按及样式缺失。

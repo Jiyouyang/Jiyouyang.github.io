@@ -41,24 +41,36 @@ SOFTWARE.
 
   // Native code is loaded once on the first opt-in. Gestures stay synchronous.
   let engine, loading, nativeBar, barModule;
+  // Styles can finish after the engine or pageshow. Observe the actual
+  // layout so late CSS and a dock returning from display:none both work.
+  let observedDock;
+  const dockSize=new ResizeObserver(syncBar);
   function syncBar() {
     const dock=document.querySelector('.jy-dock');
+    if (dock!==observedDock) {
+      dockSize.disconnect();
+      observedDock=dock;
+      if (dock) dockSize.observe(dock);
+    }
     // Mount the full native component only on a visible, styled phone dock.
     // The DOM buttons work while the module loads and if the GPU is unavailable.
-    const use=animated() && engine?.start && dock?.offsetHeight===62 &&
+    const use=animated() && dock?.offsetHeight===62 &&
       CSS.supports('clip-path','path("M0 0H1V1Z")') && typeof OffscreenCanvas!=='undefined';
     if (nativeBar && (!use || nativeBar.dock!==dock)) {
       nativeBar.destroy();
       nativeBar=null;
     }
     if (!use || nativeBar) return;
-    barModule ??= import('./uiui-tabbar.js?v=20261226-tabbar');
-    barModule.then(({mount})=>{
-      if (!nativeBar && animated() && dock.isConnected && dock.offsetHeight===62)
-        nativeBar=mount(dock);
-    }).catch(error=>console.warn('TabBar fallback',error));
+    barModule ??= import('./uiui-tabbar.js?v=20261227-dockstart')
+      .catch(error=>console.warn('TabBar fallback',error));
+    if (!engine?.start) return;
+    barModule.then(module=>{
+      if (module && !nativeBar && animated() && dock.isConnected && dock.offsetHeight===62)
+        nativeBar=module.mount(dock);
+    });
   }
   window.addEventListener('resize',syncBar);
+  window.addEventListener('pageshow',syncBar);
   document.querySelector('[data-jy-glass]')?.addEventListener('load',syncBar);
   function prepare() {
     if (loading || !animated()) return;

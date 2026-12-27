@@ -610,6 +610,49 @@ html[data-style="tech"][data-glass="on"][data-theme="dark"] :is(#jy-toast, #libr
   }
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (not (prefers-contrast: more)) {
+  /* Match the four-item UiUi phone layout while the canvas warms up.
+     TabBar::itemWidth = (width - 48px) / 4 + 20px at typical phone widths.
+     Adjacent items overlap. Keep the actual hit targets disjoint. */
+  html[data-style][data-uiui-material] .jy-dock {
+    --uiui-tint: var(--accent);
+    --lg-step: calc(100% - 40px / 3);
+  }
+  html[data-style][data-uiui-material] .jy-dock:not([data-uiui-bar]) {
+    --lg-tint: 82%;
+    background-color: color-mix(in srgb, var(--lg-neutral) var(--lg-tint), transparent);
+    box-shadow: inset 0 1px var(--lg-edge-light), 0 6px 15px -10px rgb(0 0 0 / .28);
+  }
+  html[data-style="tech"][data-uiui-material] .jy-dock { --uiui-tint: var(--sig); }
+  html[data-style][data-accent="graphite"][data-uiui-material] .jy-dock { --uiui-tint: #007aff; }
+  html[data-style][data-uiui-material] .jy-dock::before {
+    left: 4px;
+    width: calc(25% + 8px);
+    background: rgb(118 118 128 / .16);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html[data-style][data-uiui-material] .jy-dock button {
+    padding-block: 8px 7px;
+    text-shadow: none;
+    transition-property: background, transform;
+  }
+  /* Align the outer glyphs without narrowing or moving the touch grid. */
+  html[data-style][data-uiui-material] .jy-dock:not([data-uiui-bar]) button:first-of-type {
+    padding-inline-start: 10px;
+  }
+  html[data-style][data-uiui-material] .jy-dock:not([data-uiui-bar]) button:last-of-type {
+    padding-inline-end: 10px;
+  }
+  html[data-style][data-uiui-material] .jy-dock button svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 2;
+    filter: none;
+  }
+  html[data-style][data-uiui-material] .jy-dock button.on { color: var(--uiui-tint); }
+  html[data-style][data-uiui-material] .jy-dock button.on svg { stroke-width: 2.3; }
+  html[data-style][data-uiui-material] .jy-dock button.on::after { display: none; }
   /* Button::advanceAnimations and feedbackProgress use the CSS ease curve. */
   html[data-style][data-glass="on"] :is(.back,.library-icon,.icon-button,.jy-cmd) {
     transition: opacity .47s ease, color .2s, background-color .2s;

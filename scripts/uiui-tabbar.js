@@ -87,9 +87,9 @@ export function mount(dock) {
   frame.tabIndex=-1;
   frame.inert=true;
   frame.className='jy-uiui-bar';
-  frame.style.cssText='position:absolute;pointer-events:none;border:0;max-width:none;left:-21px;top:calc(50% - 47px);width:calc(100% + 42px);height:94px;opacity:0;clip-path:inset(16px 21px round 31px);z-index:0';
+  frame.style.cssText='position:absolute;pointer-events:none;border:0;max-width:none;left:-21px;top:calc(50% - 47px);width:calc(100% + 42px);height:94px;opacity:0.01;clip-path:inset(16px 21px round 31px);z-index:0';
   const abort=new AbortController();
-  let api, ready=false, disposed=false, pressed=false, repaint, restore, scrolling=false;
+  let api, ready=false, disposed=false, pressed=false, repaint, restore, warmup;
   const current=()=>buttons.findIndex(button=>button.hasAttribute('aria-current'));
   const hide=()=>{
     frame.style.opacity='0';
@@ -100,6 +100,7 @@ export function mount(dock) {
     hide();
     clearTimeout(repaint);
     clearTimeout(restore);
+    cancelAnimationFrame(warmup);
     abort.abort();
     changes.disconnect();
     size.disconnect();
@@ -117,7 +118,7 @@ export function mount(dock) {
       'H'+(x+r)+'a'+r+' '+r+' 0 0 1 0 -'+h+'Z';
   }
   function clip() {
-    if (!ready || disposed || !api || scrolling) return;
+    if (!ready || disposed || !api) return;
     try {
       // The host presents an opaque rectangular frame. Show only the two
       // native shapes, including the part of the lifted lens above the bar.
@@ -126,17 +127,16 @@ export function mount(dock) {
       if (bounds[2]>0 && bounds[3]>0) {
         const path=capsule(bounds)+capsule(bounds.subarray(4));
         frame.style.clipPath='path("'+path+'")';
-        if (!dock.classList.contains('away') && !dock.hasAttribute('data-glass-moving') && (pressed || current()>=0)) {
+        if (!dock.hasAttribute('data-glass-moving') && (pressed || current()>=0)) {
           frame.style.opacity='1';
-          dock.setAttribute('data-uiui-bar','');
+          dock.toggleAttribute('data-uiui-bar',true);
         } else hide();
       }
     } catch(error) { fail(error); }
   }
   function refresh() {
-    if (!api || disposed || pressed || !dock.offsetWidth || dock.classList.contains('away')) return;
+    if (!api || disposed || pressed || document.hidden || !dock.offsetWidth || dock.classList.contains('away')) return;
     try {
-      scrolling=false;
       const win=frame.contentWindow;
       win.uiuiAppearance=root.dataset.theme;
       api._uiui_canvas_size_invalidated(0);
@@ -145,13 +145,15 @@ export function mount(dock) {
       api._jy_select(current());
       api._jy_background(frame.clientWidth,frame.clientHeight);
       api._uiui_canvas_wake(0);
+      // An idle CanvasHost may not draw again for an unchanged selection.
+      // Reapply valid geometry without waiting for a pointer to wake it.
+      clip();
     } catch(error) { fail(error); }
   }
   function schedule() {
-    if (pressed) return;
-    scrolling=true;
-    clearTimeout(restore);
-    hide();
+    // Only debounce the background capture. Scrolling (including Safari
+    // restoring the scroll position) must never switch renderers.
+    if (pressed || disposed) return;
     clearTimeout(repaint);
     repaint=setTimeout(refresh,150);
   }
@@ -190,6 +192,10 @@ export function mount(dock) {
   }
   const changes=new MutationObserver(records=>{
     if (!ready || disposed || pressed) return;
+    // Hidden docks retain their native frame. Refresh also when a focus
+    // change brings one back without a scroll or a transitionend event.
+    records=records.filter(r=>r.attributeName!=='class' ||
+      (r.target===dock && r.oldValue.split(/\s+/).includes('away') && !dock.classList.contains('away')));
     // A scroll can reassert the same aria-current without changing pages.
     if (records.every(r=>r.attributeName==='aria-current' &&
         r.oldValue===r.target.getAttribute('aria-current'))) return;
@@ -230,23 +236,27 @@ export function mount(dock) {
       try { draw.call(win,time); clip(); }
       catch (error) { fail(error); }
     });
-    win.uiuiHostStatus=(message,failed)=>{
-      if (failed) return fail(message);
-      // WebKit may skip the first WebGL presentation in a fully transparent
-      // frame. Keep the buttons visible while it composites the page texture.
-      frame.style.opacity='0.01';
-      request(()=>{
-        if (disposed) return;
+    let presented=false;
+    function reveal() {
+      if (!presented || !api || disposed || warmup) return;
+      warmup=requestAnimationFrame(()=>{
         refresh();
-        request(()=>{
-          if (disposed) return;
+        if (disposed) return;
+        warmup=requestAnimationFrame(()=>{
           ready=true;
           clip();
         });
       });
+    }
+    win.uiuiHostStatus=(message,failed)=>{
+      if (failed) return fail(message);
+      // Keep the child composited at low opacity until it has presented the
+      // texture. Drive this handoff from the page, even if the child idles.
+      presented=true;
+      reveal();
     };
     // Supply the page texture before CanvasHost presents its first frame.
-    win.jyModule=module=>{ api=module; refresh(); };
+    win.jyModule=module=>{ api=module; refresh(); reveal(); };
     win.jyFailed=fail;
     const script=win.document.createElement('script');
     script.type='module';
@@ -257,13 +267,14 @@ export function mount(dock) {
   },{once:true});
   dock.append(frame);
   changes.observe(root,{attributes:true,attributeFilter:['lang','data-theme','data-accent']});
-  changes.observe(dock,{attributes:true,attributeOldValue:true,subtree:true,attributeFilter:['aria-current','data-glass-moving']});
+  changes.observe(dock,{attributes:true,attributeOldValue:true,subtree:true,attributeFilter:['aria-current','data-glass-moving','class']});
   dock.addEventListener('transitionend',event=>{
     if (event.target===dock && event.propertyName==='transform' && !dock.classList.contains('away')) refresh();
   },{signal:abort.signal});
   size.observe(dock);
   window.addEventListener('scroll',schedule,{capture:true,passive:true,signal:abort.signal});
-  window.addEventListener('pageshow',schedule,{signal:abort.signal});
+  window.addEventListener('pageshow',refresh,{signal:abort.signal});
+  document.addEventListener('visibilitychange',refresh,{signal:abort.signal});
   document.addEventListener('jy:resources-rendered',schedule,{signal:abort.signal});
   return {dock,pointer,destroy};
 }
