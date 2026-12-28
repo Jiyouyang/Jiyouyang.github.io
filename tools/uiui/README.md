@@ -1,10 +1,10 @@
 # UiUi 与 IPR 网页适配
 
-对照 [UIKit Gallery](https://uikit.even.how/) 的 Tab Bar、Segmented Control 和 Liquid Lens。网页仍使用自己的链接、布局、字体、主题色及无障碍按钮，手机底栏直接编译上游控件及其 WebGL 2 运行时。未打包示例站页面或壁纸。
+对照 [UIKit Gallery](https://uikit.even.how/) 的 Tab Bar、Segmented Control 和 Liquid Lens。网页仍使用自己的链接、布局、字体、主题色及无障碍按钮，手机底栏与按压反馈直接编译上游控件及其 WebGL 2 运行时。未打包示例站页面或壁纸。
 
 ## 从源码重建
 
-手机底栏需要 Python 3、CMake、Ninja 和 IPR 指定的 Emscripten SDK。其他控件另用包含 wasm32-wasi 目标、libc++、wasi-libc、compiler-rt 和 wasm-ld 的 Clang 19 工具链。在项目根目录执行下列命令。两个上游目录请使用干净的检出。
+底栏和按钮共用的运行时需要 Python 3、CMake、Ninja 和 IPR 指定的 Emscripten SDK。轻量回退路径另用包含 wasm32-wasi 目标、libc++、wasi-libc、compiler-rt 和 wasm-ld 的 Clang 19 工具链。在项目根目录执行下列命令。两个上游目录请使用干净的检出。
 
 ```sh
 git clone https://github.com/ktiays/UiUi.git ../UiUi
@@ -13,7 +13,7 @@ git clone https://github.com/ktiays/IPR.git ../IPR
 git -C ../IPR checkout --detach 76ece46c9291313af4d88670a339e20ab226c6bd
 python3 ../IPR/Scripts/fetch-emsdk.py
 tools/uiui/build-tabbar.sh ../UiUi ../IPR
-# 仅在需要重建其他控件时执行下一行
+# 仅在需要重建轻量引擎时执行下一行
 CXX=clang++-19 SYSROOT=/usr tools/uiui/build.sh ../UiUi ../IPR
 ```
 
@@ -26,7 +26,14 @@ CXX=clang++-19 SYSROOT=/usr tools/uiui/build.sh ../UiUi ../IPR
 - [uiui-tabbar.js](../../scripts/uiui-tabbar.js) 用同源 iframe 隔离 CanvasHost 的整页事件监听。它转发手势，按上游返回的底板与透镜范围裁切画布，成功显示时标记 `.jy-dock[data-uiui-bar]`。真实按钮始终控制点击、键盘和页面切换。宿主必须绝对定位、不能拦截指针或进入键盘焦点。WebKit 可能把触摸交给嵌入的画布，按钮必须位于画布上层，同时禁用帧内指针命中。按真实按钮与上游四个 itemViews 的中心映射位置，不要把底栏总宽简单等分。禁止仅凭根节点的引擎标记隐藏网页按钮内容。
 - 浏览器不能把任意网页直接作为 GPU 纹理。按底栏覆盖区域重绘可见底色、边框、文字和同源图片，跳过输入框、跨域图片、视频和其他画布。渐变、伪元素及多行文字不会逐像素还原。滚动期间保留最近的原生画面，停下 150 毫秒后更新局部纹理。页面恢复和底栏重新出现时主动同步选中项、背景和裁切范围。不要在等背景时移除 `data-uiui-bar`，空闲的画布可能直到下次点按才绘制。示例站的海浪壁纸与本站的资源列表透光颜色不同。
 
-## 其他控件和回退
+## 其他按钮与选择控件
+
+- [controls.cpp](controls.cpp) 和底栏一起编入 tabbar.wasm。由 tabbar.cpp 根据宿主选择入口。等宽单行选项用上游 SegmentedControl，图标按钮用系统 Button，模考复选框用 Switch。普通操作、分类和不等宽或换行选项使用 LiquidLensView 的 Small 样式，避免把折行按钮强行等分。分段选择和开关转发指针给 UiUi，网页负责最终状态和操作。
+- [uiui-controls.js](../../scripts/uiui-controls.js) 复用一个独立的 CanvasHost，手机先让底栏就绪。按压时将按钮自身的文字、图标、周边底色交给 GalleryCanvas。避免读取输入内容、外部图片或整页截图。渐变、伪元素及多行文本与原网页可能有差异。WebKit 需要保留画面缓冲，并在 IPR 最终翻转拷贝前重新绑定读取缓冲，否则连续按不同按钮可能显示黑块。
+- 有首帧后才隐藏对应的网页透镜。弹窗内使用手动弹出层将画布提升到弹窗上方，不能移动 iframe 到另一父节点，否则会重启运行时。画布与背景均不拦截点击。滚动、失焦、取消和偏好切换应清除临时反馈。静止状态保留网页控件，图标按键使用系统高亮，不为每个按钮常驻一份渲染器。
+- 用 `node tests/native-controls.cjs http://127.0.0.1:8235` 检查拖动对齐、按压像素、弹窗开关和清理，末尾加 `webkit` 复查 WebKit。追加 `chromium mobile` 或 `webkit mobile` 检查手机设置与底栏连续操作。需同时检查底栏与下面的轻量回退。
+
+## 玻璃面板和回退
 
 - [bridge.cpp](bridge.cpp) 输出 spring、material、content。使用 UiUi 的 Spring、GlassMaterialProvider 和 GlassLayers 的滤镜配置函数，调用 IPR 构造背景和前景参数块。返回值指向可复用的静态缓冲区，下一次调用前读取或上传。构建脚本仅在临时目录裁掉无场景树时用不到的 RTTI 查询，并将弹簧入参别名异常改为陷阱。调用端传入独立变量，无文件系统访问。
 - [ipr-webgl.js](../../scripts/ipr-webgl.js) 负责面板位移图与小控件边缘。Chromium 可使用 SVG 背景位移，WebKit 的网页回退使用系统模糊。底栏原版组件与这条轻量路径分开维护。

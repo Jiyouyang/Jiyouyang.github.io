@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-28-controls', date: '2026-12-28', type: 'improved', content: {
+    'zh-CN': ['更多按钮支持液态玻璃', ['开启玻璃材质后，按住下载页的平台选项左右滑动，透镜会跟随手指。首页分类、收藏按钮和模考开关也有了按压反馈。']],
+    'zh-TW': ['更多按鈕支援液態玻璃', ['開啟玻璃材質後，按住下載頁的平台選項左右滑動，透鏡會跟隨手指。首頁分類、收藏按鈕和模擬考開關也有了按壓回饋。']],
+    en: ['Glass effects on more controls', ['With glass on, press and slide across the platform tabs on a download page to move the lens. Home filters, favorite buttons and the mock exam switch also respond to presses.']],
+    ja: ['ガラス効果に対応するボタンを追加', ['ガラス効果をオンにしてダウンロードページのプラットフォームを押したまま左右に動かすと、レンズが指に追従します。ホームの絞り込み、お気に入りボタン、模試のスイッチも押すと見た目が変わります。']]
+  } },
   { id: '2026-12-27-dock-start', date: '2026-12-27', type: 'fixed', content: {
     'zh-CN': ['修复手机玻璃底栏回退问题', ['刷新或重新打开页面后，玻璃底栏会自动就绪，无需点一下。滚动时也会保留当前选中样式。']],
     'zh-TW': ['修正手機玻璃底欄顯示問題', ['重新整理或再次開啟頁面後，玻璃底欄會自動就緒，不必先點一下。捲動時也會保留目前的選取樣式。']],

@@ -12,7 +12,7 @@ target_precompile_headers(UiUi PRIVATE <UiUi/Views/View/View.h> <memory> <vector
 set_source_files_properties("${UIUI_SOURCE_DIR}/Platform/Web/Images/ImageDecoder.cpp" TARGET_DIRECTORY UiUi PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
 target_precompile_headers(IPRCore PRIVATE <memory> <vector> <unordered_map> <algorithm> <cmath>)
 target_precompile_headers(IPRWebGL PRIVATE <memory> <vector> <unordered_map> <algorithm> <cmath>)
-add_executable(tabbar tabbar.cpp "${UIUI_SOURCE_DIR}/KitGallery/Web/Drawing/GalleryCanvas.cpp")
+add_executable(tabbar tabbar.cpp controls.cpp "${UIUI_SOURCE_DIR}/KitGallery/Web/Drawing/GalleryCanvas.cpp")
 target_include_directories(tabbar PRIVATE "${UIUI_SOURCE_DIR}")
 target_link_libraries(tabbar PRIVATE UiUi::Web)
 set_target_properties(tabbar PROPERTIES SUFFIX ".js" CXX_EXTENSIONS OFF)

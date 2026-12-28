@@ -693,3 +693,44 @@ html[data-style][data-uiui-material] .jy-dock[data-glass-moving] button:is(.on,:
   background: transparent;
   box-shadow: none;
 }
+
+/* Keep real targets, labels and focus rings in place. Hide only the fallback
+   material once the corresponding UiUi frame is actually presented. */
+.jy-control-host::backdrop {
+  pointer-events: none;
+  background: transparent;
+}
+html[data-style][data-uiui-material] [data-uiui-control] > .jy-choice-lens {
+  visibility: hidden;
+}
+@media (forced-colors: none) and (not (prefers-contrast: more)) {
+  html[data-style][data-uiui-material] .exam-check input[type=checkbox] {
+    appearance: none;
+    flex: none;
+    width: 63px;
+    height: 28px;
+    min-height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    background: rgb(120 120 128 / .28);
+    cursor: pointer;
+  }
+  html[data-style][data-uiui-material] .exam-check input:checked { background: #34c759; }
+  html[data-style][data-uiui-material] .exam-check input::before {
+    content: "";
+    display: block;
+    margin: 2px;
+    width: 37px;
+    height: 24px;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 1px 4px #0003;
+  }
+  html[data-style][data-uiui-material] .exam-check input:checked::before { transform: translateX(22px); }
+  html[data-style][data-uiui-material] .exam-check input:focus-visible {
+    outline: 2px solid var(--focus-ink,var(--accent));
+    outline-offset: 3px;
+  }
+}

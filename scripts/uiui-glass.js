@@ -41,6 +41,21 @@ SOFTWARE.
 
   // Native code is loaded once on the first opt-in. Gestures stay synchronous.
   let engine, loading, nativeBar, barModule;
+  let controls, controlModule;
+  function syncControls(waitForDock) {
+    if (!animated()) {
+      controls?.destroy();
+      controls=null;
+      return;
+    }
+    if (waitForDock || !engine?.start || controls || typeof OffscreenCanvas==='undefined' ||
+        !root.hasAttribute('data-uiui-material') ||
+        !getComputedStyle(root).getPropertyValue('--uiui-control')) return;
+    controlModule ??= import('./uiui-controls.js?v=20261228-controls');
+    controlModule.then(({mountControls})=>{
+      if (animated() && !controls) controls=mountControls();
+    }).catch(error=>console.warn('UiUi controls unavailable',error));
+  }
   // Styles can finish after the engine or pageshow. Observe the actual
   // layout so late CSS and a dock returning from display:none both work.
   let observedDock;
@@ -60,13 +75,15 @@ SOFTWARE.
       nativeBar.destroy();
       nativeBar=null;
     }
+    // Prioritise the dock on first load. Both hosts import the same binary.
+    syncControls(use && !nativeBar?.settled);
     if (!use || nativeBar) return;
-    barModule ??= import('./uiui-tabbar.js?v=20261227-dockstart')
+    barModule ??= import('./uiui-tabbar.js?v=20261228-controls')
       .catch(error=>console.warn('TabBar fallback',error));
     if (!engine?.start) return;
     barModule.then(module=>{
       if (module && !nativeBar && animated() && dock.isConnected && dock.offsetHeight===62)
-        nativeBar=module.mount(dock);
+        nativeBar=module.mount(dock,()=>syncControls(false));
     });
   }
   window.addEventListener('resize',syncBar);
@@ -211,6 +228,7 @@ SOFTWARE.
     if (!e.isPrimary || e.button || gesture) return;
     blocked = null;
     const g = locate(e);
+    if (animated()) controls?.press(e,g);
     if (!g) return;
     gesture = Object.assign(g,{id:e.pointerId,x:e.clientX,y:e.clientY});
     const dest = g.boxes[g.items.indexOf(g.button)];
@@ -219,7 +237,11 @@ SOFTWARE.
   }, true);
   document.addEventListener('pointermove', e => {
     const g = gesture;
-    if (!g || e.pointerId !== g.id) return;
+    if (!g) {
+      if (e.isPrimary) controls?.move(e);
+      return;
+    }
+    if (e.pointerId !== g.id) return;
     if (!g.dragging) {
       if (Math.abs(e.clientX-g.x) < Math.max(6, Math.abs(e.clientY-g.y))) return;
       if (!g.button.isConnected) return cancel();
@@ -231,6 +253,7 @@ SOFTWARE.
       g.group.setAttribute('data-lg-drag','');
     }
     const index = position(g,e);
+    controls?.move(e,g,index);
     if (!overlay) return;
     const box = g.boxes[index];
     const host = overlay.parentElement;
@@ -251,11 +274,21 @@ SOFTWARE.
     group.removeAttribute('data-lg-drag');
     group.style.removeProperty('--lg-at');
     if (dragging) blocked = group;
-    if (i < 0 || !items[i].isConnected) return clearLens();
+    if (i < 0 || !items[i].isConnected) {
+      controls?.cancel();
+      return clearLens();
+    }
+    controls?.release(items[i]);
     present(group,boxes[i],boxes[i],false);
     if (dragging && !items[i].matches(active)) items[i].click();
   }
-  function cancel() { finish(); clearLens(); }
+  function cancel() { finish(); controls?.cancel(); clearLens(); }
+  document.addEventListener('pointerup',e=>{
+    if (!gesture && e.isPrimary) controls?.release(null,e);
+  },true);
+  document.addEventListener('pointercancel',e=>{
+    if (e.isPrimary) controls?.cancel();
+  },true);
   document.addEventListener('pointerup',finish);
   document.addEventListener('pointercancel',finish);
   document.addEventListener('lostpointercapture',e => {

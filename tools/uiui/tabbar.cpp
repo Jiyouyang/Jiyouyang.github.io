@@ -93,7 +93,11 @@ EMSCRIPTEN_KEEPALIVE const double *jy_frames() {
 }
 }
 
+int startControls();
+EM_JS(int, controlsHost, (), { return globalThis.jyControls ? 1 : 0; });
+
 int main() {
+    if (controlsHost()) return startControls();
     site = std::make_shared<SiteBar>();
     site->page->setUserInteractionEnabled(false);
     site->addSubview(site->page);

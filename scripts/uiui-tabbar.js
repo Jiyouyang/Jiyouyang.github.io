@@ -1,9 +1,19 @@
 // Browser inputs for the upstream TabBar. All glass, compositing, lens motion,
 // cutout and icon magnification are rendered by UiUi + IPR inside the frame.
 const root = document.documentElement;
-const version = '20261226-tabbar';
+const version = '20261228-controls';
 const base = new URL('./vendor/uiui/', import.meta.url);
 const excluded = 'script,style,link,iframe,dialog,.jy-dock,input,textarea,select,[contenteditable],video,canvas,[hidden]';
+
+export const hostDocument='<!doctype html><style>*{margin:0;border:0;pointer-events:none!important}body{overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style><canvas id="canvas"></canvas>';
+export function boot(win) {
+  const script=win.document.createElement('script');
+  script.type='module';
+  const url=name=>JSON.stringify(new URL(name+'?v='+version,base).href);
+  script.textContent='import('+url('tabbar.js')+').then(m=>m.default({locateFile:()=>'+
+    url('tabbar.wasm')+',onAbort:jyFailed})).then(jyModule).catch(jyFailed)';
+  win.document.body.append(script);
+}
 
 // DOM nodes aren't GPU textures. Give GalleryCanvas only the visible page strip
 // behind the bar. Never read form values, remote images or other frames.
@@ -80,7 +90,7 @@ function paintItem(ctx, button, selected) {
 
 // CanvasHost is a page host. Isolate its keyboard, pointer and pinch listeners
 // from the document. The original four buttons retain focus and hit testing.
-export function mount(dock) {
+export function mount(dock,onSettled) {
   const buttons=[...dock.querySelectorAll('button')];
   const frame=document.createElement('iframe');
   frame.setAttribute('aria-hidden','true');
@@ -108,8 +118,10 @@ export function mount(dock) {
     api=null;
   }
   function fail(error) {
-    if (!disposed) console.warn('UiUi TabBar unavailable',error);
+    if (disposed) return;
+    console.warn('UiUi TabBar unavailable',error);
     destroy();
+    onSettled?.();
   }
   function capsule([x,y,w,h]) {
     if (w<=0 || h<=0) return '';
@@ -216,7 +228,7 @@ export function mount(dock) {
     } catch(error) { fail(error); }
   });
   const size=new ResizeObserver(schedule);
-  frame.srcdoc='<!doctype html><style>*{margin:0;border:0;pointer-events:none!important}body{overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style><canvas id="canvas"></canvas>';
+  frame.srcdoc=hostDocument;
   frame.addEventListener('load',()=>{
     if (disposed) return;
     const win=frame.contentWindow;
@@ -245,6 +257,7 @@ export function mount(dock) {
         warmup=requestAnimationFrame(()=>{
           ready=true;
           clip();
+          if (!disposed) onSettled?.();
         });
       });
     }
@@ -258,12 +271,7 @@ export function mount(dock) {
     // Supply the page texture before CanvasHost presents its first frame.
     win.jyModule=module=>{ api=module; refresh(); reveal(); };
     win.jyFailed=fail;
-    const script=win.document.createElement('script');
-    script.type='module';
-    const url=name=>JSON.stringify(new URL(name+'?v='+version,base).href);
-    script.textContent='import('+url('tabbar.js')+').then(m=>m.default({locateFile:()=>'+
-      url('tabbar.wasm')+',onAbort:jyFailed})).then(jyModule).catch(jyFailed)';
-    win.document.body.append(script);
+    boot(win);
   },{once:true});
   dock.append(frame);
   changes.observe(root,{attributes:true,attributeFilter:['lang','data-theme','data-accent']});
@@ -276,5 +284,5 @@ export function mount(dock) {
   window.addEventListener('pageshow',refresh,{signal:abort.signal});
   document.addEventListener('visibilitychange',refresh,{signal:abort.signal});
   document.addEventListener('jy:resources-rendered',schedule,{signal:abort.signal});
-  return {dock,pointer,destroy};
+  return {dock,pointer,destroy,get settled(){ return ready || disposed; }};
 }
