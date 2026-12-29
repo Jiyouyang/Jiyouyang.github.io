@@ -11,7 +11,7 @@ const i18n = {
     'featured.devTag': '开发 · 权威文档', 'featured.learnTag': '学习',
     'featured.mdn': '从 HTML、CSS 到 JavaScript，可靠而完整的 Web 开发参考。',
     'featured.japaneseTitle': '日语学习', 'featured.japanese': '模考估分、成绩追踪、JLPT 官方信息和日语词典。',
-    'library.title': '全部资源。', 'library.subtitle': '开发、学习、电脑与手机工具和游戏资源按专区整理，支持按名称或别名搜索。',
+    'library.title': '全部资源。', 'library.subtitle': '按分类浏览开发、学习、工具与游戏资源，也可以按名称或别名搜索。',
     'library.categories': '资源分类', 'library.search': '搜索资源名称或用途', 'library.count': '{n} 个资源',
     'library.empty': '没有找到匹配的资源，试试其他关键词。',
     'category.all': '全部', 'category.development': '开发', 'category.learning': '学习', 'category.tools': '工具', 'category.computer': '工具', 'category.games': '游戏',
@@ -34,7 +34,7 @@ const i18n = {
     'featured.devTag': '開發 · 權威文件', 'featured.learnTag': '學習',
     'featured.mdn': '從 HTML、CSS 到 JavaScript，可靠而完整的 Web 開發參考。',
     'featured.japaneseTitle': '日語學習', 'featured.japanese': '模考估分、成績追蹤、JLPT 官方資訊及日語辭典。',
-    'library.title': '全部資源。', 'library.subtitle': '開發、學習、電腦與手機工具及遊戲資源依專區整理，支援依名稱或別名搜尋。',
+    'library.title': '全部資源。', 'library.subtitle': '開發、學習、工具及遊戲資源依專區整理，支援依名稱或別名搜尋。',
     'library.categories': '資源分類', 'library.search': '搜尋資源名稱或用途', 'library.count': '{n} 個資源',
     'library.empty': '沒有找到相符的資源，試試其他關鍵字。',
     'category.all': '全部', 'category.development': '開發', 'category.learning': '學習', 'category.tools': '工具', 'category.computer': '工具', 'category.games': '遊戲',
@@ -57,7 +57,7 @@ const i18n = {
     'featured.devTag': 'DEVELOPMENT · REFERENCE', 'featured.learnTag': 'LEARNING',
     'featured.mdn': 'A dependable, complete reference for HTML, CSS, JavaScript, and the open web.',
     'featured.japaneseTitle': 'Japanese Study', 'featured.japanese': 'Estimate mock scores, track results, and open official JLPT resources and a Japanese dictionary.',
-    'library.title': 'All resources.', 'library.subtitle': 'Browse development, learning, PC and phone tools, and games by hub, or search by name or alias.',
+    'library.title': 'All resources.', 'library.subtitle': 'Browse development, learning, tools, and games by hub, or search by name or alias.',
     'library.categories': 'Resource categories', 'library.search': 'Search by name or purpose', 'library.count': '{n} resources',
     'library.empty': 'No matching resources. Try another keyword.',
     'category.all': 'All', 'category.development': 'Dev', 'category.learning': 'Learn', 'category.tools': 'Tools', 'category.computer': 'Tools', 'category.games': 'Games',
@@ -80,7 +80,7 @@ const i18n = {
     'featured.devTag': '開発 · リファレンス', 'featured.learnTag': '学習',
     'featured.mdn': 'HTML、CSS、JavaScript からオープン Web までを網羅する信頼できるリファレンス。',
     'featured.japaneseTitle': '日本語学習', 'featured.japanese': '模試の得点推定・記録、JLPT公式情報、日本語辞書。',
-    'library.title': 'すべてのリソース。', 'library.subtitle': '開発、学習、PC・スマートフォンツール、ゲームのリソースを分野別に閲覧し、名前や別名で検索できます。',
+    'library.title': 'すべてのリソース。', 'library.subtitle': '開発、学習、ツール、ゲームのリソースを分野別に閲覧し、名前や別名で検索できます。',
     'library.categories': 'リソースカテゴリー', 'library.search': '名前や用途から検索', 'library.count': '{n} 件',
     'library.empty': '該当するリソースがありません。別の言葉で検索してみてください。',
     'category.all': 'すべて', 'category.development': '開発', 'category.learning': '学習', 'category.tools': 'ツール', 'category.computer': 'ツール', 'category.games': 'ゲーム',
@@ -99,11 +99,17 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-29-oyama-home', date: '2026-12-29', type: 'improved', content: {
+    'zh-CN': ['Oyama HRT Tracker 移到首页', ['打开首页「工具」，在「手机工具」旁即可找到独立卡片。点击卡片直接进入原应用，已有记录不受影响。']],
+    'zh-TW': ['Oyama HRT Tracker 移到首頁', ['打開首頁「工具」，在「手機工具」旁即可找到獨立卡片。點選卡片直接進入原應用程式，已有紀錄不受影響。']],
+    en: ['Oyama HRT Tracker is now on the home page', ['Open Tools and select the card next to Phone Tools. It opens the same app with your existing records.']],
+    ja: ['Oyama HRT Tracker をホームに移動', ['ホームの「ツール」でスマートフォン用ツールの隣にあるカードから直接開けます。アプリのアドレスと記録は変わりません。']]
+  } },
   { id: '2026-12-29-oyama-hrt', date: '2026-12-29', type: 'added', content: {
-    'zh-CN': ['通用工具新增 Oyama HRT Tracker', ['搜索 HRT 可打开独立部署的记录工具。旧站用户可在「设置 → 数据管理 → 导入数据」选择 JSON 备份。']],
-    'zh-TW': ['通用工具新增 Oyama HRT Tracker', ['搜尋 HRT 即可開啟獨立架設的紀錄工具。舊站使用者可在「設定 → 資料管理 → 匯入資料」選擇 JSON 備份。']],
-    en: ['Oyama HRT Tracker added to General Computer Tools', ['Search for HRT to open the independently hosted tracker. Import a JSON backup from the old site in Settings under Data Management.']],
-    ja: ['共通PCツールに Oyama HRT Tracker を追加', ['HRT で検索すると独立運営の記録ツールが開きます。旧サイトの JSON バックアップは設定のデータ管理から読み込めます。']]
+    'zh-CN': ['Oyama HRT Tracker 上线', ['搜索 HRT 可打开独立部署的记录工具。旧站用户可在「设置 → 数据管理 → 导入数据」选择 JSON 备份。']],
+    'zh-TW': ['Oyama HRT Tracker 上線', ['搜尋 HRT 即可開啟獨立架設的紀錄工具。舊站使用者可在「設定 → 資料管理 → 匯入資料」選擇 JSON 備份。']],
+    en: ['Oyama HRT Tracker is live', ['Search for HRT to open the independently hosted tracker. Import a JSON backup from the old site in Settings under Data Management.']],
+    ja: ['Oyama HRT Tracker を公開', ['HRT で検索すると独立運営の記録ツールが開きます。旧サイトの JSON バックアップは設定のデータ管理から読み込めます。']]
   } },
   { id: '2026-12-28-controls', date: '2026-12-28', type: 'improved', content: {
     'zh-CN': ['更多按钮支持液态玻璃', ['开启玻璃材质后，按住下载页的平台选项左右滑动，透镜会跟随手指。首页分类、收藏按钮和模考开关也有了按压反馈。']],
@@ -962,7 +968,8 @@ function homeResourceOrder(resource) {
   }
   if (resource.id === 'computer') return gameOrder.length + 1;
   if (resource.id === 'phone-tools') return gameOrder.length + 2;
-  return gameOrder.length + 3;
+  if (resource.id === 'oyama-hrt-tracker') return gameOrder.length + 3;
+  return gameOrder.length + 4;
 }
 resources.sort((left, right) => homeResourceOrder(left) - homeResourceOrder(right));
 

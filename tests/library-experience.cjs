@@ -21,7 +21,7 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
   const before = { window: {} };
   vm.runInNewContext(old.slice(old.indexOf('const resources = ['), old.indexOf('// Add future update')) + '; window.entries = resources;', before);
   const extra = ['home', 'source', 'platforms', 'aliases', 'parent', 'shareAliasesWithChildren'];
-  const home = catalog.filter(item => item.home && !['japanese-study', 'game-resources', 'dev-resources', 'phone-tools'].includes(item.id)).map(item => Object.fromEntries(Object.entries(item).filter(([key]) => !extra.includes(key))));
+  const home = catalog.filter(item => item.home && !['japanese-study', 'game-resources', 'dev-resources', 'phone-tools', 'oyama-hrt-tracker'].includes(item.id)).map(item => Object.fromEntries(Object.entries(item).filter(([key]) => !extra.includes(key))));
   const earlierHome = JSON.parse(JSON.stringify(before.window.entries)).filter(item => !['jlpt', 'jisho'].includes(item.id));
   // The PC Tools description now introduces the category pages. Check that its other fields stay consistent.
   function withoutComputerDescription(entries) {
@@ -45,7 +45,7 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
     page.on('response', response => { if (response.url().startsWith(base) && response.status() >= 400) errors.push(response.status() + ' ' + response.url()); });
     const favorite = id => page.locator('#resource-grid .library-entry[data-entry-id="' + id + '"] [data-library-action=favorite]');
     await page.goto(base + '/');
-    assert.equal(await page.locator('.resource-card').count(), 16);
+    assert.equal(await page.locator('.resource-card').count(), 17);
     assert.equal(await page.locator('a[href="/avatar.html"]').count(), 0);
     const homeURL = page.url();
     await favorite('mdn').click(); await favorite('genshin').click();
@@ -223,6 +223,6 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
       await partial.close();
     }
     assert.deepEqual(errors, []);
-    console.log('PASS library: 16 home entries + 201 hub entries,', hubChecks, 'translated hub cards, favorites/reorder/persistence, shortcut/history/return state,', copies, 'live platform copies, manual fallback,', layouts, 'theme/mode/language/layout combinations, storage denied');
+    console.log('PASS library: 17 home entries + 200 hub entries,', hubChecks, 'translated hub cards, favorites/reorder/persistence, shortcut/history/return state,', copies, 'live platform copies, manual fallback,', layouts, 'theme/mode/language/layout combinations, storage denied');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

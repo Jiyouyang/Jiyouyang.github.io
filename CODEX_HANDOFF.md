@@ -155,7 +155,7 @@
 
 | 文件 | 职责 |
 | --- | --- |
-| `scripts/resource-catalog.js` | `window.JYCatalog`：16 项首页资源（`home: true`）及 201 项专区入口（含五个工具分类）；四语言、来源、平台、别名 |
+| `scripts/resource-catalog.js` | `window.JYCatalog`：17 项首页资源（`home: true`）及 200 项专区入口（含五个工具分类）；四语言、来源、平台、别名 |
 | `scripts/catalog-sections.js` | 按目录的 `parent`、`group` 渲染分组外链并同步语言，共用专区卡片和收藏/复制控件 |
 | `scripts/library-experience.js` / `styles/library-experience.css` | 收藏/排序、复制及降级、快捷搜索/历史、紧凑列表、返回状态、标签与按压反馈 |
 | `scripts/app.js` | 首页字典、公告时间线、目录筛选、原主题/设置逻辑 |
@@ -200,8 +200,8 @@ python tools/build-editions.py --check
 ### 首页与资源库
 
 - 品牌 Jiyouyang，首页固定导航中央留白，进入站内页后在顶部显示层级路径，上级可点击。桌面顶栏保留搜索和齿轮“网站设置”（不再叫“外观”），两者留出间距。手机底栏为「首页／搜索／常用／设置」，全部设置集中到右下角，顶部不重复。保留 44px 触控区和可访问名称，窄屏仅显示图标时也能读出功能。
-- 首页 16 项资源按 `scripts/app.js` 的 `homeResourceOrder` 排列。前五项 Minecraft、原神、绝区零、崩坏：星穹铁道、明日方舟：终末地均进入站内专区。随后为 SteamDB、游戏资料与工具、电脑工具、手机工具、MDN、GitHub、Apple Developer、freeCodeCamp、日语学习、Can I use、开发资源。简介反映实际内容，保留“崩铁”“终末地”等检索词。
-- 分类为“全部、开发、学习、工具、游戏”，实际四类。首页分类叫“工具”，`tools` 下有电脑工具、手机工具与 Can I use。
+- 首页 17 项资源按 `scripts/app.js` 的 `homeResourceOrder` 排列。前五项 Minecraft、原神、绝区零、崩坏：星穹铁道、明日方舟：终末地均进入站内专区。随后为 SteamDB、游戏资料与工具、电脑工具、手机工具、Oyama HRT Tracker、MDN、GitHub、Apple Developer、freeCodeCamp、日语学习、Can I use、开发资源。简介反映实际内容，保留“崩铁”“终末地”等检索词。
+- 分类为“全部、开发、学习、工具、游戏”，实际四类。首页分类叫“工具”，`tools` 下有电脑工具、手机工具、Oyama HRT Tracker 与 Can I use。
 - 首页搜索栏即时筛选名称、用途/简介、域名、分类；导航搜索打开全站面板，支持 MC 等别名、分类结果、收藏/推荐、最近六条已执行搜索。Ctrl/⌘+K 或 / 打开，上下键选择、Enter 打开、Esc 关闭并恢复滚动/焦点；不叠在设置弹窗上。
 - 首页筛选命中子资源时显示所属专区，快捷搜索可直达具体条目。保留最近访问、命中高亮与分享筛选，分享只更新分类和搜索词，保留网址其他参数。非输入状态下 T 键循环跟随系统、浅色、深色，B 返回上级，数字键切换下载平台。
 - 搜索结果按点击后的实际去向标注。直接可用的站内工具在目录加 `searchDestination: "onSiteTool"`，仍需选资源或平台的站内页面标「资源专区」。官方入口标「外部官网」，其余保留外部项目与第三方网站之分。有官方来源声明的项目可单独设置 `searchDestination: "officialSite"`，不改变原卡片来源。手机简中提示为「搜名称或用途，例如：投屏」。
@@ -548,6 +548,14 @@ MTF 专项通过浏览器截图逐行核对手机、桌面和超宽屏的五条�
 - Minecraft 后续入口按用户实际需求加；遗留文件仅归档，删除另评估；旧图片源任务不继续，新 MTF 素材按明确新需求维护。
 
 ## 8. 维护记录
+
+### 2026-12-29 · Oyama HRT Tracker 独立首页入口
+
+- 用户指出该应用跨平台，要求移出电脑工具。以本条为准。编辑前已核验 2026-12-29 12:06:49 UTC 完整备份分支 `backup/pre-change-2026-12-29_12-06-49_UTC` 和带注释标签 `backup-2026-12-29_12-06-49_UTC`，剥离后的标签与分支都指向 `a55fd39c389b885ea6765fd8d9714aa972c453b7`。
+- `scripts/resource-catalog.js` 沿用原 ID、搜索别名与独立应用网址，去掉 `computer-common` 从属关系，首页和「工具」都直接显示该卡片。已有收藏继续有效。电脑工具与通用工具的简介和计数恢复，资源总量仍为 217。此变更不涉及 Worker、D1 或用户数据。
+- `scripts/app.js` 将卡片排在手机工具之后，更新四语言公告与资源库简介；`index.html` 同步静态回退，保留制作人置顶。同步 README、维护导航、根目录 HTML 脚本版本、`sw.js` 与 `tools/build-editions.py` 的缓存版本，重新生成液态玻璃版和无玻璃版。
+- `tests/small-bugfixes.cjs` 检查四语言工具列表和三版首页直达、原专区无重复入口；`tests/library-experience.cjs` 和 `tests/mtf-theme.cjs` 同步首页数量。今后继续保留独立卡片和原收藏 ID，勿按历史记录把它放回电脑工具。
+- 本地 Chromium 检查三版独立入口、排序、四语言、预置旧收藏、筛选及原专区去重。桌面与手机搜索均通过，无玻璃版在并行测试中首次加载超时，单独延长等待后通过。三版公告各 60 组，玻璃开启时按主题表面色测得文字最低对比度 6.04、时间线标记 3.72。320 像素下七主题卡片和列表均可见。构建、离线回退、small-bugfixes 与目录基线核对通过。未测实体手机，未跑完整 library-experience 与 mtf-theme 套件。
 
 ### 2026-12-29 · 通用工具新增 Oyama HRT Tracker
 

@@ -20,11 +20,11 @@ const base = process.argv[2] || 'http://127.0.0.1:8765';
       assert.equal(await page.locator('[data-category]').count(), 5);
       await page.locator('[data-category=tools]').click();
       assert.deepEqual(await page.locator('.resource-card').evaluateAll(es => es.map(e => e.getAttribute('href')).sort()),
-        ['/computer-tools.html', '/phone-tools.html', 'https://caniuse.com/'].sort());
+        ['/computer-tools.html', '/phone-tools.html', 'https://hrt-tracker.jiyouyang36.workers.dev/', 'https://caniuse.com/'].sort());
       await page.locator('[data-category=all]').click();
       assert.deepEqual(await page.locator('.resource-card').evaluateAll(es => es.map(e => e.getAttribute('href')).sort()), destinations);
     }
-    assert.equal(destinations.length, 16, 'All remaining home resources stay available');
+    assert.equal(destinations.length, 17, 'All remaining home resources stay available');
 
     async function checkDescriptions(cardSelector, expected) {
       const cards = page.locator(cardSelector);
@@ -44,10 +44,16 @@ const base = process.argv[2] || 'http://127.0.0.1:8765';
     for (const edition of ['', 'liquid-glass/', 'no-glass/']) {
       await page.goto(base + '/' + edition + 'computer-tools.html');
       await checkDescriptions('.library-entry > .hub-card', 3);
+      await page.goto(base + '/' + edition + 'computer-tools-common.html');
+      assert.equal(await page.locator('a.hub-card[href="https://hrt-tracker.jiyouyang36.workers.dev/"]').count(), 0);
       await page.goto(base + '/' + edition + 'index.html');
       await checkDescriptions('.featured-entry > .featured-card', 2);
+      const tracker = page.locator('#resource-grid [data-entry-id="oyama-hrt-tracker"] a.resource-card');
+      assert.equal(await tracker.count(), 1);
+      assert.equal(await tracker.getAttribute('href'), 'https://hrt-tracker.jiyouyang36.workers.dev/');
+      assert.equal(await tracker.getAttribute('target'), '_blank');
       await page.locator('[data-library-view=list]').click();
-      await checkDescriptions('#resource-grid .resource-card', 16);
+      await checkDescriptions('#resource-grid .resource-card', 17);
       await page.locator('[data-library-view=cards]').click();
     }
 
@@ -105,6 +111,6 @@ const base = process.argv[2] || 'http://127.0.0.1:8765';
     await page.locator('.platform-tabs').screenshot({ path: '/tmp/fixed-ios-tabs.png' });
     await page.locator('#platform-art').screenshot({ path: '/tmp/fixed-ios-art.png' });
     assert.deepEqual(errors, []);
-    console.log('PASS four-language unified Tools; 16 home resources; unobstructed descriptions across all editions; 9 keyboard tablists; mouse/keyboard sync; native-character outline with actual fallback glyph; 7 theme layouts');
+    console.log('PASS four-language unified Tools; 17 home resources; unobstructed descriptions across all editions; 9 keyboard tablists; mouse/keyboard sync; native-character outline with actual fallback glyph; 7 theme layouts');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

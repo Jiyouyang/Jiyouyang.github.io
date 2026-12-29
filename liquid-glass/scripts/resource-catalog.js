@@ -326,19 +326,19 @@ window.JYCatalog = [
     "content": {
       "zh-CN": [
         "电脑工具",
-        "按 Windows、Mac 或通用工具浏览。通用工具收录了 Oyama HRT Tracker。"
+        "选择 Windows、Mac 或通用工具，进入对应分类查看资源。"
       ],
       "zh-TW": [
         "電腦工具",
-        "依 Windows、Mac 或通用工具瀏覽。通用工具收錄了 Oyama HRT Tracker。"
+        "選擇 Windows、Mac 或通用工具，進入對應分類查看資源。"
       ],
       "en": [
         "PC Tools",
-        "Browse Windows, Mac or General Computer Tools. Find Oyama HRT Tracker under General Computer Tools."
+        "Choose Windows, Mac, or General Computer Tools to browse resources by category."
       ],
       "ja": [
         "PC ツール",
-        "Windows、Mac、共通PCツールから選べます。Oyama HRT Tracker は共通PCツールにあります。"
+        "Windows、Mac、共通PCツールから分類を選び、各ページのリソースを確認できます。"
       ]
     },
     "home": true,
@@ -2687,22 +2687,22 @@ window.JYCatalog = [
     "content": {
       "zh-CN": [
         "Oyama HRT Tracker",
-        "Jiyouyang 独立部署的网页版。记录用药和化验结果，支持导入 JSON 备份。曲线为模型估算，不能替代医疗建议。"
+        "记录用药与血检结果，查看激素水平估算曲线，支持加密云同步。"
       ],
       "zh-TW": [
         "Oyama HRT Tracker",
-        "Jiyouyang 獨立架設的網頁版。記錄用藥和檢驗結果，可匯入 JSON 備份。曲線為模型估算，不能取代醫療建議。"
+        "記錄用藥與血液檢查結果，查看荷爾蒙濃度估算曲線，支援加密雲端同步。"
       ],
       "en": [
         "Oyama HRT Tracker",
-        "Hosted by Jiyouyang. Log doses and lab results or import a JSON backup in your browser. Curves are estimates, not medical advice."
+        "Log doses and lab results, view estimated hormone levels and sync encrypted records across devices."
       ],
       "ja": [
         "Oyama HRT Tracker",
-        "Jiyouyang が運営するウェブ版です。投薬と検査結果を記録でき、JSON バックアップの読み込みにも対応。推定曲線は医師の診断に代わるものではありません。"
+        "投薬と血液検査の結果を記録し、ホルモン濃度の推定グラフを確認できます。暗号化したクラウド同期に対応。"
       ]
     },
-    "home": false,
+    "home": true,
     "source": "project",
     "platforms": [
       "web"
@@ -2720,8 +2720,8 @@ window.JYCatalog = [
       "hormone replacement therapy",
       "dose tracker"
     ],
-    "parent": "computer-common",
-    "group": "common"
+    "x": "73%",
+    "y": "25%"
   },
   {
     "id": "testufo",
@@ -5086,19 +5086,19 @@ window.JYCatalog = [
     "content": {
       "zh-CN": [
         "通用工具",
-        "查找浏览器、编程环境、影音工具和 Oyama HRT Tracker 用药记录工具。"
+        "查找浏览器、编程环境、跨平台影音工具和其他电脑资源。"
       ],
       "zh-TW": [
         "通用工具",
-        "查找瀏覽器、程式設計環境、影音工具和 Oyama HRT Tracker 用藥紀錄工具。"
+        "查找瀏覽器、程式設計環境、跨平台影音工具和其他電腦資源。"
       ],
       "en": [
         "General Computer Tools",
-        "Find browsers, programming environments, media tools and Oyama HRT Tracker."
+        "Find browsers, programming environments, cross-platform media tools, and other desktop resources."
       ],
       "ja": [
         "共通PCツール",
-        "ブラウザー、開発環境、動画・音声ツール、投薬記録用の Oyama HRT Tracker を探せます。"
+        "ブラウザー、プログラミング環境、クロスプラットフォームの動画・音声ツールなどを探せます。"
       ]
     },
     "source": "hub",
