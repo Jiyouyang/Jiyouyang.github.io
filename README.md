@@ -11,7 +11,7 @@
 | [日语学习](https://jiyouyang.github.io/japanese.html) | [N5–N1 模考估分](https://jiyouyang.github.io/jlpt-score.html) · [成绩与错题追踪](https://jiyouyang.github.io/japanese-mock-exams.html) · 词典、听力与日本留学 |
 | [电脑工具](https://jiyouyang.github.io/computer-tools.html) | [Windows](https://jiyouyang.github.io/computer-tools-windows.html) · [Mac](https://jiyouyang.github.io/computer-tools-mac.html) · [通用工具](https://jiyouyang.github.io/computer-tools-common.html) |
 | [手机工具](https://jiyouyang.github.io/phone-tools.html) | [iOS](https://jiyouyang.github.io/phone-tools-ios.html) · [Android](https://jiyouyang.github.io/phone-tools-android.html) |
-| [Oyama HRT Tracker](https://hrt-tracker.jiyouyang36.workers.dev/) | 首页「工具」分类下的独立网页应用，支持手机和电脑、JSON 备份导入和加密云同步。曲线为估算，不能替代医疗建议。 |
+| [Oyama HRT Tracker](https://hrt-tracker.jiyouyang36.workers.dev/) | 首页首屏点击「浏览资源」旁的应用按钮即可打开，也可从「工具」进入。支持手机和电脑、JSON 备份导入和加密云同步。曲线为估算，不能替代医疗建议。 |
 | [游戏资料与工具](https://jiyouyang.github.io/game-resources.html) | [Minecraft](https://jiyouyang.github.io/minecraft.html) · [原神](https://jiyouyang.github.io/genshin.html) · [星穹铁道](https://jiyouyang.github.io/hsr.html) · [绝区零](https://jiyouyang.github.io/zzz.html) · [终末地](https://jiyouyang.github.io/endfield.html) |
 | [开发资源](https://jiyouyang.github.io/dev-resources.html) | 网页开发、设计素材、无障碍测试与 [AI 资源](https://jiyouyang.github.io/dev-resources.html#ai) |
 

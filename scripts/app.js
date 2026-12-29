@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-29-oyama-hero', date: '2026-12-29', type: 'improved', content: {
+    'zh-CN': ['首屏直达 Oyama HRT Tracker', ['打开首页，点击「浏览资源」旁的「Oyama HRT Tracker」即可进入应用，无需向下滚动或选择分类。']],
+    'zh-TW': ['從首頁直接開啟 Oyama HRT Tracker', ['開啟首頁，點選「瀏覽資源」旁的「Oyama HRT Tracker」即可進入應用程式，無需向下捲動或選擇分類。']],
+    en: ['Open Oyama HRT Tracker from the top of the home page', ['Select Oyama HRT Tracker next to the browse button. You can open the app without scrolling or choosing a category.']],
+    ja: ['ホーム上部から Oyama HRT Tracker を開けます', ['ホーム上部の「Oyama HRT Tracker」を押すと、スクロールやカテゴリー選択をせずにアプリを開けます。']]
+  } },
   { id: '2026-12-29-oyama-home', date: '2026-12-29', type: 'improved', content: {
     'zh-CN': ['Oyama HRT Tracker 移到首页', ['打开首页「工具」，在「手机工具」旁即可找到独立卡片。点击卡片直接进入原应用，已有记录不受影响。']],
     'zh-TW': ['Oyama HRT Tracker 移到首頁', ['打開首頁「工具」，在「手機工具」旁即可找到獨立卡片。點選卡片直接進入原應用程式，已有紀錄不受影響。']],

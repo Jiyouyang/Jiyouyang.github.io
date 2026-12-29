@@ -60,8 +60,23 @@ async function layout(page) {
       for (const edition of editions) {
         await page.goto(base + edition);
         assert.equal(await page.locator('html').getAttribute('data-glass'), 'off');
-        const browse = page.locator('#hero-top > .hero-action');
-        assert.equal(await page.locator('#hero-top .hero-action').count(), 1);
+        const browse = page.locator('#hero-top .hero-action[href="#resources"]');
+        const tracker = page.locator('#hero-top .hero-action').first();
+        assert.equal(await page.locator('#hero-top .hero-action').count(), 2);
+        assert.equal(await tracker.innerText(), 'Oyama HRT Tracker');
+        assert.equal(await tracker.getAttribute('href'), 'https://hrt-tracker.jiyouyang36.workers.dev/');
+        assert.equal(await tracker.getAttribute('href'), await page.evaluate(() => window.JYCatalog.find(r => r.id === 'oyama-hrt-tracker').url));
+        assert.equal(await tracker.getAttribute('rel'), 'noopener noreferrer');
+        assert.equal(await tracker.getAttribute('target'), '_blank');
+        if (width === 320) await page.setViewportSize({ width, height: 568 });
+        assert.ok(await tracker.evaluate(el => {
+          const box = el.getBoundingClientRect();
+          return box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight &&
+            el.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2));
+        }));
+        if (width === 320) await page.setViewportSize({ width, height: 780 });
+        await tracker.focus();
+        assert.equal(await tracker.evaluate(el => getComputedStyle(el).outlineStyle), 'solid');
         assert.equal(await browse.getAttribute('href'), '#resources');
         assert.equal(await page.locator('#hero-top .hud').count(), 1);
         assert.ok(await browse.evaluate(el => {
