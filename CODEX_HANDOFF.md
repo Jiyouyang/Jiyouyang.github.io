@@ -1,6 +1,6 @@
 # CODEX 项目交接文档
 
-**文档更新** 2026-12-28 · [GitHub main](https://github.com/Jiyouyang/Jiyouyang.github.io/tree/main) · [UiUi 引擎构建](tools/uiui/README.md)
+**文档更新** 2026-12-29 · [GitHub main](https://github.com/Jiyouyang/Jiyouyang.github.io/tree/main) · [UiUi 引擎构建](tools/uiui/README.md)
 
 [主站](https://jiyouyang.github.io/) · [液态玻璃版](https://jiyouyang.github.io/liquid-glass/) · [无玻璃版](https://jiyouyang.github.io/no-glass/) · [按任务找文件](docs/README.md) · [最近记录](#8-维护记录)
 
@@ -155,7 +155,7 @@
 
 | 文件 | 职责 |
 | --- | --- |
-| `scripts/resource-catalog.js` | `window.JYCatalog`：16 项首页资源（`home: true`）及 200 项专区入口（含五个工具分类）；四语言、来源、平台、别名 |
+| `scripts/resource-catalog.js` | `window.JYCatalog`：16 项首页资源（`home: true`）及 201 项专区入口（含五个工具分类）；四语言、来源、平台、别名 |
 | `scripts/catalog-sections.js` | 按目录的 `parent`、`group` 渲染分组外链并同步语言，共用专区卡片和收藏/复制控件 |
 | `scripts/library-experience.js` / `styles/library-experience.css` | 收藏/排序、复制及降级、快捷搜索/历史、紧凑列表、返回状态、标签与按压反馈 |
 | `scripts/app.js` | 首页字典、公告时间线、目录筛选、原主题/设置逻辑 |
@@ -548,6 +548,15 @@ MTF 专项通过浏览器截图逐行核对手机、桌面和超宽屏的五条�
 - Minecraft 后续入口按用户实际需求加；遗留文件仅归档，删除另评估；旧图片源任务不继续，新 MTF 素材按明确新需求维护。
 
 ## 8. 维护记录
+
+### 2026-12-29 · 通用工具新增 Oyama HRT Tracker
+
+- 2026-12-29 11:35:56 UTC，已核验完整备份分支 `backup/pre-change-2026-12-29_11-35-56_UTC` 及带注释标签 `backup-2026-12-29_11-35-56_UTC`，剥离标签后与主站基线 `6b38f0e61da1b1158cf27ada76a99c317e0ac8b9` 一致。
+- 经用户确认，公开加入「电脑工具 → 通用工具」。`scripts/resource-catalog.js` 为四语言文案、别名与跳转的唯一数据源，搜索 HRT 或用药记录可直达[独立应用](https://hrt-tracker.jiyouyang36.workers.dev/)。既有电脑工具卡片更新简介，首页仍为 16 项。同步电脑分类静态简介、数量、README 和维护导航。
+- [部署代码](https://github.com/Jiyouyang/Oyama-s-HRT-Tracker/tree/pages-v1.6.0)基于 v1.6.0。独立 Worker 承载页面与 API，D1 存储账号及加密备份，未用 R2，无自定义头像。应用默认开放注册，受免费额度限制。主站只发布外链，单独的[项目页](https://jiyouyang.github.io/Oyama-s-HRT-Tracker/)仅做跳转，避免与主站共用健康记录存储。不要将备份、登录信息或应用密钥加入任何仓库。
+- `scripts/app.js` 新增四语言普通公告，首页静态回退同步内容，保留原制作人置顶。根目录 HTML 更新脚本版本，`sw.js` 和 `tools/build-editions.py` 更新缓存版本并重建两版。以后更换域名时同步目录、公告相关链接、项目跳转和测试，注意换域名不会自动迁移浏览器数据。
+- `tests/search-destinations.cjs` 增加用药记录的外部项目去向，`tests/library-experience.cjs` 更新条目数并按语言数计算卡片校验量。构建检查、离线回退、三版手机与桌面搜索通过。Chromium 检查三版四语言卡片、公告四语言 × 五色 × 三模式。804 项专区译文与链接逐项匹配。玻璃版开启时按主题表面色测得公告文字最低对比度 6.04，时间线标记最低 3.72。未测实体手机和长期高负载。
+- 线上独立应用以模拟数据验证注册、密码登录、跨会话备份读写、分享页解密及撤销、注销，测试账号已删除。验证完整备份的导入预览、合并、刷新后再次导出和拒绝损坏文件。未读取用户备份，旧站用户需自行导入 JSON。项目跳转已用浏览器核对。
 
 ### 2026-12-28 · 将 UiUi 控件扩展到其他按钮
 

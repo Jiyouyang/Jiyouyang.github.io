@@ -6,7 +6,7 @@
 
 | 要做的事 | 先看这里 | 需要一并检查 |
 | --- | --- | --- |
-| 增改资源与搜索别名 | [资源目录](../scripts/resource-catalog.js) | 16 项首页资源、200 项专区入口。四语言同步，旧静态卡片同步原页面文案，新分组由[专区脚本](../scripts/catalog-sections.js)生成 |
+| 增改资源与搜索别名 | [资源目录](../scripts/resource-catalog.js) | 16 项首页资源、201 项专区入口。四语言同步，旧静态卡片同步原页面文案，新分组由[专区脚本](../scripts/catalog-sections.js)生成 |
 | 调整首页与公告 | [首页](../index.html) · [首页脚本](../scripts/app.js) | 首页按 `home` 筛选。公告在 `announcements`，最新在前 |
 | 搜索、收藏、复制、返回位置 | [资源交互](../scripts/library-experience.js) · [卡片样式](../styles/library-experience.css) | 搜索别名、排序、禁用存储、窄屏长标题与操作按钮 |
 | 手机、折叠屏与平板 | [窗口与输入方式](../CODEX_HANDOFF.md#窗口与输入方式) · [共享样式](../styles/themes/shared.css) · [面板交互](../scripts/theme-effects.js) | 检查底栏、触控范围、转屏返回与分屏布局。 |

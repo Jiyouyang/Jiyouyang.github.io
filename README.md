@@ -9,7 +9,7 @@
 | 专区 | 常用入口 |
 | --- | --- |
 | [日语学习](https://jiyouyang.github.io/japanese.html) | [N5–N1 模考估分](https://jiyouyang.github.io/jlpt-score.html) · [成绩与错题追踪](https://jiyouyang.github.io/japanese-mock-exams.html) · 词典、听力与日本留学 |
-| [电脑工具](https://jiyouyang.github.io/computer-tools.html) | [Windows](https://jiyouyang.github.io/computer-tools-windows.html) · [Mac](https://jiyouyang.github.io/computer-tools-mac.html) · [通用工具](https://jiyouyang.github.io/computer-tools-common.html) |
+| [电脑工具](https://jiyouyang.github.io/computer-tools.html) | [Windows](https://jiyouyang.github.io/computer-tools-windows.html) · [Mac](https://jiyouyang.github.io/computer-tools-mac.html) · [通用工具](https://jiyouyang.github.io/computer-tools-common.html) · [Oyama HRT Tracker](https://hrt-tracker.jiyouyang36.workers.dev/)（独立部署，支持导入 JSON 备份） |
 | [手机工具](https://jiyouyang.github.io/phone-tools.html) | [iOS](https://jiyouyang.github.io/phone-tools-ios.html) · [Android](https://jiyouyang.github.io/phone-tools-android.html) |
 | [游戏资料与工具](https://jiyouyang.github.io/game-resources.html) | [Minecraft](https://jiyouyang.github.io/minecraft.html) · [原神](https://jiyouyang.github.io/genshin.html) · [星穹铁道](https://jiyouyang.github.io/hsr.html) · [绝区零](https://jiyouyang.github.io/zzz.html) · [终末地](https://jiyouyang.github.io/endfield.html) |
 | [开发资源](https://jiyouyang.github.io/dev-resources.html) | 网页开发、设计素材、无障碍测试与 [AI 资源](https://jiyouyang.github.io/dev-resources.html#ai) |

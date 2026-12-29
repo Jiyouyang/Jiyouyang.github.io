@@ -29,7 +29,7 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
       { ...item, content: Object.fromEntries(Object.entries(item.content).map(([locale, [title]]) => [locale, [title]])) } : item);
   }
   assert.deepEqual(withoutComputerDescription(home), withoutComputerDescription(earlierHome));
-  assert.equal(catalog.length, 216);
+  assert.equal(catalog.length, 217);
   assert.equal(new Set(catalog.map(item => item.id)).size, catalog.length);
   for (const item of catalog) for (const language of languages) assert.equal(item.content[language].length, 2);
 
@@ -126,7 +126,7 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
         }
       }
     }
-    assert.equal(hubChecks, 800);
+    assert.equal(hubChecks, catalog.filter(item => !item.home).length * languages.length);
 
     let copies = 0;
     for (const file of fs.readdirSync('.').filter(file => file.endsWith('.html'))) {
@@ -223,6 +223,6 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
       await partial.close();
     }
     assert.deepEqual(errors, []);
-    console.log('PASS library: 16 home entries + 200 hub entries,', hubChecks, 'translated hub cards, favorites/reorder/persistence, shortcut/history/return state,', copies, 'live platform copies, manual fallback,', layouts, 'theme/mode/language/layout combinations, storage denied');
+    console.log('PASS library: 16 home entries + 201 hub entries,', hubChecks, 'translated hub cards, favorites/reorder/persistence, shortcut/history/return state,', copies, 'live platform copies, manual fallback,', layouts, 'theme/mode/language/layout combinations, storage denied');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

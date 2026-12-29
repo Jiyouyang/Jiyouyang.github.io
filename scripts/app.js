@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-29-oyama-hrt', date: '2026-12-29', type: 'added', content: {
+    'zh-CN': ['通用工具新增 Oyama HRT Tracker', ['搜索 HRT 可打开独立部署的记录工具。旧站用户可在「设置 → 数据管理 → 导入数据」选择 JSON 备份。']],
+    'zh-TW': ['通用工具新增 Oyama HRT Tracker', ['搜尋 HRT 即可開啟獨立架設的紀錄工具。舊站使用者可在「設定 → 資料管理 → 匯入資料」選擇 JSON 備份。']],
+    en: ['Oyama HRT Tracker added to General Computer Tools', ['Search for HRT to open the independently hosted tracker. Import a JSON backup from the old site in Settings under Data Management.']],
+    ja: ['共通PCツールに Oyama HRT Tracker を追加', ['HRT で検索すると独立運営の記録ツールが開きます。旧サイトの JSON バックアップは設定のデータ管理から読み込めます。']]
+  } },
   { id: '2026-12-28-controls', date: '2026-12-28', type: 'improved', content: {
     'zh-CN': ['更多按钮支持液态玻璃', ['开启玻璃材质后，按住下载页的平台选项左右滑动，透镜会跟随手指。首页分类、收藏按钮和模考开关也有了按压反馈。']],
     'zh-TW': ['更多按鈕支援液態玻璃', ['開啟玻璃材質後，按住下載頁的平台選項左右滑動，透鏡會跟隨手指。首頁分類、收藏按鈕和模擬考開關也有了按壓回饋。']],

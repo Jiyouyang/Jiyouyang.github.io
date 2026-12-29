@@ -3,6 +3,7 @@ const { chromium } = require('playwright');
 const base = process.argv[2] || 'http://127.0.0.1:8000';
 const hint = '搜名称或用途，例如：投屏';
 const cases = [
+  ['用药记录', 'https://hrt-tracker.jiyouyang36.workers.dev/', '外部项目'],
   ['投屏', 'https://github.com/Genymobile/scrcpy', '外部官网'],
   ['估分', 'jlpt-score.html', '站内工具'],
   ['错题', 'japanese-mock-exams.html', '站内工具'],
