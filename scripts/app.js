@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-30-glass-surfaces', date: '2026-12-30', type: 'improved', content: {
+    'zh-CN': ['资源卡和搜索结果新增玻璃反馈', ['开启玻璃材质后，按住资源卡、搜索结果或常用项，图标会浮起。模考开关向右拖动开启，向左拖动关闭。修复了图形渲染中断后手机底栏可能变空白的问题。']],
+    'zh-TW': ['資源卡和搜尋結果新增玻璃回饋', ['開啟玻璃材質後，按住資源卡、搜尋結果或常用項目，圖示會浮起。模擬考開關向右拖曳開啟，向左拖曳關閉。修正畫面繪製中斷後手機底欄可能變空白的問題。']],
+    en: ['Glass feedback on cards and search results', ['With glass on, hold a card, search result or favorite to lift its icon. Drag the mock exam switch right to turn it on or left to turn it off. The mobile tab bar stays usable if graphics rendering stops.']],
+    ja: ['カードと検索結果にガラス効果を追加', ['ガラス効果を有効にしてカード、検索結果、お気に入りを長押しすると、アイコンが浮き上がります。模試のスイッチは右にドラッグするとオン、左でオフになります。描画が中断するとスマホの下部バーが空白になることがある問題も修正しました。']]
+  } },
   { id: '2026-12-29-oyama-hero', date: '2026-12-29', type: 'improved', content: {
     'zh-CN': ['首屏直达 Oyama HRT Tracker', ['打开首页，点击「浏览资源」旁的「Oyama HRT Tracker」即可进入应用，无需向下滚动或选择分类。']],
     'zh-TW': ['從首頁直接開啟 Oyama HRT Tracker', ['開啟首頁，點選「瀏覽資源」旁的「Oyama HRT Tracker」即可進入應用程式，無需向下捲動或選擇分類。']],

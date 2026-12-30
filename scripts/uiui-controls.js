@@ -1,10 +1,14 @@
 // Isolate KitGallery's full-page input host, as for the TabBar. One scene is
 // reused for all controls, including controls in dialogs and scrolling sheets.
-import {boot,hostDocument} from './uiui-tabbar.js?v=20261228-controls';
+import {boot,hostDocument} from './uiui-tabbar.js?v=20261230-surfaces';
 const root=document.documentElement;
-const action='button,.back,.hero-action,.download-button,.library-copy-download,.study-button,.library-text-button,.exam-link,[role=button]';
+const action='button,.back,.hero-action,.download-button,.library-copy-download,.study-button,.library-text-button,.exam-link,.catalog-nav a,.favorites-empty a,#study-notes summary,[role=button]';
 const plain='.back,button.icon,.library-icon,.icon-button,.jy-cmd,.jp-esc,.jy-star,.jy-clear,.score-remove,.exam-link';
 const track='.segmented,.platform-tabs,.strength-options,.glass-switch';
+// Keep large or multi-line links live. Lift their emblem using the same
+// upstream small lens as a chip, without rasterising the full card or row.
+const rows='.resource-card,.hub-card,.featured-card,.favorite-link,.jp-item,.quick-result,.brand,.announcement > summary,.jt-item';
+const emblem='.resource-glyph,.hub-mark,.featured-glyph,.shortcut-glyph,.jp-ico,.brand-mark,.announcement-label,.jt-item > b';
 const gutter=16;
 
 // Supply local templates to GalleryCanvas, not form values, images or HTML.
@@ -53,7 +57,15 @@ function template(ctx,button,x,y) {
         ctx.font=css.fontWeight+' '+css.fontSize+' '+css.fontFamily;
         ctx.textBaseline='middle';
         ctx.fillStyle=css.color;
-        ctx.fillText(child.textContent.trim(),t.left-r.left,t.top-r.top+t.height/2,t.width);
+        const label=child.textContent.trim();
+        const left=t.left-r.left,mid=t.top-r.top+t.height/2;
+        if ('letterSpacing' in ctx) ctx.letterSpacing=css.letterSpacing==='normal'?'0px':css.letterSpacing;
+        if (parseFloat(css.webkitTextStrokeWidth)>0) {
+          ctx.strokeStyle=css.webkitTextStrokeColor;
+          ctx.lineWidth=parseFloat(css.webkitTextStrokeWidth);
+          ctx.strokeText(label,left,mid,t.width);
+        }
+        ctx.fillText(label,left,mid,t.width);
       }
     }
     ctx.restore();
@@ -95,7 +107,9 @@ function paint(ctx,s,i) {
     ctx.translate(gutter,gutter);
     // Composite the local surface colours. Keep adjacent choices in the input
     // to the small lens so their edges refract during a drag.
-    for (const el of [document.body,target.closest('.jy-screen,.settings-panel,.study-panel,.download-card'),s.group]) {
+    const surfaces=[document.body,target.closest('.jy-screen,.settings-panel,.study-panel,.download-card,.library-dialog'),
+      s.owner,target.closest('.resource-visual,.hub-visual'),s.group];
+    for (const el of surfaces) {
       if (!el) continue;
       ctx.fillStyle=getComputedStyle(el).backgroundColor;
       ctx.fillRect(-gutter,-gutter,w+32,h+32);
@@ -114,7 +128,7 @@ function paint(ctx,s,i) {
   } finally { ctx.restore(); }
 }
 
-export function mountControls() {
+export function mountControls(onLost) {
   const frame=document.createElement('iframe');
   frame.tabIndex=-1;
   frame.inert=true;
@@ -123,7 +137,7 @@ export function mountControls() {
   frame.style.cssText='position:fixed;pointer-events:none;z-index:0;opacity:.005;border:0;left:0;top:0;width:96px;height:64px;max-width:none';
   frame.style.cssText+=';margin:0;padding:0;right:auto;bottom:auto;background:transparent;clip-path:inset(50%)';
   const abort=new AbortController();
-  let api,ready=false,disposed=false,state,timer;
+  let api,lost=false,ready=false,disposed=false,state,timer;
   function send(code,x) {
     api._uiui_canvas_pointer(0,code,1,1,x,gutter+state.box.height/2,code<2 ? .5 : 0,0,0,frame.contentWindow.performance.now());
   }
@@ -131,6 +145,7 @@ export function mountControls() {
     clearTimeout(timer);
     frame.getAnimations().forEach(animation=>animation.cancel());
     frame.style.clipPath='inset(50%)';
+    frame.style.transform='none';
     frame.style.opacity='.005';
     frame.style.zIndex='0';
     frame.style.left=frame.style.top='0';
@@ -142,6 +157,7 @@ export function mountControls() {
     if (!state) return;
     const last=state;
     last.host.removeAttribute('data-uiui-control');
+    if (last.owner) last.target.removeAttribute('data-uiui-emblem');
     try {
       if (last.tracking) send(3,last.x);
       api?._jy_clear_control();
@@ -186,6 +202,21 @@ export function mountControls() {
     if (!ptr) return;
     const [x,y,w,h,tx,ty,tw,th]=new Float64Array(api.HEAPU8.buffer,ptr,8);
     if (!(w>0 && h>0)) return;
+    if (s.owner) {
+      // Follow a contracting card. Fit the lifted emblem above the live
+      // heading, whose position depends on the theme, language and width.
+      const r=s.target.getBoundingClientRect();
+      const dx=r.left-s.box.left+(r.width-s.box.width)/2;
+      let dy=r.top-s.box.top+(r.height-s.box.height)/2,scale=1;
+      if (s.heading) {
+        const top=s.owner.getBoundingClientRect().top+3;
+        const bottom=s.heading.getBoundingClientRect().top-3;
+        if (bottom-top<24) return reset();
+        scale=Math.min(1,(bottom-top)/h);
+        dy+=Math.min(0,bottom-r.top-r.height/2-h*scale/2);
+      }
+      frame.style.transform='translate('+dx+'px,'+dy+'px) scale('+scale+')';
+    }
     const radius=s.kind===0?s.radius:h/2;
     if (s.kind===3) {
       const pill=(x,y,w,h)=>'M'+(x+h/2)+' '+y+'H'+(x+w-h/2)+'a'+h/2+' '+h/2+' 0 0 1 0 '+h+
@@ -194,11 +225,12 @@ export function mountControls() {
     } else frame.style.clipPath='inset('+y+'px '+(s.width-x-w)+'px '+(s.height-y-h)+'px '+x+'px round '+radius+'px)';
     if (!frame.dataset.uiuiView) {
       frame.style.zIndex='1000';
-      frame.style.opacity='1';
+      if (s.owner) s.target.setAttribute('data-uiui-emblem','');
+      frame.style.opacity=s.owner?'.82':'1';
       s.host.dataset.uiuiControl=frame.dataset.uiuiView=['button','segments','lens','switch'][s.kind];
     }
   }
-  function start(target,group,buttons,kind) {
+  function start(target,group,buttons,kind,owner,contact) {
     reset();
     const rect=target.getBoundingClientRect();
     const index=buttons.indexOf(target);
@@ -216,9 +248,11 @@ export function mountControls() {
       frame.popover='manual';
       frame.showPopover();
     }
-    const x=gutter+rect.left-box.left+rect.width/2;
-    state={kind,target,group,buttons,box,width,height,x,start:x,pending:kind===1 || kind===3,
-      host:group?.closest('.js-body')||group||target,radius:parseFloat(getComputedStyle(target).borderRadius)||0};
+    const x=kind===3 && contact!=null ? gutter+Math.min(box.width-1,Math.max(1,contact-box.left)) :
+      gutter+rect.left-box.left+rect.width/2;
+    state={kind,target,owner,group,buttons,box,width,height,x,start:x,pending:kind===1 || kind===3,
+      host:group?.closest('.js-body')||group||owner||target,radius:parseFloat(getComputedStyle(target).borderRadius)||0};
+    if (owner?.matches('.featured-card')) state.heading=owner.querySelector('h3');
     frame.style.left=(box.left-gutter)+'px';
     frame.style.top=(box.top-gutter)+'px';
     const win=frame.contentWindow;
@@ -233,10 +267,13 @@ export function mountControls() {
     reset();
     if (!ready || !api || event.target.closest('.jy-dock')) return;
     const check=event.target.closest('.exam-check')?.querySelector('input[type=checkbox]');
-    const target=check || g?.button || event.target.closest(action);
-    if (!target || target.matches(':disabled,[aria-disabled=true]') || target.closest('[inert]')) return;
+    const hit=check || g?.button || event.target.closest(action+','+rows);
+    if (!hit || hit.matches(':disabled,[aria-disabled=true]') || hit.closest('[inert]')) return;
+    const owner=hit.matches(rows)?hit:null;
+    const target=owner?owner.querySelector(emblem):hit;
+    if (!target || (owner && !target.textContent.trim())) return;
     const kind=check?3:g?.group.matches(track)?1:g?2:target.matches(plain)?0:2;
-    start(target,g?.group,g?.items||[target],kind);
+    start(target,g?.group,g?.items||[target],kind,owner,event.target===check?event.clientX:null);
   });
   const move=guard((e,g,index)=>{
     if (!state || state.released || state.group!==g?.group) return;
@@ -252,25 +289,43 @@ export function mountControls() {
       if (state.tracking) send(1,state.x);
     } else if (state.target!==g.items[index]) start(g.items[index],g.group,g.items,2);
   });
-  const release=guard((button,event)=>{
+  const release=guard((button,event,checked)=>{
     if (!state || state.released) return;
     const s=state;
     if (s.pending || !frame.dataset.uiuiView) return reset();
-    if (event && !(s.target.closest('.exam-check') || s.target).contains(event.target)) return reset();
+    if (event && !(s.owner || s.target.closest('.exam-check') || s.target).contains(event.target)) return reset();
     s.released=true;
     if (s.tracking) { send(2,s.x); s.tracking=false; }
     const index=s.buttons.indexOf(button);
-    api._jy_release_control(s.kind===3?Number(!s.target.checked):Math.max(0,index));
+    api._jy_release_control(s.kind===3?Number(checked ?? !s.target.checked):Math.max(0,index));
     api._uiui_canvas_wake(0);
     // A released small lens has no resting label. Reveal the real CTA
     // immediately. Switches and segments first animate to their new position.
     const delay=s.kind===2 || s.kind===0 ? 0 : 290;
-    frame.animate([{opacity:1},{opacity:0}],{duration:160,delay,fill:'forwards'});
+    if (s.owner) s.target.removeAttribute('data-uiui-emblem');
+    frame.animate([{opacity:frame.style.opacity},{opacity:0}],{duration:160,delay,fill:'forwards'});
     timer=setTimeout(cancel,delay+180);
   });
   const cancel=guard(reset);
   for (const event of ['scroll','pagehide','resize']) window.addEventListener(event,cancel,
     {passive:true,capture:true,signal:abort.signal});
+  // Native link drags may take over before pointerup reaches the document.
+  document.addEventListener('dragstart',cancel,{capture:true,signal:abort.signal});
+  // WebKit can omit the next mouse pointerdown after a native link drag.
+  // Restore only the visual press, never synthesize an activation.
+  let afterDrag=false;
+  document.addEventListener('dragend',()=>{ afterDrag=true; },{capture:true,signal:abort.signal});
+  document.addEventListener('pointerdown',()=>{ afterDrag=false; },{capture:true,signal:abort.signal});
+  document.addEventListener('mousedown',e=>{
+    if (!afterDrag) return;
+    afterDrag=false;
+    if (!e.button && e.target.closest('a[href]')) press(e);
+  },{capture:true,signal:abort.signal});
+  document.addEventListener('pointerout',e=>{
+    if (!e.isPrimary || !state || state.released || state.group || state.kind===3) return;
+    const hit=state.owner || state.target;
+    if (hit.contains(e.target) && !hit.contains(e.relatedTarget)) cancel();
+  },{capture:true,signal:abort.signal});
   document.addEventListener('visibilitychange',cancel,{signal:abort.signal});
   frame.srcdoc=hostDocument;
   frame.addEventListener('load',guard(()=>{
@@ -278,7 +333,12 @@ export function mountControls() {
     // WebKit clears the default framebuffer between isolated updates. Keep
     // the last frame for controls whose UiUi scene idles while held.
     const canvas=win.document.querySelector('canvas');
-    canvas.addEventListener('webglcontextlost',()=>fail('WebGL context lost'),{once:true});
+    canvas.addEventListener('webglcontextlost',()=>{
+      if (disposed) return;
+      lost=true;
+      fail('WebGL context lost');
+      onLost?.();
+    },{once:true});
     const context=canvas.getContext.bind(canvas);
     canvas.getContext=(type,options)=>{
       if (type!=='webgl2') return context(type,options);
@@ -316,5 +376,5 @@ export function mountControls() {
     boot(win);
   }),{once:true});
   document.body.append(frame);
-  return {press,move,release,cancel,destroy};
+  return {press,move,release,cancel,destroy,get lost(){ return lost; }};
 }

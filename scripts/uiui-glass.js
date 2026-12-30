@@ -42,6 +42,19 @@ SOFTWARE.
   // Native code is loaded once on the first opt-in. Gestures stay synchronous.
   let engine, loading, nativeBar, barModule;
   let controls, controlModule;
+  // Never reuse native objects backed by a lost WebGL context. Leave the
+  // real controls interactive while rebuilding once, without a tap or reload.
+  const retried = new Set();
+  function recover(host) {
+    if (retried.has(host)) return;
+    retried.add(host);
+    setTimeout(()=>{ if (!document.hidden) restoreLost(); },1200);
+  }
+  function restoreLost() {
+    if (nativeBar?.lost) nativeBar=null;
+    if (controls?.lost) controls=null;
+    syncBar();
+  }
   function syncControls(waitForDock) {
     if (!animated()) {
       controls?.destroy();
@@ -51,9 +64,9 @@ SOFTWARE.
     if (waitForDock || !engine?.start || controls || typeof OffscreenCanvas==='undefined' ||
         !root.hasAttribute('data-uiui-material') ||
         !getComputedStyle(root).getPropertyValue('--uiui-control')) return;
-    controlModule ??= import('./uiui-controls.js?v=20261228-controls');
+    controlModule ??= import('./uiui-controls.js?v=20261230-surfaces');
     controlModule.then(({mountControls})=>{
-      if (animated() && !controls) controls=mountControls();
+      if (animated() && !controls) controls=mountControls(()=>recover('controls'));
     }).catch(error=>console.warn('UiUi controls unavailable',error));
   }
   // Styles can finish after the engine or pageshow. Observe the actual
@@ -78,16 +91,22 @@ SOFTWARE.
     // Prioritise the dock on first load. Both hosts import the same binary.
     syncControls(use && !nativeBar?.settled);
     if (!use || nativeBar) return;
-    barModule ??= import('./uiui-tabbar.js?v=20261228-controls')
+    barModule ??= import('./uiui-tabbar.js?v=20261230-surfaces')
       .catch(error=>console.warn('TabBar fallback',error));
     if (!engine?.start) return;
     barModule.then(module=>{
       if (module && !nativeBar && animated() && dock.isConnected && dock.offsetHeight===62)
-        nativeBar=module.mount(dock,()=>syncControls(false));
+        nativeBar=module.mount(dock,()=>syncControls(false),()=>recover('dock'));
     });
   }
   window.addEventListener('resize',syncBar);
-  window.addEventListener('pageshow',syncBar);
+  function resume() {
+    if (document.hidden) return;
+    retried.clear();
+    restoreLost();
+  }
+  window.addEventListener('pageshow',resume);
+  document.addEventListener('visibilitychange',resume);
   document.querySelector('[data-jy-glass]')?.addEventListener('load',syncBar);
   function prepare() {
     if (loading || !animated()) return;
@@ -140,8 +159,9 @@ SOFTWARE.
   }
 
   // One finite lens per active gesture. Keep the original control in the DOM.
-  let gesture, overlay, blocked;
+  let gesture, overlay, blocked, releaseTimer;
   function clearLens() {
+    clearTimeout(releaseTimer);
     if (!overlay) return;
     overlay.parentElement?.removeAttribute('data-glass-moving');
     engine?.stop?.();
@@ -169,7 +189,8 @@ SOFTWARE.
       borderRadius: group.matches(rails + ',' + segments) ? radius+'px' : getComputedStyle(group.querySelector('button')).borderRadius});
     host.append(node);
     overlay = node;
-    if (svg.isConnected) resize.observe(node);
+    const native=host.hasAttribute('data-uiui-control');
+    if (svg.isConnected && !native) resize.observe(node);
     host.setAttribute('data-glass-moving', '');
     const dx = start.left - end.left + (start.width - end.width) / 2;
     const dy = start.top - end.top + (start.height - end.height) / 2;
@@ -178,12 +199,17 @@ SOFTWARE.
     const tab = group.matches('.jy-dock');
     const large = tab || group.matches(segments);
     const easing = tab ? (held ? tabTravel : tabReturn) : large ? slide : held ? lift : lower;
+    const duration = tab ? (held ? 280 : 460) : large ? 240 : 160;
     const animation = node.animate([{transform:initial},{transform:held ? expanded : 'none'}],
-      {duration:held ? (large ? 280 : 320) : 460, easing, fill:'forwards'});
-    try { engine?.start?.(node,group,held); } catch { engine?.stop?.(); }
+      {duration, easing, fill:'forwards'});
+    try { if (!native) engine?.start?.(node,group,held); } catch { engine?.stop?.(); }
     if (!held) {
-      node.animate([{opacity:1},{opacity:0}], {duration:460, easing:fade, fill:'forwards'});
-      animation.onfinish = () => { if (overlay === node) clearLens(); };
+      node.animate([{opacity:1},{opacity:0}], {duration, easing:fade, fill:'forwards'});
+      // Under GPU load WAAPI can still be waiting for its first frame.
+      // Bound the lifetime independently and never remove a newer press.
+      const done=()=>{ if (overlay === node) clearLens(); };
+      animation.onfinish=done;
+      releaseTimer=setTimeout(done,duration);
     }
   }
 
@@ -229,6 +255,14 @@ SOFTWARE.
     blocked = null;
     const g = locate(e);
     if (animated()) controls?.press(e,g);
+    // A checkbox click always inverts the value. A horizontal drag instead
+    // chooses a side, even during startup or with reduced motion enabled.
+    if (!g && root.hasAttribute('data-uiui-material') &&
+        e.target.matches('.exam-check input[type=checkbox]:enabled') &&
+        getComputedStyle(e.target).appearance==='none') {
+      gesture={toggle:true,button:e.target,group:e.target.closest('.exam-check'),
+        id:e.pointerId,x:e.clientX,y:e.clientY};
+    }
     if (!g) return;
     gesture = Object.assign(g,{id:e.pointerId,x:e.clientX,y:e.clientY});
     const dest = g.boxes[g.items.indexOf(g.button)];
@@ -237,24 +271,27 @@ SOFTWARE.
   }, true);
   document.addEventListener('pointermove', e => {
     const g = gesture;
-    if (!g) {
-      if (e.isPrimary) controls?.move(e);
-      return;
-    }
+    if (!g) return;
     if (e.pointerId !== g.id) return;
     if (!g.dragging) {
       if (Math.abs(e.clientX-g.x) < Math.max(6, Math.abs(e.clientY-g.y))) return;
       if (!g.button.isConnected) return cancel();
       try { g.button.setPointerCapture(g.id); } catch { /* Track via document. */ }
       g.dragging = true;
-      if (overlay) {
+      if (overlay && !g.toggle) {
         overlay.getAnimations().forEach(animation => animation.cancel());
       }
       g.group.setAttribute('data-lg-drag','');
     }
+    if (g.toggle) {
+      // Also follow the pointer with the CSS thumb when WebGL isn't present.
+      const offset=(g.button.checked?22:0)+e.clientX-g.x;
+      g.button.style.setProperty('--uiui-thumb',Math.max(0,Math.min(22,offset))+'px');
+      return controls?.move(e);
+    }
     const index = position(g,e);
     controls?.move(e,g,index);
-    if (!overlay) return;
+    if (!overlay || overlay.parentElement.hasAttribute('data-uiui-control')) return;
     const box = g.boxes[index];
     const host = overlay.parentElement;
     const bounds = host.getBoundingClientRect();
@@ -270,10 +307,20 @@ SOFTWARE.
     const {group,button,boxes,items,dragging} = g;
     const bounds = group.getBoundingClientRect();
     const accepted = e?.type === 'pointerup' && e.clientY >= bounds.top-16 && e.clientY <= bounds.bottom+16;
-    const i = accepted ? (dragging ? position(g,e) : items.indexOf(button)) : -1;
     group.removeAttribute('data-lg-drag');
-    group.style.removeProperty('--lg-at');
     if (dragging) blocked = group;
+    if (g.toggle) {
+      button.style.removeProperty('--uiui-thumb');
+      if (!accepted || !button.isConnected || button.disabled) return controls?.cancel();
+      const rect=button.getBoundingClientRect();
+      const checked=dragging ? e.clientX>=rect.left+rect.width/2 : !button.checked;
+      controls?.release(button,e,checked);
+      // Let a simple click (including the label or Space) keep its default.
+      if (dragging && checked!==button.checked) button.click();
+      return;
+    }
+    const i = accepted ? (dragging ? position(g,e) : items.indexOf(button)) : -1;
+    group.style.removeProperty('--lg-at');
     if (i < 0 || !items[i].isConnected) {
       controls?.cancel();
       return clearLens();
@@ -297,7 +344,7 @@ SOFTWARE.
   document.addEventListener('click',e => {
     if (e.detail && blocked?.contains(e.target)) {
       e.preventDefault(); e.stopImmediatePropagation(); blocked = null;
-    } else if (!e.detail && !gesture && !e.target.closest('.jy-dock')) {
+    } else if (!e.detail && !e.isTrusted && !gesture && !e.target.closest('.jy-dock')) {
       const g = locate(e);
       if (g && !g.group.contains(overlay)) {
         const end = g.boxes[g.items.indexOf(g.button)];
@@ -306,6 +353,8 @@ SOFTWARE.
     }
   },true);
   window.addEventListener('blur',cancel);
+  window.addEventListener('pagehide',cancel);
+  document.addEventListener('visibilitychange',()=>{ if (document.hidden) cancel(); });
   window.addEventListener('resize',cancel);
 
   // Rounded-rectangle signed distance field. Encode the inward edge normal

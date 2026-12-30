@@ -90,7 +90,7 @@ function paintItem(ctx, button, selected) {
 
 // CanvasHost is a page host. Isolate its keyboard, pointer and pinch listeners
 // from the document. The original four buttons retain focus and hit testing.
-export function mount(dock,onSettled) {
+export function mount(dock,onSettled,onLost) {
   const buttons=[...dock.querySelectorAll('button')];
   const frame=document.createElement('iframe');
   frame.setAttribute('aria-hidden','true');
@@ -99,7 +99,7 @@ export function mount(dock,onSettled) {
   frame.className='jy-uiui-bar';
   frame.style.cssText='position:absolute;pointer-events:none;border:0;max-width:none;left:-21px;top:calc(50% - 47px);width:calc(100% + 42px);height:94px;opacity:0.01;clip-path:inset(16px 21px round 31px);z-index:0';
   const abort=new AbortController();
-  let api, ready=false, disposed=false, pressed=false, repaint, restore, warmup;
+  let api, lost=false, ready=false, disposed=false, pressed=false, repaint, restore, warmup;
   const current=()=>buttons.findIndex(button=>button.hasAttribute('aria-current'));
   const hide=()=>{
     frame.style.opacity='0';
@@ -232,6 +232,12 @@ export function mount(dock,onSettled) {
   frame.addEventListener('load',()=>{
     if (disposed) return;
     const win=frame.contentWindow;
+    win.document.querySelector('canvas').addEventListener('webglcontextlost',()=>{
+      if (disposed) return;
+      lost=true;
+      destroy();
+      onLost?.();
+    },{once:true});
     win.uiuiAppearance=root.dataset.theme;
     win.jyPaint=(ctx,i,selected)=>{
       ctx.save();
@@ -284,5 +290,5 @@ export function mount(dock,onSettled) {
   window.addEventListener('pageshow',refresh,{signal:abort.signal});
   document.addEventListener('visibilitychange',refresh,{signal:abort.signal});
   document.addEventListener('jy:resources-rendered',schedule,{signal:abort.signal});
-  return {dock,pointer,destroy,get settled(){ return ready || disposed; }};
+  return {dock,pointer,destroy,get lost(){ return lost; },get settled(){ return ready || disposed; }};
 }

@@ -33,6 +33,13 @@ CXX=clang++-19 SYSROOT=/usr tools/uiui/build.sh ../UiUi ../IPR
 - 有首帧后才隐藏对应的网页透镜。弹窗内使用手动弹出层将画布提升到弹窗上方，不能移动 iframe 到另一父节点，否则会重启运行时。画布与背景均不拦截点击。滚动、失焦、取消和偏好切换应清除临时反馈。静止状态保留网页控件，图标按键使用系统高亮，不为每个按钮常驻一份渲染器。
 - 用 `node tests/native-controls.cjs http://127.0.0.1:8235` 检查拖动对齐、按压像素、弹窗开关和清理，末尾加 `webkit` 复查 WebKit。追加 `chromium mobile` 或 `webkit mobile` 检查手机设置与底栏连续操作。需同时检查底栏与下面的轻量回退。
 
+## 卡片、开关与渲染恢复
+
+- 卡片和列表项的链接负责操作，图标负责呈现。给 `uiui-controls.js` 的 `rows` 与 `emblem` 补充对应选择器即可复用 `LiquidLensView::Small`。图标没有可见尺寸时跳过。不要把整张多行卡片、搜索输入框或表单值交给画布。精选图标的投影空间取卡片上缘至标题上缘，窄屏要检查四种语言。网页图标仅在透镜实际显示时隐藏，拖走链接、页面失焦或中断要清除标记。WebKit 拖动链接时可能省略 pointerup，下一次鼠标按下还可能只触发 mousedown。先在 dragstart 清理，再只为漏掉 pointerdown 的链接补画按压反馈，不能补发点击。
+- 模考开关保留真实复选框。按住时由 UiUi Switch 处理指针轨迹，横拖放开时由网页按落点选定开关状态。状态改变才触发一次 click，拦截随后重复的指针点击，保留轻点、标签和空格键。没有图形加速时仍然可以拖动网页滑块。
+- 底栏和按钮的画布分别监听 `webglcontextlost`，立即恢复网页图文和命中区域。每个宿主在前台只自动重试一次，切回前台时再检查，避免图形资源不足时反复重建。不要在正常滚动时重建底栏。
+- 用 `node tests/glass-surfaces.cjs http://127.0.0.1:8235` 验证窄屏卡片、搜索与收藏、模拟底栏渲染中断、开关落点和单次提交。末尾加 `webkit` 检查 WebKit，原生触摸事件的取消用 Chromium 复测。
+
 ## 玻璃面板和回退
 
 - [bridge.cpp](bridge.cpp) 输出 spring、material、content。使用 UiUi 的 Spring、GlassMaterialProvider 和 GlassLayers 的滤镜配置函数，调用 IPR 构造背景和前景参数块。返回值指向可复用的静态缓冲区，下一次调用前读取或上传。构建脚本仅在临时目录裁掉无场景树时用不到的 RTTI 查询，并将弹簧入参别名异常改为陷阱。调用端传入独立变量，无文件系统访问。

@@ -307,15 +307,15 @@ html[data-style="tech"][data-glass="on"] :is(.jy-screen, #settings, #jy-palette)
   }
   html[data-style][data-uiui-material] :is(.filters button, .library-view-controls button,
     .js-opt, .js-chip, .style-picker-toggle, .glass-switch button, .settings-trigger, .jy-cmd) {
-    transition: scale .6s var(--lg-release, ease-out), color .15s, background-color .18s, box-shadow .2s;
+    transition: scale .16s var(--lg-release, ease-out), color .15s, background-color .18s, box-shadow .2s;
   }
   html[data-style][data-uiui-material] :is(.filters button, .library-view-controls button,
     .js-opt, .js-chip, .style-picker-toggle, .glass-switch button, .settings-trigger, .jy-cmd):active {
     scale: 1.035 1.065;
-    transition-duration: .17s;
+    transition-duration: .1s;
   }
   html[data-style][data-uiui-material] :is(#settings, #jy-palette)[open] {
-    animation: lg-rise .55s var(--lg-release, ease-out);
+    animation: lg-rise .4s var(--lg-release, ease-out);
   }
 }
 @keyframes lg-rise {
@@ -696,6 +696,12 @@ html[data-style][data-uiui-material] .jy-dock[data-glass-moving] button:is(.on,:
 
 /* Keep real targets, labels and focus rings in place. Hide only the fallback
    material once the corresponding UiUi frame is actually presented. */
+/* The lifted template replaces just the emblem. Keep card text, focus and
+   secondary actions in their original layer. */
+html[data-style][data-uiui-material] [data-uiui-emblem] {
+  opacity: 0;
+  transition: none;
+}
 .jy-control-host::backdrop {
   pointer-events: none;
   background: transparent;
@@ -706,6 +712,7 @@ html[data-style][data-uiui-material] [data-uiui-control] > .jy-choice-lens {
 @media (forced-colors: none) and (not (prefers-contrast: more)) {
   html[data-style][data-uiui-material] .exam-check input[type=checkbox] {
     appearance: none;
+    touch-action: pan-y pinch-zoom;
     flex: none;
     width: 63px;
     height: 28px;
@@ -716,6 +723,10 @@ html[data-style][data-uiui-material] [data-uiui-control] > .jy-choice-lens {
     border-radius: 14px;
     background: rgb(120 120 128 / .28);
     cursor: pointer;
+  }
+  html[data-style][data-uiui-material] .exam-check[data-lg-drag] {
+    user-select: none;
+    -webkit-user-select: none;
   }
   html[data-style][data-uiui-material] .exam-check input:checked { background: #34c759; }
   html[data-style][data-uiui-material] .exam-check input::before {
@@ -729,6 +740,9 @@ html[data-style][data-uiui-material] [data-uiui-control] > .jy-choice-lens {
     box-shadow: 0 1px 4px #0003;
   }
   html[data-style][data-uiui-material] .exam-check input:checked::before { transform: translateX(22px); }
+  html[data-style][data-uiui-material] .exam-check[data-lg-drag] input::before {
+    transform: translateX(var(--uiui-thumb));
+  }
   html[data-style][data-uiui-material] .exam-check input:focus-visible {
     outline: 2px solid var(--focus-ink,var(--accent));
     outline-offset: 3px;
