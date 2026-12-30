@@ -64,7 +64,7 @@ SOFTWARE.
     if (waitForDock || !engine?.start || controls || typeof OffscreenCanvas==='undefined' ||
         !root.hasAttribute('data-uiui-material') ||
         !getComputedStyle(root).getPropertyValue('--uiui-control')) return;
-    controlModule ??= import('./uiui-controls.js?v=20261230-surfaces');
+    controlModule ??= import('./uiui-controls.js?v=20261230-lenses');
     controlModule.then(({mountControls})=>{
       if (animated() && !controls) controls=mountControls(()=>recover('controls'));
     }).catch(error=>console.warn('UiUi controls unavailable',error));
@@ -91,7 +91,7 @@ SOFTWARE.
     // Prioritise the dock on first load. Both hosts import the same binary.
     syncControls(use && !nativeBar?.settled);
     if (!use || nativeBar) return;
-    barModule ??= import('./uiui-tabbar.js?v=20261230-surfaces')
+    barModule ??= import('./uiui-tabbar.js?v=20261230-lenses')
       .catch(error=>console.warn('TabBar fallback',error));
     if (!engine?.start) return;
     barModule.then(module=>{
@@ -422,8 +422,18 @@ SOFTWARE.
     let url;
     try { url = field(w,h,radius,control); } catch { return; }
     if (!url || url === 'data:,') return;
+    const filter = displacement('jy-lg-refract-' + ++serial,url,w,h,
+      control ? Math.min(60, .15 * Math.min(w,h)) * 2 : Math.min(32,Math.min(w,h)));
+    maps.set(panel,{filter,key});
+    panel.style.setProperty('--lg-refract','url(#'+filter.id+')');
+  }
+  function displacement(id,url,w,h,scale,relative=false) {
     const filter = document.createElementNS(svgNS,'filter');
-    filter.id = 'jy-lg-refract-' + ++serial;
+    filter.id = id;
+    if (relative) {
+      filter.setAttribute('primitiveUnits','objectBoundingBox');
+      for (const [k,v] of Object.entries({x:0,y:0,width:1,height:1})) filter.setAttribute(k,v);
+    }
     filter.setAttribute('color-interpolation-filters','sRGB');
     const add = (tag, attrs) => {
       const el = document.createElementNS(svgNS,tag);
@@ -431,10 +441,33 @@ SOFTWARE.
       filter.append(el);
     };
     add('feImage',{href:url,x:0,y:0,width:w,height:h,preserveAspectRatio:'none',result:'sdf'});
-    add('feDisplacementMap',{in:'SourceGraphic',in2:'sdf',xChannelSelector:'R',yChannelSelector:'G',scale:control ? Math.min(60, .15 * Math.min(w,h)) * 2 : Math.min(32,Math.min(w,h))});
+    add('feDisplacementMap',{in:'SourceGraphic',in2:'sdf',xChannelSelector:'R',yChannelSelector:'G',scale});
     svg.append(filter);
-    maps.set(panel,{filter,key});
-    panel.style.setProperty('--lg-refract','url(#'+filter.id+')');
+    return filter;
+  }
+
+  // Share normalised IPR edge fields between repeated surfaces, including
+  // late search results. No per-card observers, canvases or frame loop.
+  const shapes = [
+    ['card',288,140,18,.055], ['rail',300,48,24,.06],
+    ['key',112,44,18,.12], ['icon',44,44,22,.24]
+  ];
+  const shared = new Map();
+  function syncFields() {
+    for (const [name,w,h,r,scale] of shapes) {
+      const prop='--lg-field-'+name;
+      if (!svg.isConnected) {
+        root.style.removeProperty(prop);
+        continue;
+      }
+      if (!shared.has(name)) {
+        let url;
+        try { url=field(w,h,r,false); } catch { continue; }
+        if (!url || url==='data:,') continue;
+        shared.set(name,displacement('jy-glass-'+name,url,1,1,scale,true));
+      }
+      root.style.setProperty(prop,'url(#'+shared.get(name).id+')');
+    }
   }
   const resize = new ResizeObserver(entries => entries.forEach(entry => render(entry.target)));
   function refresh() {
@@ -443,6 +476,7 @@ SOFTWARE.
     resize.disconnect();
     for (const panel of maps.keys()) detach(panel);
     svg.remove();
+    if (!animated()) syncFields();
     for (const prop of ['--uiui-slide','--lg-release']) root.style.removeProperty(prop);
     if (!animated()) return;
     prepare();
@@ -451,6 +485,9 @@ SOFTWARE.
     // WebKit uses the native blur and specular gradients without SVG backdrops.
     if (!window.chrome || !CSS.supports('backdrop-filter','blur(1px)')) return;
     document.body.append(svg);
+    // Wait for the material provider before caching maps. A failed import
+    // still leaves the normal blur and the original controls available.
+    if (engine) syncFields();
     for (const panel of document.querySelectorAll(panels)) resize.observe(panel);
   }
   let pending;

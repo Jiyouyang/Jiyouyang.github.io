@@ -56,6 +56,23 @@ const wk=process.argv[3]==='webkit';
       await first(accent).waitFor();
       await first(accent).evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
       await page.waitForTimeout(600);
+      // A midpoint must actually be reachable. Jumping to either item's
+      // centre or restarting an individual lens cannot satisfy this check.
+      const left=await press('[data-proxy="accent:0"]','lens');
+      const right=await first(accent).boundingBox();
+      const middle=(left.x+left.width/2+right.x+right.width/2)/2;
+      await page.mouse.move(middle,left.y+left.height/2,{steps:4});
+      await page.waitForFunction(x=>{
+        const el=document.querySelector('.jy-control-host[data-uiui-view=lens]');
+        if (!el) return false;
+        const r=el.getBoundingClientRect();
+        const [top,right=top,bottom=top,left=right]=el.style.clipPath.slice(6).split(' round')[0].split(' ').map(parseFloat);
+        return Math.abs(r.left+(r.width+left-right)/2-x)<5 && r.height-top-bottom>52;
+      },middle);
+      assert.equal(await first(accent).getAttribute('aria-pressed'),'false');
+      await page.mouse.move(left.x+left.width/2,left.y+left.height/2);
+      await page.mouse.up();
+      console.log('PASS large lens between two live labels before commit');
       if (wk) {
         await press(accent,'lens');
         await page.mouse.up();

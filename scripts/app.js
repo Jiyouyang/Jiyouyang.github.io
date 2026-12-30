@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-30-glass-lenses', date: '2026-12-30', type: 'improved', content: {
+    'zh-CN': ['按钮和选项用上底栏同款玻璃透镜', ['开启玻璃材质后，按住按钮或卡片图标可看到放大和折射。左右拖动同一排的主题色选项，透镜会跟着手指移动，松手才选定。']],
+    'zh-TW': ['按鈕和選項用上底部列同款玻璃透鏡', ['開啟玻璃材質後，按住按鈕或卡片圖示可看到放大和折射。左右拖曳同一排的主題色選項，透鏡會跟著手指移動，放開才選定。']],
+    en: ['Buttons and options share the tab bar’s glass lens', ['With glass on, press and hold a button or card icon to see the lens magnify and refract it. Drag across a row of theme colors to move the lens, then release to select a color.']],
+    ja: ['ボタンや選択肢に下部バーと同じガラスレンズを採用', ['ガラス効果を有効にし、ボタンやカードのアイコンを長押しすると、レンズによる拡大と屈折が見られます。同じ列のテーマカラーを左右にドラッグするとレンズが指に追従し、指を離すと色が決まります。']]
+  } },
   { id: '2026-12-30-glass-surfaces', date: '2026-12-30', type: 'improved', content: {
     'zh-CN': ['资源卡和搜索结果新增玻璃反馈', ['开启玻璃材质后，按住资源卡、搜索结果或常用项，图标会浮起。模考开关向右拖动开启，向左拖动关闭。修复了图形渲染中断后手机底栏可能变空白的问题。']],
     'zh-TW': ['資源卡和搜尋結果新增玻璃回饋', ['開啟玻璃材質後，按住資源卡、搜尋結果或常用項目，圖示會浮起。模擬考開關向右拖曳開啟，向左拖曳關閉。修正畫面繪製中斷後手機底欄可能變空白的問題。']],

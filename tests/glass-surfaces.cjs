@@ -21,6 +21,9 @@ const wk=process.argv[3]==='webkit';
     const first=s=>p.locator(s).first();
     async function center(el) {
       await el.evaluate(e=>e.scrollIntoView({behavior:'instant',block:'center'}));
+      // The scroll handler cancels a live press. Even on a busy compositor,
+      // let the requested scroll reach the screen before testing the next hit.
+      await el.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
       await p.waitForTimeout(450);
       const r=await el.boundingBox();
       return [r.x+r.width/2,r.y+r.height/2];

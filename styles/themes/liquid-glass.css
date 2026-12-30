@@ -444,13 +444,13 @@ html[data-style="tech"][data-glass="on"][data-theme="dark"] :is(#jy-toast, #libr
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   @media (not (prefers-contrast: more)) and (forced-colors: none) {
     html[data-style][data-uiui-material] :is(#jy-screens, #settings) :is(.js-opt, .js-chip, .swatch, .style-choice, .glass-switch button) {
-      background-color: color-mix(in srgb, var(--surface) 32%, transparent);
-      -webkit-backdrop-filter: blur(1.6px);
-      backdrop-filter: blur(1.6px);
+      background-color: color-mix(in srgb, var(--surface) 68%, transparent);
+      -webkit-backdrop-filter: blur(5px) saturate(var(--uiui-saturation));
+      backdrop-filter: blur(5px) saturate(var(--uiui-saturation)) var(--lg-field-key,);
       text-shadow: 0 0 2px var(--surface);
     }
     html[data-style][data-uiui-material] :is(#jy-screens, #settings) :is(.js-opt, .js-chip, .swatch, .style-choice, .glass-switch button):is(.active,[aria-pressed=true]) {
-      background-color: color-mix(in srgb, var(--accent) 13%, color-mix(in srgb, var(--surface) 38%, transparent));
+      background-color: color-mix(in srgb, var(--accent) 13%, color-mix(in srgb, var(--surface) 70%, transparent));
       box-shadow: inset 0 1px var(--lg-edge-light), inset 0 0 0 1px color-mix(in srgb, var(--accent) 24%, transparent);
     }
     html[data-style="tech"][data-uiui-material] .jy-ink {
@@ -499,18 +499,61 @@ html[data-style="tech"][data-glass="on"][data-theme="dark"] :is(#jy-toast, #libr
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   @media (not (prefers-contrast: more)) and (forced-colors: none) {
     html[data-style][data-uiui-material] {
-      --uiui-fill: color-mix(in srgb, var(--surface) 82%, transparent);
+      --uiui-fill: color-mix(in srgb, var(--surface) 72%, transparent);
       --uiui-edge: inset 0 1px var(--lg-edge-light), inset 0 -1px var(--lg-edge-shade),
         inset 0 0 0 1px var(--lg-hairline), 0 6px 18px -12px rgb(0 0 0 / .28);
     }
     html[data-style][data-uiui-material] :is(.resource-card,.featured-card,.hub-card,.favorite-entry,
         .download-card,.next-step,.notice,.future-slot,.library-dialog,.study-panel,.study-table-scroll,.exam-section,
-        .jp-item,.platform-tabs,.segmented,.library-view-controls > div,.catalog-nav a) {
+        .jp-item,.quick-result,.jt-item,.stat.glass,.js-emptybox,.favorites-empty,.tracker-message:not(:empty),
+        dialog:not(:where(#settings,#jy-palette)),.platform-tabs,.segmented,.library-view-controls > div,.catalog-nav a) {
       background-color: var(--uiui-fill);
       border-color: var(--lg-hairline);
       box-shadow: var(--uiui-edge);
       -webkit-backdrop-filter: blur(8px) saturate(125%);
-      backdrop-filter: blur(8px) saturate(125%);
+      backdrop-filter: blur(8px) saturate(125%) var(--lg-field-card,);
+    }
+
+    /* Use the dock's five-pixel diffusion on compact controls. Keep the
+       primary action pigments, artwork, focus rings and native input UI. */
+    html[data-style][data-uiui-material] :is(.js-search,.jp-bar,.quick-input-wrap,
+        .platform-tabs,.segmented,.strength-options,.library-view-controls > div,
+        .style-picker-toggle,.update-day > summary,.jt-item,.quick-result,.jp-item,
+        .study-panel input:not([type=checkbox],[type=radio],[type=file],[type=range]),
+        .exam-fields input:not([type=checkbox]),select,textarea) {
+      -webkit-backdrop-filter: blur(5px) saturate(var(--uiui-saturation));
+      backdrop-filter: blur(5px) saturate(var(--uiui-saturation)) var(--lg-field-rail,);
+    }
+    html[data-style][data-uiui-material] :is(.hero-action,.download-button,.library-copy-download,
+        .study-button,.library-text-button,.exam-link,.catalog-nav a,.favorites-empty a,.history-chips button,
+        .style-choice,.swatch,.glass-switch button,.js-opt,.js-chip,.jy-ink,
+        .source-badge,.platform-badge,.hub-tag,.featured-tag,.announcement-label,
+        .update-day-count,.update-type,.update-latest,.exam-check input[type=checkbox]) {
+      -webkit-backdrop-filter: blur(5px) saturate(var(--uiui-saturation));
+      backdrop-filter: blur(5px) saturate(var(--uiui-saturation)) var(--lg-field-key,);
+    }
+    html[data-style][data-uiui-material] :is(.library-icon,.jy-star,.back,button.icon,.settings-trigger,
+        .jy-cmd,.jp-esc,.jy-clear,.icon-button,.resource-glyph,.hub-mark,.featured-glyph,
+        .jp-ico,.shortcut-glyph,.brand-mark,.game-mark,.tool-mark) {
+      -webkit-backdrop-filter: blur(5px) saturate(var(--uiui-saturation));
+      backdrop-filter: blur(5px) saturate(var(--uiui-saturation)) var(--lg-field-icon,);
+      box-shadow: inset 0 1px var(--lg-lens-top), inset 0 -1px var(--lg-hairline);
+    }
+    html[data-style][data-uiui-material] :is(.back,.library-icon,.jy-star,.jy-cmd,button.icon,.settings-trigger,
+        .style-picker-toggle,.library-text-button,.study-button:not(.primary),.quick-input-wrap,
+        .exam-fields input:not([type=checkbox]),select,textarea):not(:disabled,[aria-pressed=true]),
+    html[data-style][data-uiui-material] #hero-top .hero-actions a[href="#resources"] {
+      background-color: var(--uiui-fill);
+      background-image: var(--lg-sheen);
+      border-color: var(--lg-hairline);
+    }
+    html[data-style][data-uiui-material] :is(.hero-action,.download-button:not(.jy-fire),.study-button.primary,
+        .library-copy-download,.favorites-empty a,.catalog-nav a,.update-day > summary,.quick-result,
+        .resource-card,.hub-card,.featured-card,.library-dialog,.download-card,.study-panel,.exam-section) {
+      background-image: var(--lg-sheen);
+    }
+    html[data-style][data-uiui-material][data-accent="graphite"] :is(.hero-action.hero-tracker,.download-button:not(.secondary),.study-button.primary) {
+      background-color: color-mix(in srgb, var(--accent) 92%, transparent);
     }
     html[data-style][data-uiui-material] :where(.history-chips button,.tracker-toolbar button,.study-button,.library-icon,.library-text-button,
         .source-badge,.platform-badge,.library-copy-download,.download-button,.hero-action,.style-picker-toggle,.jt-item,

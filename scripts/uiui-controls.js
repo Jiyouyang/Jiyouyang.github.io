@@ -1,14 +1,14 @@
 // Isolate KitGallery's full-page input host, as for the TabBar. One scene is
 // reused for all controls, including controls in dialogs and scrolling sheets.
-import {boot,hostDocument} from './uiui-tabbar.js?v=20261230-surfaces';
+import {boot,hostDocument,paintPage} from './uiui-tabbar.js?v=20261230-lenses';
 const root=document.documentElement;
 const action='button,.back,.hero-action,.download-button,.library-copy-download,.study-button,.library-text-button,.exam-link,.catalog-nav a,.favorites-empty a,#study-notes summary,[role=button]';
 const plain='.back,button.icon,.library-icon,.icon-button,.jy-cmd,.jp-esc,.jy-star,.jy-clear,.score-remove,.exam-link';
 const track='.segmented,.platform-tabs,.strength-options,.glass-switch';
 // Keep large or multi-line links live. Lift their emblem using the same
-// upstream small lens as a chip, without rasterising the full card or row.
-const rows='.resource-card,.hub-card,.featured-card,.favorite-link,.jp-item,.quick-result,.brand,.announcement > summary,.jt-item';
-const emblem='.resource-glyph,.hub-mark,.featured-glyph,.shortcut-glyph,.jp-ico,.brand-mark,.announcement-label,.jt-item > b';
+// upstream Large lens as the dock, without rasterising the full card or row.
+const rows='.resource-card,.hub-card,.featured-card,.favorite-link,.jp-item,.quick-result,.brand,.announcement > summary,.update-day > summary,.jt-item';
+const emblem='.resource-glyph,.hub-mark,.featured-glyph,.shortcut-glyph,.jp-ico,.brand-mark,.announcement-label,.update-day > summary time,.jt-item > b';
 const gutter=16;
 
 // Supply local templates to GalleryCanvas, not form values, images or HTML.
@@ -102,17 +102,28 @@ function paint(ctx,s,i) {
       for (const el of buttons) template(ctx,el,box.left-gutter,box.top-gutter);
       return;
     }
-    ctx.fillStyle=root.dataset.theme==='dark'?'#1c1c1e':'#f5f5f7';
-    ctx.fillRect(0,0,w+32,h+32);
+    // Use the dock's page sampler, excluding the separately projected labels.
+    // Dialogs live above the page, so composite their own surfaces as well.
+    // The dock has its own diffusing platter. For a standalone lens,
+    // diffuse just the background before IPR receives the sharp templates.
+    const region=new DOMRect(box.left-gutter,box.top-gutter,w+32,h+32);
+    const plate=new OffscreenCanvas(Math.ceil(region.width/4),Math.ceil(region.height/4));
+    const background=plate.getContext('2d');
+    background.scale(plate.width/region.width,plate.height/region.height);
+    paintPage(background,region,new Set(buttons));
+    ctx.drawImage(plate,0,0,region.width,region.height);
     ctx.translate(gutter,gutter);
-    // Composite the local surface colours. Keep adjacent choices in the input
-    // to the small lens so their edges refract during a drag.
-    const surfaces=[document.body,target.closest('.jy-screen,.settings-panel,.study-panel,.download-card,.library-dialog'),
-      s.owner,target.closest('.resource-visual,.hub-visual'),s.group];
-    for (const el of surfaces) {
-      if (!el) continue;
-      ctx.fillStyle=getComputedStyle(el).backgroundColor;
-      ctx.fillRect(-gutter,-gutter,w+32,h+32);
+    const dialog=target.closest('dialog');
+    if (dialog) {
+      const layers=[];
+      for (let el=target.parentElement;el;el=el.parentElement) {
+        layers.unshift(el);
+        if (el===dialog) break;
+      }
+      for (const el of layers) {
+        ctx.fillStyle=getComputedStyle(el).backgroundColor;
+        ctx.fillRect(-gutter,-gutter,w+32,h+32);
+      }
     }
     if (kind===1 || kind===3) return;
     for (const el of kind===2 ? buttons : [target]) {
@@ -217,7 +228,7 @@ export function mountControls(onLost) {
       }
       frame.style.transform='translate('+dx+'px,'+dy+'px) scale('+scale+')';
     }
-    const radius=s.kind===0?s.radius:h/2;
+    const radius=Math.min(w,h)/2;
     if (s.kind===3) {
       const pill=(x,y,w,h)=>'M'+(x+h/2)+' '+y+'H'+(x+w-h/2)+'a'+h/2+' '+h/2+' 0 0 1 0 '+h+
         'H'+(x+h/2)+'a'+h/2+' '+h/2+' 0 0 1 0 -'+h+'Z';
@@ -226,7 +237,7 @@ export function mountControls(onLost) {
     if (!frame.dataset.uiuiView) {
       frame.style.zIndex='1000';
       if (s.owner) s.target.setAttribute('data-uiui-emblem','');
-      frame.style.opacity=s.owner?'.82':'1';
+      frame.style.opacity='1';
       s.host.dataset.uiuiControl=frame.dataset.uiuiView=['button','segments','lens','switch'][s.kind];
     }
   }
@@ -241,6 +252,19 @@ export function mountControls(onLost) {
         kind=2;
       else box=new DOMRect(first.left,first.top,last.right-first.left,first.height);
     }
+    // One lifted layer per row. Keep all neighbouring labels at their true
+    // positions so they can enter the lens even between unequal buttons.
+    let strip;
+    if (kind===2 && group) {
+      const row=buttons.map(el=>({el,r:el.getBoundingClientRect()}))
+        .filter(({r})=>Math.abs(r.top+r.height/2-rect.top-rect.height/2)<4)
+        .sort((a,b)=>a.r.left-b.r.left);
+      const left=row[0].r.left,right=row.at(-1).r.right;
+      if (row.length>1 && right-left<=980) {
+        box=new DOMRect(left,rect.top,right-left,rect.height);
+        strip=row.map(({el,r})=>({el,x:r.left+r.width/2,width:r.width}));
+      }
+    }
     if (!box.width || !box.height || box.width>980 || box.height>160) return;
     const width=Math.ceil(box.width)+32,height=Math.ceil(box.height)+32;
     if (target.closest('dialog[open]')) {
@@ -251,7 +275,7 @@ export function mountControls(onLost) {
     const x=kind===3 && contact!=null ? gutter+Math.min(box.width-1,Math.max(1,contact-box.left)) :
       gutter+rect.left-box.left+rect.width/2;
     state={kind,target,owner,group,buttons,box,width,height,x,start:x,pending:kind===1 || kind===3,
-      host:group?.closest('.js-body')||group||owner||target,radius:parseFloat(getComputedStyle(target).borderRadius)||0};
+      strip,host:group?.closest('.js-body')||group||owner||target};
     if (owner?.matches('.featured-card')) state.heading=owner.querySelector('h3');
     frame.style.left=(box.left-gutter)+'px';
     frame.style.top=(box.top-gutter)+'px';
@@ -260,7 +284,8 @@ export function mountControls(onLost) {
     frame.style.width=width+'px';
     frame.style.height=height+'px';
     api._uiui_canvas_size_invalidated(0);
-    api._jy_control(kind,box.width,box.height,buttons.length,kind===3?Number(target.checked):index);
+    api._jy_control(kind,box.width,box.height,buttons.length,kind===3?Number(target.checked):index,
+      x,gutter+rect.height/2,rect.width,rect.height);
     api._uiui_canvas_wake(0);
   }
   const press=guard((event,g)=>{
@@ -287,7 +312,21 @@ export function mountControls(onLost) {
     if (state.kind===1) {
       state.x=gutter+Math.min(state.box.width-1,Math.max(1,e.clientX-state.box.left));
       if (state.tracking) send(1,state.x);
-    } else if (state.target!==g.items[index]) start(g.items[index],g.group,g.items,2);
+    } else {
+      const {strip,box}=state;
+      const target=g.items[index];
+      if (!strip?.some(item=>item.el===target)) {
+        if (state.target!==target) start(target,g.group,g.items,2);
+        return;
+      }
+      const x=Math.max(strip[0].x,Math.min(e.clientX,strip.at(-1).x));
+      const i=Math.max(1,strip.findIndex(item=>item.x>=x));
+      const a=strip[i-1],b=strip[i];
+      const width=a.width+(b.width-a.width)*(x-a.x)/(b.x-a.x || 1);
+      state.target=target;
+      api._jy_move_lens(gutter+x-box.left,gutter+box.height/2,width,box.height);
+      api._uiui_canvas_wake(0);
+    }
   });
   const release=guard((button,event,checked)=>{
     if (!state || state.released) return;
@@ -299,7 +338,7 @@ export function mountControls(onLost) {
     const index=s.buttons.indexOf(button);
     api._jy_release_control(s.kind===3?Number(checked ?? !s.target.checked):Math.max(0,index));
     api._uiui_canvas_wake(0);
-    // A released small lens has no resting label. Reveal the real CTA
+    // A standalone lens has no resting label. Reveal the real CTA
     // immediately. Switches and segments first animate to their new position.
     const delay=s.kind===2 || s.kind===0 ? 0 : 290;
     if (s.owner) s.target.removeAttribute('data-uiui-emblem');

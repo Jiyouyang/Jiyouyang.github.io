@@ -1,7 +1,7 @@
 // Browser inputs for the upstream TabBar. All glass, compositing, lens motion,
 // cutout and icon magnification are rendered by UiUi + IPR inside the frame.
 const root = document.documentElement;
-const version = '20261228-controls';
+const version = '20261230-lenses';
 const base = new URL('./vendor/uiui/', import.meta.url);
 const excluded = 'script,style,link,iframe,dialog,.jy-dock,input,textarea,select,[contenteditable],video,canvas,[hidden]';
 
@@ -17,7 +17,7 @@ export function boot(win) {
 
 // DOM nodes aren't GPU textures. Give GalleryCanvas only the visible page strip
 // behind the bar. Never read form values, remote images or other frames.
-function paintPage(ctx, region) {
+export function paintPage(ctx, region, omit) {
   const body = getComputedStyle(document.body);
   ctx.fillStyle = root.dataset.theme === 'dark' ? '#101216' : '#f5f5f7';
   ctx.fillRect(0,0,region.width,region.height);
@@ -28,7 +28,7 @@ function paintPage(ctx, region) {
   const intersects = r => r.right>region.left && r.left<region.right &&
     r.bottom>region.top && r.top<region.bottom && r.width && r.height;
   function paint(el) {
-    if (el.matches(excluded)) return;
+    if (omit?.has(el) || el.matches(excluded)) return;
     const r=el.getBoundingClientRect();
     if (!intersects(r)) return;
     const css=getComputedStyle(el);

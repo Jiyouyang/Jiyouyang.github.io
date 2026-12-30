@@ -32,7 +32,7 @@ async function checkDockDrag(page, client) {
   if (await dock.getAttribute('data-uiui-bar') !== null) {
     await page.waitForFunction(require('./native-dock.cjs'), 2);
   } else {
-    await page.waitForFunction(() => {
+    await page.waitForFunction(points => {
       const lens = document.querySelector('.jy-dock[data-glass-moving] .jy-choice-lens');
       if (!lens) return false;
       const css = getComputedStyle(lens);
@@ -41,11 +41,15 @@ async function checkDockDrag(page, client) {
       ctx.fillRect(0, 0, 1, 1);
       const alpha = ctx.getImageData(0, 0, 1, 1).data[3];
       const box = lens.getBoundingClientRect();
+      // The padded outer icon is slightly off-centre. Like theme-effects,
+      // preserve the initial grab offset while travelling between buttons.
+      const first = document.querySelector('[data-dock=home]').getBoundingClientRect();
+      const expected = first.left + first.width / 2 + points[2].x - points[0].x;
       const target = document.querySelector('[data-dock=fav]').getBoundingClientRect();
       return css.backdropFilter.includes('#jy-lg-refract-') &&
         Math.abs(box.width - target.width - 16) < 2 && css.pointerEvents === 'none' && alpha > 0 && alpha < 128 &&
-        Math.abs(box.left + box.width / 2 - target.left - target.width / 2) < 4;
-    });
+        Math.abs(box.left + box.width / 2 - expected) < 2;
+    }, points);
   }
   await touch('End');
   await page.locator('[data-dock=fav][aria-current=page]').waitFor();
@@ -84,7 +88,13 @@ async function checkLens(browser) {
     await expectLens('.search');
     await expectLens('.jy-dock');
     await page.waitForFunction(() => document.documentElement.style.getPropertyValue('--uiui-slide'));
-    await page.waitForFunction(() => document.querySelectorAll('feDisplacementMap').length === 5);
+    await page.waitForFunction(() => document.querySelectorAll('filter[id^="jy-lg-refract-"] feDisplacementMap').length === 5 &&
+      document.querySelectorAll('filter[id^="jy-glass-"] feDisplacementMap').length === 4);
+    for (const [selector, field] of [['.hero-tracker','key'],['.resource-card','card'],
+        ['.library-icon','icon'],['.update-day > summary','rail']]) {
+      const filter = (await surface(page, selector))[4];
+      assert.ok(filter.includes('#jy-glass-' + field), [theme, selector, filter].join(' '));
+    }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), theme);
     assert.match((await surface(page, '.jy-dock'))[4], /blur\(5px\)/);
     await checkDockDrag(page, client);
@@ -100,9 +110,11 @@ async function checkLens(browser) {
   await page.locator('.announcement > summary').click();
   await expectLens('.announcement');
   await page.setViewportSize({ width: 1366, height: 844 });
-  await page.waitForFunction(() => document.querySelectorAll('feDisplacementMap').length === 4);
+  await page.waitForFunction(() => document.querySelectorAll('filter[id^="jy-lg-refract-"] feDisplacementMap').length === 4 &&
+    document.querySelectorAll('filter[id^="jy-glass-"] feDisplacementMap').length === 4);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.waitForFunction(() => !document.querySelector('feDisplacementMap'));
+  assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue('--lg-field-card')), '');
   await page.emulateMedia({ reducedMotion: 'no-preference', contrast: 'more' });
   assert.equal((await surface(page, '.site-status'))[4], 'none');
   await page.emulateMedia({ contrast: 'no-preference' });
@@ -115,7 +127,8 @@ async function checkLens(browser) {
     };
   });
   await page.goto(base + '/');
-  await page.waitForFunction(() => document.querySelectorAll('feDisplacementMap').length === 5);
+  await page.waitForFunction(() => document.querySelectorAll('filter[id^="jy-lg-refract-"] feDisplacementMap').length === 5 &&
+      document.querySelectorAll('filter[id^="jy-glass-"] feDisplacementMap').length === 4);
   await checkDockDrag(page, client);
   await page.goto(base + '/phone-tools.html');
   await expectLens('.jy-dock');

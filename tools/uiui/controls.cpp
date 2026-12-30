@@ -42,6 +42,7 @@ extern "C" {
 EMSCRIPTEN_KEEPALIVE void jy_clear_control() {
     if (lens) lens->forceUnliftWithoutAnimations();
     if (control) control->removeFromSuperview();
+    if (button) button->removeFromSuperview();
     control.reset();
     segments.reset();
     button.reset();
@@ -51,8 +52,16 @@ EMSCRIPTEN_KEEPALIVE void jy_clear_control() {
     content->layer()->setContent(nullptr);
 }
 
+// TabBar::updateMaterial uses the item height and a 16pt expansion on
+// both axes. Move the same lens over a strip of actual web item templates.
+EMSCRIPTEN_KEEPALIVE void jy_move_lens(double x, double y, double width, double height) {
+    if (!lens || segments || toggle) return;
+    lens->setLensGeometry({x, y}, {width, height}, {width + 16, height + 16});
+}
+
 // The adapter provides a 16pt gutter for the lifted material.
-EMSCRIPTEN_KEEPALIVE void jy_control(int kind, double width, double height, int count, int selected) {
+EMSCRIPTEN_KEEPALIVE void jy_control(int kind, double width, double height, int count, int selected,
+                                    double x, double y, double itemWidth, double itemHeight) {
     jy_clear_control();
     const ipr::Rect box{16, 16, width, height};
     const ipr::Rect full{0, 0, width + 32, height + 32};
@@ -69,18 +78,26 @@ EMSCRIPTEN_KEEPALIVE void jy_control(int kind, double width, double height, int 
         segments->setSegments(std::move(items));
         segments->setSelectedSegmentIndex(selected);
         lens = segments->liquidLensView();
-    } else if (kind == 2) {
-        lens = std::make_shared<LiquidLensView>(LiquidLensStyle::Small);
+    } else if (kind == 2 || kind == 0) {
+        lens = std::make_shared<LiquidLensView>(LiquidLensStyle::Large);
         control = lens;
         lens->setFrame(full);
         scene->addSubview(lens);
         // Separate the template from the backdrop, like TabBar's selected
         // content. Replaying the framebuffer into itself is invalid in WebGL.
         content->setFrame(full);
-        content->layer()->setContent(makeGalleryImageContent(full.size, [](GalleryCanvas &) { drawControl(-2); }));
+        if (kind == 0) {
+            button = std::make_shared<Button>(ButtonType::System);
+            button->setFrame(box);
+            content->addSubview(button);
+            button->setImage(image(box.size, 0));
+            button->layoutIfNeeded();
+        } else {
+            content->layer()->setContent(makeGalleryImageContent(full.size, [](GalleryCanvas &) { drawControl(-2); }));
+        }
         lens->setLiftedContent(content->layer());
         lens->setWarpsContentBelow(false);
-        lens->setLensGeometry({width / 2 + 16, height / 2 + 16}, box.size, {width + 20, height + 12});
+        jy_move_lens(x, y, itemWidth, itemHeight);
         lens->setLifted(true);
     } else if (kind == 3) {
         toggle = std::make_shared<Switch>();
@@ -89,20 +106,12 @@ EMSCRIPTEN_KEEPALIVE void jy_control(int kind, double width, double height, int 
         scene->addSubview(toggle);
         toggle->setOn(selected != 0);
         lens = toggle->liquidLensView();
-    } else {
-        button = std::make_shared<Button>(ButtonType::System);
-        control = button;
-        button->setFrame(box);
-        scene->addSubview(button);
-        button->setImage(image(box.size, 0));
-        button->setHighlighted(true);
     }
     control->layoutIfNeeded();
 }
 
 EMSCRIPTEN_KEEPALIVE void jy_release_control(int selected) {
     if (toggle) toggle->setOn(selected != 0, true);
-    else if (button) button->setHighlighted(false);
     else if (segments) segments->setSelectedSegmentIndex(selected, true);
     else if (lens) lens->setLifted(false);
 }
