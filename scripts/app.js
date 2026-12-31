@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2026-12-31-site-audit', date: '2026-12-31', type: 'improved', content: {
+    'zh-CN': ['搜索结果立即可读，手机设置选中后保留焦点', ['减少首页、工具页、下载页和模考表格加载时的跳动。收藏只提示一次，用键盘切换平台时省去过渡动画。']],
+    'zh-TW': ['搜尋結果立即可讀，手機設定選取後保留焦點', ['減少首頁、工具頁、下載頁和模擬考表格載入時的跳動。收藏只提示一次，用鍵盤切換平台時略過轉場動畫。']],
+    en: ['Search results appear immediately and mobile settings keep focus', ['Reduced layout shifts on the home, tools, downloads and mock exam pages. Saving a favorite shows one notification. Keyboard navigation switches platforms instantly.']],
+    ja: ['検索結果をすぐに表示し、スマホの設定で選択後もフォーカスを維持', ['ホーム、ツール、ダウンロード、模試の表で読み込み時のずれを軽減しました。お気に入りの通知は一度だけ表示し、キーボードでのプラットフォーム切り替えは即時に反映します。']]
+  } },
   { id: '2026-12-30-glass-lenses', date: '2026-12-30', type: 'improved', content: {
     'zh-CN': ['按钮和选项用上底栏同款玻璃透镜', ['开启玻璃材质后，按住按钮或卡片图标可看到放大和折射。左右拖动同一排的主题色选项，透镜会跟着手指移动，松手才选定。']],
     'zh-TW': ['按鈕和選項用上底部列同款玻璃透鏡', ['開啟玻璃材質後，按住按鈕或卡片圖示可看到放大和折射。左右拖曳同一排的主題色選項，透鏡會跟著手指移動，放開才選定。']],

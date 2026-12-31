@@ -31,6 +31,11 @@
     const OFFLINE = typeof window.__JYBASE === 'string'; // single-file preview bundle
     const originalStyle = root.dataset.style === 'tech';
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    // Keyboard shortcuts may activate buttons through click(), which loses
+    // the original key event. A new pointer always restores direct feedback.
+    let keyboard = false;
+    listen(window, 'keydown', () => { keyboard = true; }, true);
+    listen(window, 'pointerdown', () => { keyboard = false; }, true);
     const isMac = /Mac|iPhone|iPad/i.test(navigator.userAgentData?.platform || navigator.platform || '');
     const MOD = isMac ? '⌘' : 'Ctrl';
     const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -81,10 +86,10 @@
         kOpen: 'コマンドパレットを開く', kMove: '前 / 次のカード', kFav: '選択中のカードをお気に入り', kTheme: 'ライト / ダークを切り替え', kTab: 'ダウンロード先を切り替え', kHome: 'ホームへ戻る', kHelp: 'このヘルプを表示'
       }
     };
-    Object.assign(WORDS['zh-CN'], { favOn: '已加入我的常用', favOff: '已移出我的常用', clear: '清除筛选', recent: '最近访问', kArrows: '方向键在卡片间移动', kBack: '返回上一级' });
-    Object.assign(WORDS['zh-TW'], { favOn: '已加入我的常用', favOff: '已移出我的常用', clear: '清除篩選', recent: '最近造訪', kArrows: '方向鍵在卡片間移動', kBack: '返回上一層' });
-    Object.assign(WORDS.en, { favOn: 'Added to your shortcuts', favOff: 'Removed from your shortcuts', clear: 'Clear filters', recent: 'Recently opened', kArrows: 'Move between cards', kBack: 'Go back one level' });
-    Object.assign(WORDS.ja, { favOn: 'よく使うに追加しました', favOff: 'よく使うから外しました', clear: '絞り込みを解除', recent: '最近開いた', kArrows: 'カード間を移動', kBack: '一つ前のページへ' });
+    Object.assign(WORDS['zh-CN'], { clear: '清除筛选', recent: '最近访问', kArrows: '方向键在卡片间移动', kBack: '返回上一级' });
+    Object.assign(WORDS['zh-TW'], { clear: '清除篩選', recent: '最近造訪', kArrows: '方向鍵在卡片間移動', kBack: '返回上一層' });
+    Object.assign(WORDS.en, { clear: 'Clear filters', recent: 'Recently opened', kArrows: 'Move between cards', kBack: 'Go back one level' });
+    Object.assign(WORDS.ja, { clear: '絞り込みを解除', recent: '最近開いた', kArrows: 'カード間を移動', kBack: '一つ前のページへ' });
     Object.assign(WORDS['zh-CN'], { dHome: '首页', dSearch: '搜索', dFav: '常用', dSet: '设置', dNav: '快捷导航' });
     Object.assign(WORDS['zh-TW'], { dHome: '首頁', dSearch: '搜尋', dFav: '常用', dSet: '設定', dNav: '快速導覽' });
     Object.assign(WORDS.en, { dHome: 'Home', dSearch: 'Search', dFav: 'Saved', dSet: 'Settings', dNav: 'Quick navigation' });
@@ -397,7 +402,7 @@
       if (at < 0) at = direction > 0 ? cards.findIndex(card => card.getBoundingClientRect().bottom > 90) - 1 : cards.length;
       const next = cards[Math.min(cards.length - 1, Math.max(0, at + direction))];
       next.focus({ preventScroll: true });
-      next.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      next.scrollIntoView({ block: 'center', behavior: 'instant' });
     }
     function moveCard(direction) {
       const cur = document.activeElement, cards = visibleCards().filter(card => card !== cur);
@@ -413,7 +418,7 @@
       }
       if (!best) return;
       best.focus({ preventScroll: true });
-      best.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      best.scrollIntoView({ block: 'center', behavior: 'instant' });
     }
     listen(window, 'keydown', event => {
       if (event.isComposing || event.keyCode === 229) return;
@@ -430,6 +435,7 @@
         }
         return;
       }
+      if (shortcut && event.repeat) { event.preventDefault(); event.stopImmediatePropagation(); return; }
       if (shortcut && !event.altKey && !event.shiftKey) {
         if (palette?.open || !anyDialogOpen()) { event.preventDefault(); event.stopImmediatePropagation(); togglePalette(); }
         return;
@@ -535,13 +541,16 @@
       if (!originalStyle) observe(MutationObserver, sync).observe(root, { attributes: true, attributeFilter: ['lang'] });
       const tabs = $('.platform-tabs');
       if (tabs) observe(MutationObserver, sync).observe(tabs, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
+      const flashes = new WeakMap();
       listen(card, 'click', event => {
+        if (keyboard || reducedMotion.matches || root.dataset.glass === 'on') return;
         const a = event.target.closest('.download-button');
         if (!a) return;
         a.classList.remove('jy-fire');
         void a.offsetWidth;
         a.classList.add('jy-fire');
-        later(() => a.classList.remove('jy-fire'), 900);
+        clearTimeout(flashes.get(a));
+        flashes.set(a, later(() => a.classList.remove('jy-fire'), 300));
       });
       onExit(() => {
         bar.remove();
@@ -565,19 +574,23 @@
       }
       listen(document, 'click', event => {
         const host = event.target.closest?.(targets);
-        if (!host || host.disabled || reducedMotion.matches) return;
+        if (!host || host.disabled || keyboard || reducedMotion.matches) return;
         if (event.isTrusted && matchMedia('(pointer: coarse)').matches) { try { navigator.vibrate?.(6); } catch {} }
         // Sliders keep their own selection animation and haptic tick.
         if (root.dataset.glass === 'on') return; // KitGallery buttons use highlight feedback.
         if (host.closest('.jy-dock, .platform-tabs, .segmented, .jy-inked')) return;
         $$(':scope > .jy-sweep', host).forEach(node => node.remove());
-        const needsPosition = getComputedStyle(host).position === 'static';
+        const needsPosition = host.classList.contains('jy-sweep-host') || getComputedStyle(host).position === 'static';
         if (needsPosition) host.classList.add('jy-sweep-host');
         const sweep = document.createElement('span');
         sweep.className = 'jy-sweep';
         sweep.setAttribute('aria-hidden', 'true');
         host.append(sweep);
-        const done = () => { sweep.remove(); if (needsPosition) host.classList.remove('jy-sweep-host'); };
+        const done = () => {
+          if (sweep.parentNode !== host) return;
+          sweep.remove();
+          if (needsPosition) host.classList.remove('jy-sweep-host');
+        };
         sweep.addEventListener('animationend', done, { once: true });
         later(done, 1000);
       }, true);
@@ -650,18 +663,41 @@
       ink.setAttribute('aria-hidden', 'true');
       group.prepend(ink);
       const buttons = () => $$('button', group);
-      let first = true, queued = 0;
+      let queued = 0, previous, geometry, motion;
       const place = () => {
         queued = 0;
         const on = buttons().find(activeTest);
-        if (!on || !on.offsetWidth) { ink.style.opacity = '0'; return; }
-        if (first) { ink.style.transition = 'none'; }
+        if (!on || !on.offsetWidth) {
+          motion?.cancel();
+          ink.style.opacity = '0';
+          previous = geometry = null;
+          return;
+        }
+        const x = on.offsetLeft, y = on.offsetTop, w = on.offsetWidth, h = on.offsetHeight;
+        const key = [x,y,w,h].join('/');
+        if (on === previous && key === geometry) return;
+        // Sample an interrupted transition before replacing it. Set layout once,
+        // then animate only the transform from the previous visible bounds.
+        const from = previous && previous !== on && !keyboard && !reducedMotion.matches &&
+          ink.animate && ink.getBoundingClientRect();
+        motion?.cancel();
         ink.style.opacity = '1';
-        ink.style.width = on.offsetWidth + 'px';
-        ink.style.height = on.offsetHeight + 'px';
-        ink.style.transform = 'translate(' + on.offsetLeft + 'px,' + on.offsetTop + 'px)';
-        if (first) { ink.offsetWidth; ink.style.transition = ''; first = false; }
+        ink.style.width = w + 'px';
+        ink.style.height = h + 'px';
+        const to = 'translate(' + x + 'px,' + y + 'px)';
+        ink.style.transform = to;
+        if (from?.width && from.height) {
+          const end = ink.getBoundingClientRect();
+          if (!end.width || !end.height) return;
+          const start = 'translate(' + (x + from.left - end.left) + 'px,' + (y + from.top - end.top) +
+            'px) scale(' + from.width / end.width + ',' + from.height / end.height + ')';
+          motion = ink.animate([{transform:start},{transform:to}],{duration:200,easing:'cubic-bezier(.2,.8,.2,1)'});
+        }
+        previous = on;
+        geometry = key;
       };
+      onExit(() => motion?.cancel());
+      listen(reducedMotion, 'change', () => motion?.cancel());
       const schedule = () => { if (!queued) queued = nextFrame(place); };
       observe(MutationObserver, schedule).observe(group, { subtree: true, attributes: true, attributeFilter: ['class', 'aria-pressed', 'aria-selected'] });
       observe(MutationObserver, schedule).observe(group, { subtree: true, childList: true, characterData: true });
@@ -703,9 +739,9 @@
       let cleanup;
       function resetSwap() {
         clearTimeout(cleanup);
+        cleanup = undefined;
         for (const el of parts) {
           el.classList.remove('jy-swap');
-          el.style.removeProperty('--swap-i');
         }
       }
       onExit(() => { resetSwap(); group.removeAttribute('data-instant'); });
@@ -722,11 +758,14 @@
         from = to;
         if (reducedMotion.matches || group.hasAttribute('data-instant')) return;
         void group.offsetWidth;
-        parts.forEach((el, i) => {
-          el.style.setProperty('--swap-i', String(i));
-          el.classList.add('jy-swap');
-        });
-        cleanup = later(resetSwap, 900);
+        parts.forEach(el => el.classList.add('jy-swap'));
+        // Slow frames can start after a wall-clock timeout. Wait for this
+        // run's actual CSS animation and ignore superseded or cancelled runs.
+        const run = cleanup = later(resetSwap, 1500);
+        const swap = parts[0]?.getAnimations?.().find(a => a.animationName === 'jy-swap');
+        swap?.finished.then(() => {
+          if (cleanup === run) resetSwap();
+        }, () => {});
       }, true);
       const area = $('#platform-title')?.closest('section, main') || document.body;
       let x0 = 0, y0 = 0, t0 = 0;
@@ -784,13 +823,6 @@
       listen(document, 'click', event => { if (event.target.closest('[data-category]')) later(save, 0); }, true);
       listen(box, 'input', () => { clearTimeout(timer); timer = later(save, 250); });
     }
-    listen(document, 'click', event => {
-      const button = event.target.closest?.('[data-library-action="favorite"]');
-      if (!button) return;
-      const id = button.dataset.entryId;
-      later(() => toast(t(favIds().includes(id) ? 'favOn' : 'favOff')), 60);
-    }, true);
-
     /* ------------------------------------------------------------ chrome */
     /* ------------------------------------------------------------ dock screens (App Store-style tabs) */
     const SCREEN_KEYS = ['home', 'search', 'fav', 'set'];
@@ -929,11 +961,27 @@
           return;
         }
         const opt = event.target.closest('[data-proxy]');
-        if (opt) { const [kind, i] = opt.dataset.proxy.split(':'); $('.js-body', opt.closest('.jy-screen'))._proxy[kind][Number(i)]?.click(); later(refreshScreen, 80); return; }
+        if (opt) {
+          const [kind, i] = opt.dataset.proxy.split(':');
+          const source = opt.closest('.js-body')._proxy[kind][Number(i)];
+          if (!source || source.disabled) return;
+          source.click();
+          // Keep the actual button, focus and pointer capture alive. A language
+          // change separately refreshes the translated labels via the observer.
+          for (const item of $$('button', opt.parentElement)) {
+            item.setAttribute('aria-pressed', String(item === opt));
+          }
+          return;
+        }
         const row = event.target.closest('a.jp-item[data-id]');
         if (row) { rememberVisit(row.dataset.id); if (cur === 1) window.JYLibrary.rememberSearch(searchQuery); }
       });
-      observe(MutationObserver, () => later(refreshScreen, 90)).observe(root, { attributes: true, attributeFilter: ['lang'] });
+      let renderedLanguage = root.lang;
+      observe(MutationObserver, () => {
+        if (root.lang === renderedLanguage) return;
+        renderedLanguage = root.lang;
+        refreshScreen();
+      }).observe(root, { attributes: true, attributeFilter: ['lang'] });
     }
     function refreshScreen() {
       if (!layer || cur < 1) return;
@@ -1160,7 +1208,7 @@
         nextFrame(() => {
           ticking = false;
           const y = scrollY, delta = y - last;
-          if (Math.abs(delta) > 6) { dock.classList.toggle('away', delta > 0 && y > 160); last = y; }
+          if (Math.abs(delta) > 6) { dock.classList.toggle('away', delta > 0 && y > 160 && !dock.matches(':has(:focus-visible)')); last = y; }
           if (y < 80 || innerHeight + y >= root.scrollHeight - 40) dock.classList.remove('away');
           sync();
         });
@@ -1168,7 +1216,10 @@
       restoreScreen();
       sync();
       listen(document, 'focusout', () => later(() => { if (!typingTarget(document.activeElement)) dock.classList.remove('away'); }, 50));
-      listen(document, 'focusin', event => { if (typingTarget(event.target) && !event.target.closest('dialog')) dock.classList.add('away'); });
+      listen(document, 'focusin', event => {
+        if (dock.contains(event.target)) dock.classList.remove('away');
+        else if (typingTarget(event.target) && !event.target.closest('dialog')) dock.classList.add('away');
+      });
     }
 
     /* ------------------------------------------------------------ modern layer: aurora, ticker, nav state */
@@ -1289,27 +1340,27 @@
       }
     }, { passive: true });
 
-    /* Cards fade/slide in as they scroll into view, staggered within each batch. */
+    /* Static cards gently settle on first view. */
     function wireReveal() {
       if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
       const selector = '.resource-card, .hub-card, .featured-card, .favorite-entry, .next-step';
       root.classList.add('jy-reveal');
-      // Replays every time: a card re-arms once it is fully off-screen and animates again on re-entry,
-      // sliding in from whichever edge (top or bottom) it arrives from.
+      // One gentle arrival for static cards. Never conceal a working link
+      // while the observer catches up, or replay on filtering and scrolling.
       const io = observe(IntersectionObserver, entries => {
-        const middle = innerHeight / 2;
-        entries.filter(e => !e.isIntersecting && e.target.classList.contains('jy-in')).forEach(e => e.target.classList.remove('jy-in'));
-        entries.filter(e => e.isIntersecting && e.intersectionRatio >= 0.06 && !e.target.classList.contains('jy-in'))
-          .sort((x, y) => x.boundingClientRect.top - y.boundingClientRect.top || x.boundingClientRect.left - y.boundingClientRect.left)
-          .forEach((entry, i, all) => {
-            const fromTop = entry.boundingClientRect.top < middle - 40 && entry.boundingClientRect.bottom < innerHeight;
-            const order = fromTop ? all.length - 1 - i : i;
-            entry.target.style.setProperty('--ri', String(Math.min(order, 9)));
-            entry.target.style.setProperty('--ey', fromTop ? '-26px' : '26px');
-            entry.target.classList.add('jy-in');
-          });
-      }, { rootMargin: '0px 0px -5% 0px', threshold: [0, 0.06] });
+        for (const {target, isIntersecting} of entries) {
+          if (!isIntersecting) continue;
+          io.unobserve(target);
+          if (keyboard || target.matches(':focus-within')) target.dataset.rv = 'instant';
+          target.classList.add('jy-in');
+        }
+      });
       function watchCard(card) {
+        if (card.matches('.resource-card,.favorite-entry')) {
+          card.dataset.rv = 'instant';
+          card.classList.add('jy-in');
+          return;
+        }
         card.dataset.rv = '1';
         io.observe(card);
       }
@@ -1433,9 +1484,6 @@
       $$('[data-ink],[data-n],[data-rv],[data-key],.jy-swap,.jy-in').forEach(el => {
         for (const key of ['ink','rv','key','n']) delete el.dataset[key];
         el.classList.remove('jy-inked','jy-in','jy-swap');
-        el.style.removeProperty('--swap-i');
-        el.style.removeProperty('--ri');
-        el.style.removeProperty('--ey');
       });
       $$(panels).forEach(el => {
         for (const key of ['--mx','--my','--rx','--ry']) el.style.removeProperty(key);

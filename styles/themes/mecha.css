@@ -92,7 +92,7 @@ html[data-style="mecha"] .count { font-family: ui-monospace, monospace; color: v
 
 /* Layered armor panels; full-card focus outlines remain unclipped. */
 html[data-style="mecha"] :is(.featured-card,.resource-card,.hub-card,.download-card) { border: 1px solid var(--line); border-radius: 5px 22px 5px 5px; background: var(--surface); box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s, border-color .2s; }
-html[data-style="mecha"] :is(.featured-card,.resource-card,.hub-card):hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 5px 0 var(--soft), 0 16px 32px #1b252f15; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { html[data-style="mecha"] :is(.featured-card,.resource-card,.hub-card):hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 5px 0 var(--soft), 0 16px 32px #1b252f15; } }
 html[data-style="mecha"] :is(.featured-grid,.resource-grid,.hub-grid) { gap: 22px; }
 html[data-style="mecha"] .featured-card { min-height: 285px; padding: 30px; }
 html[data-style="mecha"] .featured-card::before { background: linear-gradient(135deg, transparent 0 70%, var(--mecha-hairline) 70.2% 70.5%, transparent 70.7%), linear-gradient(110deg, var(--surface), var(--wash)); }
@@ -144,7 +144,7 @@ html[data-style="mecha"] .download-actions { flex-wrap: wrap; gap: 10px; }
 html[data-style="mecha"] .download-button { min-height: 44px; max-width: 100%; border-radius: 4px 12px 4px 4px; padding: 11px 18px; font-size: 13px; line-height: 20px; font-weight: 650; justify-content: center; }
 html[data-style="mecha"] .download-actions .download-button { white-space: normal; }
 html[data-style="mecha"] .download-button svg { flex: none; }
-html[data-style="mecha"] .download-button:hover { box-shadow: 3px 3px 0 var(--soft); transform: translateY(-2px); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { html[data-style="mecha"] .download-button:hover { box-shadow: 3px 3px 0 var(--soft); transform: translateY(-2px); } }
 html[data-style="mecha"] :is(.notice,.next-step) { background: var(--surface); border-radius: 4px; border: 1px solid var(--line); }
 html[data-style="mecha"] footer { border-top: 1px solid var(--line); color: var(--muted); }
 html[data-style="mecha"] footer a { color: var(--accent); }

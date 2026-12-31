@@ -346,7 +346,8 @@ SOFTWARE.
       e.preventDefault(); e.stopImmediatePropagation(); blocked = null;
     } else if (!e.detail && !e.isTrusted && !gesture && !e.target.closest('.jy-dock')) {
       const g = locate(e);
-      if (g && !g.group.contains(overlay)) {
+      if (g && !g.group.hasAttribute('data-instant') && !g.button.matches(':focus-visible') &&
+          !g.group.contains(overlay)) {
         const end = g.boxes[g.items.indexOf(g.button)];
         present(g.group,g.boxes[g.items.findIndex(b => b.matches(active))] || end,end,false);
       }

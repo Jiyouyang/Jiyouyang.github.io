@@ -119,7 +119,7 @@ html[data-style="tech"] :is(.resource-card, .hub-card, .featured-card, .download
   content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .25s;
   background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--sig) 15%, transparent), transparent 62%);
 }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html[data-style="tech"] :is(.resource-card, .hub-card, .featured-card, .favorite-entry):hover {
     transform: translateY(-3px);
     border-color: var(--sig);
@@ -177,7 +177,7 @@ html[data-style="tech"] .hero {
 }
 html[data-style="tech"] .hero::before { display: none; }
 html[data-style="tech"] .eyebrow {
-  font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: 3px; color: var(--sig-ink); margin: 0 0 22px;
+  font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--sig-ink); margin: 0 0 22px;
 }
 html[data-style="tech"] .eyebrow::before { content: "// "; opacity: .65; }
 html[data-style="tech"] .hero h1 {
@@ -201,7 +201,7 @@ html[data-style="tech"] .hero-action {
   clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
   transition: transform .2s, filter .2s;
 }
-html[data-style="tech"] .hero-action:hover { transform: translateY(-2px); filter: brightness(1.1); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { html[data-style="tech"] .hero-action:hover { transform: translateY(-2px); filter: brightness(1.1); } }
 html[data-style="tech"] .stats { display: none; }
 
 /* Index hero: two columns with the HUD readout injected by tech.js */
@@ -273,14 +273,7 @@ html[data-style="tech"] .search svg { color: var(--sig-ink); }
 
 /* ---------- resource / hub cards ---------- */
 html[data-style="tech"] .resource-grid { gap: 18px; counter-reset: jy-mod; }
-html[data-style="tech"] .resource-card { counter-increment: jy-mod; animation: jy-rise .55s cubic-bezier(.2, .7, .2, 1) both; }
-html[data-style="tech"] .resource-grid > :nth-child(1) .resource-card, html[data-style="tech"] .resource-grid > :nth-child(1) { animation-delay: .02s; }
-html[data-style="tech"] .resource-grid > :nth-child(2) .resource-card, html[data-style="tech"] .resource-grid > :nth-child(2) { animation-delay: .06s; }
-html[data-style="tech"] .resource-grid > :nth-child(3) .resource-card, html[data-style="tech"] .resource-grid > :nth-child(3) { animation-delay: .1s; }
-html[data-style="tech"] .resource-grid > :nth-child(4) .resource-card, html[data-style="tech"] .resource-grid > :nth-child(4) { animation-delay: .14s; }
-html[data-style="tech"] .resource-grid > :nth-child(5) .resource-card, html[data-style="tech"] .resource-grid > :nth-child(5) { animation-delay: .18s; }
-html[data-style="tech"] .resource-grid > :nth-child(6) .resource-card, html[data-style="tech"] .resource-grid > :nth-child(6) { animation-delay: .22s; }
-html[data-style="tech"] .resource-grid > :nth-child(n + 7) .resource-card, html[data-style="tech"] .resource-grid > :nth-child(n + 7) { animation-delay: .26s; }
+html[data-style="tech"] .resource-card { counter-increment: jy-mod; }
 
 html[data-style="tech"] :is(.resource-visual, .hub-visual) {
   position: relative; display: flex; align-items: center; justify-content: flex-start; overflow: hidden;
@@ -320,7 +313,7 @@ html[data-style="tech"] .resource-body { padding: 20px 22px 22px; }
 html[data-style="tech"] .resource-tag, html[data-style="tech"] .hub-tag { font-family: var(--mono); font-size: 10.5px; letter-spacing: 1.6px; color: var(--sig-ink); font-weight: 600; }
 html[data-style="tech"] .resource-tag::before, html[data-style="tech"] .hub-tag::before { content: "▸ "; }
 html[data-style="tech"] .resource-arrow, html[data-style="tech"] .hub-arrow { font-family: var(--mono); color: var(--muted); transition: transform .2s, color .2s; }
-html[data-style="tech"] a:hover > .resource-body .resource-arrow, html[data-style="tech"] .hub-card:hover .hub-arrow { color: var(--sig-ink); transform: translateX(3px); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { html[data-style="tech"] a:hover > .resource-body .resource-arrow, html[data-style="tech"] .hub-card:hover .hub-arrow { color: var(--sig-ink); transform: translateX(3px); } }
 html[data-style="tech"] .resource-card h3 { font-size: 20px; font-weight: 750; letter-spacing: -.01em; margin: 12px 0 8px; }
 html[data-style="tech"] .hub-body h3 { font-weight: 800; letter-spacing: -.02em; }
 html[data-style="tech"] .resource-card p { font-size: 13px; line-height: 1.75; }
@@ -391,7 +384,7 @@ html[data-style="tech"] .download-button {
   font-family: var(--mono); font-size: 12.5px; font-weight: 700; letter-spacing: .5px;
   clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
 }
-html[data-style="tech"] .download-button:hover { box-shadow: none; filter: brightness(1.12); transform: translateY(-2px); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { html[data-style="tech"] .download-button:hover { box-shadow: none; filter: brightness(1.12); transform: translateY(-2px); } }
 html[data-style="tech"] .download-button.secondary { background: var(--tint-strong); color: var(--sig-ink); }
 html[data-style="tech"] .notice { border-radius: var(--r); border: 1px solid var(--line); border-left: 2px solid var(--sig); background: color-mix(in srgb, var(--surface) 80%, transparent); }
 html[data-style="tech"] .next-step { border-radius: var(--r); }
@@ -429,11 +422,6 @@ html[data-style="tech"] .quick-result, html[data-style="tech"] .history-chips bu
 html[data-style="tech"] .quick-result[aria-selected="true"], html[data-style="tech"] .quick-result:hover { border-color: var(--sig); background: var(--tint); }
 html[data-style="tech"] :is(.quick-footer, .quick-group-head h3, .quick-group-label) { font-family: var(--mono); }
 html[data-style="tech"] #library-toast { border-radius: 2px; font-family: var(--mono); border: 1px solid var(--sig); }
-html[data-style="tech"] .hero > * { animation: jy-rise .7s cubic-bezier(.2, .7, .2, 1) both; }
-html[data-style="tech"] .hero > :nth-child(2) { animation-delay: .06s; }
-html[data-style="tech"] .hero > :nth-child(3) { animation-delay: .12s; }
-html[data-style="tech"] .hero > :nth-child(4) { animation-delay: .18s; }
-html[data-style="tech"] .hero > :nth-child(5) { animation-delay: .24s; }
 @media (prefers-reduced-motion: reduce) {
   html[data-style="tech"] *, html[data-style="tech"] *::before, html[data-style="tech"] *::after { animation: none !important; transition: none !important; }
 }
@@ -496,16 +484,15 @@ html[data-style="tech"] :is(.resource-card, .hub-card, .favorite-entry) {
     linear-gradient(to top right, transparent calc(50% - .6px), var(--edge) calc(50% - .6px), var(--edge) calc(50% + .6px), transparent calc(50% + .6px)) 100% 0 / var(--cut) var(--cut) no-repeat,
     color-mix(in srgb, var(--surface) 88%, transparent);
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: border-color .25s, background-color .25s, transform .5s cubic-bezier(.2, .8, .2, 1);
-  will-change: transform;
+  transition: border-color .25s, background-color .25s, transform .24s cubic-bezier(.2, .8, .2, 1);
 }
 html[data-style="tech"] .featured-card { --cut: 30px; border-radius: 0; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
   background: linear-gradient(to top right, transparent calc(50% - .6px), var(--sig) calc(50% - .6px), var(--sig) calc(50% + .6px), transparent calc(50% + .6px)) 100% 0 / var(--cut) var(--cut) no-repeat, color-mix(in srgb, var(--surface) 88%, transparent);
-  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: border-color .25s, transform .5s cubic-bezier(.2, .8, .2, 1); }
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: border-color .25s, transform .24s cubic-bezier(.2, .8, .2, 1); }
 html[data-style="tech"] .favorite-entry { --cut: 12px; }
 html[data-style="tech"] :is(.resource-card, .hub-card, .featured-card, .favorite-entry):focus-visible { outline: 2px solid var(--focus-ink); outline-offset: -5px; }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html[data-style="tech"] :is(.resource-card, .hub-card, .favorite-entry, .featured-card):hover {
     --edge: var(--sig);
     transform: perspective(900px) translateY(-4px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
@@ -524,30 +511,23 @@ html[data-style="tech"] :is(.resource-visual, .hub-visual)::before {
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--sig) 26%, transparent) 55%, color-mix(in srgb, var(--sig) 60%, transparent) 99%, transparent);
   transform: translateX(-110%); opacity: 0; border-radius: 0; inset: 0 auto 0 0; filter: none; backdrop-filter: none;
 }
-@media (hover: hover) {
-  html[data-style="tech"] :is(.resource-card, .hub-card):hover :is(.resource-visual, .hub-visual)::before { animation: jy-scan .9s cubic-bezier(.45, 0, .2, 1) both; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html[data-style="tech"] :is(.resource-card, .hub-card):hover :is(.resource-visual, .hub-visual)::before { animation: jy-scan .26s cubic-bezier(.45, 0, .2, 1) both; }
   html[data-style="tech"] :is(.resource-card, .hub-card):hover .resource-glyph, html[data-style="tech"] :is(.resource-card, .hub-card):hover .hub-mark { transform: scale(1.07); box-shadow: 0 0 28px color-mix(in srgb, var(--sig) 42%, transparent), inset 0 0 14px color-mix(in srgb, var(--sig) 18%, transparent); }
-  html[data-style="tech"] .resource-card:hover .resource-visual::after { letter-spacing: 3px; color: var(--sig-ink); }
+  html[data-style="tech"] .resource-card:hover .resource-visual::after { color: var(--sig-ink); }
 }
-html[data-style="tech"] :is(.resource-glyph, .hub-mark) { transition: transform .3s cubic-bezier(.3, 1.4, .5, 1), box-shadow .3s; }
-html[data-style="tech"] .resource-visual::after { transition: letter-spacing .35s, color .25s; }
+html[data-style="tech"] :is(.resource-glyph, .hub-mark) { transition: transform .22s cubic-bezier(.3, 1.4, .5, 1), box-shadow .22s; }
+html[data-style="tech"] .resource-visual::after { transition: color .2s; }
 
 /* domain line draws itself on hover */
 html[data-style="tech"] :is(.resource-domain, .hub-domain) {
   border-top: 0; position: relative;
   background: linear-gradient(var(--sig), var(--sig)) 0 0 / 0 1px no-repeat, repeating-linear-gradient(90deg, var(--line-strong) 0 4px, transparent 4px 8px) 0 0 / 100% 1px no-repeat;
-  transition: background-size .5s cubic-bezier(.2, .8, .2, 1);
+  transition: background-size .24s cubic-bezier(.2, .8, .2, 1);
 }
-@media (hover: hover) { html[data-style="tech"] :is(.resource-card, .hub-card):hover :is(.resource-domain, .hub-domain) { background-size: 100% 1px, 100% 1px; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { html[data-style="tech"] :is(.resource-card, .hub-card):hover :is(.resource-domain, .hub-domain) { background-size: 100% 1px, 100% 1px; }
 }
 
-/* staged reveal (only when tech.js turned it on) */
-html.jy-reveal[data-style="tech"] :is(.resource-card, .hub-card, .featured-card, .favorite-entry, .next-step):not(.jy-in) { opacity: 0; }
-html.jy-reveal[data-style="tech"] :is(.resource-card, .hub-card, .featured-card, .favorite-entry, .next-step).jy-in {
-  animation: jy-enter .62s cubic-bezier(.2, .8, .2, 1) backwards !important; animation-delay: calc(var(--ri, 0) * 60ms) !important;
-}
-html.jy-reveal[data-style="tech"] .library-entry:has(> a:not(.jy-in)) .entry-actions { opacity: 0; }
-html[data-style="tech"] .entry-actions { transition: opacity .3s .15s; }
 @media (prefers-reduced-motion: reduce) {
   html[data-style="tech"] :is(.resource-card, .hub-card, .favorite-entry, .featured-card) { transform: none !important; }
   html[data-style="tech"] :is(.resource-card, .hub-card):hover :is(.resource-visual, .hub-visual)::before { animation: none; }
@@ -570,9 +550,18 @@ html[data-style="tech"][data-theme="dark"] { color-scheme: dark; }
 html[data-style="tech"] .nav.path-bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; }
 html[data-style="tech"] header .path-bar:has(.jy-cmd) { grid-template-columns: auto minmax(0, 1fr) auto; }
 
-/* Reserve the HUD's slot until tech.js mounts it, so the stacked mobile layout doesn't jump. */
+/* Reserve the desktop HUD and ticker until theme-effects mounts them. */
+@media (min-width: 901px) {
+  html[data-style="tech"] #hero-top:not(:has(.hud))::after {
+    content: ""; grid-column: 2; grid-row: 1 / span 6; height: 272px;
+  }
+}
+html[data-style="tech"] main:has(#favorites-section):not(:has(.jy-ticker))::before {
+  content: ""; display: block; height: 74px; margin: 8px 0 10px;
+}
+/* Reserve the HUD's slot until theme-effects mounts it, so the stacked mobile layout doesn't jump. */
 @media (max-width: 900px) {
-  html[data-style="tech"] #hero-top:not(:has(.hud))::after { content: ""; display: block; height: 272px; }
+  html[data-style="tech"] #hero-top:not(:has(.hud))::after { content: ""; display: block; height: 272px; margin-top: 38px; }
 }
 
 /* ==========================================================================
@@ -587,7 +576,7 @@ html[data-style="tech"] .jy-dock { display: none; }
     background: color-mix(in srgb, var(--surface) 90%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
     border: 1px solid var(--line-strong); border-radius: 2px; box-shadow: 0 10px 34px rgba(0, 0, 0, .28), 0 0 0 1px color-mix(in srgb, var(--sig) 10%, transparent);
     clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
-    transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .25s;
+    transition: transform .24s cubic-bezier(.2, .8, .2, 1), opacity .25s;
   }
   html[data-style="tech"] .jy-dock.away { transform: translateY(calc(100% + 24px)); opacity: 0; pointer-events: none; }
   html[data-style="tech"] .jy-dock button {
@@ -761,7 +750,7 @@ html[data-style="tech"] .jy-dock { display: none; }
 html[data-style="tech"] #jy-screens { display: none; }
 @media (max-width: 700px), (pointer: coarse) and (max-width: 960px) and (max-height: 700px) {
   html[data-style="tech"] .jy-dock { z-index: 100; }
-  html[data-style="tech"] #jy-screens { display: block; position: fixed; inset: 0; z-index: 91; pointer-events: none; visibility: hidden; transition: visibility 0s .5s; }
+  html[data-style="tech"] #jy-screens { display: block; position: fixed; inset: 0; z-index: 91; pointer-events: none; visibility: hidden; transition: visibility 0s .26s; }
   html[data-style="tech"] #jy-screens.open { pointer-events: auto; visibility: visible; transition-delay: 0s; }
   html[data-style="tech"] .jy-screen {
     position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
@@ -769,7 +758,7 @@ html[data-style="tech"] #jy-screens { display: none; }
     background-color: var(--bg);
     background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
     background-size: 44px 44px; background-attachment: local;
-    transition: transform .5s cubic-bezier(.2, .85, .25, 1), opacity .4s; will-change: transform;
+    transition: transform .26s cubic-bezier(.2, .85, .25, 1), opacity .18s;
   }
   html[data-style="tech"] .jy-screen[data-pos="right"] { transform: translateX(100%); }
   html[data-style="tech"] .jy-screen[data-pos="left"] { transform: translateX(-26%); opacity: 0; }
@@ -798,12 +787,12 @@ html[data-style="tech"] #jy-screens { display: none; }
 
   /* rows */
   html[data-style="tech"] .js-list { display: grid; gap: 8px; margin-top: 8px; }
-  html[data-style="tech"] .jy-row { display: flex; align-items: stretch; gap: 8px; animation: jy-row-in .5s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--ri, 0) * 35ms); }
+  html[data-style="tech"] .jy-row { display: flex; align-items: stretch; gap: 8px; animation: jy-row-in .18s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(min(var(--ri, 0), 4) * 18ms); }
   html[data-style="tech"] .jy-row .jp-item { flex: 1; min-width: 0; padding: 10px 12px; background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--line); border-radius: 2px; transition: border-color .2s, transform .12s; }
   html[data-style="tech"] .jy-row .jp-item:active { border-color: var(--sig); transform: scale(.985); }
   html[data-style="tech"] .jy-row .jp-meta { display: none; }
   html[data-style="tech"] .jy-star { flex: none; width: 52px; display: grid; place-items: center; cursor: pointer; color: var(--muted); background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--line); border-radius: 2px; transition: color .2s, border-color .2s, transform .15s; }
-  html[data-style="tech"] .jy-star svg { width: 22px; height: 22px; fill: transparent; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; transition: fill .2s, transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+  html[data-style="tech"] .jy-star svg { width: 22px; height: 22px; fill: transparent; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; transition: fill .2s, transform .24s cubic-bezier(.3, 1.6, .5, 1); }
   html[data-style="tech"] .jy-star[aria-pressed="true"] { color: var(--sig-ink); border-color: color-mix(in srgb, var(--sig) 55%, transparent); }
   html[data-style="tech"] .jy-star[aria-pressed="true"] svg { fill: var(--sig); transform: scale(1.12) rotate(-8deg); filter: drop-shadow(0 0 6px var(--sig)); }
   html[data-style="tech"] .jy-star:active { transform: scale(.9); }
@@ -847,12 +836,12 @@ html[data-style="tech"] .jt-set { display: flex; gap: 12px; padding-right: 12px;
 html[data-style="tech"] .jt-item { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px 7px 8px; white-space: nowrap; text-decoration: none; color: var(--ink); font: 600 13px var(--mono);
   background: color-mix(in srgb, var(--surface) 70%, transparent); border: 1px solid var(--line-strong); border-radius: 999px; transition: border-color .2s, color .2s, transform .2s; }
 html[data-style="tech"] .jt-item b { display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; font: 700 10.5px var(--mono); color: var(--sig-ink); background: var(--tint); border-radius: 999px; }
-html[data-style="tech"] .jt-item:hover { color: var(--sig-ink); border-color: var(--sig); transform: translateY(-2px); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { html[data-style="tech"] .jt-item:hover { color: var(--sig-ink); border-color: var(--sig); transform: translateY(-2px); } }
 @media (prefers-reduced-motion: reduce) { html[data-style="tech"] .jy-ticker { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } html[data-style="tech"] .jt-track { animation: none; }
 }
 
 /* condensed nav once the page scrolls */
-html[data-style="tech"] .nav { transition: background .3s, box-shadow .3s, border-color .3s; }
+html[data-style="tech"] .nav { transition: background .22s, box-shadow .22s, border-color .22s; }
 html.jy-scrolled[data-style="tech"] .nav { background: color-mix(in srgb, var(--bg) 78%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); box-shadow: 0 1px 0 var(--line-strong), 0 10px 30px color-mix(in srgb, #000 14%, transparent); }
 
 /* bento: first card of every six is double-wide with a horizontal layout (wide screens, card view only) */
@@ -879,15 +868,12 @@ html[data-style="tech"] header.hero:not(#hero-top) > .eyebrow { grid-area: eyebr
 html[data-style="tech"] header.hero:not(#hero-top) > h1 {
   grid-area: title; margin: 2px 0 6px; text-align: left; font-size: clamp(40px, 5.6vw, 72px); line-height: 1.04; letter-spacing: -1.5px;
   background: linear-gradient(95deg, var(--ink) 30%, var(--sig) 78%, var(--sig2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
-  animation: jy-title-in .9s cubic-bezier(.2, .8, .2, 1) both;
 }
 html[data-style="tech"] header.hero:not(#hero-top) > p:not(.eyebrow) { grid-area: intro; margin: 0; text-align: left; max-width: 34em; }
 html[data-style="tech"] header.hero:not(#hero-top) > .status { grid-area: status; justify-self: start; margin: 14px 0 0; }
 @media (max-width: 900px) {
   html[data-style="tech"] header.hero:not(#hero-top) { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "mark eyebrow" "title title" "intro intro" "status status"; padding: 98px 0 34px; column-gap: 16px; row-gap: 8px; }
   html[data-style="tech"] header.hero:not(#hero-top) > :is(.game-mark, .tool-mark) { width: 68px; height: 68px; align-self: center; }
-}
-@media (prefers-reduced-motion: reduce) { html[data-style="tech"] header.hero:not(#hero-top) > h1 { animation: none; }
 }
 
 /* ==========================================================================
@@ -910,24 +896,12 @@ html[data-style="tech"] .download-actions, html[data-style="tech"] .download-uti
 html[data-style="tech"] .download-utilities { margin-top: 12px; align-items: start; }
 html[data-style="tech"] .download-button { width: 100%; justify-content: flex-start; gap: 10px; padding: 15px 22px; }
 html[data-style="tech"] .download-button[data-host]::after { content: attr(data-host); margin-left: auto; padding-left: 14px; font-size: 10.5px; font-weight: 500; letter-spacing: .3px; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-html[data-style="tech"] .download-button.jy-fire { background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .3) 50%, transparent 70%); background-size: 250% 100%; animation: jy-fire .8s cubic-bezier(.3, .7, .2, 1); }
+html[data-style="tech"] .download-button.jy-fire { background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .3) 50%, transparent 70%); background-size: 250% 100%; animation: jy-fire .24s cubic-bezier(.3, .7, .2, 1); }
 html[data-style="tech"] .download-button:active { transform: translateY(1px) scale(.992); filter: brightness(.95); }
 
-/* Sub-page hero: staged rise */
+/* Keep headings and actions readable on the first frame. */
 @media (prefers-reduced-motion: no-preference) {
-  html[data-style="tech"] header.hero:not(#hero-top) > :not(h1) { animation: jy-hero-rise .7s cubic-bezier(.2, .8, .2, 1) both; }
-  html[data-style="tech"] header.hero:not(#hero-top) > :nth-child(1) { animation-delay: 0ms; }
-  html[data-style="tech"] header.hero:not(#hero-top) > :nth-child(2) { animation-delay: 70ms; }
-  html[data-style="tech"] header.hero:not(#hero-top) > :nth-child(4) { animation-delay: 220ms; }
-  html[data-style="tech"] header.hero:not(#hero-top) > :nth-child(5) { animation-delay: 300ms; }
   html[data-style="tech"] .status-dot { animation: jy-led 2.6s ease-in-out infinite; }
-}
-
-/* Section heads: scrubbed by scroll where supported */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    html[data-style="tech"] .section-head { animation: jy-head linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-}
 }
 
 @media (max-width: 650px) {
@@ -943,7 +917,7 @@ html[data-style="tech"] .jy-sweep-host { position: relative; }
 html[data-style="tech"] .jy-sweep {
   position: absolute; inset: 0; z-index: 4; border-radius: inherit; pointer-events: none; background-repeat: no-repeat; background-size: 200% 100%;
   background-image: linear-gradient(100deg, transparent 38%, color-mix(in srgb, var(--sig) 15%, transparent) 46.5%, rgba(255, 255, 255, .26) 50%, color-mix(in srgb, var(--sig) 15%, transparent) 53.5%, transparent 62%);
-  animation: jy-sweep .8s cubic-bezier(.45, .1, .25, 1) both;
+  animation: jy-sweep .24s cubic-bezier(.45, .1, .25, 1) both;
 }
 html[data-style="tech"] :is(.resource-card, .featured-card, .hub-card, .hero-action, .library-copy-download, .library-text-button, .platform-tabs button, .filters button) { transition-property: scale, transform, filter, background-color, border-color, box-shadow, color; }
 html[data-style="tech"] :is(.resource-card, .featured-card, .hub-card):active { scale: .985; }
@@ -973,7 +947,7 @@ html[data-style="tech"] :is(.hero-action, .library-copy-download, .library-text-
 
 /* Arrows: same box for → and ↗ so mixed internal/external cards keep one baseline */
 html[data-style="tech"] :is(.resource-arrow, .hub-arrow) { display: inline-flex; align-items: center; justify-content: flex-end; height: 20px; line-height: 1; }
-html[data-style="tech"] a[href^="http"]:hover > .resource-body .resource-arrow, html[data-style="tech"] a[href^="http"].hub-card:hover .hub-arrow { transform: translate(3px, -3px); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { html[data-style="tech"] a[href^="http"]:hover > .resource-body .resource-arrow, html[data-style="tech"] a[href^="http"].hub-card:hover .hub-arrow { transform: translate(3px, -3px); } }
 
 /* Focus, dark-mode contrast, and JY//OS material controls. */
 html[data-style="tech"] :is(.hero-action, .download-button):focus-visible {
@@ -1100,4 +1074,14 @@ html[data-style="tech"] .library-entry > .hub-card :is(.hub-body h3, .hub-tag) {
     width: var(--tablet-content);
   }
   html[data-style="tech"] body .nav { padding-inline: max(var(--tablet-edge), (100% - var(--tablet-content)) / 2); }
+}
+
+/* Match the copy controls' 44px row, gap and margin before hydration. */
+html[data-style="tech"] .download-content:has(.download-button):not(:has(.download-utilities))::after {
+  content: ""; display: block; height: 56px;
+}
+@media (max-width: 650px) {
+  html[data-style="tech"] .download-content:has(.download-button:not([hidden]) ~ .download-button:not([hidden])):not(:has(.download-utilities))::after {
+    height: 114px;
+  }
 }

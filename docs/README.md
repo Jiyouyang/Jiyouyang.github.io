@@ -2,6 +2,8 @@
 
 [项目首页](../README.md) · [现行交接规则](../CODEX_HANDOFF.md) · [回滚说明](ROLLBACK.md) · [交接文档整理说明](HANDOFF_SIMPLIFICATION.md)
 
+[2026-12-31 全站设计检查、23 个技能的适用范围与回归方法](site-audit-2026-12-31.md)
+
 ## 按任务找文件
 
 | 要做的事 | 先看这里 | 需要一并检查 |

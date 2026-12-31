@@ -406,12 +406,6 @@
     document.body.append(copyDialog);
     copyDialog.querySelector('button').onclick = () => copyDialog.close();
     if ($('#resource-grid')) {
-      const section = document.createElement('section');
-      section.id = 'favorites-section';
-      section.className = 'section favorites-section';
-      section.setAttribute('aria-labelledby', 'favorites-title');
-      section.innerHTML = '<div class="section-head"><div><h2 id="favorites-title"></h2><p class="favorites-intro"></p></div><button type="button" id="organize-favorites" class="library-text-button" aria-pressed="false"></button></div><div id="favorites-grid" class="favorites-grid"></div><p class="favorites-storage"></p>';
-      $('main').prepend(section);
       const controls = document.createElement('div');
       controls.className = 'library-view-controls';
       controls.innerHTML = '<span data-library-text="view"></span><div role="group" aria-labelledby="library-view-label"><button type="button" data-library-view="cards" data-library-text="cards"></button><button type="button" data-library-view="list" data-library-text="list"></button></div>';
