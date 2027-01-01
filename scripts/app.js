@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2027-01-01-glass-sheets', date: '2027-01-01', type: 'improved', content: {
+    'zh-CN': ['JY//OS 玻璃面板更易阅读', ['主站和液态玻璃版开启玻璃材质后，设置、搜索和常用面板背后的文字更模糊，胶囊按钮的圆角也更完整。']],
+    'zh-TW': ['JY//OS 玻璃面板更易閱讀', ['主站和液態玻璃版開啟玻璃材質後，設定、搜尋和常用面板背後的文字更模糊，膠囊按鈕的圓角也更完整。']],
+    en: ['Easier-to-read JY//OS glass panels', ['With glass enabled on the main site or Liquid Glass edition, Settings, Search and Favorites blur the text behind them more strongly. Pill buttons now have smooth, rounded ends.']],
+    ja: ['JY//OS のガラスパネルが読みやすくなりました', ['メインサイトと液体ガラス版でガラス効果を有効にすると、設定・検索・お気に入りの背後にある文字がよりぼやけます。カプセル型ボタンの丸みも自然になりました。']]
+  } },
   { id: '2027-01-01-glass-glide', date: '2027-01-01', type: 'improved', content: {
     'zh-CN': ['玻璃选项条滑动更舒缓', ['切换下载平台、分类、设置和底栏时，透镜滑动和回弹稍慢，更容易看清折射。点选立即生效，拖动依然跟手。']],
     'zh-TW': ['玻璃選項列滑動更舒緩', ['切換下載平台、分類、設定和底部列時，透鏡滑動和回彈稍慢，更容易看清折射。點選立即生效，拖曳依然跟手。']],

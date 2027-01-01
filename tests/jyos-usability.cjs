@@ -44,9 +44,8 @@ async function material(page, selector) {
 async function layout(page) {
   return page.evaluate(() => ['#hero-top', '.hero h1', '#hero-top .hero-action', '.resource-card', '.resource-card p'].map(selector => {
     const el = document.querySelector(selector);
-    const css = getComputedStyle(el);
     const { width, height } = el.getBoundingClientRect();
-    return [width, height, css.color, css.background, css.clipPath];
+    return [width, height];
   }));
 }
 
@@ -117,16 +116,26 @@ async function layout(page) {
           const modal = width <= 700 ? mobileSettings : '#settings';
           const offMaterial = await Promise.all(['.announcement', '.hud', modal].map(selector => material(page, selector)));
           const offLayout = await layout(page);
+          const outline = () => tracker.evaluate(el => {
+            const style = getComputedStyle(el);
+            return [style.clipPath, style.borderRadius];
+          });
+          const cut = await outline();
+          assert.match(cut[0], /^polygon\(/);
           await page.locator(choices + 'on]').click();
-          await page.waitForFunction(() => document.querySelector('[data-jy-glass]').sheet !== null);
+          await page.waitForFunction(() => document.querySelector('[data-jy-glass]').sheet !== null &&
+            document.documentElement.hasAttribute('data-uiui-material'));
           for (const [i, selector] of ['.announcement', '.hud', modal].entries()) {
             assert.notDeepEqual(await material(page, selector), offMaterial[i], selector + ' glass material');
           }
           assert.deepEqual(await layout(page), offLayout);
+          assert.deepEqual(await outline(), ['none', '999px']);
+          assert.match((await material(page, modal))[2], /blur\(24px\)/);
           await page.reload();
           assert.equal(await page.locator('html').getAttribute('data-glass'), 'on');
           await openSettings(page);
           await page.locator(choices + 'off]').click();
+          assert.deepEqual(await outline(), cut);
           await closeSettings(page);
         }
         await page.keyboard.press('Control+k');

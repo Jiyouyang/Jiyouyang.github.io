@@ -173,7 +173,7 @@ async function checkLens(browser) {
               buttons.map(button => getComputedStyle(button).backgroundImage));
             assert.deepEqual(buttonBackgrounds, ['none', 'none', 'none', 'none']);
           }
-          const blur = theme === 'tech' ? 'blur(4px)' : 'blur(16px)';
+          const blur = theme === 'tech' ? 'blur(24px)' : 'blur(16px)';
           await page.waitForFunction(({ target, blur }) =>
             getComputedStyle(document.querySelector(target)).backdropFilter.includes(blur), { target: modal, blur });
           const after = await surface(page, modal);

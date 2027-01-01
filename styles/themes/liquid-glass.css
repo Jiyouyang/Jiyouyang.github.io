@@ -791,3 +791,21 @@ html[data-style][data-uiui-material] [data-uiui-control] > .jy-choice-lens {
     outline-offset: 3px;
   }
 }
+
+/* Full-screen sheets keep their very clear tint but blur strongly, so page
+   headlines behind them dissolve into soft colour and do not compete. */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  /* WebKit can reject even a negated unknown preference. The positive
+     reduced-transparency rule above disables the filter itself. */
+  @media (not (prefers-contrast: more)) and (forced-colors: none) {
+    html[data-style="tech"][data-glass="on"] :is(#settings, #jy-palette, .jy-screen) {
+      --lg-blur: 24px;
+    }
+  }
+}
+/* A capsule button cannot also keep the theme's cut corners. */
+@media (not (prefers-contrast: more)) and (forced-colors: none) {
+  html[data-style="tech"][data-uiui-material] :is(.hero-action, .download-button, .library-copy-download, .study-button, .library-text-button, .settings-trigger, .jy-cmd) {
+    clip-path: none;
+  }
+}
