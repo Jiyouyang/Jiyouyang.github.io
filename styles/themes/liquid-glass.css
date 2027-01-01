@@ -297,7 +297,7 @@ html[data-style="tech"][data-glass="on"] :is(.jy-screen, #settings, #jy-palette)
   html[data-style][data-uiui-material] :is(.segmented, .platform-tabs, .jy-dock, .jy-dock.pressing)::before {
     transform: none;
     translate: calc(var(--lg-at, var(--lg-index)) * var(--lg-step)) 0;
-    transition: translate .28s var(--uiui-slide, ease-out), background-color .2s;
+    transition: translate .35s var(--uiui-slide, ease-out), background-color .2s;
   }
   html[data-style][data-uiui-material] :is(.segmented, .platform-tabs, .jy-dock)[data-lg-drag]::before {
     transition: none;

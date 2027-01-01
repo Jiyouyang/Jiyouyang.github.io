@@ -691,7 +691,8 @@
           if (!end.width || !end.height) return;
           const start = 'translate(' + (x + from.left - end.left) + 'px,' + (y + from.top - end.top) +
             'px) scale(' + from.width / end.width + ',' + from.height / end.height + ')';
-          motion = ink.animate([{transform:start},{transform:to}],{duration:200,easing:'cubic-bezier(.2,.8,.2,1)'});
+          const duration = root.hasAttribute('data-uiui-material') ? 250 : 200;
+          motion = ink.animate([{transform:start},{transform:to}],{duration,easing:'cubic-bezier(.2,.8,.2,1)'});
         }
         previous = on;
         geometry = key;

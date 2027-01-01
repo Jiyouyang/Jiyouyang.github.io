@@ -1,6 +1,6 @@
 // Isolate KitGallery's full-page input host, as for the TabBar. One scene is
 // reused for all controls, including controls in dialogs and scrolling sheets.
-import {boot,hostDocument,paintPage} from './uiui-tabbar.js?v=20261230-lenses';
+import {boot,hostDocument,paintPage,selectionClock} from './uiui-tabbar.js?v=20270101-glide';
 const root=document.documentElement;
 const action='button,.back,.hero-action,.download-button,.library-copy-download,.study-button,.library-text-button,.exam-link,.catalog-nav a,.favorites-empty a,#study-notes summary,[role=button]';
 const plain='.back,button.icon,.library-icon,.icon-button,.jy-cmd,.jp-esc,.jy-star,.jy-clear,.score-remove,.exam-link';
@@ -139,7 +139,8 @@ function paint(ctx,s,i) {
   } finally { ctx.restore(); }
 }
 
-export function mountControls(onLost) {
+export function mountControls(onLost,step) {
+  const clock=selectionClock();
   const frame=document.createElement('iframe');
   frame.tabIndex=-1;
   frame.inert=true;
@@ -154,6 +155,7 @@ export function mountControls(onLost) {
   }
   function reset() {
     clearTimeout(timer);
+    clock.direct();
     frame.getAnimations().forEach(animation=>animation.cancel());
     frame.style.clipPath='inset(50%)';
     frame.style.transform='none';
@@ -206,8 +208,11 @@ export function mountControls(onLost) {
       // The first tick after resize updates the native scene hit-test bounds.
       s.pending=false;
       s.tracking=true;
-      send(0,s.start);
-      if (s.x!==s.start) send(1,s.x);
+      // UiUi only lifts an indicator that starts on the selected segment.
+      // Anchor there and move to the pressed label without committing it.
+      const anchor=s.anchor??s.start;
+      send(0,anchor);
+      if (s.x!==anchor) send(1,s.x);
     }
     const ptr=api._jy_control_bounds();
     if (!ptr) return;
@@ -235,13 +240,18 @@ export function mountControls(onLost) {
       frame.style.clipPath='path("'+pill(tx,ty,tw,th)+pill(x,y,w,h)+'")';
     } else frame.style.clipPath='inset('+y+'px '+(s.width-x-w)+'px '+(s.height-y-h)+'px '+x+'px round '+radius+'px)';
     if (!frame.dataset.uiuiView) {
+      // A resized canvas first paints the OLD selection. Keep the web lens
+      // moving until UiUi has moved too. Never replay a late frame after a tap.
+      if (s.releaseButton && performance.now()-s.releasedAt>150) return reset();
+      if (s.fromX!=null && Math.abs(x+w/2-s.fromX)<2) return;
       frame.style.zIndex='1000';
       if (s.owner) s.target.setAttribute('data-uiui-emblem','');
       frame.style.opacity='1';
       s.host.dataset.uiuiControl=frame.dataset.uiuiView=['button','segments','lens','switch'][s.kind];
+      if (s.releaseButton) release(s.releaseButton);
     }
   }
-  function start(target,group,buttons,kind,owner,contact) {
+  function start(target,group,buttons,kind,owner,contact,selected=-1) {
     reset();
     const rect=target.getBoundingClientRect();
     const index=buttons.indexOf(target);
@@ -266,6 +276,9 @@ export function mountControls(onLost) {
       }
     }
     if (!box.width || !box.height || box.width>980 || box.height>160) return;
+    const origin=strip?.find(item=>item.el===buttons[selected]);
+    const dest=strip?.find(item=>item.el===target);
+    const travel=origin && origin!==dest ? {origin,dest} : null;
     const width=Math.ceil(box.width)+32,height=Math.ceil(box.height)+32;
     if (target.closest('dialog[open]')) {
       if (!frame.showPopover) return;
@@ -275,7 +288,7 @@ export function mountControls(onLost) {
     const x=kind===3 && contact!=null ? gutter+Math.min(box.width-1,Math.max(1,contact-box.left)) :
       gutter+rect.left-box.left+rect.width/2;
     state={kind,target,owner,group,buttons,box,width,height,x,start:x,pending:kind===1 || kind===3,
-      strip,host:group?.closest('.js-body')||group||owner||target};
+      travel,strip,host:group?.closest('.js-body')||group||owner||target};
     if (owner?.matches('.featured-card')) state.heading=owner.querySelector('h3');
     frame.style.left=(box.left-gutter)+'px';
     frame.style.top=(box.top-gutter)+'px';
@@ -284,8 +297,16 @@ export function mountControls(onLost) {
     frame.style.width=width+'px';
     frame.style.height=height+'px';
     api._uiui_canvas_size_invalidated(0);
-    api._jy_control(kind,box.width,box.height,buttons.length,kind===3?Number(target.checked):index,
-      x,gutter+rect.height/2,rect.width,rect.height);
+    // Use the previous selection for the resting lens. The pointer still
+    // lands on the requested item, so UiUi animates between the two labels.
+    const initial=kind===1 && selected>=0 ? selected : index;
+    if (kind===1) clock.begin();
+    if (initial!==index || travel) {
+      state.fromX=gutter+(travel ? origin.x-box.left : (initial+.5)*box.width/buttons.length);
+      if (kind===1) state.anchor=state.fromX;
+    }
+    api._jy_control(kind,box.width,box.height,buttons.length,kind===3?Number(target.checked):initial,
+      travel ? gutter+origin.x-box.left : x,gutter+rect.height/2,travel ? origin.width : rect.width,rect.height);
     api._uiui_canvas_wake(0);
   }
   const press=guard((event,g)=>{
@@ -298,7 +319,7 @@ export function mountControls(onLost) {
     const target=owner?owner.querySelector(emblem):hit;
     if (!target || (owner && !target.textContent.trim())) return;
     const kind=check?3:g?.group.matches(track)?1:g?2:target.matches(plain)?0:2;
-    start(target,g?.group,g?.items||[target],kind,owner,event.target===check?event.clientX:null);
+    start(target,g?.group,g?.items||[target],kind,owner,event.target===check?event.clientX:null,g?.selected);
   });
   const move=guard((e,g,index)=>{
     if (!state || state.released || state.group!==g?.group) return;
@@ -309,6 +330,9 @@ export function mountControls(onLost) {
       }
       return;
     }
+    clock.direct();
+    state.fromX=null;
+    state.travel=null;
     if (state.kind===1) {
       state.x=gutter+Math.min(state.box.width-1,Math.max(1,e.clientX-state.box.left));
       if (state.tracking) send(1,state.x);
@@ -331,16 +355,26 @@ export function mountControls(onLost) {
   const release=guard((button,event,checked)=>{
     if (!state || state.released) return;
     const s=state;
+    // A quick tap may end before the first WebGL frame. Queue only the
+    // visual release. The real button is activated immediately by the page.
+    if (button && s.group && !frame.dataset.uiuiView) {
+      s.releaseButton=button;
+      s.releasedAt=performance.now();
+      timer=setTimeout(cancel,150);
+      return;
+    }
     if (s.pending || !frame.dataset.uiuiView) return reset();
+    clearTimeout(timer);
     if (event && !(s.owner || s.target.closest('.exam-check') || s.target).contains(event.target)) return reset();
     s.released=true;
+    if (s.kind===1) clock.settle();
     if (s.tracking) { send(2,s.x); s.tracking=false; }
     const index=s.buttons.indexOf(button);
-    api._jy_release_control(s.kind===3?Number(checked ?? !s.target.checked):Math.max(0,index));
+    if (!s.travel) api._jy_release_control(s.kind===3?Number(checked ?? !s.target.checked):Math.max(0,index));
     api._uiui_canvas_wake(0);
     // A standalone lens has no resting label. Reveal the real CTA
     // immediately. Switches and segments first animate to their new position.
-    const delay=s.kind===2 || s.kind===0 ? 0 : 290;
+    const delay=s.kind===1 || s.strip ? 360 : s.kind===3 ? 290 : 0;
     if (s.owner) s.target.removeAttribute('data-uiui-emblem');
     frame.animate([{opacity:frame.style.opacity},{opacity:0}],{duration:160,delay,fill:'forwards'});
     timer=setTimeout(cancel,delay+180);
@@ -401,7 +435,26 @@ export function mountControls(onLost) {
     win.uiuiAppearance=root.dataset.theme;
     win.jyPaint=(ctx,i)=>paint(ctx,state,i);
     const request=win.requestAnimationFrame.bind(win);
-    win.requestAnimationFrame=draw=>request(guard(time=>{ draw.call(win,time); show(); }));
+    win.requestAnimationFrame=draw=>request(guard(time=>{
+      // Unequal-width choices use the same UiUi spring over their actual
+      // label centres. Direct manipulation cancels this path on first move.
+      const s=state, travel=s?.travel;
+      if (travel) {
+        travel.start??=time;
+        const {origin,dest}=travel;
+        const elapsed=time-travel.start;
+        const t=elapsed>=350 ? 1 : step(0,0,1,.5,.85,elapsed/1000)[0];
+        api._jy_move_lens(gutter+origin.x+(dest.x-origin.x)*t-s.box.left,gutter+s.box.height/2,
+          origin.width+(dest.width-origin.width)*t,s.box.height);
+        if (elapsed>=350) {
+          s.travel=null;
+          if (s.released) api._jy_release_control(0);
+        }
+      }
+      draw.call(win,clock.frame(time));
+      show();
+      if (state?.travel) api._uiui_canvas_wake(0);
+    }));
     function announce() {
       if (!disposed && ready && api) root.setAttribute('data-uiui-controls','');
     }

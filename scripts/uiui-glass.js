@@ -64,9 +64,9 @@ SOFTWARE.
     if (waitForDock || !engine?.start || controls || typeof OffscreenCanvas==='undefined' ||
         !root.hasAttribute('data-uiui-material') ||
         !getComputedStyle(root).getPropertyValue('--uiui-control')) return;
-    controlModule ??= import('./uiui-controls.js?v=20261230-lenses');
+    controlModule ??= import('./uiui-controls.js?v=20270101-glide');
     controlModule.then(({mountControls})=>{
-      if (animated() && !controls) controls=mountControls(()=>recover('controls'));
+      if (animated() && !controls) controls=mountControls(()=>recover('controls'),engine.step);
     }).catch(error=>console.warn('UiUi controls unavailable',error));
   }
   // Styles can finish after the engine or pageshow. Observe the actual
@@ -91,7 +91,7 @@ SOFTWARE.
     // Prioritise the dock on first load. Both hosts import the same binary.
     syncControls(use && !nativeBar?.settled);
     if (!use || nativeBar) return;
-    barModule ??= import('./uiui-tabbar.js?v=20261230-lenses')
+    barModule ??= import('./uiui-tabbar.js?v=20270101-glide')
       .catch(error=>console.warn('TabBar fallback',error));
     if (!engine?.start) return;
     barModule.then(module=>{
@@ -199,12 +199,15 @@ SOFTWARE.
     const tab = group.matches('.jy-dock');
     const large = tab || group.matches(segments);
     const easing = tab ? (held ? tabTravel : tabReturn) : large ? slide : held ? lift : lower;
-    const duration = tab ? (held ? 280 : 460) : large ? 240 : 160;
+    // Use the same spring shape over a longer interval. A quick tap can
+    // release before lift has painted, so keep the glass clear during travel.
+    const duration = tab ? (held ? 350 : 575) : large ? 300 : 200;
     const animation = node.animate([{transform:initial},{transform:held ? expanded : 'none'}],
       {duration, easing, fill:'forwards'});
     try { if (!native) engine?.start?.(node,group,held); } catch { engine?.stop?.(); }
     if (!held) {
-      node.animate([{opacity:1},{opacity:0}], {duration, easing:fade, fill:'forwards'});
+      const delay = Math.round(duration * .45);
+      node.animate([{opacity:1},{opacity:0}], {delay,duration:duration-delay,easing:fade,fill:'forwards'});
       // Under GPU load WAAPI can still be waiting for its first frame.
       // Bound the lifetime independently and never remove a newer press.
       const done=()=>{ if (overlay === node) clearLens(); };
@@ -233,7 +236,8 @@ SOFTWARE.
     if (!enabled() || !group || button.disabled) return;
     const items = [...group.querySelectorAll('button')].filter(b => !b.disabled && b.offsetWidth);
     if (items.length < 2 || !items.includes(button)) return;
-    return {group, button, items, boxes:items.map(b => b.getBoundingClientRect())};
+    const selected=items.findIndex(b=>b.matches(active));
+    return {group, button, items, selected, boxes:items.map(b => b.getBoundingClientRect())};
   }
   function position(g, e) {
     const {boxes,group} = g;
@@ -266,7 +270,7 @@ SOFTWARE.
     if (!g) return;
     gesture = Object.assign(g,{id:e.pointerId,x:e.clientX,y:e.clientY});
     const dest = g.boxes[g.items.indexOf(g.button)];
-    const from = g.boxes[g.items.findIndex(b => b.matches(active))] || dest;
+    const from = g.boxes[g.selected] || dest;
     present(g.group, from, dest, true);
   }, true);
   document.addEventListener('pointermove', e => {
@@ -349,7 +353,7 @@ SOFTWARE.
       if (g && !g.group.hasAttribute('data-instant') && !g.button.matches(':focus-visible') &&
           !g.group.contains(overlay)) {
         const end = g.boxes[g.items.indexOf(g.button)];
-        present(g.group,g.boxes[g.items.findIndex(b => b.matches(active))] || end,end,false);
+        present(g.group,g.boxes[g.selected] || end,end,false);
       }
     }
   },true);

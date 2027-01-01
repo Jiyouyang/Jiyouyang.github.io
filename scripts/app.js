@@ -99,6 +99,12 @@ const childResources = window.JYCatalog.filter(resource => resource.parent);
 // Add future update summaries at the start of this list; pinned entries stay above regular updates.
 // Remove an entry by id when requested.
 const announcements = [
+  { id: '2027-01-01-glass-glide', date: '2027-01-01', type: 'improved', content: {
+    'zh-CN': ['玻璃选项条滑动更舒缓', ['切换下载平台、分类、设置和底栏时，透镜滑动和回弹稍慢，更容易看清折射。点选立即生效，拖动依然跟手。']],
+    'zh-TW': ['玻璃選項列滑動更舒緩', ['切換下載平台、分類、設定和底部列時，透鏡滑動和回彈稍慢，更容易看清折射。點選立即生效，拖曳依然跟手。']],
+    en: ['Slower glass transitions', ['The lens glides and settles a little more slowly on platform tabs, filters, settings and the bottom bar so you can see the refraction. Taps still take effect immediately and dragging follows your finger.']],
+    ja: ['ガラスの動きを少しゆっくりに', ['ダウンロード先、カテゴリ、設定、下部バーの切り替え時にレンズがゆっくり動き、光の屈折が見やすくなりました。タップはすぐに反映され、ドラッグは指の動きに追従します。']]
+  } },
   { id: '2026-12-31-site-audit', date: '2026-12-31', type: 'improved', content: {
     'zh-CN': ['搜索结果立即可读，手机设置选中后保留焦点', ['减少首页、工具页、下载页和模考表格加载时的跳动。收藏只提示一次，用键盘切换平台时省去过渡动画。']],
     'zh-TW': ['搜尋結果立即可讀，手機設定選取後保留焦點', ['減少首頁、工具頁、下載頁和模擬考表格載入時的跳動。收藏只提示一次，用鍵盤切換平台時略過轉場動畫。']],

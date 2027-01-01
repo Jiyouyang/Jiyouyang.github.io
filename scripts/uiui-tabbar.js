@@ -5,6 +5,28 @@ const version = '20261230-lenses';
 const base = new URL('./vendor/uiui/', import.meta.url);
 const excluded = 'script,style,link,iframe,dialog,.jy-dock,input,textarea,select,[contenteditable],video,canvas,[hidden]';
 
+// Stretch only the native selection spring, in the isolated UiUi frame.
+// Never rescale page time, input events or active drag coordinates. Start
+// each gesture on the real timeline so idle frames cannot accumulate drift.
+export function selectionClock() {
+  let start;
+  return {
+    begin() { start=null; },
+    direct() { start=undefined; },
+    settle() { if (start===undefined) start=null; },
+    frame(time) {
+      if (start===undefined) return time;
+      if (start===null) start=time;
+      const elapsed=time-start;
+      if (elapsed>=750) {
+        start=undefined;
+        return time;
+      }
+      return start+elapsed/1.25;
+    }
+  };
+}
+
 export const hostDocument='<!doctype html><style>*{margin:0;border:0;pointer-events:none!important}body{overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style><canvas id="canvas"></canvas>';
 export function boot(win) {
   const script=win.document.createElement('script');
@@ -99,6 +121,7 @@ export function mount(dock,onSettled,onLost) {
   frame.className='jy-uiui-bar';
   frame.style.cssText='position:absolute;pointer-events:none;border:0;max-width:none;left:-21px;top:calc(50% - 47px);width:calc(100% + 42px);height:94px;opacity:0.01;clip-path:inset(16px 21px round 31px);z-index:0';
   const abort=new AbortController();
+  const clock=selectionClock();
   let api, lost=false, ready=false, disposed=false, pressed=false, repaint, restore, warmup;
   const current=()=>buttons.findIndex(button=>button.hasAttribute('aria-current'));
   const hide=()=>{
@@ -188,16 +211,19 @@ export function mount(dock,onSettled,onLost) {
       clearTimeout(repaint);
       if (!dock.hasAttribute('data-uiui-bar')) refresh();
       if (disposed) return false;
+      clock.begin();
       pressed=true;
     }
     if (!pressed) return false;
     try {
+      if (phase==='move' || phase==='cancel') clock.direct();
+      if (phase==='end') clock.settle();
       const x=box ? contactX(box) : 0;
       const code={start:0,move:1,end:2,cancel:3}[phase];
       api._uiui_canvas_pointer(0,code,1,1,x,47,code < 2 ? .5 : 0,0,0,frame.contentWindow.performance.now());
       if (code>=2) {
         pressed=false;
-        restore=setTimeout(refresh,470);
+        restore=setTimeout(refresh,590);
       }
       return true;
     } catch(error) { fail(error); return false; }
@@ -223,7 +249,7 @@ export function mount(dock,onSettled,onLost) {
         api._jy_select(current());
         api._uiui_canvas_wake(0);
         clearTimeout(restore);
-        restore=setTimeout(refresh,470);
+        restore=setTimeout(refresh,590);
       } else schedule();
     } catch(error) { fail(error); }
   });
@@ -251,7 +277,7 @@ export function mount(dock,onSettled,onLost) {
     const request=win.requestAnimationFrame.bind(win);
     win.requestAnimationFrame=draw=>request(time=>{
       if (disposed) return;
-      try { draw.call(win,time); clip(); }
+      try { draw.call(win,clock.frame(time)); clip(); }
       catch (error) { fail(error); }
     });
     let presented=false;

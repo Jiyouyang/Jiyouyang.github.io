@@ -1,6 +1,6 @@
 /* Offline support: after the first visit every page, style and script is available without a network.
    HTML is network-first (so updates show up immediately), assets are stale-while-revalidate. */
-const VERSION = 'jy-20261231-audit';
+const VERSION = 'jy-20270101-glide';
 const PAGES = ['/', '/index.html', '/computer-tools.html', '/computer-tools-windows.html', '/computer-tools-mac.html', '/computer-tools-common.html',
   '/phone-tools.html', '/phone-tools-ios.html', '/phone-tools-android.html', '/dev-resources.html', '/endfield-download.html', '/endfield.html', '/genshin-download.html', '/genshin.html', '/game-resources.html',
   '/hsr-download.html', '/hsr.html', '/japanese.html', '/jlpt-score.html', '/japanese-mock-exams.html', '/minecraft-china.html', '/minecraft-download.html', '/minecraft-launchers.html', '/minecraft-mobile.html',
@@ -12,8 +12,8 @@ self.addEventListener('install', event => {
     const cache = await caches.open(VERSION);
     const assets = new Set(['/site.webmanifest?v=20261128-dock1', '/assets/fonts/jy-apple-fallback.woff2']);
     assets.add('/scripts/ipr-webgl.js?v=20261226-tabbar'); // glass-only
-    assets.add('/scripts/uiui-controls.js?v=20261230-lenses'); // glass-only
-    assets.add('/scripts/uiui-tabbar.js?v=20261230-lenses'); // glass-only
+    assets.add('/scripts/uiui-controls.js?v=20270101-glide'); // glass-only
+    assets.add('/scripts/uiui-tabbar.js?v=20270101-glide'); // glass-only
     assets.add('/scripts/vendor/uiui/tabbar.js?v=20261230-lenses'); // glass-only
     assets.add('/scripts/vendor/uiui/tabbar.wasm?v=20261230-lenses'); // glass-only
     assets.add('/scripts/vendor/uiui/glass.wasm?v=20261226-ipr'); // glass-only
